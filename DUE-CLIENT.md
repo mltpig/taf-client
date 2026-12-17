@@ -1,0 +1,57 @@
+# TAF 客户端联调
+
+Cocos Creator 2.4.6 的构建入口为 `assets/res/scene/login.fire`。启动时 `StartGame` 初始化管理器，`LoginScene` 读取本地存档后请求时间，网络层按需登录。用 Creator 从源码预览或重新构建。仓库不包含本地生成的构建目录和旧 CloudBase 插件。
+
+## 配置与行为
+
+- 在 `assets/scripts/app/net/CloudCommand.ts` 修改 `apiBase`，默认值为 `http://127.0.0.1:18080/api/v1`，末尾不加斜杠。真机使用可访问的主机地址，HTTPS 页面使用 HTTPS 服务。Web 跨域需要放行 POST、OPTIONS、Authorization 和 Content-Type。
+- 首次登录发送空对象。游客密钥按服务地址持久化在 cc.sys.localStorage，令牌只留在内存。切换地址会切换在线游客，原来的本地进度和兑换记录仍共用。游客身份和存档均无云端迁移。
+- 单次请求超时 6 秒，网络错误和 5xx 自动重试一次，401 重新登录一次。登录失败可点击重试或离线进入。离线不请求排行和兑换码。在线上传失败仍可退出结算页。
+- 兑换码请求串行执行，同一会话内超时或 5xx 后再点相同兑换码沿用 requestId。单码和 666 共用原本地已领列表。服务时间使用毫秒，跨日按设备本地时区计算。
+- 自选瓜摊五档均可直接重复领，250 毫秒内合并连点。两种 PVE 结算只要有基础奖励，每场就可再领一次，无胜负、波次和每日次数限制。在线、离线均累计原每日任务和成就。领取不调用广告 SDK 或网络接口，不读取 adMode。保留旧广告存档字段以兼容已有存档。
+
+## 验证记录
+
+在项目根目录执行以下命令。TypeScript 检查范围限定为游戏脚本和 Creator 类型声明，以排除 Tiled 地图使用的同名 `.tsx` 文件。
+
+```sh
+npm ci
+npm test
+```
+
+- 模拟 Cocos 组件和网络，验证并发登录、401、超时和迟到事件、5xx、排行排序、上传失败解锁、单码与 666 去重、跨日计时、离线拦截。在线和离线各测五档、重复领和两种结算，16 次有效领取均累计任务与成就，领取期间网络请求为零。
+- 本机服务联调使用独立测试游客。跨域预检通过，游客密钥复登录得到相同 UID，版本为 1.1.49，排行读取成功。测试单码 tttttd 和 666，后者返回 28 个条目，相同 requestId 重试结果一致。客户端联调使用 Node 网络适配和模拟引擎、物品表，未写入真实榜单。
+- 未运行 Creator 图形预览或真机。预览时可分别在正常联网及关闭服务后进入，检查登录重试、离线入口、瓜摊切换英雄和档位、结算按钮领取后隐藏、任务进度及重启后存档。
+
+## Web Mobile 本机预览补测
+
+2026-12-17 使用 Creator 2.4.6 命令行从独立源码副本构建调试包，输出到 `build/due-preview/web-mobile`，旧包 `build/web-mobile` 保持原样。Chrome 独立测试会话打开 http://127.0.0.1:18081/ 后，登录和时间请求均返回 HTTP 200。点击“进入游戏”切换到 main 场景，打开瓜摊点击“直接领取”，显示 25 个碎片和 20,000 金币，金币从 0 变为 20k，未请求广告接口。未测试真机及完整战斗。
+
+如果已构建到 `build/due-preview/web-mobile`，可在项目根目录启动静态服务。在线模式需要本机 18080 服务运行。
+
+```sh
+python3 -m http.server 18081 --bind 127.0.0.1 --directory build/due-preview/web-mobile
+```
+
+重建时使用物理路径。此环境中从 /var 符号链接路径构建时，Creator 会将模块依赖输出为 void 0，浏览器启动出现调用栈溢出。使用 pwd -P 取得真实路径重新构建后已解决。
+
+```sh
+work=$(mktemp -d)
+work=$(cd "$work" && pwd -P)
+mkdir "$work/ta"
+git archive HEAD | tar -x -C "$work/ta"
+cp "$work/ta/builder.example.json" "$work/ta/settings/builder.json"
+/Applications/CocosCreator.app/Contents/MacOS/CocosCreator --path "$work/ta" --build "platform=web-mobile;buildPath=$work/output;debug=true;md5Cache=false;sourceMaps=false"
+python3 -m http.server 18081 --bind 127.0.0.1 --directory "$work/output/web-mobile"
+```
+
+## 全服聊天
+
+主界面顶部点击“全服聊天”。进入主界面后在线连接，关闭面板仍接收消息，退出场景释放连接和重连计时器。离线模式保留入口并显示说明，不申请聊天票据。未读数只统计本次主界面会话中新收到的其他玩家消息，首次历史不计入。向上滚动时保留阅读位置，点“回到最新”清除未读。关闭面板期间缓存最多 300 条，更早记录可分页读取。
+
+- `assets/scripts/app/module/main/ChatSession.ts` 复用 CloudCommand.request 和 apiBase。每次先 POST chat/ticket，再用一次性票据连接同路径前缀下的 chat/ws，HTTP 对应 WS，HTTPS 对应 WSS。部署代理需支持 WebSocket 升级。首帧超时 10 秒，断开后按 1、2、4 秒等间隔重试，最长 30 秒，也可点“重连”。重连用最近 50 条重建列表，较长断线期间的更早内容需手动加载，未读数不含快照以外的漏收消息。
+- 点击“加载更早”调用 chat/history，每页 50 条。发送通过 chat/send，使用当前昵称和登录 UID 对应的身份。消息去首尾空格后限单行 1～200 个 Unicode 码点，昵称 1～32 个。失败保留输入，同昵称同内容直接重试沿用 requestId。服务端限速每秒一条。返回消息与推送按十进制字符串 ID 去重、排序。
+- `WorldChat.ts` 使用 Creator 原生 Label、ScrollView 和 EditBox。昵称旁显示 UID 末六位和设备本地时间，自己靠右。消息按纯文本显示。升级引擎时需复测换行测高，当前使用 Creator 2.4.6 的 Label._forceUpdateRenderData()。
+- `npm test` 已包含 `test/world-chat.cjs`。模拟覆盖离线、票据和安全连接地址、未读、分页、大整数去重、Unicode 上限、限速重试、重连及旧连接迟到事件。
+
+2026-12-17 使用上述独立副本方式构建 Web Mobile 并更新 build/due-preview/web-mobile。脚本类型检查、due-client.cjs 和 world-chat.cjs 均通过。Chrome 两个独立游客通过本机服务双向收发，核对同名短标识、自己消息、未读和标签原文。主动关闭 WebSocket 后取得新票并恢复历史。通过原离线入口进入后显示离线提示，未申请聊天票据。使用浏览器内模拟的 50 条消息和历史分页响应验证 200 字换行、滚动、前插定位与回到最新。未测真机。

@@ -1,0 +1,11 @@
+{
+  "name": "taf-client",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node test/due-client.cjs && node test/world-chat.cjs"
+  },
+  "devDependencies": {
+    "typescript": "4.9.5"
+  }
+}
