@@ -1,0 +1,780 @@
+{
+  "inkStage/theatreHome.jpg": {
+    "source": "../lantern/choices/art/stage.png",
+    "uuid": [
+      "0a4313eb-44cf-4540-850b-85acbb1f75c9",
+      "af4c84bf-2a8d-4c45-9aa6-710013bc6bcb"
+    ],
+    "referencedBy": [
+      "main"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/theatreRiver.jpg": {
+    "source": "../lantern/choices/art/drama.png",
+    "uuid": [
+      "65e2d91e-d79e-4456-ae18-ec0a85113dc9",
+      "96441bef-e6fa-4072-8b06-ec7d535114b4"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BookLayer"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage1.jpg": {
+    "source": "../lantern/theatre/river/jade.png",
+    "uuid": [
+      "af9db5dc-7b84-4404-a243-c038d28f4ffb",
+      "d1aa25b6-c636-4b1b-a952-140fde4113b4"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage2.jpg": {
+    "source": "../lantern/theatre/river/ochre.png",
+    "uuid": [
+      "7df21fd5-a140-4441-a96a-33c913288347",
+      "75446afb-9ef3-4426-9367-9a94fd1cdb24"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage3.jpg": {
+    "source": "../lantern/theatre/river/ice.png",
+    "uuid": [
+      "8f764658-1def-4532-82da-136e530284c7",
+      "de0351a6-3913-452a-b04f-8865591ec116"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage4.jpg": {
+    "source": "../lantern/theatre/river/letter.png",
+    "uuid": [
+      "96e4d00d-7d1f-470a-8a3f-7a5f4961d3f6",
+      "401d94a6-165d-4bff-a989-dedacd15aaf5"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage5.jpg": {
+    "source": "../lantern/theatre/river/bridge.png",
+    "uuid": [
+      "16f5ea7c-a8b1-436f-9598-6f51624affb0",
+      "4413ed2a-f444-413e-962e-e2f659c4d091"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage6.jpg": {
+    "source": "../lantern/theatre/river/dusk.png",
+    "uuid": [
+      "304ceb1c-60c7-4b02-b111-3b41df779de1",
+      "0a5e3238-2db9-41ad-b6c9-8224caf53ba1"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage7.jpg": {
+    "source": "../lantern/theatre/river/night.png",
+    "uuid": [
+      "42f932b5-010a-4963-b1bb-8b7201583e2f",
+      "ae7e92c9-36ff-434f-8827-ea21925bf0c3"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage8.jpg": {
+    "source": "../lantern/theatre/river/blue.png",
+    "uuid": [
+      "fb598b44-9f70-4712-9c53-2aa3b8a658a2",
+      "d30d4d06-134f-4d22-85c4-a64dd0debbbf"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/passage9.jpg": {
+    "source": "../lantern/theatre/river/citadel.png",
+    "uuid": [
+      "a8081416-6023-4032-ba6f-d2a723be3ecf",
+      "fb9d80fb-4b8a-4aa0-b298-66580664265f"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ],
+    "width": 1774,
+    "height": 887
+  },
+  "inkStage/jade.png": {
+    "source": "../lantern/choices/art/kit.png#921,652,815,179",
+    "uuid": [
+      "7eb67186-6278-5b4d-a1f8-02bd58396007",
+      "63cf8c85-ded0-5f07-9c7d-91c846d6c47e"
+    ],
+    "referencedBy": [
+      "pve",
+      "tiledMap",
+      "update",
+      "dialogLayer",
+      "crewItem",
+      "machineSelectLayer",
+      "bookHeroItem",
+      "mapPoint2",
+      "nameLayer",
+      "WorldChat.box",
+      "main"
+    ],
+    "width": 148,
+    "height": 70
+  },
+  "inkStage/night.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "afe2a872-deea-442e-9e5a-edbd01735db0",
+      "fbb2101f-eac0-4808-8aad-0b14c5c633ec"
+    ],
+    "referencedBy": [
+      "BrushUi"
+    ],
+    "width": 148,
+    "height": 70
+  },
+  "inkStage/confirm.png": {
+    "source": "../lantern/choices/art/kit.png#31,66,819,208",
+    "uuid": [
+      "318359e5-576e-5b50-99b5-759465c55ffc",
+      "57885158-e8e1-578e-a786-719619de8a07"
+    ],
+    "referencedBy": [
+      "dialogLayer",
+      "pveCommonResult",
+      "pveResult",
+      "pveSet",
+      "runeSelectLayer",
+      "adLayer",
+      "bookHeroDetail",
+      "mapSelectLayer",
+      "nameLayer",
+      "playLayer",
+      "WorldChat.box"
+    ],
+    "width": 148,
+    "height": 70
+  },
+  "inkStage/simple.png": {
+    "source": "../lantern/choices/art/kit.png#921,652,815,179",
+    "uuid": [
+      "f1f3bb17-5cc8-55d0-937d-b2790d672573",
+      "d0762904-d07d-5db0-9ff8-5af2096ed3ac"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "fightLayer",
+      "handleLayer",
+      "bookHeroDetail",
+      "playLayer"
+    ],
+    "width": 148,
+    "height": 70
+  },
+  "inkStage/lacquer.png": {
+    "source": "../lantern/choices/art/rails.png#731,59,341,968",
+    "uuid": [
+      "33f73e0a-68f4-56a4-8c8f-ab211939b949",
+      "8691b09e-83cb-550f-bae8-f23169e74198"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "defendLayer",
+      "runeSelectLayer",
+      "bookMonsterItem",
+      "bookRuneItem",
+      "mapPoint",
+      "WorldChat.box"
+    ],
+    "width": 148,
+    "height": 70
+  },
+  "inkStage/paper.png": {
+    "source": "../lantern/choices/art/rails.png#1081,56,361,980",
+    "uuid": [
+      "1f13b37b-4b21-56e1-a150-4eb1543972fd",
+      "fc63497c-4340-565d-81f8-aa9ed86d7690"
+    ],
+    "referencedBy": [
+      "runeSelectLayer",
+      "main"
+    ],
+    "width": 248,
+    "height": 118
+  },
+  "inkStage/almond.png": {
+    "source": "../lantern/choices/art/kit.png#24,334,818,225",
+    "uuid": [
+      "b24a113b-e6c3-492a-ab47-fe1534cbbe0d",
+      "a831f63a-0805-425c-8d4f-a9c4de43f708"
+    ],
+    "referencedBy": [
+      "BrushUi"
+    ],
+    "width": 248,
+    "height": 118
+  },
+  "inkStage/rail.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "df1ebda2-0d6a-4e4e-a0e3-4b42a2d24e1f",
+      "f0b84175-ffa2-4662-b533-3d8929359340"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud"
+    ],
+    "width": 212,
+    "height": 185
+  },
+  "inkStage/soot.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "3b965296-eb3e-5f36-a56a-6a648d28efd7",
+      "c15806e1-699a-5371-82d8-a61301baa6ec"
+    ],
+    "referencedBy": [
+      "load",
+      "login",
+      "main",
+      "update",
+      "messageHint",
+      "fightLayer",
+      "runeSelectLayer",
+      "mapPoint",
+      "mapPoint2"
+    ],
+    "width": 212,
+    "height": 135
+  },
+  "inkStage/cinnabar.png": {
+    "source": "../lantern/choices/art/kit.png#31,66,819,208",
+    "uuid": [
+      "d71d619c-6562-5aae-83d2-b7b505dad036",
+      "291c3153-5bc4-55f3-bb8c-5fae575d40bf"
+    ],
+    "referencedBy": [
+      "login",
+      "update",
+      "runeSelectLayer"
+    ],
+    "width": 700,
+    "height": 138
+  },
+  "inkStage/theatreCream.png": {
+    "source": "../lantern/choices/art/kit.png#35,652,815,179",
+    "uuid": [
+      "15dae718-c12a-4974-9cd5-b2bc39c50b1e",
+      "15533e49-e55b-481f-ab55-92106f003429"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook"
+    ],
+    "width": 540,
+    "height": 135
+  },
+  "inkStage/theatreWine.png": {
+    "source": "../lantern/choices/art/kit.png#921,652,815,179",
+    "uuid": [
+      "fd6feb4e-e185-4605-88f8-f206947a8918",
+      "d58aa175-48a9-4c15-ade9-082bf3f7dc2f"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook"
+    ],
+    "width": 540,
+    "height": 135
+  },
+  "inkStage/theatreBlack.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "660f7593-4070-4e6f-a469-3b07d514c294",
+      "ed5e1335-b0ee-4380-9c53-07718d5f8b8d"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook"
+    ],
+    "width": 540,
+    "height": 135
+  },
+  "inkStage/theatreWings.png": {
+    "source": "../lantern/choices/art/rails.png#731,59,341,968",
+    "uuid": [
+      "23d831f7-23ab-459a-8e32-b656cbf6afd4",
+      "fb1c46e7-befb-4b62-86b2-dfd917a0d8b0"
+    ],
+    "referencedBy": [
+      "BrushHud",
+      "BrushSheets",
+      "main"
+    ],
+    "width": 320,
+    "height": 930
+  },
+  "inkStage/theatreSlip.png": {
+    "source": "../lantern/choices/art/rails.png#1081,56,361,980",
+    "uuid": [
+      "0721b9d2-f689-40b7-933d-ef382481264c",
+      "6d2f3a57-e54f-4276-8a0b-162f5eca49f2"
+    ],
+    "referencedBy": [
+      "BrushSheets",
+      "BrushBook"
+    ],
+    "width": 334,
+    "height": 720
+  },
+  "inkStage/tool-wall.png": {
+    "source": "../lantern/choices/art/marks.png#0,0,313,313",
+    "uuid": [
+      "bd731d77-8bc1-46fa-9f3b-37ae3eb728db",
+      "fc7a828b-5cf4-4777-9f9f-ca798a339477"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 112,
+    "height": 112
+  },
+  "inkStage/tool-prison.png": {
+    "source": "../lantern/choices/art/marks.png#314,0,313,313",
+    "uuid": [
+      "34745771-a9b3-4d04-92ac-2c90e08b22bb",
+      "cd9caa7a-df67-480a-9d47-809b01adff73"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 112,
+    "height": 112
+  },
+  "inkStage/tool-shift.png": {
+    "source": "../lantern/choices/art/marks.png#627,0,313,313",
+    "uuid": [
+      "acd6471a-1590-4db9-901f-a52d5a054850",
+      "473a9d26-c9db-4456-9eb2-f5a8e5155e7e"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 112,
+    "height": 112
+  },
+  "inkStage/brushNib.png": {
+    "source": "../lantern/choices/art/marks.png#941,0,313,313",
+    "uuid": [
+      "8af24301-0bbc-46f5-8430-361ca768485c",
+      "adfa407d-ad4d-45e8-a8bd-a2cc3fda4a42"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/theatreBuckler.png": {
+    "source": "../lantern/choices/art/marks.png#0,314,313,313",
+    "uuid": [
+      "971f8344-20c1-4974-9ee5-03a56b22a78e",
+      "e486100a-fb4f-495c-825c-f41d22d467be"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 160,
+    "height": 160
+  },
+  "inkStage/pay.png": {
+    "source": "../lantern/choices/art/marks.png#314,314,313,313",
+    "uuid": [
+      "a55754df-71de-5303-a0ed-abb3fcd48f75",
+      "d7d5aa34-efae-5d38-9fc8-89b60b0d231d"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/routeLamp.png": {
+    "source": "../lantern/choices/art/marks.png#627,314,313,313",
+    "uuid": [
+      "0a1ecada-6b56-4607-bd3b-59ea1e8be702",
+      "aacc6a68-1d15-453e-94ce-fd80eb074ea4"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/theatreInk.png": {
+    "source": "../lantern/choices/art/marks.png#941,314,313,313",
+    "uuid": [
+      "b636ead4-b7cb-4fa2-85c1-4e5b10cb22a3",
+      "58293832-3fd2-43da-85a1-590420d68428"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 160,
+    "height": 160
+  },
+  "inkStage/theatreMap.png": {
+    "source": "../lantern/choices/art/marks.png#0,627,313,313",
+    "uuid": [
+      "8ab9d2cc-9b14-4c90-84b7-ffef7ff32e7d",
+      "a726f72f-afd0-47e0-85fb-90b8b85671eb"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 160,
+    "height": 160
+  },
+  "inkStage/bestiary.png": {
+    "source": "../lantern/choices/art/marks.png#314,627,313,313",
+    "uuid": [
+      "b34c96ad-1ad5-5184-bf89-82d68ffa6329",
+      "be18e21e-42a8-51fd-ac30-b2ebd1f652fc"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/tome.png": {
+    "source": "../lantern/choices/art/marks.png#627,627,313,313",
+    "uuid": [
+      "0f5a2e60-6d69-56d5-a4fd-c80c196f9d07",
+      "1fe1f068-469e-5929-b8e2-c40e07501bef"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/gear.png": {
+    "source": "../lantern/choices/art/marks.png#941,627,313,313",
+    "uuid": [
+      "8c975bbf-c126-564b-8170-62cf73251021",
+      "4ec4f639-4b11-5813-8577-ee1defcb07b4"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/chat.png": {
+    "source": "../lantern/choices/art/marks.png#0,941,313,313",
+    "uuid": [
+      "7c004fea-e96b-53d2-a3bc-bd4cc839461b",
+      "a1ef9dda-8892-5a0a-b4bb-315937f97506"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/bell.png": {
+    "source": "../lantern/choices/art/marks.png#314,941,313,313",
+    "uuid": [
+      "ed9091cb-eae9-50c2-9f5b-fd50c72a1412",
+      "3111d7a8-38ce-5e61-82bb-efc1d25d1280"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/soul.png": {
+    "source": "../lantern/choices/art/marks.png#627,941,313,313",
+    "uuid": [
+      "e8f5fa45-8715-52ac-b41f-86198cba11ba",
+      "2c159b2b-aeb0-5b26-b2c3-170544731a37"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 132,
+    "height": 132
+  },
+  "inkStage/theatreSilver.png": {
+    "source": "../lantern/choices/art/marks.png#941,941,313,313",
+    "uuid": [
+      "552946f2-45f8-4030-b41c-c1ad66800897",
+      "43fc2219-bfa2-4554-9b3c-de5d6c4ecf6f"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 160,
+    "height": 160
+  },
+  "inkStage/leaf1.jpg": {
+    "source": "../lantern/choices/art/places.png#2,2,414,414",
+    "uuid": [
+      "bfd1e34a-1380-4baf-b1a6-6524750c0fd2",
+      "d26da223-8d03-40d5-ab87-2ff7a125ce0d"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf2.jpg": {
+    "source": "../lantern/choices/art/places.png#420,2,414,414",
+    "uuid": [
+      "63d1a50d-c98d-489b-aeff-83bdf31ba6f9",
+      "c7dc6d1b-8e81-45fc-bae4-62d1ff111dff"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf3.jpg": {
+    "source": "../lantern/choices/art/places.png#838,2,414,414",
+    "uuid": [
+      "68c19dfd-899f-44a3-8e0c-dc7ad836c685",
+      "a279cb03-c24f-4a20-b9c9-075c73ee2578"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf4.jpg": {
+    "source": "../lantern/choices/art/places.png#2,420,414,414",
+    "uuid": [
+      "3f71903a-db67-4f75-ab2e-e3dcada3ecb4",
+      "5f5f729f-f865-4d5e-9a71-d419e0c0eb95"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf5.jpg": {
+    "source": "../lantern/choices/art/places.png#420,420,414,414",
+    "uuid": [
+      "46b5d285-3ce5-4d18-8379-a350ecbddb3f",
+      "48856b9b-13ed-4426-98a0-693438b2e3a8"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf6.jpg": {
+    "source": "../lantern/choices/art/places.png#838,420,414,414",
+    "uuid": [
+      "7168fdd0-efc5-4325-931b-e8aab9ac131d",
+      "96298996-bd6e-47ef-a8f1-864751cda97c"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf7.jpg": {
+    "source": "../lantern/choices/art/places.png#2,838,414,414",
+    "uuid": [
+      "5baca5ca-c829-4c17-9393-c48773dcf052",
+      "8ce6d584-1ecf-49af-a0bb-98c88737d25d"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf8.jpg": {
+    "source": "../lantern/choices/art/places.png#420,838,414,414",
+    "uuid": [
+      "671904ac-73cf-4050-b058-b21d76ab7682",
+      "c4528c19-3296-47a1-851b-23f1a77542c8"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/leaf9.jpg": {
+    "source": "../lantern/choices/art/places.png#838,838,414,414",
+    "uuid": [
+      "2ba45fff-1c7e-467c-a803-ee335e7cf433",
+      "e8f917dd-1e4b-45a9-bdf6-e1a99fd3a8f4"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ],
+    "width": 342,
+    "height": 284
+  },
+  "inkStage/theatreSwords.png": {
+    "source": "../lantern/choices/art/cameos.png#0,445,443,441",
+    "uuid": [
+      "92e832dd-55cf-4f22-bd19-20aab858ac5d",
+      "f44e5b38-250f-419b-8626-7e9f8c821c0b"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ],
+    "width": 238,
+    "height": 238
+  },
+  "inkStage/theatrePuppet.png": {
+    "source": "../lantern/choices/art/cameos.png#443,445,443,441",
+    "uuid": [
+      "8ce16bf8-a4ea-4bf8-95ef-780851bb0dbc",
+      "1dc4792f-18d6-4bab-9ba1-da137b5c7e7b"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ],
+    "width": 238,
+    "height": 238
+  },
+  "inkStage/theatreInvite.png": {
+    "source": "../lantern/choices/art/cameos.png#887,445,443,441",
+    "uuid": [
+      "0753af1d-d0fc-49c3-89f2-ad83441bb740",
+      "c73bda26-142b-4558-8a1f-77bd191ed237"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ],
+    "width": 238,
+    "height": 238
+  },
+  "inkStage/theatreSkiff.png": {
+    "source": "../lantern/choices/art/cameos.png#1330,445,443,441",
+    "uuid": [
+      "97fa13e6-fbce-413b-b0cc-c33fa20269c0",
+      "126da95c-1db2-4751-a983-21f1797e8feb"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ],
+    "width": 238,
+    "height": 238
+  }
+}

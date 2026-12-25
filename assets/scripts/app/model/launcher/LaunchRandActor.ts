@@ -7,6 +7,7 @@ import LaunchActor from "./LaunchActor";
  * 发射器类型 数量 间隔
  */
 export default class LaunchRandActor extends LaunchActor {
+    private summoned = false
     private num: number;
     private delay: number;
     private timer: number = 0;
@@ -39,6 +40,19 @@ export default class LaunchRandActor extends LaunchActor {
         bullet.setAttacker(this.data.attacker)
         bullet.setStartPos(this.data.startPos)
         bullet.setTarget(targets[index])
+        bullet.inkFinal = this.hasNum + 1 === this.num
+        if (+this.data.bAttr.id===100102 && this.hasNum%2===0) {
+            this.fm.ink.wheel(targets[index].node,this.hasNum/2)
+        }
+        if (+this.data.bAttr.id === 100192) {
+            // The sheet already shows one cast and a real falling blade
+            // on each hit. Reserve the old summon for atlas fallback only.
+            if (!this.summoned && !this.fm.ink.tide.flowing) {
+                this.summoned = true
+                this.fm.ink.summon(targets[index].node, (this.num-1)*this.delay+.39)
+            }
+            this.fm.ink.meteor(this.data.startPos,targets[index].node,this.hasNum)
+        }
         bullet.bulletStart()
     }
     

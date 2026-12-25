@@ -7,14 +7,6 @@ import PossessHeroActor from "./hero/PossessHeroActor";
  * 特殊模式：附身战斗
  */
 class PossessFightManager extends FightManager {
-    private static cinstance_: PossessFightManager
-    static getInstance (): PossessFightManager {
-        if (!this.cinstance_) {
-            this.cinstance_ = new PossessFightManager()
-        }
-        return PossessFightManager.cinstance_
-    }
-
     checkDown () {
         let heros = this.pveScene.heros
         if (heros.length <= 0) {

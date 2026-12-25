@@ -1,0 +1,1708 @@
+{
+  "10001": {
+    "source": "paper1#1",
+    "views": "views/turn10001.png",
+    "name": "垂剑照水",
+    "profile": "thrust",
+    "size": 348,
+    "group": 0,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 72,
+    "slots": 8,
+    "vertices": 854,
+    "actions": {
+      "arrive": 18,
+      "idle": 125,
+      "poise": 148,
+      "walk": 23,
+      "cast": 29,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 12
+    },
+    "handwork": "挽穗收腕，翻锋斜挑，剑指随刃送出",
+    "accent": 0.36,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        23,
+        1
+      ],
+      [
+        27,
+        -1
+      ]
+    ]
+  },
+  "10002": {
+    "source": "paper1#2",
+    "views": "views/turn10002.png",
+    "name": "伏浪拔刀",
+    "profile": "slash",
+    "size": 348,
+    "group": 0,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 69,
+    "slots": 9,
+    "vertices": 1091,
+    "actions": {
+      "arrive": 17,
+      "idle": 87,
+      "poise": 104,
+      "walk": 20,
+      "cast": 26,
+      "recover": 8,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 9,
+      "returnCut": 10
+    },
+    "handwork": "扣柄沉肘，反腕横切，拇指合刃",
+    "accent": 0.34,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        24,
+        -1
+      ]
+    ]
+  },
+  "10003": {
+    "source": "paper1#3",
+    "views": "views/turn10003.png",
+    "name": "拈针听雨",
+    "profile": "toss",
+    "size": 348,
+    "group": 1,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 68,
+    "slots": 8,
+    "vertices": 764,
+    "actions": {
+      "arrive": 18,
+      "idle": 141,
+      "poise": 167,
+      "walk": 24,
+      "cast": 28,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "拇指压针，食指连弹，卷腕收指",
+    "accent": 0.32,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        26,
+        -1
+      ]
+    ]
+  },
+  "10004": {
+    "source": "paper1#4",
+    "views": "views/turn10004.png",
+    "name": "星盘入定",
+    "profile": "orbit",
+    "size": 348,
+    "group": 1,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 70,
+    "slots": 8,
+    "vertices": 964,
+    "actions": {
+      "arrive": 19,
+      "idle": 171,
+      "poise": 203,
+      "walk": 26,
+      "cast": 34,
+      "recover": 10,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 12,
+      "returnCut": 13
+    },
+    "handwork": "托月转盘，空掌向上，指尖合印",
+    "accent": 0.48,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        32,
+        -1
+      ]
+    ]
+  },
+  "10005": {
+    "source": "paper2#1",
+    "views": "views/turn10005.png",
+    "name": "披山横槌",
+    "profile": "smash",
+    "size": 348,
+    "group": 2,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 65,
+    "slots": 8,
+    "vertices": 941,
+    "actions": {
+      "arrive": 19,
+      "idle": 143,
+      "poise": 171,
+      "walk": 24,
+      "cast": 32,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "屈肘攒力，拇指扣柄，重锤压肩",
+    "accent": 0.54,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        30,
+        -1
+      ]
+    ]
+  },
+  "10006": {
+    "source": "paper2#2",
+    "views": "views/turn10006.png",
+    "name": "托焰凝神",
+    "profile": "glow",
+    "size": 348,
+    "group": 2,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 68,
+    "slots": 8,
+    "vertices": 832,
+    "actions": {
+      "arrive": 17,
+      "idle": 114,
+      "poise": 136,
+      "walk": 22,
+      "cast": 31,
+      "recover": 8,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 11
+    },
+    "handwork": "掌根微沉，托起焰轮，指尖三颤",
+    "accent": 0.39,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        29,
+        -1
+      ]
+    ]
+  },
+  "10007": {
+    "source": "paper2#3",
+    "views": "views/turn10007.png",
+    "name": "雁翎垂枪",
+    "profile": "sweep",
+    "size": 348,
+    "group": 3,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 69,
+    "slots": 8,
+    "vertices": 995,
+    "actions": {
+      "arrive": 19,
+      "idle": 151,
+      "poise": 180,
+      "walk": 25,
+      "cast": 31,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "扶杆拧腕，翻掌扫枪，虎口稳住枪尾",
+    "accent": 0.47,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        29,
+        -1
+      ]
+    ]
+  },
+  "10008": {
+    "source": "paper2#4",
+    "views": "views/turn10008.png",
+    "name": "起指引霆",
+    "profile": "thunder",
+    "size": 348,
+    "group": 3,
+    "page": 0,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 805,
+    "actions": {
+      "arrive": 19,
+      "idle": 145,
+      "poise": 172,
+      "walk": 24,
+      "cast": 32,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7
+    },
+    "handwork": "俯腕引雷，食指骤伸，左掌下压",
+    "accent": 0.49,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        26,
+        1
+      ],
+      [
+        30,
+        -1
+      ]
+    ]
+  },
+  "10009": {
+    "source": "paper3#1",
+    "views": "views/turn10009.png",
+    "name": "合印悬身",
+    "profile": "orbit",
+    "size": 348,
+    "group": 4,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 70,
+    "slots": 8,
+    "vertices": 917,
+    "actions": {
+      "arrive": 19,
+      "idle": 143,
+      "poise": 170,
+      "walk": 24,
+      "cast": 30,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "屈指叠印，扇开朱符，另一手压水",
+    "accent": 0.48,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        28,
+        -1
+      ]
+    ]
+  },
+  "10010": {
+    "source": "mist-selected#1",
+    "views": "views/turn10010.png",
+    "name": "悬莲听雪",
+    "profile": "frost",
+    "size": 448,
+    "group": 4,
+    "page": 1,
+    "width": 448,
+    "height": 448,
+    "bones": 81,
+    "slots": 13,
+    "vertices": 1015,
+    "actions": {
+      "arrive": 19,
+      "idle": 146,
+      "poise": 173,
+      "walk": 24,
+      "cast": 35,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "指尖掠花，开指露眸，袖口回拢",
+    "accent": 0.5,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        33,
+        -1
+      ]
+    ]
+  },
+  "10011": {
+    "source": "paper3#3",
+    "views": "views/turn10011.png",
+    "name": "悬笔点朱",
+    "profile": "brush",
+    "size": 348,
+    "group": 5,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 884,
+    "actions": {
+      "arrive": 18,
+      "idle": 130,
+      "poise": 154,
+      "walk": 23,
+      "cast": 30,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "悬腕蘸墨，顿笔下点，斜锋回勾",
+    "accent": 0.37,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        22,
+        1
+      ],
+      [
+        28,
+        -1
+      ]
+    ]
+  },
+  "10012": {
+    "source": "paper3#4",
+    "views": "views/turn10012.png",
+    "name": "抱灯调息",
+    "profile": "glow",
+    "size": 348,
+    "group": 5,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 1048,
+    "actions": {
+      "arrive": 19,
+      "idle": 168,
+      "poise": 200,
+      "walk": 26,
+      "cast": 35,
+      "recover": 10,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 12,
+      "returnCut": 13
+    },
+    "handwork": "双掌捧灯，指腹轻合，提灯悬停",
+    "accent": 0.48,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        33,
+        -1
+      ]
+    ]
+  },
+  "10013": {
+    "source": "paper4#1",
+    "views": "views/turn10013.png",
+    "name": "凌波转桨",
+    "profile": "sweep",
+    "size": 348,
+    "group": 6,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 68,
+    "slots": 8,
+    "vertices": 1005,
+    "actions": {
+      "arrive": 17,
+      "idle": 104,
+      "poise": 123,
+      "walk": 21,
+      "cast": 27,
+      "recover": 8,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 11
+    },
+    "handwork": "身后稳桨，直腕拨浪，食指向前抹开",
+    "accent": 0.33,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        21,
+        0
+      ],
+      [
+        25,
+        -1
+      ]
+    ]
+  },
+  "10015": {
+    "source": "paper4#2",
+    "views": "views/turn10015.png",
+    "name": "扶锤磨锋",
+    "profile": "smash",
+    "size": 348,
+    "group": 6,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 64,
+    "slots": 8,
+    "vertices": 858,
+    "actions": {
+      "arrive": 19,
+      "idle": 155,
+      "poise": 185,
+      "walk": 25,
+      "cast": 32,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 13
+    },
+    "handwork": "扶锤绞柄，压掌定锤，另一手拂须",
+    "accent": 0.46,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        23,
+        2
+      ],
+      [
+        30,
+        -1
+      ]
+    ]
+  },
+  "10016": {
+    "source": "paper4#3",
+    "views": "views/turn10016.png",
+    "name": "垂腕凝雪",
+    "profile": "freeze",
+    "size": 348,
+    "group": 7,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 65,
+    "slots": 8,
+    "vertices": 849,
+    "actions": {
+      "arrive": 18,
+      "idle": 141,
+      "poise": 167,
+      "walk": 24,
+      "cast": 32,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "捏链抬腕，垂指放雪，雪坠摆回",
+    "accent": 0.45,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        25,
+        1
+      ],
+      [
+        30,
+        -1
+      ]
+    ]
+  },
+  "10017": {
+    "source": "paper4#4",
+    "views": "views/turn10017.png",
+    "name": "倚弓候雁",
+    "profile": "bow",
+    "size": 348,
+    "group": 7,
+    "page": 1,
+    "width": 348,
+    "height": 348,
+    "bones": 67,
+    "slots": 9,
+    "vertices": 1005,
+    "actions": {
+      "arrive": 18,
+      "idle": 135,
+      "poise": 161,
+      "walk": 23,
+      "cast": 28,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "拇指扣羽，分指弹箭，弓臂反向送出",
+    "accent": 0.42,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        26,
+        -1
+      ]
+    ]
+  },
+  "10018": {
+    "source": "paper5#1",
+    "views": "views/turn10018.png",
+    "name": "垂缨御风",
+    "profile": "thrust",
+    "size": 348,
+    "group": 8,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 863,
+    "actions": {
+      "arrive": 18,
+      "idle": 126,
+      "poise": 150,
+      "walk": 23,
+      "cast": 27,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 12
+    },
+    "handwork": "提腕送枪，腕锋前指，流缨绕回",
+    "accent": 0.36,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        25,
+        -1
+      ]
+    ]
+  },
+  "10019": {
+    "source": "paper5#2",
+    "views": "views/turn10019.png",
+    "name": "扶戟镇渡",
+    "profile": "smash",
+    "size": 348,
+    "group": 8,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 971,
+    "actions": {
+      "arrive": 19,
+      "idle": 160,
+      "poise": 191,
+      "walk": 25,
+      "cast": 34,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 13
+    },
+    "handwork": "收指稳戟，沉臂顿杆，空掌护心",
+    "accent": 0.5,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        28,
+        0
+      ],
+      [
+        32,
+        -1
+      ]
+    ]
+  },
+  "10020": {
+    "source": "paper5#3",
+    "views": "views/turn10020.png",
+    "name": "跪弩连发",
+    "profile": "bow",
+    "size": 348,
+    "group": 9,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 67,
+    "slots": 8,
+    "vertices": 1048,
+    "actions": {
+      "arrive": 16,
+      "idle": 83,
+      "poise": 99,
+      "walk": 19,
+      "cast": 28,
+      "recover": 7,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 9,
+      "returnCut": 10
+    },
+    "handwork": "稳弩贴肩，食指三扣，托弩手承震",
+    "accent": 0.27,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        26,
+        -1
+      ]
+    ]
+  },
+  "10021": {
+    "source": "paper5#4",
+    "views": "views/turn10021.png",
+    "name": "揽镜照花",
+    "profile": "mirror",
+    "size": 348,
+    "group": 9,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 68,
+    "slots": 8,
+    "vertices": 825,
+    "actions": {
+      "arrive": 19,
+      "idle": 162,
+      "poise": 192,
+      "walk": 26,
+      "cast": 33,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7
+    },
+    "handwork": "挽镜照面，反腕折光，细链跟摆",
+    "accent": 0.48,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        26,
+        1
+      ],
+      [
+        31,
+        -1
+      ]
+    ]
+  },
+  "10022": {
+    "source": "paper6#1",
+    "views": "views/turn10022.png",
+    "name": "抱瓮纳川",
+    "profile": "drink",
+    "size": 348,
+    "group": 10,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 962,
+    "actions": {
+      "arrive": 19,
+      "idle": 168,
+      "poise": 200,
+      "walk": 26,
+      "cast": 36,
+      "recover": 10,
+      "hurt": 7,
+      "depart": 7
+    },
+    "handwork": "五指托瓮，倾口纳川，数珠手收紧",
+    "accent": 0.51,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        34,
+        -1
+      ]
+    ]
+  },
+  "10023": {
+    "source": "paper6#2",
+    "views": "views/turn10023.png",
+    "name": "负剑御风",
+    "profile": "salute",
+    "size": 348,
+    "group": 10,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 67,
+    "slots": 8,
+    "vertices": 922,
+    "actions": {
+      "arrive": 18,
+      "idle": 138,
+      "poise": 164,
+      "walk": 24,
+      "cast": 31,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "并指收掌，掌心推出，指尖回扣",
+    "accent": 0.36,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        29,
+        -1
+      ]
+    ]
+  },
+  "10024": {
+    "source": "paper6#3",
+    "views": "views/turn10024.png",
+    "name": "提炉含烟",
+    "profile": "censer",
+    "size": 348,
+    "group": 11,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 65,
+    "slots": 8,
+    "vertices": 811,
+    "actions": {
+      "arrive": 19,
+      "idle": 152,
+      "poise": 181,
+      "walk": 25,
+      "cast": 34,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 13
+    },
+    "handwork": "提链绕腕，四度抖香，垂掌收炉",
+    "accent": 0.41,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        32,
+        -1
+      ]
+    ]
+  },
+  "10025": {
+    "source": "paper6#4",
+    "views": "views/turn10025.png",
+    "name": "屈身放灯",
+    "profile": "glow",
+    "size": 348,
+    "group": 11,
+    "page": 2,
+    "width": 348,
+    "height": 348,
+    "bones": 67,
+    "slots": 8,
+    "vertices": 1102,
+    "actions": {
+      "arrive": 18,
+      "idle": 117,
+      "poise": 140,
+      "walk": 22,
+      "cast": 35,
+      "recover": 8,
+      "hurt": 7,
+      "depart": 7
+    },
+    "handwork": "双手托莲，抬腕放灯，指尖最后离掌",
+    "accent": 0.45,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        33,
+        -1
+      ]
+    ]
+  },
+  "10026": {
+    "source": "paper7#1",
+    "views": "views/turn10026.png",
+    "name": "翻鹤衔刃",
+    "profile": "toss",
+    "size": 348,
+    "group": 12,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 929,
+    "actions": {
+      "arrive": 16,
+      "idle": 80,
+      "poise": 95,
+      "walk": 19,
+      "cast": 26,
+      "recover": 7,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 9,
+      "returnCut": 10
+    },
+    "handwork": "掌缘微蓄，三指送鹤，另一手撑地",
+    "accent": 0.33,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        24,
+        -1
+      ]
+    ]
+  },
+  "10027": {
+    "source": "paper7#2",
+    "views": "views/turn10027.png",
+    "name": "悬丝提影",
+    "profile": "puppet",
+    "size": 348,
+    "group": 12,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 68,
+    "slots": 8,
+    "vertices": 839,
+    "actions": {
+      "arrive": 18,
+      "idle": 125,
+      "poise": 149,
+      "walk": 23,
+      "cast": 33,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 12
+    },
+    "handwork": "勾指悬丝，轮指提偶，抖腕放线",
+    "accent": 0.38,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        27,
+        0
+      ],
+      [
+        31,
+        -1
+      ]
+    ]
+  },
+  "10028": {
+    "source": "paper7#3",
+    "views": "views/turn10028.png",
+    "name": "盘根行气",
+    "profile": "tree",
+    "size": 348,
+    "group": 13,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 70,
+    "slots": 8,
+    "vertices": 1031,
+    "actions": {
+      "arrive": 20,
+      "idle": 188,
+      "poise": 224,
+      "walk": 28,
+      "cast": 37,
+      "recover": 10,
+      "hurt": 7,
+      "depart": 7
+    },
+    "handwork": "虎口成环，屈指引根，扶杖手微沉",
+    "accent": 0.56,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        35,
+        -1
+      ]
+    ]
+  },
+  "10029": {
+    "source": "paper7#4",
+    "views": "views/turn10029.png",
+    "name": "收拳惊蛰",
+    "profile": "punch",
+    "size": 348,
+    "group": 13,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 66,
+    "slots": 8,
+    "vertices": 773,
+    "actions": {
+      "arrive": 18,
+      "idle": 116,
+      "poise": 139,
+      "walk": 22,
+      "cast": 25,
+      "recover": 8,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 11
+    },
+    "handwork": "抱拳沉肩，旋腕短冲，收拳落胯",
+    "accent": 0.31,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        23,
+        -1
+      ]
+    ]
+  },
+  "10030": {
+    "source": "paper8#1",
+    "views": "views/turn10030.png",
+    "name": "抱琵坐莲",
+    "profile": "pluck",
+    "size": 348,
+    "group": 14,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 65,
+    "slots": 8,
+    "vertices": 1019,
+    "actions": {
+      "arrive": 18,
+      "idle": 142,
+      "poise": 169,
+      "walk": 24,
+      "cast": 36,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 12
+    },
+    "handwork": "右手轮拨，左手移把，末指扫弦",
+    "accent": 0.39,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        21,
+        1
+      ],
+      [
+        29,
+        0
+      ],
+      [
+        34,
+        -1
+      ]
+    ]
+  },
+  "10031": {
+    "source": "paper8#2",
+    "views": "views/turn10031.png",
+    "name": "倚笛问潮",
+    "profile": "flute",
+    "size": 348,
+    "group": 14,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 70,
+    "slots": 8,
+    "vertices": 921,
+    "actions": {
+      "arrive": 19,
+      "idle": 157,
+      "poise": 186,
+      "walk": 25,
+      "cast": 37,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 11,
+      "returnCut": 13
+    },
+    "handwork": "贴唇稳笛，两手交替抬指，尾音闭孔",
+    "accent": 0.35,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        22,
+        2
+      ],
+      [
+        29,
+        1
+      ],
+      [
+        35,
+        -1
+      ]
+    ]
+  },
+  "10032": {
+    "source": "paper8#3",
+    "views": "views/turn10032.png",
+    "name": "捧日照江",
+    "profile": "mirror",
+    "size": 348,
+    "group": 15,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 65,
+    "slots": 8,
+    "vertices": 998,
+    "actions": {
+      "arrive": 18,
+      "idle": 124,
+      "poise": 148,
+      "walk": 23,
+      "cast": 34,
+      "recover": 9,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 10,
+      "returnCut": 12
+    },
+    "handwork": "托日引光，拇指外翻，胸前合掌",
+    "accent": 0.51,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        21,
+        2
+      ],
+      [
+        28,
+        1
+      ],
+      [
+        32,
+        -1
+      ]
+    ]
+  },
+  "10033": {
+    "source": "paper8#4",
+    "views": "views/turn10033.png",
+    "name": "垂须传火",
+    "profile": "fire",
+    "size": 348,
+    "group": 15,
+    "page": 3,
+    "width": 348,
+    "height": 348,
+    "bones": 68,
+    "slots": 8,
+    "vertices": 989,
+    "actions": {
+      "arrive": 20,
+      "idle": 172,
+      "poise": 205,
+      "walk": 26,
+      "cast": 35,
+      "recover": 10,
+      "hurt": 7,
+      "depart": 7,
+      "strike": 12,
+      "returnCut": 13
+    },
+    "handwork": "提炬转腕，指节握紧，另一手传火",
+    "accent": 0.54,
+    "cuts": [
+      [
+        0,
+        -1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        26,
+        1
+      ],
+      [
+        33,
+        -1
+      ]
+    ]
+  }
+}

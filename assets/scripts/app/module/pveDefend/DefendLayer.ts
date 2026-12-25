@@ -1,3 +1,5 @@
+import {uiCopy} from "../pve/ModuTables"
+import { runeText } from "../pve/FerryRuneText";
 import List from "../../../framework/creator/List";
 import SelectButton from "../../../framework/creator/SelectButton";
 import GameManager from "../../manager/GameManager";
@@ -337,7 +339,7 @@ export default class DefendLayer extends GameView {
 
     showSelectEquip () {
         if (this.selectEquip.selectData) {
-            this.heroPropDes.string = this.selectEquip.selectData.des
+            this.heroPropDes.string = runeText(this.selectEquip.selectData)
         }
     }
 
@@ -438,7 +440,7 @@ export default class DefendLayer extends GameView {
             case "shopRefreshBtn":
                 // 商店刷新
                 if (!this.fm.checkSoul(DS(this.fm.refreshCost))) {
-                    GameUtils.messageHint("灵魂点不足!")
+                    GameUtils.messageHint(uiCopy.DefendLayer.onTouchEnd)
                     return 
                 }
 

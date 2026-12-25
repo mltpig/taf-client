@@ -1,4 +1,3 @@
-import CCAnimation from "../../../framework/creator/CCAnimation";
 import { getMoveVector } from "../../../framework/utils/MoveUtil";
 import { CAMPTYPE, STATETYPE } from "../../other/FightEnum";
 import ActorBase from "../ActorBase";
@@ -20,11 +19,7 @@ export default class BulletActor extends BulletBase {
         this.node.removeComponent(cc.CircleCollider)
 
         // 子弹样式
-        this.aniNode.angle = 180 * this.data.res_dir
-        if (parseInt(this.data.res) != 0) {
-            let effect = this.aniNode.getComponent(CCAnimation)
-            this.fm.playEffect(effect, "bullet/", this.data.res, cc.WrapMode.Loop)
-        }
+        this.showFlight()
     }
 
     update2 (dt: number) {
@@ -65,7 +60,7 @@ export default class BulletActor extends BulletBase {
         if (unit.uid == this.target.uid) {
             this.hited = true
             this.state = STATETYPE.finish
-            unit._hurtDeal.addHurt(this.data, this.realFight)
+            unit._hurtDeal.addHurt(this.data, this.realFight, this.node.angle + 180, this.node)
             
             this.checkHurtRect(cc.v2(unit.node.x, unit.node.y))
         }

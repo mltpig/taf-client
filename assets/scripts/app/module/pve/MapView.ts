@@ -1,82 +1,37 @@
-import StaticManager from "../../manager/StaticManager";
-import Contants from "../../other/Contants";
-import GameView from "../GameView";
+import Contants from "../../other/Contants"
+import GameView from "../GameView"
 
-const {ccclass, property} = cc._decorator;
-
-@ccclass
+@cc._decorator.ccclass
 export default class MapView extends GameView {
-    private tiledMap: cc.TiledMap;      
-    private tiledSize: cc.Size;             // 格子的大小
-    private mapSize: cc.Size;               // 地图大小
-    private mapContentSize: cc.Size;        // 地图实际大小
-    private offset: cc.Vec2;                // 偏移
-
-    private roads_ : Array<number> = [];
-    private towers_ : Array<number> = [];
-    private lords_: Array<number> = [];
-
-    get roads () { return this.roads_ }
-    get towers () { return this.towers_ }
-    get lords () { return this.lords_ }
+    private tiledMap: cc.TiledMap
+    readonly roads: number[] = []
+    readonly towers: number[] = []
 
     init () {
-        this.tiledMap = this.node.getComponent(cc.TiledMap);
-        this.tiledSize = this.tiledMap.getTileSize()
-        this.mapSize = this.tiledMap.getMapSize()
-        this.mapContentSize = cc.size(this.mapSize.width * this.tiledSize.width, this.mapSize.height * this.tiledSize.height)
-        this.offset = cc.v2(this.tiledSize.width / 2, this.tiledSize.height / 2)
-
-        this.initRoad()
-        this.initTower()
-        // this.initLords()
+        this.tiledMap = this.node.getComponent(cc.TiledMap)
+        const stride = this.tiledMap.getMapSize().width
+        this.roads.length = this.towers.length = 0
+        for (let i = 1; i <= Contants.MAX_ROAD_NUM; i++) {
+            const layer = this.tiledMap.getLayer("road" + i)
+            if (!layer) break
+            layer.node.opacity = 178
+            this.read(layer, this.roads, stride)
+        }
+        this.read(this.tiledMap.getLayer("tower"), this.towers, stride)
     }
 
-    initRoad () {
-        for (let index = 0; index < Contants.MAX_ROAD_NUM; index++) {
-            let layer = this.tiledMap.getLayer("road" + (index + 1))
-            if (!layer) { break }
-
-            let laySize = layer.getLayerSize()
-            for (let i = 0; i < laySize.width; i++) {
-                for (let j = 0; j < laySize.height; j++) {
-                    let tiled = layer.getTiledTileAt(i, j, true)
-                    if (tiled.gid != 0) {
-                        let key = i * this.mapSize.width + j
-                        this.roads_.push(key)               
-                    }
-                }
+    // Only GIDs are needed. Creating a TiledTile per cell also creates nodes
+    // for empty squares, which would remain on the scene tree for the battle.
+    private read (layer: cc.TiledLayer, indices: number[], stride: number) {
+        const {width, height} = layer.getLayerSize()
+        for (let x = 0; x < width; x++) {
+            for (let y = 0; y < height; y++) {
+                if (layer.getTileGIDAt(x, y)) indices.push(x * stride + y)
             }
         }
     }
 
-    initTower () {
-        let layer = this.tiledMap.getLayer("tower")
-        let laySize = layer.getLayerSize()
-
-        for (let i = 0; i < laySize.width; i++) {
-            for (let j = 0; j < laySize.height; j++) {
-                let tiled = layer.getTiledTileAt(i, j, true)
-                if (tiled.gid != 0) {
-                    let index = i * this.mapSize.width + j
-                    this.towers_.push(index)               
-                }
-            }
-        }
+    hideTiles () {
+        for (const layer of this.tiledMap.getLayers()) layer.enabled = false
     }
-
-    // 无领主
-    // initLords () {
-        // let layer = this.tiledMap.getLayer("lord")
-        // let laySize = layer.getLayerSize()
-
-        // for (let i = 0; i < laySize.width; i++) {
-        //     for (let j = 0; j < laySize.height; j++) {
-        //         let tiled = layer.getTiledTileAt(i, j, true)
-        //         if (tiled.gid != 0) {
-        //             this.lords_.push(i * this.mapSize.width + j)               
-        //         }
-        //     }
-        // }
-    // }
 }

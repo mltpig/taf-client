@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import EventDispatcher from "../../../framework/utils/EventDispatcher";
 import PlayerManager from "../../manager/PlayerManager";
 import StaticManager from "../../manager/StaticManager";
@@ -44,14 +45,14 @@ export default class SignLayer extends GameView {
             let str = ""
             let can = false
             if (this.curDay > i) {
-                str = "已领取"
+                str = uiCopy.SignLayer.initView
                 can = false
             } else if (this.curDay == i) {
-                str = isAward ? "已领取" : "领取"
+                str = isAward ? uiCopy.SignLayer.initView : uiCopy.SignLayer.claim
                 can = isAward ? false : true
             }
             else {
-                str = "未达到"
+                str = uiCopy.SignLayer.initView2
                 can = false
             }
             dailyGet.getComponent(cc.Label).string = str

@@ -1,0 +1,566 @@
+{
+  "inkStage/loadScene.jpg": {
+    "source": "mist.png",
+    "width": 640,
+    "height": 320,
+    "uuid": "147108c2-2efd-529c-924e-ca3b81057aa7"
+  },
+  "inkStage/login.jpg": {
+    "source": "intro.png",
+    "width": 720,
+    "height": 405,
+    "uuid": "d36a9def-deda-50d7-8c19-ef9c59d44d16"
+  },
+  "icon/big/bg.jpg": {
+    "source": "wings.png",
+    "width": 640,
+    "height": 320,
+    "uuid": "0b2848ef-76c3-4547-bdb6-522ff8c0d9e2"
+  },
+  "icon/big/healthy.png": {
+    "source": "wings.png",
+    "width": 480,
+    "height": 240,
+    "uuid": "2114a66e-7655-48d1-8cf5-1374d922fa88"
+  },
+  "inkStage/bill.png": {
+    "source": "props.png#0,0,680,1024",
+    "width": 174,
+    "height": 262,
+    "uuid": "55017671-4bb1-562a-89be-7c79b77fe92d"
+  },
+  "inkStage/homeFerry.png": {
+    "source": "props.png#722,97,1531,392",
+    "width": 224,
+    "height": 82,
+    "uuid": "56f88d78-4e6b-4514-a110-d56fb146d707"
+  },
+  "inkStage/boat.png": {
+    "source": "props.png#722,97,1531,392",
+    "width": 196,
+    "height": 72,
+    "uuid": "33c950f3-d173-548f-82a7-2ba6d47e6f51"
+  },
+  "inkStage/reflection.png": {
+    "source": "props.png#617,450,1536,666",
+    "width": 212,
+    "height": 50,
+    "uuid": "d4f19867-eeb9-591d-b672-485517c6e8f5"
+  },
+  "inkStage/lamp.png": {
+    "source": "props.png#678,705,874,1015",
+    "width": 28,
+    "height": 44,
+    "uuid": "5b422e2f-7945-5397-bb97-99d7514a3107"
+  },
+  "inkStage/sealRed.png": {
+    "source": "props.png#922,723,1180,978",
+    "width": 56,
+    "height": 56,
+    "uuid": "7c62822e-abc4-5054-a68c-a2bd7a7ae4cf"
+  },
+  "inkStage/routeLamp.png": {
+    "source": "icons.png#0,0,320,347",
+    "width": 48,
+    "height": 48,
+    "uuid": "aacc6a68-1d15-453e-94ce-fd80eb074ea4"
+  },
+  "inkStage/bestiary.png": {
+    "source": "icons.png#320,0,625,347",
+    "width": 48,
+    "height": 48,
+    "uuid": "be18e21e-42a8-51fd-ac30-b2ebd1f652fc"
+  },
+  "inkStage/tome.png": {
+    "source": "icons.png#625,0,918,328",
+    "width": 48,
+    "height": 48,
+    "uuid": "1fe1f068-469e-5929-b8e2-c40e07501bef"
+  },
+  "inkStage/fan.png": {
+    "source": "icons.png#918,0,1254,347",
+    "width": 48,
+    "height": 48,
+    "uuid": "2dd9ff7c-ab51-5cba-8b13-29d25030446c"
+  },
+  "inkStage/pay.png": {
+    "source": "icons.png#320,347,625,646",
+    "width": 48,
+    "height": 48,
+    "uuid": "d7d5aa34-efae-5d38-9fc8-89b60b0d231d"
+  },
+  "inkStage/soul.png": {
+    "source": "icons.png#625,328,918,646",
+    "width": 48,
+    "height": 48,
+    "uuid": "2c159b2b-aeb0-5b26-b2c3-170544731a37"
+  },
+  "inkStage/chat.png": {
+    "source": "icons.png#918,347,1254,646",
+    "width": 48,
+    "height": 48,
+    "uuid": "a1ef9dda-8892-5a0a-b4bb-315937f97506"
+  },
+  "inkStage/ad.png": {
+    "source": "icons.png#0,646,320,940",
+    "width": 48,
+    "height": 48,
+    "uuid": "3053d349-7c6c-52fb-a901-a6a3d80616d9"
+  },
+  "inkStage/exchange.png": {
+    "source": "icons.png#320,646,625,940",
+    "width": 48,
+    "height": 48,
+    "uuid": "71494168-e729-59a0-bad6-37d240bf053a"
+  },
+  "inkStage/award.png": {
+    "source": "icons.png#625,646,918,940",
+    "width": 48,
+    "height": 48,
+    "uuid": "7df1002d-dd1d-5300-8ba3-1a419e4300a7"
+  },
+  "inkStage/rank.png": {
+    "source": "icons.png#918,646,1254,940",
+    "width": 48,
+    "height": 48,
+    "uuid": "c0285a47-3063-5efa-ab34-26f4f39f392f"
+  },
+  "inkStage/book.png": {
+    "source": "icons.png#0,940,320,1254",
+    "width": 48,
+    "height": 48,
+    "uuid": "33a2e7f4-819b-59c8-9199-5d9ea7372802"
+  },
+  "inkStage/gear.png": {
+    "source": "icons.png#320,940,625,1254",
+    "width": 48,
+    "height": 48,
+    "uuid": "4ec4f639-4b11-5813-8577-ee1defcb07b4"
+  },
+  "inkStage/bell.png": {
+    "source": "icons.png#625,940,918,1254",
+    "width": 48,
+    "height": 48,
+    "uuid": "3111d7a8-38ce-5e61-82bb-efc1d25d1280"
+  },
+  "icon/common/job1.png": {
+    "source": "tools.png#0,0,315,314",
+    "width": 32,
+    "height": 32,
+    "uuid": "11fd5f5e-f4c7-499d-8f41-ceb35a2f6bce"
+  },
+  "icon/common/job2.png": {
+    "source": "tools.png#315,0,630,314",
+    "width": 32,
+    "height": 32,
+    "uuid": "6d6319ab-a364-476f-8329-b4642d42b379"
+  },
+  "icon/common/job3.png": {
+    "source": "tools.png#630,0,941,314",
+    "width": 32,
+    "height": 32,
+    "uuid": "5648f7ac-d8b6-4552-9d75-0b7cd67483ea"
+  },
+  "icon/common/job4.png": {
+    "source": "tools.png#941,0,1254,314",
+    "width": 32,
+    "height": 32,
+    "uuid": "74b0b1a3-aee4-4afd-b95e-0bd712c52f8b"
+  },
+  "icon/common/job5.png": {
+    "source": "tools.png#0,314,315,625",
+    "width": 32,
+    "height": 32,
+    "uuid": "4b7a48b1-f816-4c07-ad61-3d368ed371d1"
+  },
+  "icon/common/job6.png": {
+    "source": "tools.png#315,314,630,625",
+    "width": 32,
+    "height": 32,
+    "uuid": "6203f945-f410-4728-a2f3-15b0d5205679"
+  },
+  "icon/common/job7.png": {
+    "source": "tools.png#630,314,941,625",
+    "width": 32,
+    "height": 32,
+    "uuid": "233c116c-d291-4d29-8369-2caa707595e7"
+  },
+  "icon/common/job8.png": {
+    "source": "tools.png#941,314,1254,625",
+    "width": 32,
+    "height": 32,
+    "uuid": "578322e5-c021-497b-bffe-66f19eb0c42f"
+  },
+  "icon/common/job9.png": {
+    "source": "tools.png#0,625,315,942",
+    "width": 32,
+    "height": 32,
+    "uuid": "0bfd28ea-74c5-4d0d-a937-1abe839d1d20"
+  },
+  "icon/common/lockImage.png": {
+    "source": "tools.png#315,625,630,942",
+    "width": 32,
+    "height": 32,
+    "uuid": "7dd682c0-cc14-48ea-a66a-deaa3e7171e6"
+  },
+  "icon/common/machineImage.png": {
+    "source": "tools.png#630,625,941,942",
+    "width": 32,
+    "height": 32,
+    "uuid": "6a52e904-35c0-44eb-8998-55d6884f490c"
+  },
+  "icon/common/hasagei.png": {
+    "source": "tools.png#941,625,1254,942",
+    "width": 32,
+    "height": 32,
+    "uuid": "c98c90c2-0483-4c78-970f-5b3c9554a039"
+  },
+  "icon/common/add_image.png": {
+    "source": "tools.png#0,942,315,1254",
+    "width": 32,
+    "height": 32,
+    "uuid": "16675251-2c79-463b-ae02-7c78c2b9d0f8"
+  },
+  "icon/common/check_on.png": {
+    "source": "tools.png#315,942,630,1254",
+    "width": 32,
+    "height": 32,
+    "uuid": "b017cde0-8d63-43d3-b0d9-afd6661364f9"
+  },
+  "icon/common/handle_image.png": {
+    "source": "tools.png#630,942,941,1254",
+    "width": 32,
+    "height": 32,
+    "uuid": "9c6e9b96-e4dc-47f4-8fff-bdcae2b1cab0"
+  },
+  "icon/common/tips.png": {
+    "source": "tools.png#941,942,1254,1254",
+    "width": 32,
+    "height": 32,
+    "uuid": "1c0816da-7850-4d68-a2c4-2290a7a4039a"
+  },
+  "icon/fight/atk_image.png": {
+    "source": "stats.png#0,0,315,316",
+    "width": 32,
+    "height": 32,
+    "uuid": "09aa28d4-a413-4222-a8a2-29c720ef0c0f"
+  },
+  "icon/fight/churt_image.png": {
+    "source": "stats.png#315,0,630,316",
+    "width": 32,
+    "height": 32,
+    "uuid": "f46ee719-257a-4243-854a-7533ad40de34"
+  },
+  "icon/fight/clock.png": {
+    "source": "stats.png#630,0,941,316",
+    "width": 32,
+    "height": 32,
+    "uuid": "03aa17b7-01b6-4f84-a29e-14b5ca084d3d"
+  },
+  "icon/fight/crit_image.png": {
+    "source": "stats.png#941,0,1254,316",
+    "width": 32,
+    "height": 32,
+    "uuid": "9399baf6-a362-4179-a514-7f93380f8688"
+  },
+  "icon/fight/ga_image.png": {
+    "source": "stats.png#0,316,315,616",
+    "width": 32,
+    "height": 32,
+    "uuid": "37ef39a4-1bd7-4f4a-a500-762e910ed633"
+  },
+  "icon/fight/ma_image.png": {
+    "source": "stats.png#315,316,630,616",
+    "width": 32,
+    "height": 32,
+    "uuid": "3734b26d-3eac-48b1-88c0-597271e97af8"
+  },
+  "icon/fight/rage_image.png": {
+    "source": "stats.png#630,316,941,616",
+    "width": 32,
+    "height": 32,
+    "uuid": "e70de0fe-e555-48e4-ab6a-958e9554a457"
+  },
+  "icon/fight/recovery_image.png": {
+    "source": "stats.png#941,316,1254,616",
+    "width": 32,
+    "height": 32,
+    "uuid": "12f82e01-b535-4280-acf5-4ea7b6b39de5"
+  },
+  "icon/fight/q1.png": {
+    "source": "stats.png#0,616,315,912",
+    "width": 32,
+    "height": 32,
+    "uuid": "1331c81f-ba35-4fed-80cc-82e7db1ed99e"
+  },
+  "icon/fight/q2.png": {
+    "source": "stats.png#315,616,630,912",
+    "width": 32,
+    "height": 32,
+    "uuid": "dbe765b0-cb97-46e9-8519-7dd2f5540311"
+  },
+  "icon/fight/q3.png": {
+    "source": "stats.png#630,616,941,912",
+    "width": 32,
+    "height": 32,
+    "uuid": "6b7546ee-77b5-4ebd-9aea-7f47dbc58eb9"
+  },
+  "icon/fight/q4.png": {
+    "source": "stats.png#941,616,1254,912",
+    "width": 32,
+    "height": 32,
+    "uuid": "2a6a763d-f073-4979-aba5-cfa360e5464b"
+  },
+  "icon/fight/speed_image.png": {
+    "source": "stats.png#0,912,315,1254",
+    "width": 32,
+    "height": 32,
+    "uuid": "f1cdc218-0760-493e-b10b-426051de9d7b"
+  },
+  "inkStage/brushNib.png": {
+    "source": "stats.png#315,912,630,1254",
+    "width": 44,
+    "height": 44,
+    "uuid": "adfa407d-ad4d-45e8-a8bd-a2cc3fda4a42"
+  },
+  "inkStage/seal.png": {
+    "source": "stats.png#941,912,1254,1254",
+    "width": 32,
+    "height": 32,
+    "uuid": "6076c180-49a1-5d52-8e78-e2c78d6771d5"
+  },
+  "icon/common/coin.png": {
+    "source": "icons.png#333,347,601,620",
+    "width": 36,
+    "height": 36,
+    "uuid": "71580b9b-e020-4ceb-bb44-1961f2d90275"
+  },
+  "icon/common/tips_button_image.png": {
+    "source": "icons.png#620,939,916,1229",
+    "width": 36,
+    "height": 36,
+    "uuid": "87fe36ca-7d62-44e0-ab0e-52b763bf4ddb"
+  },
+  "icon/common/reddot.png": {
+    "source": "stats.png#941,913,1254,1254",
+    "width": 24,
+    "height": 24,
+    "uuid": "ac8ca7c4-b3ba-46ec-b158-71989d8b25ca"
+  },
+  "icon/common/special_coin_1.png": {
+    "source": "tools.png#635,643,927,925",
+    "width": 36,
+    "height": 36,
+    "uuid": "4ec03da5-dde4-482d-9406-965aa3b4d4d7"
+  },
+  "inkStage/jade.png": {
+    "source": "pixelUi/jade.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "63cf8c85-ded0-5f07-9c7d-91c846d6c47e"
+  },
+  "inkStage/simple.png": {
+    "source": "pixelUi/jade.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "d0762904-d07d-5db0-9ff8-5af2096ed3ac"
+  },
+  "icon/common/biankuang.png": {
+    "source": "pixelUi/jade.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "325d4dee-c3a0-4964-9540-ab696ff4d958"
+  },
+  "icon/common/info.png": {
+    "source": "pixelUi/jade.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "f6aabb11-c076-4c0b-864d-093ad4a8ce01"
+  },
+  "icon/common/titleBg.png": {
+    "source": "pixelUi/jade.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "9582a665-b942-4532-84c2-cf7f399f65ec"
+  },
+  "icon/common/check_on_bg.png": {
+    "source": "pixelUi/jade.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "20b6abe8-ea2c-4874-a553-83ad8d0ec6d2"
+  },
+  "inkStage/lacquer.png": {
+    "source": "pixelUi/lacquer.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "8691b09e-83cb-550f-bae8-f23169e74198"
+  },
+  "icon/common/heroBg.png": {
+    "source": "pixelUi/lacquer.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "53bbfa8d-e8c3-43f6-8ea7-c692079feac4"
+  },
+  "icon/common/skill_bgimage.png": {
+    "source": "pixelUi/lacquer.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "5e18448f-aec9-44c4-8e10-ddb3e30538c0"
+  },
+  "icon/common/titleBg2.png": {
+    "source": "pixelUi/lacquer.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "6b194feb-ec12-4c5c-93ba-4e3a45ddcda3"
+  },
+  "icon/common/smallTitle.png": {
+    "source": "pixelUi/lacquer.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "58aa9158-4a76-4dfb-b19f-7c9bb1d0374a"
+  },
+  "inkStage/confirm.png": {
+    "source": "pixelUi/confirm.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "57885158-e8e1-578e-a786-719619de8a07"
+  },
+  "inkStage/paper.png": {
+    "source": "pixelUi/paper.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "fc63497c-4340-565d-81f8-aa9ed86d7690"
+  },
+  "inkStage/parchment.png": {
+    "source": "pixelUi/paper.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "46bbea95-e31a-5782-b976-cac07f7eb59b"
+  },
+  "inkStage/soot.png": {
+    "source": "pixelUi/soot.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "c15806e1-699a-5371-82d8-a61301baa6ec"
+  },
+  "inkStage/poster.png": {
+    "source": "pixelUi/pixelFrame.png",
+    "width": 80,
+    "height": 80,
+    "uuid": "08426cca-432f-5f77-aa8a-17362c9c2bbd"
+  },
+  "icon/common/selectImage.png": {
+    "source": "pixelUi/pixelFrame.png#border",
+    "width": 80,
+    "height": 80,
+    "uuid": "308ca588-17d9-4331-85d2-e9adb1cfdb62"
+  },
+  "icon/common/skillcanUse.png": {
+    "source": "pixelUi/pixelFrame.png#border",
+    "width": 80,
+    "height": 80,
+    "uuid": "fe427bcc-f216-4664-b295-6a1ec7471755"
+  },
+  "icon/common/canUse.png": {
+    "source": "pixelUi/confirm.png#border",
+    "width": 80,
+    "height": 80,
+    "uuid": "991c40dd-1cf3-46fb-b074-003ca8e6bdfe"
+  },
+  "icon/common/biankuang_no.png": {
+    "source": "pixelUi/lacquer.png#border",
+    "width": 80,
+    "height": 80,
+    "uuid": "2bd52253-b0ac-4b73-8a05-cb6f9a565b3c"
+  },
+  "inkStage/cinnabar.png": {
+    "source": "../paints.png#2",
+    "width": 136,
+    "height": 27,
+    "uuid": "291c3153-5bc4-55f3-bb8c-5fae575d40bf"
+  },
+  "inkStage/crossing1.jpg": {
+    "source": "../inkFigures.png#1",
+    "width": 136,
+    "height": 113,
+    "uuid": "80515900-0ef7-5797-98c9-b626d5289c67"
+  },
+  "inkStage/crossing2.jpg": {
+    "source": "../inkFigures.png#2",
+    "width": 136,
+    "height": 113,
+    "uuid": "3eb0bfea-cfa0-5323-b59f-0535e233e9af"
+  },
+  "inkStage/crossing3.jpg": {
+    "source": "../vignettes.png#3",
+    "width": 136,
+    "height": 113,
+    "uuid": "d6b6f1a9-0fee-5b75-980d-c049765104ef"
+  },
+  "inkStage/crossing4.jpg": {
+    "source": "../inkFigures.png#4",
+    "width": 136,
+    "height": 113,
+    "uuid": "7a46b9cf-c388-5a7f-b4af-970d512c3695"
+  },
+  "inkStage/crossing5.jpg": {
+    "source": "../vignettes.png#5",
+    "width": 136,
+    "height": 113,
+    "uuid": "68a3df84-7578-599e-a4f3-a0ac8632376f"
+  },
+  "inkStage/crossing6.jpg": {
+    "source": "../inkFigures.png#6",
+    "width": 136,
+    "height": 113,
+    "uuid": "d647c808-1ddc-572a-a083-301d575c2359"
+  },
+  "inkStage/dragonDisc.png": {
+    "source": "../circles.png#4",
+    "width": 48,
+    "height": 46,
+    "uuid": "ab554580-7d40-5df7-907b-0702e37b3edb"
+  },
+  "inkStage/guard.png": {
+    "source": "../marks.png#1",
+    "width": 136,
+    "height": 51,
+    "uuid": "ae67257c-4695-5f8d-8447-5033c2ac1771"
+  },
+  "inkStage/mistHill.png": {
+    "source": "../marks.png#5",
+    "width": 136,
+    "height": 52,
+    "uuid": "a62537b8-f768-5fdb-82d4-86a7a86ba0dd"
+  },
+  "inkStage/nocturne.png": {
+    "source": "../circles.png#1",
+    "width": 48,
+    "height": 46,
+    "uuid": "3cb95ae8-1a61-5b4f-a96f-911ffba59dd0"
+  },
+  "inkStage/onStage.png": {
+    "source": "../rig.png",
+    "width": 432,
+    "height": 138,
+    "uuid": "fa0b0b38-d126-5fca-8ec6-9178ca519492"
+  },
+  "inkStage/pendant.png": {
+    "source": "../hangers.png#2",
+    "width": 18,
+    "height": 122,
+    "uuid": "f80747f8-de16-512e-91be-22e4918e839e"
+  },
+  "inkStage/stageFrame.png": {
+    "source": "../paper.png",
+    "width": 512,
+    "height": 256,
+    "uuid": "ab566f2d-e041-50e8-923e-d5fa4cc9fb69"
+  },
+  "inkStage/warFlag.png": {
+    "source": "../marks.png#4",
+    "width": 136,
+    "height": 54,
+    "uuid": "58f95b8e-dc7e-5b8b-a221-eb2979475745"
+  }
+}

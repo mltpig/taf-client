@@ -9,7 +9,7 @@
   "genMipmaps": false,
   "packable": true,
   "width": 96,
-  "height": 95,
+  "height": 96,
   "platformSettings": {
     "android": {
       "formats": [
@@ -34,7 +34,7 @@
       "uuid": "649b34bc-babb-44cc-b6bc-9927d3ffa638",
       "importer": "sprite-frame",
       "rawTextureUuid": "2ded4293-c15c-4706-979f-6a1ec92e671f",
-      "trimType": "auto",
+      "trimType": "none",
       "trimThreshold": 1,
       "rotated": false,
       "offsetX": 0,
@@ -42,9 +42,9 @@
       "trimX": 0,
       "trimY": 0,
       "width": 96,
-      "height": 95,
+      "height": 96,
       "rawWidth": 96,
-      "rawHeight": 95,
+      "rawHeight": 96,
       "borderTop": 0,
       "borderBottom": 0,
       "borderLeft": 0,

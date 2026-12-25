@@ -1,0 +1,2425 @@
+{
+  "version": 1,
+  "source": "ink-ensemble/freehand/score.js",
+  "program": "4535e6a0c871fd216bcdc82aa176cebbb2154c4569d205955aa5e9e68344682d",
+  "sheets": {
+    "duel": {
+      "file": "../ink-ensemble/freehand/duel.png",
+      "sha256": "2e5072f1e9dd26057ddb83a6e5d1269ab9bf51705208380842b132f92c6899b1"
+    },
+    "rank": {
+      "file": "../ink-ensemble/freehand/rank.png",
+      "sha256": "cafbdb02a7f0dce909275113f0dc8f26da610bef915d780ee564238c0c070ef1"
+    },
+    "pearl": {
+      "file": "../ink-ensemble/freehand/pearl.png",
+      "sha256": "ea243a9fe4bb50d2ab5501043fef21cd94639b544ad2567c1b541acd43b7aac9"
+    },
+    "gale": {
+      "file": "../ink-ensemble/freehand/gale.png",
+      "sha256": "9cdd58b9088d2d2c68f28d5712cce0fa80f65ef9bd7834f6e1b3ccdb0e415f3a"
+    },
+    "fire": {
+      "file": "../ink-duet/art/fire.png",
+      "sha256": "a7b19875888d53ca7c041e7ba6099112fcb99dd4dfef6b74e05d257ca18888f9"
+    },
+    "frost": {
+      "file": "../ink-ensemble/freehand/frost.png",
+      "sha256": "d7e6c1fba0bc70c1a015baa40ce926dda0e8387deec51bec386f2b79955ba1db"
+    },
+    "sigils": {
+      "file": "../ink-ensemble/freehand/sigils.png",
+      "sha256": "904adc3bae8412178f33646f4c66967bbdabd49540c0e2d7d6295b11ff6f71d0"
+    },
+    "arrows": {
+      "file": "../ink-ensemble/freehand/arrows.png",
+      "sha256": "f94687b183c4aab0945f8e6ba05093bfe9ab989463ee084fd2d2197750d79188"
+    },
+    "temple": {
+      "file": "../ink-ensemble/freehand/temple.png",
+      "sha256": "fe5772ab3759cfed08dd373bb9566986f605e48c9eba36eb8f295ece82543b22"
+    },
+    "dusk": {
+      "file": "../ink-ensemble/freehand/dusk.png",
+      "sha256": "7f3a3319372732cabfd3c23e2a42ed8615d063df80cc61628454193b4cd8ecd7"
+    },
+    "ribbon": {
+      "file": "../ink-ensemble/freehand/ribbon.png",
+      "sha256": "0811daa08a26273ffe7dc045da4bf4f9fe6c165a3d00ebd326c060cf98177436"
+    },
+    "abyss": {
+      "file": "../ink-ensemble/freehand/abyss.png",
+      "sha256": "9e49313b11b8a7970ac7c175d7f08adf883c4cac4fd3789808965de3dd29fe23"
+    },
+    "thunder": {
+      "file": "../ink-duet/art/thunder.png",
+      "sha256": "ed5778a482a69486f2ae828f88fcfff830a478e2a71c06af4b5038207623cddd"
+    },
+    "edge": {
+      "file": "../ink-ensemble/freehand/edge.png",
+      "sha256": "eb82d25671e12aa3df747c16eabd8554cca506f09d7725711266b7df8f4ab675"
+    },
+    "ward": {
+      "file": "../ink-ensemble/freehand/ward.png",
+      "sha256": "d9323ec3c75dd9fb78a979feaeb052f28bd039ce0b62cdb21aec37ca7df7f5be"
+    },
+    "bloom": {
+      "file": "../ink-ensemble/freehand/bloom.png",
+      "sha256": "fb56faae9145cf0009e46f2530170aacce3718195521a2e728333a41c5e39531"
+    },
+    "details": {
+      "file": "art/details.png",
+      "sha256": "c935b6f454bd95d728065b7e8ed49e8f1debe8ac4058fc7be179391ec057dc07"
+    },
+    "five": {
+      "file": "art/five/strokes.png",
+      "sha256": "944b668fc73a21e61d4ee7a06864a38bd52bedd202e1848afad5bb96e6a2ecea"
+    },
+    "swords": {
+      "file": "art/rain/swords.png",
+      "sha256": "606905d93d372c723378511352884635abfa7c5daf5180ad3867e62ceb50e0ee"
+    },
+    "vow": {
+      "file": "art/duet/vow.png",
+      "sha256": "3005a812c8311e11ec29d67ac3200b51046e007a5d63bac55534987abd9070e0"
+    },
+    "winds": {
+      "file": "art/duet/winds.png",
+      "sha256": "4267769cce54020f67d5757c32449ebc6fb819842a3195a49f4b1ed86c734c52"
+    },
+    "groundPetals": {
+      "file": "art/duet/ground-petals.png",
+      "sha256": "dc129e3804de56ebbff1be2bdb3bb257b4a75c4e49094656a1021d9db1128756"
+    }
+  },
+  "clips": {
+    "dharma": {
+      "mode": "duet",
+      "sheet": "vow",
+      "source": "dharma",
+      "count": 18,
+      "fps": 30,
+      "box": [
+        2,
+        9,
+        216,
+        207
+      ],
+      "anchor": [
+        0.5,
+        0.07729
+      ],
+      "impact": 0.6944444444444444,
+      "tone": "honey",
+      "grade": 0.87,
+      "flip": false
+    },
+    "windTip": {
+      "mode": "duet",
+      "sheet": "winds",
+      "source": "windTip",
+      "count": 12,
+      "fps": 30,
+      "box": [
+        4,
+        4,
+        100,
+        52
+      ],
+      "anchor": [
+        0.99,
+        0.46154
+      ],
+      "impact": 0.75,
+      "tone": "honey",
+      "grade": 1.07,
+      "flip": false
+    },
+    "windBreak": {
+      "mode": "duet",
+      "sheet": "winds",
+      "source": "windBreak",
+      "count": 14,
+      "fps": 30,
+      "box": [
+        9,
+        16,
+        233,
+        181
+      ],
+      "anchor": [
+        0.48498,
+        0.19337
+      ],
+      "impact": 0.19,
+      "tone": "honey",
+      "grade": 1.06,
+      "flip": false
+    },
+    "higan": {
+      "mode": "duet",
+      "sheet": "groundPetals",
+      "source": "higan",
+      "count": 30,
+      "fps": 15,
+      "box": [
+        7,
+        15,
+        260,
+        250
+      ],
+      "anchor": [
+        0.51923,
+        0.48
+      ],
+      "impact": 0.2,
+      "tone": "persimmon",
+      "grade": 1.06,
+      "flip": false
+    },
+    "pistil": {
+      "mode": "duet",
+      "sheet": "groundPetals",
+      "source": "pistil",
+      "count": 10,
+      "fps": 27,
+      "box": [
+        13,
+        24,
+        60,
+        67
+      ],
+      "anchor": [
+        0.48333,
+        0.26866
+      ],
+      "impact": 0.22,
+      "tone": "persimmon",
+      "grade": 1.04,
+      "flip": false
+    },
+    "bloodRain": {
+      "mode": "shower",
+      "sheet": "swords",
+      "source": "bloodRain",
+      "count": 42,
+      "fps": 28,
+      "box": [
+        0,
+        0,
+        320,
+        298
+      ],
+      "anchor": [
+        0.5,
+        0.20805
+      ],
+      "impact": 0.19999999999999998,
+      "tone": "rouge",
+      "grade": 1.18,
+      "flip": false
+    },
+    "bloodPoint": {
+      "mode": "shower",
+      "sheet": "swords",
+      "source": "bloodPoint",
+      "count": 8,
+      "fps": 35,
+      "box": [
+        2,
+        5,
+        66,
+        115
+      ],
+      "anchor": [
+        0.51515,
+        0.0087
+      ],
+      "tone": "rouge",
+      "grade": 1.1,
+      "flip": false
+    },
+    "lance": {
+      "mode": "score",
+      "sheet": "duel",
+      "source": "lance",
+      "first": 0,
+      "count": 19,
+      "fps": 30,
+      "box": [
+        45,
+        44,
+        298,
+        153
+      ],
+      "impact": 0.43,
+      "tone": "red",
+      "flip": false
+    },
+    "dash": {
+      "mode": "score",
+      "sheet": "duel",
+      "source": "dash",
+      "first": 8,
+      "count": 20,
+      "fps": 30,
+      "box": [
+        38,
+        28,
+        307,
+        161
+      ],
+      "impact": 0.46,
+      "tone": "honey",
+      "grade": 0.93,
+      "flip": false
+    },
+    "cut": {
+      "mode": "score",
+      "sheet": "rank",
+      "source": "cut",
+      "first": 8,
+      "count": 17,
+      "fps": 30,
+      "box": [
+        30,
+        50,
+        309,
+        138
+      ],
+      "impact": 0.4,
+      "tone": "honey",
+      "grade": 0.93,
+      "flip": false
+    },
+    "brush": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 16,
+      "fps": 30,
+      "box": [
+        49,
+        4,
+        250,
+        166
+      ],
+      "impact": 0.41,
+      "tone": "cobalt",
+      "grade": 0.84,
+      "flip": false
+    },
+    "arc": {
+      "mode": "score",
+      "sheet": "gale",
+      "source": "arc",
+      "first": 0,
+      "count": 25,
+      "fps": 30,
+      "box": [
+        90,
+        49,
+        266,
+        167
+      ],
+      "anchor": [
+        0.00107,
+        0.57621
+      ],
+      "impact": 0.62,
+      "tone": "cobalt",
+      "grade": 0.87,
+      "flip": false
+    },
+    "roar": {
+      "mode": "score",
+      "sheet": "gale",
+      "source": "roar",
+      "first": 8,
+      "count": 28,
+      "fps": 30,
+      "box": [
+        51,
+        38,
+        330,
+        190
+      ],
+      "anchor": [
+        -0.00146,
+        0.52617
+      ],
+      "impact": 0.47,
+      "tone": "iris",
+      "grade": 0.88,
+      "flip": false
+    },
+    "altar": {
+      "mode": "score",
+      "sheet": "fire",
+      "source": "altar",
+      "first": 0,
+      "count": 44,
+      "fps": 30,
+      "box": [
+        126,
+        14,
+        276,
+        282
+      ],
+      "anchor": [
+        0.47101,
+        0.10243
+      ],
+      "impact": 0.56,
+      "tone": "vermilion",
+      "grade": 0.9,
+      "flip": false
+    },
+    "sickle": {
+      "mode": "combo",
+      "sheet": "five",
+      "source": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "first": 0,
+      "last": 11,
+      "count": 8,
+      "fps": 40,
+      "box": [
+        9,
+        86,
+        248,
+        49
+      ],
+      "anchor": [
+        0.83468,
+        0.44898
+      ],
+      "impact": 0.25,
+      "tone": "kingfisher",
+      "grade": 1,
+      "flip": false
+    },
+    "sickle2": {
+      "mode": "combo",
+      "sheet": "five",
+      "source": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "first": 12,
+      "last": 15,
+      "count": 8,
+      "fps": 40,
+      "box": [
+        29,
+        45,
+        228,
+        150
+      ],
+      "anchor": [
+        0.54825,
+        0.6
+      ],
+      "impact": 0.25,
+      "tone": "kingfisher",
+      "grade": 1,
+      "flip": false
+    },
+    "sickle3": {
+      "mode": "combo",
+      "sheet": "five",
+      "source": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "first": 16,
+      "last": 21,
+      "count": 8,
+      "fps": 40,
+      "box": [
+        41,
+        29,
+        210,
+        147
+      ],
+      "anchor": [
+        0.53333,
+        0.46939
+      ],
+      "impact": 0.25,
+      "tone": "kingfisher",
+      "grade": 1,
+      "flip": false
+    },
+    "sickle4": {
+      "mode": "combo",
+      "sheet": "five",
+      "source": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "first": 22,
+      "last": 29,
+      "count": 8,
+      "fps": 40,
+      "box": [
+        27,
+        73,
+        251,
+        85
+      ],
+      "anchor": [
+        0.48606,
+        0.49412
+      ],
+      "impact": 0.25,
+      "tone": "kingfisher",
+      "grade": 1,
+      "flip": false
+    },
+    "sickle5": {
+      "mode": "combo",
+      "sheet": "five",
+      "source": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "first": 30,
+      "last": 45,
+      "count": 16,
+      "fps": 40,
+      "box": [
+        1,
+        14,
+        274,
+        230
+      ],
+      "anchor": [
+        0.52555,
+        0.2087
+      ],
+      "impact": 0.1875,
+      "tone": "kingfisher",
+      "grade": 1,
+      "flip": false
+    },
+    "taiji": {
+      "mode": "score",
+      "sheet": "sigils",
+      "source": "taiji",
+      "first": 0,
+      "count": 27,
+      "fps": 30,
+      "box": [
+        101,
+        36,
+        268,
+        224
+      ],
+      "anchor": [
+        0.5,
+        0.2247
+      ],
+      "impact": 0.49,
+      "tone": "lagoon",
+      "grade": 1.13,
+      "flip": false
+    },
+    "snow": {
+      "mode": "score",
+      "sheet": "frost",
+      "source": "snow",
+      "first": 8,
+      "count": 19,
+      "fps": 30,
+      "box": [
+        56,
+        13,
+        258,
+        225
+      ],
+      "anchor": [
+        0.5155,
+        0.1803
+      ],
+      "impact": 0.49,
+      "tone": "glacier",
+      "grade": 1.22,
+      "flip": false
+    },
+    "grasp": {
+      "mode": "score",
+      "sheet": "sigils",
+      "source": "grasp",
+      "first": 8,
+      "count": 26,
+      "fps": 30,
+      "box": [
+        84,
+        48,
+        227,
+        205
+      ],
+      "anchor": [
+        0.51762,
+        0.27348
+      ],
+      "impact": 0.51,
+      "tone": "wine",
+      "grade": 0.84,
+      "flip": false
+    },
+    "fan": {
+      "mode": "score",
+      "sheet": "arrows",
+      "source": "fan",
+      "first": 0,
+      "count": 19,
+      "fps": 30,
+      "box": [
+        76,
+        28,
+        213,
+        163
+      ],
+      "anchor": [
+        0.02441,
+        0.53435
+      ],
+      "impact": 0.43,
+      "tone": "marigold",
+      "grade": 1.13,
+      "flip": false
+    },
+    "cyclone": {
+      "mode": "score",
+      "sheet": "arrows",
+      "source": "cyclone",
+      "first": 8,
+      "count": 20,
+      "fps": 30,
+      "box": [
+        78,
+        33,
+        204,
+        168
+      ],
+      "anchor": [
+        0.50245,
+        0.26749
+      ],
+      "impact": 0.45,
+      "tone": "lapisBlue",
+      "grade": 0.9,
+      "flip": false
+    },
+    "rain": {
+      "mode": "score",
+      "sheet": "temple",
+      "source": "rain",
+      "first": 0,
+      "count": 38,
+      "fps": 30,
+      "box": [
+        88,
+        16,
+        260,
+        269
+      ],
+      "anchor": [
+        0.53462,
+        0.17457
+      ],
+      "impact": 0.52,
+      "tone": "bronze",
+      "grade": 0.86,
+      "flip": false
+    },
+    "laser": {
+      "mode": "score",
+      "sheet": "temple",
+      "source": "laser",
+      "first": 8,
+      "count": 24,
+      "fps": 30,
+      "box": [
+        40,
+        28,
+        268,
+        148
+      ],
+      "anchor": [
+        0.33884,
+        0.49061
+      ],
+      "impact": 0.43,
+      "tone": "plum",
+      "grade": 0.91,
+      "flip": false
+    },
+    "voidCut": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 18,
+      "fps": 30,
+      "box": [
+        46,
+        10,
+        226,
+        182
+      ],
+      "impact": 0.4,
+      "tone": "steel",
+      "grade": 0.82,
+      "flip": false
+    },
+    "barrage": {
+      "mode": "score",
+      "sheet": "ribbon",
+      "source": "barrage",
+      "first": 8,
+      "count": 23,
+      "fps": 30,
+      "box": [
+        50,
+        38,
+        267,
+        155
+      ],
+      "impact": 0.43,
+      "tone": "steel",
+      "grade": 0.86,
+      "flip": false
+    },
+    "rift": {
+      "mode": "score",
+      "sheet": "abyss",
+      "source": "rift",
+      "first": 0,
+      "count": 43,
+      "fps": 30,
+      "box": [
+        110,
+        21,
+        277,
+        271
+      ],
+      "anchor": [
+        0.51264,
+        0.49927
+      ],
+      "impact": 0.64,
+      "tone": "malachite",
+      "grade": 0.88,
+      "flip": false
+    },
+    "scroll": {
+      "mode": "score",
+      "sheet": "abyss",
+      "source": "scroll",
+      "first": 8,
+      "count": 21,
+      "fps": 30,
+      "box": [
+        77,
+        20,
+        199,
+        174
+      ],
+      "impact": 0.48,
+      "tone": "persimmon",
+      "grade": 1.06,
+      "flip": false
+    },
+    "delayCut": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "delayCut",
+      "first": 8,
+      "count": 30,
+      "fps": 30,
+      "box": [
+        58,
+        12,
+        279,
+        229
+      ],
+      "impact": 0.56,
+      "tone": "inkBlue",
+      "grade": 0.86,
+      "flip": false
+    },
+    "storm": {
+      "mode": "score",
+      "sheet": "thunder",
+      "source": "storm",
+      "first": 0,
+      "count": 31,
+      "fps": 30,
+      "box": [
+        58,
+        18,
+        434,
+        336
+      ],
+      "anchor": [
+        0.51498,
+        0.18757
+      ],
+      "impact": 0.39,
+      "tone": "redGold",
+      "grade": 0.95,
+      "flip": false
+    },
+    "cross": {
+      "mode": "score",
+      "sheet": "ribbon",
+      "source": "cross",
+      "first": 0,
+      "count": 20,
+      "fps": 30,
+      "box": [
+        48,
+        11,
+        232,
+        187
+      ],
+      "impact": 0.46,
+      "tone": "sakura",
+      "grade": 0.94,
+      "flip": false
+    },
+    "moon": {
+      "mode": "score",
+      "sheet": "edge",
+      "source": "moon",
+      "first": 8,
+      "count": 20,
+      "fps": 30,
+      "box": [
+        2,
+        31,
+        301,
+        164
+      ],
+      "impact": 0.56,
+      "tone": "red",
+      "flip": false
+    },
+    "razor": {
+      "mode": "score",
+      "sheet": "ward",
+      "source": "razor",
+      "first": 0,
+      "count": 25,
+      "fps": 30,
+      "box": [
+        62,
+        30,
+        162,
+        125
+      ],
+      "impact": 0.47,
+      "tone": "gold",
+      "flip": false
+    },
+    "water": {
+      "mode": "score",
+      "sheet": "ward",
+      "source": "water",
+      "first": 8,
+      "count": 17,
+      "fps": 30,
+      "box": [
+        54,
+        20,
+        152,
+        144
+      ],
+      "anchor": [
+        0.5,
+        0.2157
+      ],
+      "impact": 0.48,
+      "tone": "frost",
+      "flip": false
+    },
+    "bloom": {
+      "mode": "score",
+      "sheet": "bloom",
+      "source": "bloom",
+      "first": 8,
+      "count": 20,
+      "fps": 30,
+      "box": [
+        69,
+        47,
+        132,
+        102
+      ],
+      "impact": 0.57,
+      "tone": "peony",
+      "flip": false
+    },
+    "rank": {
+      "mode": "score",
+      "sheet": "rank",
+      "source": "rank",
+      "first": 0,
+      "count": 27,
+      "fps": 30,
+      "box": [
+        72,
+        8,
+        168,
+        165
+      ],
+      "anchor": [
+        0.49702,
+        0.0614
+      ],
+      "impact": 0.46,
+      "tone": "gold",
+      "flip": false
+    },
+    "fletch": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "fletch",
+      "sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        8,
+        54,
+        164,
+        68
+      ],
+      "tone": "marigold",
+      "grade": 1,
+      "flip": false
+    },
+    "star": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "star",
+      "sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        5,
+        34,
+        104,
+        43
+      ],
+      "tone": "blue",
+      "flip": false
+    },
+    "edge": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "edge",
+      "sequence": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        35,
+        0,
+        55,
+        120
+      ],
+      "tone": "blue",
+      "flip": false
+    },
+    "smite": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "smite",
+      "sequence": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        42,
+        0,
+        67,
+        146
+      ],
+      "tone": "bronze",
+      "grade": 0.86,
+      "flip": false
+    },
+    "hail": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "hail",
+      "sequence": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        5,
+        2,
+        91,
+        93
+      ],
+      "tone": "glacier",
+      "grade": 1,
+      "flip": false
+    },
+    "shine": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "shine",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        4,
+        6,
+        98,
+        87
+      ],
+      "tone": "silver",
+      "flip": false
+    },
+    "sparkle": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "sparkle",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        3,
+        5,
+        72,
+        63
+      ],
+      "tone": "silver",
+      "flip": false
+    },
+    "spark": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "spark",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        3,
+        5,
+        81,
+        71
+      ],
+      "tone": "silver",
+      "flip": false
+    },
+    "flare": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "flare",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        3,
+        6,
+        85,
+        73
+      ],
+      "tone": "plum",
+      "grade": 1,
+      "flip": false
+    },
+    "strike_blue": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "strike_blue",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        3,
+        6,
+        85,
+        73
+      ],
+      "tone": "cobalt",
+      "grade": 1,
+      "flip": false
+    },
+    "strike_amber": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "strike_amber",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        3,
+        6,
+        85,
+        73
+      ],
+      "tone": "marigold",
+      "grade": 1,
+      "flip": false
+    },
+    "laserCore": {
+      "mode": "part",
+      "sheet": "rank",
+      "source": "laserCore",
+      "sequence": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        7,
+        32,
+        182,
+        120
+      ],
+      "tone": "plum",
+      "grade": 1,
+      "flip": false
+    },
+    "laserMist": {
+      "mode": "part",
+      "sheet": "rank",
+      "source": "laserMist",
+      "sequence": [
+        10,
+        11,
+        12
+      ],
+      "count": 3,
+      "fps": 24,
+      "box": [
+        6,
+        26,
+        143,
+        94
+      ],
+      "tone": "blue",
+      "flip": false
+    },
+    "silverLine": {
+      "mode": "part",
+      "sheet": "rank",
+      "source": "silverLine",
+      "sequence": [
+        9,
+        10,
+        11
+      ],
+      "count": 3,
+      "fps": 24,
+      "box": [
+        7,
+        32,
+        177,
+        116
+      ],
+      "tone": "silver",
+      "flip": false
+    },
+    "thin": {
+      "mode": "part",
+      "sheet": "rank",
+      "source": "thin",
+      "sequence": [
+        9,
+        10,
+        11
+      ],
+      "count": 3,
+      "fps": 24,
+      "box": [
+        7,
+        28,
+        157,
+        104
+      ],
+      "tone": "gold",
+      "flip": false
+    },
+    "needleJet": {
+      "mode": "part",
+      "sheet": "details",
+      "source": "needleJet",
+      "sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        4,
+        28,
+        85,
+        35
+      ],
+      "tone": "cobalt",
+      "grade": 1,
+      "flip": false
+    },
+    "spearJet": {
+      "mode": "part",
+      "sheet": "duel",
+      "source": "spearJet",
+      "sequence": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "count": 4,
+      "fps": 24,
+      "box": [
+        0,
+        21,
+        216,
+        171
+      ],
+      "tone": "red",
+      "flip": false
+    },
+    "wave_100011": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100011",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "rouge",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100011": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "rouge",
+      "flip": false
+    },
+    "wave_100021": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100021",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "honey",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100021": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "honey",
+      "flip": false
+    },
+    "wave_100031": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100031",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "cobalt",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100031": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "cobalt",
+      "flip": false
+    },
+    "wave_100041": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100041",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "iris",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100041": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "iris",
+      "flip": false
+    },
+    "wave_100061": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100061",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "vermilion",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100061": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "vermilion",
+      "flip": false
+    },
+    "wave_100071": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100071",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "kingfisher",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100071": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "kingfisher",
+      "flip": false
+    },
+    "wave_100091": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100091",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "lagoon",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100091": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "lagoon",
+      "flip": false
+    },
+    "wave_100101": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100101",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "glacier",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100101": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "glacier",
+      "flip": false
+    },
+    "wave_100111": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100111",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "wine",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100111": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "wine",
+      "flip": false
+    },
+    "wave_100171": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100171",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "marigold",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100171": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "marigold",
+      "flip": false
+    },
+    "wave_100181": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100181",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "lapisBlue",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100181": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "lapisBlue",
+      "flip": false
+    },
+    "wave_100191": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100191",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "bronze",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100191": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "bronze",
+      "flip": false
+    },
+    "wave_100212": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100212",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "plum",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100212": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "plum",
+      "flip": false
+    },
+    "wave_100231": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100231",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "steel",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100231": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "steel",
+      "flip": false
+    },
+    "wave_100241": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100241",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "malachite",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100241": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "malachite",
+      "flip": false
+    },
+    "wave_100253": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100253",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "persimmon",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100253": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "persimmon",
+      "flip": false
+    },
+    "wave_100271": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100271",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "inkBlue",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100271": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "inkBlue",
+      "flip": false
+    },
+    "wave_100291": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100291",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "redGold",
+      "style": "brush",
+      "flip": false
+    },
+    "seal_100291": {
+      "mode": "score",
+      "sheet": "pearl",
+      "source": "brush",
+      "first": 8,
+      "count": 10,
+      "fps": 40,
+      "box": [
+        31,
+        3,
+        159,
+        101
+      ],
+      "impact": 0.41,
+      "tone": "redGold",
+      "flip": false
+    },
+    "wave_100301": {
+      "mode": "thread",
+      "sheet": "rank",
+      "source": "wave_100301",
+      "first": 10,
+      "count": 5,
+      "fps": 60,
+      "box": [
+        0,
+        0,
+        384,
+        24
+      ],
+      "tone": "sakura",
+      "style": "voidCut",
+      "flip": false
+    },
+    "seal_100301": {
+      "mode": "score",
+      "sheet": "dusk",
+      "source": "voidCut",
+      "first": 0,
+      "count": 14,
+      "fps": 40,
+      "box": [
+        31,
+        7,
+        143,
+        111
+      ],
+      "impact": 0.4,
+      "tone": "sakura",
+      "flip": false
+    },
+    "contact_blue": {
+      "mode": "contact",
+      "sheet": "details",
+      "source": "contact_blue",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 28,
+      "box": [
+        3,
+        5,
+        78,
+        69
+      ],
+      "tone": "blue",
+      "flip": false
+    },
+    "contact_frost": {
+      "mode": "contact",
+      "sheet": "details",
+      "source": "contact_frost",
+      "sequence": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 4,
+      "fps": 28,
+      "box": [
+        3,
+        5,
+        78,
+        69
+      ],
+      "tone": "frost",
+      "flip": false
+    },
+    "spin": {
+      "mode": "reprise",
+      "sheet": "abyss",
+      "source": "scroll",
+      "first": 8,
+      "count": 21,
+      "fps": 30,
+      "box": [
+        77,
+        20,
+        199,
+        174
+      ],
+      "impact": 0.48,
+      "tone": "persimmon",
+      "grade": 1.06,
+      "flip": false
+    },
+    "bless": {
+      "mode": "reprise",
+      "sheet": "ward",
+      "source": "water",
+      "first": 8,
+      "count": 17,
+      "fps": 30,
+      "box": [
+        54,
+        20,
+        152,
+        144
+      ],
+      "anchor": [
+        0.5,
+        0.2157
+      ],
+      "impact": 0.48,
+      "tone": "frost",
+      "flip": false
+    },
+    "glyph": {
+      "mode": "reprise",
+      "sheet": "abyss",
+      "source": "scroll",
+      "first": 8,
+      "count": 21,
+      "fps": 30,
+      "box": [
+        77,
+        20,
+        199,
+        174
+      ],
+      "impact": 0.48,
+      "tone": "persimmon",
+      "grade": 1.06,
+      "flip": false
+    },
+    "tide": {
+      "mode": "reprise",
+      "sheet": "gale",
+      "source": "roar",
+      "first": 8,
+      "count": 28,
+      "fps": 30,
+      "box": [
+        51,
+        38,
+        330,
+        190
+      ],
+      "anchor": [
+        -0.00146,
+        0.52617
+      ],
+      "impact": 0.47,
+      "tone": "iris",
+      "grade": 0.88,
+      "flip": false
+    },
+    "venom": {
+      "mode": "reprise",
+      "sheet": "abyss",
+      "source": "rift",
+      "first": 0,
+      "count": 43,
+      "fps": 30,
+      "box": [
+        110,
+        21,
+        277,
+        271
+      ],
+      "anchor": [
+        0.51264,
+        0.49927
+      ],
+      "impact": 0.64,
+      "tone": "malachite",
+      "grade": 0.88,
+      "flip": false
+    },
+    "fire": {
+      "mode": "reprise",
+      "sheet": "fire",
+      "source": "altar",
+      "first": 0,
+      "count": 44,
+      "fps": 30,
+      "box": [
+        126,
+        14,
+        276,
+        282
+      ],
+      "anchor": [
+        0.47101,
+        0.10243
+      ],
+      "impact": 0.56,
+      "tone": "vermilion",
+      "grade": 0.9,
+      "flip": false
+    },
+    "riftCore": {
+      "mode": "reprise",
+      "sheet": "abyss",
+      "source": "rift",
+      "first": 0,
+      "count": 43,
+      "fps": 30,
+      "box": [
+        110,
+        21,
+        277,
+        271
+      ],
+      "anchor": [
+        0.51264,
+        0.49927
+      ],
+      "impact": 0.64,
+      "tone": "malachite",
+      "grade": 0.88,
+      "flip": false
+    },
+    "claw": {
+      "mode": "reprise",
+      "sheet": "sigils",
+      "source": "grasp",
+      "first": 8,
+      "count": 26,
+      "fps": 30,
+      "box": [
+        84,
+        48,
+        227,
+        205
+      ],
+      "anchor": [
+        0.51762,
+        0.27348
+      ],
+      "impact": 0.51,
+      "tone": "wine",
+      "grade": 0.84,
+      "flip": false
+    },
+    "curse": {
+      "mode": "reprise",
+      "sheet": "sigils",
+      "source": "taiji",
+      "first": 0,
+      "count": 27,
+      "fps": 30,
+      "box": [
+        101,
+        36,
+        268,
+        224
+      ],
+      "anchor": [
+        0.5,
+        0.2247
+      ],
+      "impact": 0.49,
+      "tone": "lagoon",
+      "grade": 1.13,
+      "flip": false
+    },
+    "volt": {
+      "mode": "reprise",
+      "sheet": "thunder",
+      "source": "storm",
+      "first": 0,
+      "count": 31,
+      "fps": 30,
+      "box": [
+        58,
+        18,
+        434,
+        336
+      ],
+      "anchor": [
+        0.51498,
+        0.18757
+      ],
+      "impact": 0.39,
+      "tone": "redGold",
+      "grade": 0.95,
+      "flip": false
+    }
+  },
+  "threadProgram": "f5735b42ee36e2dc6c3b6eb5c8fdd76c294e27662297347bfc6f0cf436e1fd46",
+  "fiveProgram": "3f926ad4c6904cde34af2d230907c832f6ac8b2882ff22e3be50a33bfeff7202",
+  "rainProgram": "b588f8092679ef958c1136545eb93c36bc4fb8fd1fc44f2ba6c1b400b12c1066",
+  "duetProgram": "b6b612913ff17ea63bd5afaef11f8f07335f68b7cc9ffe89df8b7d37516553aa",
+  "combo": {
+    "archive": "five-stage-sword-combo-vfx-v1-aaed4d8d.zip",
+    "sha256": "67a5712f7b9b0c3ea7e8043bc9d961db34c56aef2b1483c99cc4932b19591379",
+    "source": "https://vfxsmith.com/effects/smith/fc766f8d-eee3-46ec-9744-563e56e7d239/",
+    "frames": 46
+  },
+  "roles": {
+    "10001": {
+      "id": 100012,
+      "normal": 100011,
+      "main": "bloodRain",
+      "tone": "rouge",
+      "parts": [
+        "bloodRain",
+        "bloodPoint"
+      ]
+    },
+    "10002": {
+      "id": 100022,
+      "normal": 100021,
+      "main": "dharma",
+      "tone": "honey",
+      "parts": [
+        "dharma",
+        "windTip",
+        "windBreak"
+      ]
+    },
+    "10003": {
+      "id": 100032,
+      "normal": 100031,
+      "main": "brush",
+      "tone": "cobalt",
+      "parts": [
+        "brush",
+        "arc",
+        "strike_blue",
+        "needleJet"
+      ]
+    },
+    "10004": {
+      "id": 100042,
+      "normal": 100041,
+      "main": "roar",
+      "tone": "iris",
+      "parts": [
+        "roar"
+      ]
+    },
+    "10006": {
+      "id": 100062,
+      "normal": 100061,
+      "main": "altar",
+      "tone": "vermilion",
+      "parts": [
+        "altar"
+      ]
+    },
+    "10007": {
+      "id": 100072,
+      "normal": 100071,
+      "main": "sickle",
+      "tone": "kingfisher",
+      "parts": [
+        "sickle",
+        "sickle2",
+        "sickle3",
+        "sickle4",
+        "sickle5"
+      ]
+    },
+    "10009": {
+      "id": 100092,
+      "normal": 100091,
+      "main": "taiji",
+      "tone": "lagoon",
+      "parts": [
+        "taiji"
+      ]
+    },
+    "10010": {
+      "id": 100102,
+      "normal": 100101,
+      "main": "snow",
+      "tone": "glacier",
+      "parts": [
+        "snow",
+        "hail"
+      ]
+    },
+    "10011": {
+      "id": 100112,
+      "normal": 100111,
+      "main": "grasp",
+      "tone": "wine",
+      "parts": [
+        "grasp",
+        "claw"
+      ]
+    },
+    "10017": {
+      "id": 100172,
+      "normal": 100171,
+      "main": "fan",
+      "tone": "marigold",
+      "parts": [
+        "fan",
+        "strike_amber",
+        "fletch"
+      ]
+    },
+    "10018": {
+      "id": 100182,
+      "normal": 100181,
+      "main": "cyclone",
+      "tone": "lapisBlue",
+      "parts": [
+        "cyclone"
+      ]
+    },
+    "10019": {
+      "id": 100192,
+      "normal": 100191,
+      "main": "rain",
+      "tone": "bronze",
+      "parts": [
+        "rain",
+        "smite"
+      ]
+    },
+    "10021": {
+      "id": 100211,
+      "normal": 100212,
+      "main": "laser",
+      "tone": "plum",
+      "parts": [
+        "laser",
+        "flare",
+        "laserCore"
+      ]
+    },
+    "10023": {
+      "id": 100232,
+      "normal": 100231,
+      "main": "voidCut",
+      "tone": "steel",
+      "parts": [
+        "voidCut",
+        "barrage"
+      ]
+    },
+    "10024": {
+      "id": 100242,
+      "normal": 100241,
+      "main": "rift",
+      "tone": "malachite",
+      "parts": [
+        "rift"
+      ]
+    },
+    "10025": {
+      "id": 100252,
+      "normal": 100253,
+      "main": "higan",
+      "tone": "persimmon",
+      "parts": [
+        "higan",
+        "pistil"
+      ]
+    },
+    "10027": {
+      "id": 100272,
+      "normal": 100271,
+      "main": "delayCut",
+      "tone": "inkBlue",
+      "parts": [
+        "delayCut"
+      ]
+    },
+    "10029": {
+      "id": 100292,
+      "normal": 100291,
+      "main": "storm",
+      "tone": "redGold",
+      "parts": [
+        "storm"
+      ]
+    },
+    "10030": {
+      "id": 100302,
+      "normal": 100301,
+      "main": "cross",
+      "tone": "sakura",
+      "parts": [
+        "cross"
+      ]
+    }
+  },
+  "colours": "02e7321f2c5094d4e64a492fbd902b3dc9a8af1f54c220978b22453215bc96e2",
+  "pages": [
+    [
+      4020,
+      4029
+    ],
+    [
+      4020,
+      4030
+    ]
+  ],
+  "unique": 1212,
+  "pooled": {
+    "sword": "lance",
+    "sabre": "dash",
+    "frost": "snow",
+    "arrow": "fletch",
+    "trail": "thin",
+    "silk": "scroll",
+    "mist": "rift",
+    "dry": "brush",
+    "ink": "shine",
+    "flash": "spark",
+    "split": "voidCut",
+    "shards": "delayCut",
+    "fan": "fan",
+    "ice": "hail",
+    "quake": "grasp",
+    "flare": "flare",
+    "guard": "razor",
+    "halberd": "smite",
+    "pillar": "rank",
+    "sun": "taiji",
+    "circle": "razor",
+    "ring": "razor",
+    "box": "taiji",
+    "point": "spark",
+    "stun": "cyclone",
+    "freeze": "hail",
+    "aura": "water",
+    "boost": "rank",
+    "wave": "moon",
+    "poison": "venom",
+    "bolt": "storm",
+    "fire": "altar",
+    "shred": "voidCut",
+    "gold": "rank",
+    "chip": "hail",
+    "petal": "bloom",
+    "white": "shine",
+    "needle": "needleJet",
+    "bloodInk": "grasp",
+    "fork": "storm",
+    "wash": "water",
+    "halo": "rank",
+    "snow": "snow",
+    "ribbon": "scroll",
+    "star": "spark",
+    "cleave": "brush",
+    "splash": "water",
+    "embers": "fire",
+    "bloom": "sparkle",
+    "glint": "shine",
+    "filament": "silverLine",
+    "motes": "sparkle",
+    "cloud": "riftCore",
+    "wisp": "sparkle",
+    "drops": "hail",
+    "pool": "water",
+    "haze": "curse",
+    "gilt": "rank",
+    "echo": "silverLine",
+    "rouge": "sparkle",
+    "cool": "water",
+    "rime": "hail",
+    "flurry": "hail",
+    "down": "sparkle"
+  },
+  "outputs": {
+    "riverArts.png": "75c2f58df0bd3aa84b3ffc9763553d83395af89bc12f9523137ca09f4edce139",
+    "riverArts.png.meta": "707d1270014509571cb91b950ed9f2569be83fa1cc7d8fd52a294d23bdca805c",
+    "current.png": "5eb381fe1ce519146591c9c91480fc98e6d8e9d808477e24d2084fef3b449fc5",
+    "current.png.meta": "efbce1eabc05b6013671b51edb5c09d661240e12ee48cc622682d6bbe7c0e618",
+    "stroke.png": "2609d8b9a5357879ea59921c5d5c3b0c47f659ce880d3ca4c0cfa89401d43a72",
+    "SmithFrames.ts": "ccdf3590938a56ad330b35b438b6e42c50a56c36e42b31d760d9bff6ffd4482e"
+  }
+}

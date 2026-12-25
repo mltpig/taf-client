@@ -1,3 +1,8 @@
+import {evolutionTick} from "./InkCombat"
+import {classicScore,classicCycle,classicGroup,ClassicPulse} from "./ClassicBalance";
+import BrushMonitor from "./BrushMonitor";
+import BrushTelemetry from "./BrushTelemetry";
+import UnitBase from "../../model/UnitBase"
 import List from "../../../framework/creator/List";
 import { UIACT, UI_ZORDER } from "../../../framework/utils/Enumer";
 import AssetManager from "../../manager/AssetManager";
@@ -16,7 +21,7 @@ import UnitManager from "../../model/UnitManager";
 import Contants from "../../other/Contants";
 import { REFRESHINFOTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
-import { DRAGTARGETTYPE, PVESTATE, STATETYPE } from "../../other/FightEnum";
+import { DRAGTARGETTYPE, PVESTATE, STATETYPE, PVETYPE, MONSTERTYPE, SCENETYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
 import { DS, ES, random1, splice } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
@@ -25,6 +30,7 @@ import GameView from "../GameView";
 import FightLayer from "./FightLayer";
 import HandleLayer from "./HandleLayer";
 import HeroIcon from "./HeroIcon";
+import InkScroll from "./InkScroll";
 import MapView from "./MapView";
 import SkillDrag from "./SkillDrag";
 
@@ -41,6 +47,10 @@ interface SELECTDATA {
 
 @ccclass
 export default class PveScene extends GameView {
+    public telemetry:BrushTelemetry;
+    private classicPulses:ClassicPulse[];
+    private classicPulse:ClassicPulse;
+    private classicMeter:BrushMonitor;
     public fm: FightManager;
     public cm: cc.CollisionManager; 
     
@@ -72,6 +82,7 @@ export default class PveScene extends GameView {
     public heroList: List = null;
     public tiledMap: cc.TiledMap;
     public mapView: MapView;
+    public scroll: InkScroll;
     public tiledNode: cc.Node;
     public fightBtn: cc.Node;
     public downNode: cc.Node;
@@ -157,7 +168,18 @@ export default class PveScene extends GameView {
         this.fm.stageDatas = StaticManager.getPveStages(this.waveData.stage_id.toString())
 
         this.initWaveDataModel()
+        this.telemetry = new BrushTelemetry()
+        const endless = this.waveData.type === PVETYPE.endless
+        const mode = this.waveData.pveType
+        this.classicPulses = classicScore(this.fm.stageDatas.map(row => row.type), endless, mode)
         this.refreshStageData()
+        const cycle = classicCycle(this.fm.stageDatas.length,endless,mode)
+        const pressure = this.classicPulses.slice(0, cycle).map(row => row.pressure)
+        this.classicMeter = new BrushMonitor(this.canvas, () => {
+            const p = this.classicPulse
+            return {...this.telemetry.read(),time:DS(this.fm.timer),wave:(p.wave-1)%cycle+1,waves:cycle,
+                phase:p.phase,title:p.title,pressure,life:0,maxLife:0,enemyLimit:DS(this.fm.maxMonster)}
+        })
     }
 
     initWaveDataModel () {}
@@ -168,7 +190,9 @@ export default class PveScene extends GameView {
             return
         }
         
-        this.stageData = this.fm.stageDatas[DS(this.stageIndex)]
+        const pulse = this.classicPulse = this.classicPulses[DS(this.stageIndex)]
+        // Clone/special modes may replace routes. Keep the source rows immutable.
+        this.stageData = {...this.fm.stageDatas[pulse.source], time_limit:ES(pulse.seconds)}
         this.initStageDataModel()
         this.fm.countTime = this.stageData.time_limit
         this.fm.curWaveDes = this.stageData.waves_des
@@ -177,7 +201,7 @@ export default class PveScene extends GameView {
         this.fm.awards = JSON.parse(this.stageData.award)
 
         this.stageIndex = ES(DS(this.stageIndex) + 1)
-        if (DS(this.stageIndex) >= this.fm.stageDatas.length) {
+        if (DS(this.stageIndex) >= this.classicPulses.length) {
             this.isStageEnd = true
         }
         if (!this.fm.seasonOpen && DS(this.fm.curWave) > 100) {
@@ -188,15 +212,19 @@ export default class PveScene extends GameView {
         // 出怪
         let outs: Array<Array<number>> = JSON.parse(this.stageData.monsters) 
         let paths: Array<number> = JSON.parse(this.stageData.route)
-        let interval: number = DS(this.stageData.monsters_times)
-        for (let i = 0; i < outs.length; i++) {
-            let d = outs[i]
-            for (let j = 0; j < d[1]; j++) {
+        if (this.scroll) this.scroll.routes(paths)
+        const now = DS(this.fm.timer)
+        for (const [id,amount] of outs) {
+            const base = this.fm.getCacheMonster(String(id))
+            const hp = DS(base.hp)+(DS(this.stageData.lv)-1)*DS(base.hpGrow)
+            const group = classicGroup(pulse,id,amount,base.type,hp,DS(this.stageData.hp_rate))
+            const rate = ES(group.hp/hp)
+            for (let j = 0; j < group.count; j++) {
                 let t = {
-                    delayStep: DS(this.fm.timer) + j * interval,
-                    id: d[0].toString(),
+                    delayStep: now + group.at + j * group.gap,
+                    id: String(id),
                     pathId: paths[random1(0,paths.length)].toString(),
-                    rate: this.stageData.hp_rate,
+                    rate,
                     level: this.stageData.lv,
                 }
                 this.outMonsters.push(t)
@@ -227,13 +255,25 @@ export default class PveScene extends GameView {
     /************************ 进入战斗界面 ************************/
 
     initMap () {
-        let self = this
-
-        let path = "map/" + this.waveData.map
-        cc.resources.load(path, function (error, map) {
-            self.tiledMap.tmxAsset = <any> map
-            self.mapView.init()
-            self.initData()
+        const backdrop = this.getNode("gameBg")
+        const windowNode = new cc.Node("ScrollWindow")
+        this.canvas.addChild(windowNode)
+        if(backdrop.parent===this.canvas)windowNode.setSiblingIndex(backdrop.getSiblingIndex() + 1)
+        else windowNode.zIndex=-1
+        windowNode.setPosition(-218,295)
+        const mount = new cc.Node("Handscroll")
+        windowNode.addChild(mount)
+        mount.setPosition(218,-295)
+        this.scroll = mount.addComponent(InkScroll)
+        cc.resources.load("map/" + this.waveData.map, cc.TiledMapAsset, (error, map) => {
+            if (error || !cc.isValid(this, true)) return
+            this.tiledMap.tmxAsset = map as cc.TiledMapAsset
+            this.mapView.init()
+            this.tiledNode.opacity = 0
+            this.scroll.open(this.fm, backdrop, this.waveData.map, this.mapView, () => {
+                this.tiledNode.opacity = 255
+                this.initData()
+            })
         })
     }
 
@@ -481,8 +521,10 @@ export default class PveScene extends GameView {
                     this.isMove = Math.abs(pos.y - startPoint.y) > 15
                 }
                 if (this.isMove) {
+                    if (this.selectData.isLine) this.closeHeroRangeShow()
                     this.showBattle(true)
-                    this.heroScroll.enabled = false
+                    // Keep touch capture through release, even when a drag leaves the roster.
+                    this.heroScroll.horizontal = false
                     this.selectData.node.active = false
                     this.selectData.newNode = this.getShowItem()
                     this.selectData.newNode.setPosition(pos)
@@ -506,7 +548,7 @@ export default class PveScene extends GameView {
         if (this.pveState == PVESTATE.ready) {
             this.checkPlace(pos)
             this.cancelLongTouch()
-            this.heroScroll.enabled = true
+            this.heroScroll.horizontal = true
         } else if (this.pveState == PVESTATE.skill) {
             let cancel = this.checkCancel(pos)
             this.skillDrag.onTouchEnds(pos, cancel)
@@ -520,12 +562,13 @@ export default class PveScene extends GameView {
         if (this.fm.isPause) { return }
         
         this.onModelTouchCancel(event)
+        this.closeHeroRangeShow()
         let pos = this.canvas.convertToNodeSpaceAR(event.getLocation())
 
         if (this.pveState == PVESTATE.ready) {
             this.checkPlace(pos)
             this.cancelLongTouch()
-            this.heroScroll.enabled = true
+            this.heroScroll.horizontal = true
         } else if (this.pveState == PVESTATE.skill) {
             this.skillDrag.onTouchCancel(pos)
             this.showEndSkill()
@@ -654,6 +697,7 @@ export default class PveScene extends GameView {
         let newPos: cc.Vec2 = this.canvas.convertToNodeSpaceAR(cc.v2(rect.x, rect.y))
         this.cancelRect = cc.rect(newPos.x, newPos.y, rect.width, rect.height)
         
+        this.scroll.battle()
         this.fm.startFight()
         this.handleScript.startFight()
         this.startModel()
@@ -668,19 +712,18 @@ export default class PveScene extends GameView {
     }
 
     updateMonster (dt) {
-        for (let i = 0; i < this.outMonsters.length; i++) {
-            const item = this.outMonsters[i];
-            
-            if (DS(this.fm.timer) >= item.delayStep) {
-                // 出怪物
-                this.createMonster(item)
-
-                this.outMonsters.splice(i,1)
-                i--
-            }
+        // Each enemy type starts its own schedule. Preserve table order when
+        // multiple groups spawn together and compact the remaining queue once.
+        const queue = this.outMonsters
+        const now = DS(this.fm.timer)
+        let kept = 0
+        for (let i = 0; i < queue.length; i++) {
+            const item = queue[i]
+            if (now >= item.delayStep) this.createMonster(item)
+            else queue[kept++] = item
         }
-        
-        this.isOutEnd = this.outMonsters.length == 0
+        queue.length = kept
+        this.isOutEnd = kept === 0
     }
 
     update (dt: number) {
@@ -698,10 +741,12 @@ export default class PveScene extends GameView {
 
         this.fm.updateMonsterNum()
         this.fm.update2(dt)
+        this.telemetry.advance(dt)
         this.handleScript.update2(dt)
         this.updateMonster(dt)
         this.updateActors(dt)
         this.updateModel(dt)
+        this.classicMeter.tick(dt)
         
         // 检测结束
         let ended = this.checkFightEnd()
@@ -729,36 +774,19 @@ export default class PveScene extends GameView {
         this.fightScript.update(dt)
     }
 
+    protected lostObjective() {
+        const fm = this.fm
+        return (fm.upMonster && DS(fm.slowTime) <= 0) ||
+            (fm.isBoss && DS(fm.countTime) <= 0 && DS(fm.curMonster) > 0)
+    }
+
     checkFightEnd (): boolean {
-        // 达到怪物上限 达到缓冲上限 失败
-        if (this.fm.upMonster && DS(this.fm.slowTime) <= 0) {
-            this.fm.isWin = this.fm.pveLose
-            this.showFightEnd()
-            return true
-        }
-        
-        // boss 倒计时结束未清场 失败
-        if (this.fm.isBoss && DS(this.fm.countTime)<= 0 && DS(this.fm.curMonster) > 0) {
-            this.fm.isWin = this.fm.pveLose
-            this.showFightEnd()
-            return true
-        }
-                
-        // 强制结束
-        if (this.fm.forceEnd) {
-            this.fm.isWin = this.fm.pveLose
-            this.showFightEnd()
-            return true
-        }
-
-        // 胜利 最后一波 所有怪物出完 清场
-        if (this.isStageEnd && this.isOutEnd && this.monsters.length == 0) {
-            this.fm.isWin = this.fm.pveWin
-            this.showFightEnd()
-            return true
-        }
-
-        return false
+        // Loss takes precedence over a simultaneous final kill.
+        const lost = this.fm.forceEnd || this.lostObjective()
+        if (!lost && !(this.isStageEnd && this.isOutEnd && this.monsters.length === 0)) return false
+        this.fm.isWin = lost ? this.fm.pveLose : this.fm.pveWin
+        this.showFightEnd()
+        return true
     }
 
     // 胜利失败
@@ -776,9 +804,10 @@ export default class PveScene extends GameView {
     }
     
     showEndView (isWin: boolean) {
+        const special = this.fm.pveType >= SCENETYPE.common
         LayerManager.pop({
-            script: "PveResult",
-            prefab: PATHS.fight + "/pveResult",
+            script: special ? "PveCommonResult" : "PveResult",
+            prefab: PATHS.fight + (special ? "/pveCommonResult" : "/pveResult"),
             data: isWin,
             type: UIACT.drop_down,
         })   
@@ -793,67 +822,27 @@ export default class PveScene extends GameView {
             }
         }
         
-        // bullet
-        for (let i = 0; i < this.bullets.length; i++) {
-            let v = this.bullets[i]
-            if (v.onState(STATETYPE.finish)) {
-                v.clear()
-                this.bullets.splice(i,1)
-                i--
-            } else {
-                v.update2(dt)
-            }
+        this.advanceUnits(this.bullets, dt)
+    }
+
+    // Launchers can append to a list in the same tick. Keep the original
+    // iteration order and remove finished units before the next target lookup.
+    private advanceUnits (list: UnitBase[], dt: number) {
+        for (let i = 0; i < list.length; i++) {
+            const unit = list[i]
+            if (unit.onState(STATETYPE.finish)) {
+                unit.clear()
+                list.splice(i--, 1)
+            } else unit.update2(dt)
         }
     }
 
     updateActors (dt: number) {
-        // monster
-        for (let i = 0; i < this.monsters.length; i++) {
-            let v = this.monsters[i]
-            if (v.onState(STATETYPE.finish)) {
-                v.clear()
-                this.monsters.splice(i,1)
-                i--
-            } else {
-                v.update2(dt)
-            }
-        }
-
-        // hero
-        for (let i = 0; i < this.heros.length; i++) {
-            let v = this.heros[i]
-            if (v.onState(STATETYPE.finish)) {
-                v.clear()
-                this.heros.splice(i,1)
-                i--
-            } else {
-                v.update2(dt)
-            }
-        }
-
-        // launch
-        for (let i = 0; i < this.launchs.length; i++) {
-            let v = this.launchs[i]
-            if (v.onState(STATETYPE.finish)) {
-                v.clear()
-                this.launchs.splice(i,1)
-                i--
-            } else {
-                v.update2(dt)
-            }
-        }
-
-        // rect
-        for (let i = 0; i < this.hurtRects.length; i++) {
-            let v = this.hurtRects[i]
-            if (v.onState(STATETYPE.finish)) {
-                v.clear()
-                this.hurtRects.splice(i,1)
-                i--
-            } else {
-                v.update2(dt)
-            }
-        }
+        evolutionTick(this,dt)
+        this.advanceUnits(this.monsters, dt)
+        this.advanceUnits(this.heros, dt)
+        this.advanceUnits(this.launchs, dt)
+        this.advanceUnits(this.hurtRects, dt)
     }
 
     /************************ 创建怪物 ************************/
@@ -867,6 +856,9 @@ export default class PveScene extends GameView {
     }
 
     addMonsterSeason (monster: MonsterActor) {
+        // Standard, clone and shield scenes all finish admission here.
+        if (monster.data.type === MONSTERTYPE.normal || monster.data.type === MONSTERTYPE.boss)
+            this.telemetry.spawn(monster, this.classicPulse.opening && monster.data.type === MONSTERTYPE.normal)
         let buffs = this.fm.seasonMonsterBuffs
         if (buffs.length == 0) { return }
 
@@ -910,6 +902,7 @@ export default class PveScene extends GameView {
     }
 
     changeHeroTower (index: number, add: boolean, node?: cc.Node) {
+        this.scroll.occupy(index,add)
         for (let i = 0; i < this.towers.length; i++) {
             const e = this.towers[i];
             if (e.index == index) {
@@ -978,6 +971,7 @@ export default class PveScene extends GameView {
 
     /************************ 清除 ************************/
     onDestroy() {
+        this.classicMeter?.dispose()
         super.onDestroy()
         GameManager.clearFM()
         this.fm.setTimeScale(1);

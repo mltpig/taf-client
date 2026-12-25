@@ -271,9 +271,9 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 3,
-      "g": 252,
-      "b": 247,
+      "r": 246,
+      "g": 205,
+      "b": 131,
       "a": 255
     },
     "_contentSize": {
@@ -333,19 +333,17 @@
     "_string": "已解锁",
     "_N$string": "已解锁",
     "_fontSize": 26,
-    "_lineHeight": 26,
+    "_lineHeight": 28,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""

@@ -172,7 +172,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "9582a665-b942-4532-84c2-cf7f399f65ec"
+      "__uuid__": "6f97166c-9cd4-4ae5-91e9-d3bc54383d99"
     },
     "_type": 1,
     "_sizeMode": 0,
@@ -220,8 +220,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -281,19 +281,17 @@
     "_string": "道具描述",
     "_N$string": "道具描述",
     "_fontSize": 25,
-    "_lineHeight": 24,
+    "_lineHeight": 27,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 2,
     "_id": ""
@@ -391,19 +389,17 @@
     "_string": "道具描述",
     "_N$string": "道具描述",
     "_fontSize": 23,
-    "_lineHeight": 24,
+    "_lineHeight": 25,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 2,
     "_id": ""
@@ -440,8 +436,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -501,19 +497,17 @@
     "_string": "1/1",
     "_N$string": "1/1",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 2,
     "_id": ""
@@ -760,8 +754,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -823,17 +817,15 @@
     "_fontSize": 30,
     "_lineHeight": 40,
     "_enableWrapText": false,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 1,
     "_N$cacheMode": 1,
     "_id": ""

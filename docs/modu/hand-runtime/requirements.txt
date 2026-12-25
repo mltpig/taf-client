@@ -1,0 +1,5 @@
+# Optional, only for Cocos capture and browser verification (tested on Python 3.12).
+playwright==1.66.0
+numpy==2.5.5
+imageio-ffmpeg==0.8.2
+pillow==13.0.0

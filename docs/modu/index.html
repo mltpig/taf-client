@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨渡 · 六渡影谱</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6e8c8;--brass:#ddb16b;--rule:#c6af793b}
+body{margin:0;background:#0e1b1b;color:var(--paper);font:16px/1.8 "Songti SC","Noto Serif CJK SC",serif}
+main{width:min(1220px,95%);margin:0 auto 60px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--rule);padding:15px 0}
+h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:.18em}
+em{color:var(--brass);font-size:14px;font-style:normal;letter-spacing:.14em}
+.hero{background:url(ferry-login.png) center center/cover;aspect-ratio:2.22;display:flex;justify-content:flex-end;align-items:center;color:#221e13}
+.hero div{width:46%;text-align:center;padding:0 7% 0 0}
+.hero b{display:block;font-size:clamp(25px,5vw,78px);line-height:1.4;letter-spacing:.17em}
+.hero p{font-weight:bold;letter-spacing:.14em;font-size:clamp(12px,1.55vw,21px)}
+nav{justify-content:start;border-bottom:1px solid var(--rule);margin:12px 0 20px;gap:3vw}
+button,a{color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:0}a{color:var(--brass);font-size:14px}
+button:hover,a:hover{color:#fff}button:focus-visible,a:focus-visible{outline:2px solid var(--brass)}
+nav button{padding:9px 0;border-bottom:3px solid transparent;letter-spacing:.08em}
+nav button[aria-pressed=true]{border-color:#c0442c;color:var(--brass)}
+#deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:8px;align-content:start}
+#deck button{line-height:1.35;color:#d9c9ae;font-size:14px;padding:6px 2px 10px;border:1px solid transparent}
+#deck button[aria-pressed=true]{border-color:var(--brass);background:#e2b97413;color:var(--paper)}
+#deck img{width:min(100%,80px);aspect-ratio:1;object-fit:contain;display:block;margin:auto auto 5px}
+section{display:grid;grid-template-columns:1fr 32%;gap:24px}
+aside{align-self:start;position:sticky;top:16px;background:#182a29;padding:clamp(15px,2.3vw,32px);border-top:2px solid var(--brass)}
+aside img{width:40%;max-width:144px;display:block;margin:0 auto 14px}
+h2{letter-spacing:.08em;font-size:28px;margin:.18em 0}
+aside p{color:#dfd7c4;white-space:pre-line}
+#deck.maps{grid-template-columns:repeat(3,1fr);gap:12px}
+#deck.maps button{padding:0 0 10px;font-size:17px;letter-spacing:.2em}
+.place{display:block;aspect-ratio:1;background:url(stage/places.png) 0 0/200% 300%;margin-bottom:8px}
+footer{border-top:1px solid var(--rule);margin-top:2em;padding-top:1em;display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:720px){main{width:94%}header em{font-size:11px}h1{font-size:19px}.hero{aspect-ratio:1.78}.hero div{padding-right:2%}nav{justify-content:space-between;font-size:14px}section{display:flex;flex-direction:column;gap:12px}aside{order:-1;position:sticky;top:0;width:100%;max-height:38vh;overflow:auto}aside img{float:right;width:22%;margin:0 0 6px 10px}h2{font-size:22px}aside p{font-size:14px}#deck{grid-template-columns:repeat(4,1fr);gap:4px}#deck.maps{gap:4px}#deck.maps button{font-size:14px}}
+@media(max-height:540px){aside{top:0;max-height:90vh;overflow:auto;padding:12px}aside img{width:24%}aside p{font-size:14px}h2{font-size:21px}}
+</style>
+<main>
+<header><h1>墨渡 · 沉江夜戏</h1><em>美术对照册</em></header>
+<div class="hero"><div><b>六渡影谱</b><p>白天渡人，入夜渡影</p></div></div>
+<nav aria-label="画册分类"><button>六渡</button><button>侠客</button><button>墨祟与河灯</button><button>秘籍与至宝</button></nav>
+<section><div id="deck"></div>
+<aside aria-live="polite"><img alt="" id="portrait"><em id="subtitle"></em><h2></h2><p></p></aside></section>
+<footer><em>战场与原画</em><a href="scroll/index.html">九卷战场 ↗</a><a href="cast/motion.html">三十二身段 ↗</a><a href="ink-fx/source/steel.png">剑弧与冰爆 ↗</a><a href="ink-fx/source/spirit.png">金甲与术法 ↗</a><a href="ferry-login.png">渡口原画 ↗</a></footer>
+</main>
+<script src="catalog.js"></script>
+<script>
+const tabs=[...document.querySelectorAll('nav button')],deck=document.querySelector('#deck')
+function show(group){
+ tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===group))
+ deck.className=group?'':'maps';deck.replaceChildren()
+ catalog[group].forEach(([name,story,url,tag],index)=>{
+   const card=document.createElement('button'), picture=document.createElement(group?'img':'span')
+   if(group){picture.src=url;picture.alt=''}else{
+      picture.className='place'
+      picture.style.backgroundPosition=(index%2*100)+'% '+Math.floor(index/2)*50+'%'
+   }
+   card.append(picture,name);deck.append(card)
+   card.onclick=()=>{
+     for(const button of deck.children)button.setAttribute('aria-pressed',button===card)
+     document.querySelector('#portrait').src=url
+     document.querySelector('#subtitle').textContent=String(index+1).padStart(2,'0')+'  /  '+(tag||tabs[group].textContent)
+     document.querySelector('aside h2').textContent=name
+     document.querySelector('aside p').textContent=story
+     document.querySelector('aside').scrollTop=0
+   }
+ })
+ deck.firstChild.click()
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i));show(0)
+</script>
+</html>

@@ -20,6 +20,10 @@ export default class TipsLayer extends GameView {
 
     showComplete_ () {
         this.bg.setContentSize(cc.size(this.bg.getContentSize().width, this.cusData_.hign))
+        if (this.cusData_.startGuide) {
+            this.desTxt.fontSize = 26
+            this.desTxt.lineHeight = 39
+        }
         this.desTxt.string = this.cusData_.txt.toString()
         this.node.active = true
     }

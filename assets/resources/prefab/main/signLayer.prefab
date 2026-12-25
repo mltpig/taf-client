@@ -477,19 +477,17 @@
     "_string": "Day 1",
     "_N$string": "Day 1",
     "_fontSize": 23,
-    "_lineHeight": 24,
+    "_lineHeight": 25,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -597,8 +595,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -658,19 +656,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 23,
-    "_lineHeight": 24,
+    "_lineHeight": 25,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -846,8 +842,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -1298,19 +1294,17 @@
     "_string": "第二天",
     "_N$string": "第二天",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -1418,8 +1412,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -1479,19 +1473,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -1667,8 +1659,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -2119,19 +2111,17 @@
     "_string": "第三天",
     "_N$string": "第三天",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -2239,8 +2229,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -2300,19 +2290,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -2488,8 +2476,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -2940,19 +2928,17 @@
     "_string": "第四天",
     "_N$string": "第四天",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -3060,8 +3046,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -3121,19 +3107,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -3309,8 +3293,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -3761,19 +3745,17 @@
     "_string": "第五天",
     "_N$string": "第五天",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -3881,8 +3863,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -3942,19 +3924,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -4130,8 +4110,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -4582,19 +4562,17 @@
     "_string": "第六天",
     "_N$string": "第六天",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -4702,8 +4680,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -4763,19 +4741,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -4951,8 +4927,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -5342,8 +5318,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -5403,19 +5379,17 @@
     "_string": "第七天",
     "_N$string": "第七天",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": ""
@@ -5523,8 +5497,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -5584,19 +5558,17 @@
     "_string": "奖励名称",
     "_N$string": "奖励名称",
     "_fontSize": 24,
-    "_lineHeight": 24,
+    "_lineHeight": 26,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -5772,8 +5744,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -6038,7 +6010,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "5e18448f-aec9-44c4-8e10-ddb3e30538c0"
+      "__uuid__": "6f97166c-9cd4-4ae5-91e9-d3bc54383d99"
     },
     "_type": 1,
     "_sizeMode": 0,

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "none",
+    "name": "默认规则",
+    "desc": "最多上阵 4 人，无额外限制",
+    "seats": 4,
+    "hp": 1
+  },
+  {
+    "id": "solo",
+    "name": "独步江湖",
+    "desc": "只能上阵 2 人，伤害变为 3 倍",
+    "seats": 2,
+    "hp": 0.76,
+    "damage": 3
+  },
+  {
+    "id": "blood",
+    "name": "血墨狂歌",
+    "desc": "暴击追加剑气，冷却 0.23 秒",
+    "seats": 4,
+    "hp": 1,
+    "cooldown": 0.23,
+    "damage": 1.7,
+    "radius": 100
+  },
+  {
+    "id": "resolve",
+    "name": "破势",
+    "desc": "敌人扑灯时，多受 30% 伤害",
+    "seats": 4,
+    "hp": 1,
+    "breach": 1.3
+  },
+  {
+    "id": "sky",
+    "name": "天外飞仙",
+    "desc": "绝招伤害提高 60%，普攻伤害降低 25%",
+    "seats": 4,
+    "hp": 1,
+    "normal": 0.75,
+    "ultimate": 1.6
+  }
+]

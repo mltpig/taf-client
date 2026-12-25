@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import List from "../../../framework/creator/List";
 import SelectButton from "../../../framework/creator/SelectButton";
 import GameManager from "../../manager/GameManager";
@@ -50,7 +51,7 @@ export default class MapLayer extends GameView {
         this.mapList2.node.active = false
 
         this.addTitleLayer_({
-            name: "关卡选择",
+            name: uiCopy.MapLayer.onLoad,
             cb: this.close_.bind(this)
         })
 
@@ -67,6 +68,12 @@ export default class MapLayer extends GameView {
                 break;
             case SELECTBTNTYPE.model_dream:
                 this.specialBtn.clickFunc()
+                break;
+            case SELECTBTNTYPE.model_normal2:
+                this.normal2Btn.clickFunc()
+                break;
+            case SELECTBTNTYPE.model_dream2:
+                this.special2Btn.clickFunc()
                 break;
             default:
                 break;

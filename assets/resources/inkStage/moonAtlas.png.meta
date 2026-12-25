@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "ed688a59-4aa5-4554-b733-c631e6527c96",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": false,
+  "width": 128,
+  "height": 128,
+  "platformSettings": {},
+  "subMetas": {
+    "moonAtlas": {
+      "ver": "1.0.6",
+      "uuid": "59199e2c-ea3e-4976-b30d-3f79bd0f2bb5",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "ed688a59-4aa5-4554-b733-c631e6527c96",
+      "trimType": "none",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 128,
+      "height": 128,
+      "rawWidth": 128,
+      "rawHeight": 128,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

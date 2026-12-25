@@ -1,0 +1,156 @@
+[
+  {
+    "id": 10002,
+    "name": "吞灯夜宴",
+    "chapter": 7,
+    "hint": "打破信匣亮 5 秒，船灯恢复 1 格",
+    "extra": [],
+    "bossHp": 1,
+    "nightHeal": 1
+  },
+  {
+    "id": 10003,
+    "name": "镜中客",
+    "chapter": 5,
+    "hint": "镜客 2 秒后会分身，优先打倒它",
+    "extra": [
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 2,
+        "hp": 0.92,
+        "tag": "double"
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 12,
+        "hp": 0.92,
+        "tag": "double"
+      }
+    ],
+    "bossHp": 1,
+    "duplicateAfter": 2
+  },
+  {
+    "id": 10004,
+    "name": "纸人还乡",
+    "chapter": 4,
+    "hint": "每波多一封信，击落衔书鸦可回复怒气",
+    "extra": [
+      {
+        "enemy": 50031,
+        "lane": "lead",
+        "at": 11,
+        "hp": 1.7,
+        "tag": "letter"
+      }
+    ],
+    "bossHp": 1
+  },
+  {
+    "id": 10005,
+    "name": "飞骑过江",
+    "chapter": 2,
+    "hint": "骑兵蓄力时，集火打掉三成血",
+    "extra": [
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 2,
+        "hp": 1.18,
+        "tag": "charge"
+      },
+      {
+        "enemy": "swift",
+        "lane": "reserve",
+        "at": 7,
+        "hp": 1.18,
+        "tag": "charge"
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 12,
+        "hp": 1.18,
+        "tag": "charge"
+      }
+    ],
+    "bossHp": 1
+  },
+  {
+    "id": 10006,
+    "name": "鳄神潭",
+    "chapter": 8,
+    "hint": "山洪使敌人改道 3 次，首领血量多 30%",
+    "extra": [],
+    "bossHp": 1.3,
+    "flood": {
+      "count": 3,
+      "interval": 5
+    }
+  },
+  {
+    "id": 10007,
+    "name": "听刃行",
+    "chapter": 1,
+    "hint": "开局有 4 格船灯，打倒先锋补 1 格",
+    "life": 4,
+    "extra": [],
+    "bossHp": 1,
+    "captainHeal": 1
+  },
+  {
+    "id": 10008,
+    "name": "孤灯守城",
+    "chapter": 9,
+    "hint": "开局只有三格灯火，第 6、12 波后各补 1 格",
+    "life": 3,
+    "extra": [],
+    "bossHp": 1,
+    "heal": [
+      6,
+      12,
+      18
+    ]
+  },
+  {
+    "id": 10009,
+    "name": "咒印林",
+    "chapter": 6,
+    "hint": "每波多 2 名朱印护军，两人集火就能破印",
+    "extra": [
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 3,
+        "hp": 0.95,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 12,
+        "hp": 0.95,
+        "tag": "ward"
+      }
+    ],
+    "bossHp": 1
+  },
+  {
+    "id": 10010,
+    "name": "藏经阁",
+    "chapter": 3,
+    "hint": "点纸剪手就能打倒它，别让它靠近船灯",
+    "extra": [
+      {
+        "enemy": 50052,
+        "lane": "lead",
+        "at": 1.85,
+        "hp": 0.9,
+        "tag": "shears"
+      }
+    ],
+    "bossHp": 1
+  }
+]

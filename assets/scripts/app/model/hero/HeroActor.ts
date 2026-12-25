@@ -1,18 +1,19 @@
-import DisUtils from "../../../framework/utils/DisUtils";
+import { rankPower, supportRage } from "../../module/pve/BrushGrowth";
+import { setAttackRange } from "./AttackRange";
 import HeroManager from "../../manager/HeroManager";
-import StaticManager from "../../manager/StaticManager";
 import Contants from "../../other/Contants";
 import { REFRESHINFOTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
 import { ASYNTYPE, ATTRTYPE, CAMPTYPE, INSTANTTYPE, SKILLTYPE, STATETYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
 import { checkArrayIn, clone, DS, ES, mergeArray, spliceByValue } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import InkCast from "./InkCast";
 import ActorBase from "../ActorBase";
 import AutoSkill from "../states/AutoSkill";
 import SkillMg from "../states/SkillMg";
 import { heroState } from "../states/StateBase";
 import UnitBase from "../UnitBase";
+import { UI_ZORDER } from "../../../framework/utils/Enumer";
 
 /**
  * 英雄角色
@@ -23,8 +24,8 @@ const {ccclass, menu, property} = cc._decorator;
 @menu("model/HeroActor")
 export default class HeroActor extends ActorBase {
     private headIcon: cc.Node;
+    private cast: InkCast;
     public skillIcon: cc.Node;
-    public rangeNode: cc.Node;
     private heroIde: cc.Label;
 
     public data: HEROINFO;
@@ -43,6 +44,10 @@ export default class HeroActor extends ActorBase {
         this.headIcon = this.getNode("headIcon")
         this.skillIcon = this.getNode("skillIcon")
         this.heroIde = this.getCpByType("heroIde", cc.Label)
+        this.heroIde.node.color = cc.color(78, 30, 17)
+        const outline = this.heroIde.node.addComponent(cc.LabelOutline)
+        outline.color = cc.color(255, 243, 205, 220)
+        outline.width = 1
 
         this.skillIcon.active = false
         this._skill = new SkillMg(this)
@@ -58,7 +63,9 @@ export default class HeroActor extends ActorBase {
         this.bodyCollider.size = this.nsize
         this.headIcon.setContentSize(this.nsize)
 
-        DisUtils.replaceSprite(PATHS.hero + "/" + data.res, this.headIcon)
+        this.cast = this.getComponent(InkCast)
+        if (this.fm.brush?.plan.hunt) this.cast.retire()
+        else this.cast.dress(this._pid, this.nsize, this.fm)
 
         this.normalSkill = this.data.normalSkill.toString()
         this.initiativeSkill = this.data.initiativeSkill.toString()
@@ -92,11 +99,29 @@ export default class HeroActor extends ActorBase {
         this.upLevel()
 
         this.bloodItem = this.addBloodItem()
+        this.placeIndicators()
+        if (this.fm.brush) this.node.on(cc.Node.EventType.POSITION_CHANGED, this.placeIndicators, this)
         this.bloodItem.rageActive = true
-        this.bloodItem.rageProgress = 1
+        this.bloodItem.rageProgress = this.fm.brush ? 0 : 1
 
         this.startPos = cc.v2(this.node.x, this.node.y)
-        this.showRange(true)
+    }
+
+    private placeIndicators() {
+        const brush = this.fm.brush
+        if (brush && !brush.plan.hunt) {
+            // Depth follows the feet, including free placement, swaps and undo.
+            this.node.zIndex = UI_ZORDER.heroZoder - Math.round(this.node.y)
+        }
+        // The six lights sit 57 above the ferry. Reserve their flashing halo
+        // plus the half-width of the number and gauge, in battle coordinates.
+        const boat = this.fm.brush?.boat
+        const overLights = boat && Math.abs(this.node.x - boat.x) < 100 &&
+            Math.abs(this.node.y - 55 - (boat.y + 57)) < 31
+        const y = !boat ? -36 : overLights || this.node.y < -160 ? 58 : -55
+        const bar = this.bloodItem.node
+        bar.getChildByName("rageLoad").setPosition(6, y - bar.y)
+        this.heroIde.node.setPosition(-26, y)
     }
 
     setIde (ide: number) {
@@ -106,6 +131,11 @@ export default class HeroActor extends ActorBase {
     
     // 养成数据
     initFightData () {
+        // Trial formations use a session copy of the base hero, including locked heroes.
+        if (this.fm.brush) {
+            this._realValue.initBaseData(this.data)
+            return
+        }
         let upData = HeroManager.getCurHeroData(this.data.id)
         for (let i = 0; i < Contants.SHOWATTR.length; i++) {
             let key = Contants.SHOWATTR[i]
@@ -121,13 +151,7 @@ export default class HeroActor extends ActorBase {
     
     // 普攻范围
     showRange (show: boolean) {
-        if (!this.rangeNode) {
-            this.rangeNode = DisUtils.newSprite2("icon/big/range")
-            this.rangeNode.scale = this.data.atkRange / 50
-            this.rangeNode.zIndex = -1
-            this.node.addChild(this.rangeNode)
-        }
-        this.rangeNode.active = show
+        setAttackRange(this.node, this.data, show && this.towerIndex >= 0, true)
     }
 
     checkWinkStates () {
@@ -142,20 +166,41 @@ export default class HeroActor extends ActorBase {
         }
     }
     
-    // 攻击表现
-    addAtkAct (jump: number) {
-        if (!jump || jump != 1) {
-            return
-        }
-        
-        this.headIcon.stopAllActions()
-        this.headIcon.setPosition(cc.v2(0,0))
-        cc.tween(this.headIcon)
-            .by(0.1, { position: cc.v3(0, 30)}, {easing: "backIn"})
-            .by(0.1, { position: cc.v3(0, -30)}, {easing: "backOut"})
-            .start()
+    private majorGesture = false
+
+    private faceX (x: number) {
+        const dx = x - this.node.x
+        if (dx) this.headIcon.scaleX = dx < 0 ? -1 : 1
     }
-    
+
+    addLaunchStart (id: string, arg: ActorBase | cc.Vec2, special = false) {
+        const target = arg as ActorBase
+        if (target && target.uid && !target.onState(STATETYPE.finish) && target.campType === CAMPTYPE.monster) {
+            this.faceX(target.node.x)
+        }
+        // Possession swaps the pending skill when queued. Classify the actual launch, including the deputy.
+        this.majorGesture = +id === +this.data.initiativeSkill || +id === +(this as any).deputySkillId
+        super.addLaunchStart(id, arg, special)
+    }
+
+    get attackProgress () { return this.cast.attackProgress }
+
+    dodead (state: STATEDATA) {
+        super.dodead(state)
+        this.cast.fall()
+    }
+
+    dorevive (state: STATEDATA) {
+        super.dorevive(state)
+        if (this.fm.brush?.plan.hunt) this.cast.retire()
+        else this.cast.dress(this._pid, this.nsize, this.fm)
+    }
+
+    addAtkAct (jump: number, targetX?: number) {
+        if (targetX !== undefined) this.faceX(targetX)
+        this.cast.strike(jump, this.majorGesture)
+    }
+
     addHandSkill (target: ActorBase | cc.Vec2) {
         let id = this.initiativeSkill
         let def = this._addition.getSkillData(id)
@@ -214,10 +259,16 @@ export default class HeroActor extends ActorBase {
         })
     }
 
+    battleBase=0
     // 升级
     upLevel () {
-        let newAtk = DS(this.data.attack) + DS(this.data.atkGrow) * (DS(this._level) - 1)
-        this._realValue.resetUseAttr(ATTRTYPE.attack, newAtk)
+        const base=DS(this.data.attack), growth=DS(this.data.atkGrow),level=DS(this._level)
+        const value=(n:number)=>base ? rankPower(base,growth,n) : supportRage(DS(this.data.rage),n)
+        const power=value(level)
+        this.battleBase=base?power:0
+        if(base)this._realValue.resetUseAttr(ATTRTYPE.attack,power)
+        else this._skill.setRecoveryRage(power)
+        if(level>1)this.fm.pveScene?.telemetry?.upgrade(value(level-1),power)
         
         this._special.checkLv2Atk()
         this._special.checkLvAddCritHurt()

@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "./ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
 import FightManager from "../../model/FightManager";
@@ -102,7 +103,7 @@ export default class HurtLayer extends GameView {
             let progress = curHurt / allHurt
             hurtNode.getChildByName("hurtBar").getComponent(cc.ProgressBar).progress = progress
             let pro = toDecimal(progress * 100, 1)
-            hurtNode.getChildByName("hurtTxt").getComponent(cc.Label).string = "伤害占比" + pro + "%"
+            hurtNode.getChildByName("hurtTxt").getComponent(cc.Label).string = formatCopy(uiCopy.HurtLayer.start, pro)
             hurtNode.getChildByName("hurtNumTxt").getComponent(cc.Label).string = numStr(curHurt)
         }
     }

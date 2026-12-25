@@ -1,79 +1,51 @@
+import CampFightManager from "../model/CampFightManager"
+import CloneFightManager from "../model/CloneFightManager"
+import DefendFightManager from "../model/DefendFightManager"
+import FightManager from "../model/FightManager"
+import LordFightManager from "../model/LordFightManager"
+import MoreFightManager from "../model/MoreFightManager"
+import PossessFightManager from "../model/PossessFightManager"
+import RepeatFightManager from "../model/RepeatFightManager"
+import SelectFightManager from "../model/SelectFightManager"
+import SuperFightManager from "../model/SuperFightManager"
+import BrushScene from "../module/pve/BrushScene"
 import PveScene from "../module/pve/PveScene"
 import PveCampScene from "../module/pveCamp/PveCampScene"
 import PveCloneScene from "../module/pveClone/PveCloneScene"
-import pveCommonScene from "../module/pveCommon/pveCommonScene"
 import PveDefendScene from "../module/pveDefend/PveDefendScene"
 import PveLordScene from "../module/pveLord/PveLordScene"
-import PveMoreScene from "../module/pveMore/PveMoreScene"
 import PvePossessScene from "../module/pvePossess/PvePossessScene"
-import PveRepeatScene from "../module/pveRepeat/PveRepeatScene"
-import PveSelectScene from "../module/pveSelect/PveSelectScene"
-import PveSuperScene from "../module/pveSuper/PveSuperScene"
 import { SCENETYPE } from "../other/FightEnum"
 import { TSCENE } from "../other/Tool"
 import GameManager from "./GameManager"
 
-/**
- * 战斗场景管理类
- */
-class SceneManager {
-    
-    /**
-     * 切换战斗scene
-     * @param name 
-     */
-    static loadPveScene (data: SCENEDATA, callback: Function): Function {
-        let cb2 = function () {
-            let node = TSCENE()
-            switch (data.type) {
-                case SCENETYPE.pveDefend:
-                    node.addComponent(PveDefendScene)
-                    break;
-                case SCENETYPE.common:
-                    node.addComponent(pveCommonScene)
-                    break;
-                case SCENETYPE.clone:
-                    node.addComponent(PveCloneScene)
-                    break;
-                case SCENETYPE.select:
-                    node.addComponent(PveSelectScene)
-                    break;
-                case SCENETYPE.camp:
-                    node.addComponent(PveCampScene)
-                    break;
-                case SCENETYPE.more:
-                    node.addComponent(PveMoreScene)
-                    break;
-                case SCENETYPE.possess:
-                    node.addComponent(PvePossessScene)
-                    break;
-                case SCENETYPE.lord:
-                    node.addComponent(PveLordScene)
-                    break;
-                case SCENETYPE.super:
-                    node.addComponent(PveSuperScene)
-                    break;
-                case SCENETYPE.repeat:
-                    node.addComponent(PveRepeatScene)
-                    break;
-                default:
-                    node.addComponent(PveScene)
-                    break;
-            }
-        }
-
-        let cb1 = function () {
-            GameManager.setFM(data.type)
-            let fm = GameManager.getFM()
-            fm.initData(data)
-            fm.loadPrefabs(callback)
-        }
-
-        // load
-        cc.director.loadScene("load", cb1)
-
-        return cb2
+// Keep each rule set next to its matching screen. Resolve lazily because
+// Creator screen components also import GameManager through their base classes.
+function mode(type: SCENETYPE): [typeof FightManager, typeof PveScene] {
+    switch (type) {
+        case SCENETYPE.pveDefend: return [DefendFightManager, PveDefendScene]
+        case SCENETYPE.clone: return [CloneFightManager, PveCloneScene]
+        case SCENETYPE.select: return [SelectFightManager, PveScene]
+        case SCENETYPE.camp: return [CampFightManager, PveCampScene]
+        case SCENETYPE.more: return [MoreFightManager, PveScene]
+        case SCENETYPE.possess: return [PossessFightManager, PvePossessScene]
+        case SCENETYPE.lord: return [LordFightManager, PveLordScene]
+        case SCENETYPE.super: return [SuperFightManager, PveScene]
+        case SCENETYPE.repeat: return [RepeatFightManager, PveScene]
+        default: return [FightManager, PveScene]
     }
 }
 
-export default SceneManager
+export default class SceneManager {
+    static loadPveScene (data: SCENEDATA, callback: Function) {
+        const [Manager, Scene] = mode(data.type)
+        cc.director.loadScene("load", () => {
+            const fm = Manager.getInstance()
+            GameManager.setFM(fm)
+            fm.initData(data)
+            cc.director.preloadScene(data.name)
+            fm.loadPrefabs(callback)
+        })
+        return () => TSCENE().addComponent(data.customData && data.customData.brush ? BrushScene : Scene)
+    }
+}

@@ -1,0 +1,50 @@
+"""Exercise the isolated effect layer in the built Creator runtime."""
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as pw:
+    b=pw.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader'])
+    p=b.new_page(viewport={'width':1200,'height':750})
+    p.route('**/api/**',lambda r:r.abort())
+    p.goto(os.environ['INK_AFTER'])
+    p.wait_for_function("window.__require&&__require('HeroManager').default.heroData.length>0")
+    print(p.evaluate("""async ()=>{
+        const Ink=__require('InkDuet').default, test=new Ink()
+        const assert=(t,msg)=>{if(!t)throw Error(msg)}
+        const root=new cc.Node('Scratch')
+        cc.director.getScene().addChild(root)
+        const step=(n=1,v=true)=>test.tick(root,n/60,v)
+        step()
+        await Promise.all(['duetFire','duetThunder'].map(key=>new Promise((ok,no)=>cc.resources.load('inkFx/'+key,cc.Texture2D,(err)=>err?no(err):ok()))))
+        const field=cc.v2(),other=cc.v2(-18,24),origin=cc.v2(-230,55)
+        const start=()=>test.cue(100062,'release',origin,field)
+        assert(start(),'missing art')
+        for(let j=0;j<15;j++)step()
+        const art=test.active[0],node=art.node
+        test.cue(100062,'field',field)
+        test.cue(100062,'pulse',field)
+        test.cue(100062,'field',other)
+        test.cue(100062,'pulse',field)
+        assert(art.swells.length===1,'earlier field leaked')
+        step();test.cue(100062,'pulse',other)
+        assert(art.swells.length===2,'missed distinct field')
+        for(let i=0;i<120;i++)test.cue(100062,'strike',cc.v2((i%12)*16,(i/12|0)*13))
+        assert(test.marks.length===48,'unbounded marks')
+        const a=art.age,f=art.frame
+        for(let j=0;j<60;j++)step(0)
+        assert(art.age===a&&art.frame===f,'advanced during pause')
+        step(2)
+        assert(Math.abs(art.age-a-1/30)<1e-8,'2x clock')
+        for(let j=0;j<60;j++)step(2)
+        assert(!test.active.length&&!test.marks.length&&!node.active,'did not expire')
+        start()
+        assert(test.active[0].node===node&&test.active[0].swells.length===0,'bad reuse')
+        step(1,false)
+        assert(!test.active.length&&!test.ground&&!test.top,'effects-off leak')
+        step()
+        assert(test.cue(100292,'release',origin,field),'failed to resume')
+        test.clear()
+        assert(!test.active.length&&!test.free.length&&!test.top,'clear leaked')
+        root.destroy()
+        return 'pause, double step, overlap, 120 contacts, pooled reuse, hide/show, clear OK'
+    }"""))
+    b.close()

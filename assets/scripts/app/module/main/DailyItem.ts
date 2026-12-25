@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import { DAILYTYPE } from "../../other/Enum";
 import ListItem from "../../../framework/creator/ListItem";
 import PlayerManager from "../../manager/PlayerManager";
@@ -37,8 +38,8 @@ export default class DailyItem extends ListItem {
         this.dailyData = StaticManager.getStaticValue("static_daily_data", data.id.toString())
 
         const free = data.type === DAILYTYPE.ad
-        this.nameTxt.string = free ? "直接领取" : this.dailyData.name
-        this.desTxt.string = free ? "在瓜摊或结算页领取奖励" : this.dailyData.des
+        this.nameTxt.string = free ? uiCopy.DailyItem.setData : this.dailyData.name
+        this.desTxt.string = free ? uiCopy.DailyItem.setData2 : this.dailyData.des
         let nowNum = DS(data.num)
         let maxNum = this.dailyData.num
         this.numTxt.string = nowNum + "/" + maxNum
@@ -48,12 +49,12 @@ export default class DailyItem extends ListItem {
 
         let str = ""
         if (data.get) {
-            str = "已领取"
+            str = uiCopy.DailyItem.setData3
         } else {
             if (nowNum < maxNum) {
-                str = "未达成"
+                str = uiCopy.DailyItem.setData4
             } else {
-                str = "领取"
+                str = uiCopy.DailyItem.claim
             }
         }
         this.clickTxt.string = str

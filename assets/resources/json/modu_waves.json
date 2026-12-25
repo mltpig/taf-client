@@ -1,0 +1,1013 @@
+[
+  {
+    "wave": 1,
+    "seconds": 40,
+    "pressure": 0.54,
+    "phase": 1,
+    "name": "立阵",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 3,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 6,
+        "count": 2,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 10.5,
+        "count": 3,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 16.8,
+        "count": 2,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 1,
+    "fixedHp": 0.86,
+    "riverScale": 1,
+    "coats": 0
+  },
+  {
+    "wave": 2,
+    "seconds": 44,
+    "pressure": 0.68,
+    "phase": 1,
+    "name": "立阵",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 3,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 6,
+        "count": 2,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 10.5,
+        "count": 3,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 16.8,
+        "count": 2,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.94,
+    "fixedHp": 0.732,
+    "riverScale": 1,
+    "coats": 0
+  },
+  {
+    "wave": 3,
+    "seconds": 48,
+    "pressure": 0.82,
+    "phase": 1,
+    "name": "立阵",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 4,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 3.8,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 4,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 16.8,
+        "count": 3,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.94,
+    "fixedHp": 0.7130000000000001,
+    "riverScale": 1.06,
+    "coats": 0
+  },
+  {
+    "wave": 4,
+    "seconds": 42,
+    "pressure": 0.49,
+    "phase": 2,
+    "name": "试锋",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 4,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 4,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 16.8,
+        "count": 3,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.94,
+    "fixedHp": 0.6940000000000001,
+    "riverScale": 1.12,
+    "coats": 0
+  },
+  {
+    "wave": 5,
+    "seconds": 47,
+    "pressure": 0.76,
+    "phase": 2,
+    "name": "试锋",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 4,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 4,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 16.8,
+        "count": 3,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.85,
+    "fixedHp": 0.675,
+    "riverScale": 1.18,
+    "coats": 3
+  },
+  {
+    "wave": 6,
+    "seconds": 53,
+    "pressure": 0.96,
+    "phase": 2,
+    "name": "试锋",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 4,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 3.8,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "captain",
+        "lane": "lead",
+        "at": 7,
+        "hp": 3.6,
+        "tag": "captain"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 4,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 3,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.85,
+    "fixedHp": 0.656,
+    "riverScale": 1.24,
+    "coats": 0
+  },
+  {
+    "wave": 7,
+    "seconds": 44,
+    "pressure": 0.49,
+    "phase": 3,
+    "name": "破围",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": 50052,
+        "lane": "reserve",
+        "at": 9.2,
+        "hp": 0.72,
+        "tag": "shears"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.85,
+    "fixedHp": 0.637,
+    "riverScale": 1.3,
+    "coats": 0
+  },
+  {
+    "wave": 8,
+    "seconds": 50,
+    "pressure": 0.82,
+    "phase": 3,
+    "name": "破围",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.85,
+    "fixedHp": 0.618,
+    "riverScale": 1.3599999999999999,
+    "coats": 3
+  },
+  {
+    "wave": 9,
+    "seconds": 56,
+    "pressure": 0.98,
+    "phase": 3,
+    "name": "破围",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 3.8,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": 50052,
+        "lane": "reserve",
+        "at": 9.2,
+        "hp": 0.72,
+        "tag": "shears"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.85,
+    "fixedHp": 0.599,
+    "riverScale": 1.42,
+    "coats": 0
+  },
+  {
+    "wave": 10,
+    "seconds": 46,
+    "pressure": 0.55,
+    "phase": 4,
+    "name": "争渡",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.5800000000000001,
+    "riverScale": 1.48,
+    "coats": 0
+  },
+  {
+    "wave": 11,
+    "seconds": 52,
+    "pressure": 0.84,
+    "phase": 4,
+    "name": "争渡",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": 50052,
+        "lane": "reserve",
+        "at": 9.2,
+        "hp": 0.72,
+        "tag": "shears"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.561,
+    "riverScale": 1.5,
+    "coats": 5
+  },
+  {
+    "wave": 12,
+    "seconds": 58,
+    "pressure": 1.03,
+    "phase": 4,
+    "name": "争渡",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 3.8,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "captain",
+        "lane": "lead",
+        "at": 7,
+        "hp": 3.6,
+        "tag": "captain"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 16.8,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.542,
+    "riverScale": 1.5,
+    "coats": 0
+  },
+  {
+    "wave": 13,
+    "seconds": 48,
+    "pressure": 0.56,
+    "phase": 5,
+    "name": "合流",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 5,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": 50052,
+        "lane": "reserve",
+        "at": 9.2,
+        "hp": 0.72,
+        "tag": "shears"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 14.5,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 18.5,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.53,
+    "riverScale": 1.5,
+    "coats": 0
+  },
+  {
+    "wave": 14,
+    "seconds": 54,
+    "pressure": 0.86,
+    "phase": 5,
+    "name": "合流",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 5,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 14.5,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 15.2,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 18.5,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.53,
+    "riverScale": 1.5,
+    "coats": 5
+  },
+  {
+    "wave": 15,
+    "seconds": 60,
+    "pressure": 1.08,
+    "phase": 5,
+    "name": "合流",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 3.8,
+        "count": 5,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": 50052,
+        "lane": "reserve",
+        "at": 9.2,
+        "hp": 0.72,
+        "tag": "shears"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 14.5,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 18.5,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.53,
+    "riverScale": 1.5,
+    "coats": 0
+  },
+  {
+    "wave": 16,
+    "seconds": 46,
+    "pressure": 0.58,
+    "phase": 6,
+    "name": "决潮",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 5,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 14.5,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "flank",
+        "at": 15.2,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 18.5,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.53,
+    "riverScale": 1.5,
+    "coats": 0
+  },
+  {
+    "wave": 17,
+    "seconds": 51,
+    "pressure": 0.9,
+    "phase": 6,
+    "name": "决潮",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 5,
+        "gap": 0.62
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 5.2,
+        "count": 5,
+        "gap": 0.54
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 7.3,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": 50052,
+        "lane": "reserve",
+        "at": 9.2,
+        "hp": 0.72,
+        "tag": "shears"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10.5,
+        "count": 6,
+        "gap": 0.49
+      },
+      {
+        "enemy": "normal",
+        "lane": "rear",
+        "at": 13.8,
+        "hp": 1.1,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 14.5,
+        "count": 3,
+        "gap": 0.54
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 18.5,
+        "count": 4,
+        "gap": 0.53
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.53,
+    "riverScale": 1.5,
+    "coats": 5
+  },
+  {
+    "wave": 18,
+    "seconds": 61,
+    "pressure": 1.16,
+    "phase": 6,
+    "name": "决潮",
+    "groups": [
+      {
+        "enemy": "normal",
+        "lane": "lead",
+        "at": 0,
+        "count": 3,
+        "gap": 0.68
+      },
+      {
+        "enemy": "boss",
+        "lane": 1,
+        "at": 2.5,
+        "hp": 13,
+        "tag": "boss"
+      },
+      {
+        "enemy": "swift",
+        "lane": "flank",
+        "at": 6,
+        "count": 4,
+        "gap": 0.58
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 10,
+        "hp": 1.15,
+        "tag": "ward"
+      },
+      {
+        "enemy": "normal",
+        "lane": "reserve",
+        "at": 11,
+        "count": 4,
+        "gap": 0.6
+      },
+      {
+        "enemy": "swift",
+        "lane": "rear",
+        "at": 15.4,
+        "count": 3,
+        "gap": 0.54
+      }
+    ],
+    "riverHp": 0.79,
+    "fixedHp": 0.53,
+    "riverScale": 1.5,
+    "coats": 0
+  }
+]

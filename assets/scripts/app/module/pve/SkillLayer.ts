@@ -1,3 +1,4 @@
+import { runeText, upgradeText } from "./FerryRuneText";
 import DisUtils from "../../../framework/utils/DisUtils";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
@@ -30,7 +31,7 @@ export default class SkillLayer extends GameView {
         DisUtils.replaceSprite(PATHS.rune + "/" + data.img, this.headSp)
 
         this.nameTxt.string = data.name
-        this.desTxt.string = data.des
-        this.machineTxt.string = data.machine ? data.des2 : ""
+        this.desTxt.string = runeText(data)
+        this.machineTxt.string = data.machine ? upgradeText(data) : ""
     }
 }

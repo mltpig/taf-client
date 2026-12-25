@@ -17,12 +17,8 @@ export default class EventDispatcher {
         EventDispatcher.node.on(type, callback, target);
     }
 
-    static removeEventListener(type: string, callback: Function, target) {
-        EventDispatcher.node.off(type, callback, target);
-    }
-
     static removeEventByTarget(target) {
-        EventDispatcher.node.targetOff(target);
+        EventDispatcher.node?.targetOff(target);
     }
 
     static dispatchEvent(type: string, value?: any) {

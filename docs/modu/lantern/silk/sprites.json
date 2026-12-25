@@ -1,0 +1,704 @@
+{
+  "inkStage/loadScene.jpg": {
+    "source": "twilight.png",
+    "width": 1774,
+    "height": 887,
+    "frame": "147108c2-2efd-529c-924e-ca3b81057aa7"
+  },
+  "inkStage/login.jpg": {
+    "source": "prologue.png",
+    "width": 1672,
+    "height": 941,
+    "frame": "d36a9def-deda-50d7-8c19-ef9c59d44d16"
+  },
+  "icon/big/bg.jpg": {
+    "source": "curtain.png",
+    "width": 1560,
+    "height": 780,
+    "frame": "0b2848ef-76c3-4547-bdb6-522ff8c0d9e2"
+  },
+  "icon/big/healthy.png": {
+    "source": "curtain.png",
+    "width": 980,
+    "height": 490,
+    "frame": "2114a66e-7655-48d1-8cf5-1374d922fa88"
+  },
+  "inkStage/bill.png": {
+    "source": "ticket.png",
+    "width": 836,
+    "height": 627,
+    "frame": "55017671-4bb1-562a-89be-7c79b77fe92d"
+  },
+  "inkStage/leaf1.jpg": {
+    "source": "chapters.png#3,3,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "d26da223-8d03-40d5-ab87-2ff7a125ce0d"
+  },
+  "inkStage/leaf2.jpg": {
+    "source": "chapters.png#461,3,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "c7dc6d1b-8e81-45fc-bae4-62d1ff111dff"
+  },
+  "inkStage/leaf3.jpg": {
+    "source": "chapters.png#919,3,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "a279cb03-c24f-4a20-b9c9-075c73ee2578"
+  },
+  "inkStage/leaf4.jpg": {
+    "source": "chapters.png#3,385,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "5f5f729f-f865-4d5e-9a71-d419e0c0eb95"
+  },
+  "inkStage/leaf5.jpg": {
+    "source": "chapters.png#461,385,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "48856b9b-13ed-4426-98a0-693438b2e3a8"
+  },
+  "inkStage/leaf6.jpg": {
+    "source": "chapters.png#919,385,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "96298996-bd6e-47ef-a8f1-864751cda97c"
+  },
+  "inkStage/leaf7.jpg": {
+    "source": "chapters.png#3,766,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "8ce6d584-1ecf-49af-a0bb-98c88737d25d"
+  },
+  "inkStage/leaf8.jpg": {
+    "source": "chapters.png#461,766,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "c4528c19-3296-47a1-851b-23f1a77542c8"
+  },
+  "inkStage/leaf9.jpg": {
+    "source": "chapters.png#919,766,452,375",
+    "width": 342,
+    "height": 284,
+    "frame": "e8f917dd-1e4b-45a9-bdf6-e1a99fd3a8f4"
+  },
+  "inkStage/boat.png": {
+    "source": "skiff.png",
+    "width": 940,
+    "height": 393,
+    "frame": "33c950f3-d173-548f-82a7-2ba6d47e6f51"
+  },
+  "inkStage/homeFerry.png": {
+    "source": "skiff.png#10,109,1760,736 minus skiffLamp",
+    "width": 1276,
+    "height": 534,
+    "frame": "56f88d78-4e6b-4514-a110-d56fb146d707"
+  },
+  "inkStage/skiffLamp.png": {
+    "source": "skiff.png#535,295,110,299",
+    "width": 90,
+    "height": 245,
+    "frame": "bb6889e2-a37b-4504-a3c4-9314284c7569"
+  },
+  "inkStage/routeLamp.png": {
+    "source": "signs.png#0,0,320,345",
+    "width": 132,
+    "height": 132,
+    "frame": "aacc6a68-1d15-453e-94ce-fd80eb074ea4"
+  },
+  "inkStage/bestiary.png": {
+    "source": "signs.png#320,0,292,345",
+    "width": 132,
+    "height": 132,
+    "frame": "be18e21e-42a8-51fd-ac30-b2ebd1f652fc"
+  },
+  "inkStage/tome.png": {
+    "source": "signs.png#612,0,306,345",
+    "width": 132,
+    "height": 132,
+    "frame": "1fe1f068-469e-5929-b8e2-c40e07501bef"
+  },
+  "inkStage/fan.png": {
+    "source": "signs.png#918,0,336,345",
+    "width": 132,
+    "height": 132,
+    "frame": "2dd9ff7c-ab51-5cba-8b13-29d25030446c"
+  },
+  "inkStage/pay.png": {
+    "source": "signs.png#0,345,320,289",
+    "width": 132,
+    "height": 132,
+    "frame": "d7d5aa34-efae-5d38-9fc8-89b60b0d231d"
+  },
+  "inkStage/soul.png": {
+    "source": "signs.png#320,345,292,289",
+    "width": 132,
+    "height": 132,
+    "frame": "2c159b2b-aeb0-5b26-b2c3-170544731a37"
+  },
+  "inkStage/chat.png": {
+    "source": "signs.png#612,345,306,289",
+    "width": 132,
+    "height": 132,
+    "frame": "a1ef9dda-8892-5a0a-b4bb-315937f97506"
+  },
+  "inkStage/brushNib.png": {
+    "source": "signs.png#918,345,336,289",
+    "width": 132,
+    "height": 132,
+    "frame": "adfa407d-ad4d-45e8-a8bd-a2cc3fda4a42"
+  },
+  "inkStage/ad.png": {
+    "source": "signs.png#0,634,320,284",
+    "width": 132,
+    "height": 132,
+    "frame": "3053d349-7c6c-52fb-a901-a6a3d80616d9"
+  },
+  "inkStage/exchange.png": {
+    "source": "signs.png#320,634,292,284",
+    "width": 132,
+    "height": 132,
+    "frame": "71494168-e729-59a0-bad6-37d240bf053a"
+  },
+  "inkStage/award.png": {
+    "source": "signs.png#612,634,306,284",
+    "width": 132,
+    "height": 132,
+    "frame": "7df1002d-dd1d-5300-8ba3-1a419e4300a7"
+  },
+  "inkStage/rank.png": {
+    "source": "signs.png#918,634,336,284",
+    "width": 132,
+    "height": 132,
+    "frame": "c0285a47-3063-5efa-ab34-26f4f39f392f"
+  },
+  "inkStage/gear.png": {
+    "source": "signs.png#0,918,320,336",
+    "width": 132,
+    "height": 132,
+    "frame": "4ec4f639-4b11-5813-8577-ee1defcb07b4"
+  },
+  "inkStage/book.png": {
+    "source": "signs.png#320,918,292,336",
+    "width": 132,
+    "height": 132,
+    "frame": "33a2e7f4-819b-59c8-9199-5d9ea7372802"
+  },
+  "inkStage/bell.png": {
+    "source": "signs.png#612,918,306,336",
+    "width": 132,
+    "height": 132,
+    "frame": "3111d7a8-38ce-5e61-82bb-efc1d25d1280"
+  },
+  "inkStage/tool-lamp.png": {
+    "source": "marks.png#0,0,425,446",
+    "width": 112,
+    "height": 112,
+    "frame": "2fac2b8f-8714-420e-b728-39b7201ee491"
+  },
+  "inkStage/tool-wall.png": {
+    "source": "marks.png#425,0,399,446",
+    "width": 112,
+    "height": 112,
+    "frame": "fc7a828b-5cf4-4777-9f9f-ca798a339477"
+  },
+  "inkStage/tool-prison.png": {
+    "source": "marks.png#824,0,430,446",
+    "width": 112,
+    "height": 112,
+    "frame": "cd9caa7a-df67-480a-9d47-809b01adff73"
+  },
+  "inkStage/tool-summon.png": {
+    "source": "marks.png#0,446,425,399",
+    "width": 112,
+    "height": 112,
+    "frame": "e9719dbb-30ae-4950-a975-1a2af882c581"
+  },
+  "inkStage/tool-river.png": {
+    "source": "marks.png#425,446,399,399",
+    "width": 112,
+    "height": 112,
+    "frame": "c867728d-8b10-4ed1-84ec-fe0fb7d74c7a"
+  },
+  "inkStage/tool-erase.png": {
+    "source": "marks.png#824,446,430,399",
+    "width": 112,
+    "height": 112,
+    "frame": "e469b0dc-3cdb-4fbc-8be7-3836fdcb0651"
+  },
+  "inkStage/tool-seal.png": {
+    "source": "marks.png#0,845,425,409",
+    "width": 112,
+    "height": 112,
+    "frame": "fd29bc9a-806e-4fb5-9875-f5ee7a0527a6"
+  },
+  "inkStage/tool-reverse.png": {
+    "source": "marks.png#425,845,399,409",
+    "width": 112,
+    "height": 112,
+    "frame": "ff2b6a6c-ec7b-4bc6-8f14-59cdaa48fcf0"
+  },
+  "inkStage/tool-shift.png": {
+    "source": "marks.png#824,845,430,409",
+    "width": 112,
+    "height": 112,
+    "frame": "473a9d26-c9db-4456-9eb2-f5a8e5155e7e"
+  },
+  "inkStage/jade.png": {
+    "source": "buttons.png#30,75,634,302",
+    "width": 148,
+    "height": 70,
+    "frame": "63cf8c85-ded0-5f07-9c7d-91c846d6c47e"
+  },
+  "inkStage/simple.png": {
+    "source": "buttons.png#30,75,634,302",
+    "width": 148,
+    "height": 70,
+    "frame": "d0762904-d07d-5db0-9ff8-5af2096ed3ac"
+  },
+  "icon/common/biankuang.png": {
+    "source": "buttons.png#30,75,634,302",
+    "width": 148,
+    "height": 70,
+    "frame": "325d4dee-c3a0-4964-9540-ab696ff4d958"
+  },
+  "icon/common/titleBg.png": {
+    "source": "buttons.png#30,75,634,302",
+    "width": 248,
+    "height": 118,
+    "frame": "9582a665-b942-4532-84c2-cf7f399f65ec"
+  },
+  "icon/common/info.png": {
+    "source": "buttons.png#30,75,634,302",
+    "width": 148,
+    "height": 70,
+    "frame": "f6aabb11-c076-4c0b-864d-093ad4a8ce01"
+  },
+  "icon/common/check_on_bg.png": {
+    "source": "buttons.png#30,75,634,302",
+    "width": 148,
+    "height": 70,
+    "frame": "20b6abe8-ea2c-4874-a553-83ad8d0ec6d2"
+  },
+  "inkStage/confirm.png": {
+    "source": "buttons.png#689,75,635,302",
+    "width": 148,
+    "height": 70,
+    "frame": "57885158-e8e1-578e-a786-719619de8a07"
+  },
+  "inkStage/paper.png": {
+    "source": "buttons.png#30,430,634,302",
+    "width": 248,
+    "height": 118,
+    "frame": "fc63497c-4340-565d-81f8-aa9ed86d7690"
+  },
+  "inkStage/parchment.png": {
+    "source": "buttons.png#30,430,634,302",
+    "width": 148,
+    "height": 70,
+    "frame": "46bbea95-e31a-5782-b976-cac07f7eb59b"
+  },
+  "inkStage/almond.png": {
+    "source": "buttons.png#689,430,635,302",
+    "width": 248,
+    "height": 118,
+    "frame": "a831f63a-0805-425c-8d4f-a9c4de43f708"
+  },
+  "inkStage/lacquer.png": {
+    "source": "buttons.png#30,786,634,301",
+    "width": 148,
+    "height": 70,
+    "frame": "8691b09e-83cb-550f-bae8-f23169e74198"
+  },
+  "icon/common/titleBg2.png": {
+    "source": "buttons.png#30,786,634,301",
+    "width": 248,
+    "height": 118,
+    "frame": "6b194feb-ec12-4c5c-93ba-4e3a45ddcda3"
+  },
+  "icon/common/heroBg.png": {
+    "source": "buttons.png#30,786,634,301",
+    "width": 148,
+    "height": 70,
+    "frame": "53bbfa8d-e8c3-43f6-8ea7-c692079feac4"
+  },
+  "icon/common/skill_bgimage.png": {
+    "source": "buttons.png#30,786,634,301",
+    "width": 248,
+    "height": 118,
+    "frame": "5e18448f-aec9-44c4-8e10-ddb3e30538c0"
+  },
+  "icon/common/smallTitle.png": {
+    "source": "buttons.png#30,786,634,301",
+    "width": 148,
+    "height": 70,
+    "frame": "58aa9158-4a76-4dfb-b19f-7c9bb1d0374a"
+  },
+  "inkStage/night.png": {
+    "source": "buttons.png#689,786,635,301",
+    "width": 148,
+    "height": 70,
+    "frame": "fbb2101f-eac0-4808-8aad-0b14c5c633ec"
+  },
+  "inkStage/rail.png": {
+    "source": "buttons.png#168,787,343,299",
+    "width": 212,
+    "height": 185,
+    "frame": "f0b84175-ffa2-4662-b533-3d8929359340"
+  },
+  "inkStage/soot.png": {
+    "source": "buttons.png#170,831,337,214",
+    "width": 212,
+    "height": 135,
+    "frame": "c15806e1-699a-5371-82d8-a61301baa6ec"
+  },
+  "icon/common/add_image.png": {
+    "source": "../icons.png#9",
+    "width": 96,
+    "height": 96,
+    "frame": "16675251-2c79-463b-ae02-7c78c2b9d0f8"
+  },
+  "icon/common/biankuang_no.png": {
+    "source": "../skins.png#9",
+    "width": 158,
+    "height": 158,
+    "frame": "2bd52253-b0ac-4b73-8a05-cb6f9a565b3c"
+  },
+  "icon/common/canUse.png": {
+    "source": "../skins.png#8",
+    "width": 158,
+    "height": 158,
+    "frame": "991c40dd-1cf3-46fb-b074-003ca8e6bdfe"
+  },
+  "icon/common/check_on.png": {
+    "source": "../icons.png#10",
+    "width": 96,
+    "height": 96,
+    "frame": "b017cde0-8d63-43d3-b0d9-afd6661364f9"
+  },
+  "icon/common/coin.png": {
+    "source": "../icons.png#5",
+    "width": 96,
+    "height": 96,
+    "frame": "71580b9b-e020-4ceb-bb44-1961f2d90275"
+  },
+  "icon/common/handle_image.png": {
+    "source": "../tools.png#11",
+    "width": 40,
+    "height": 34,
+    "frame": "9c6e9b96-e4dc-47f4-8fff-bdcae2b1cab0"
+  },
+  "icon/common/hasagei.png": {
+    "source": "../tools.png#10",
+    "width": 96,
+    "height": 96,
+    "frame": "c98c90c2-0483-4c78-970f-5b3c9554a039"
+  },
+  "icon/common/image1.png": {
+    "source": "../skins.png#7",
+    "width": 158,
+    "height": 158,
+    "frame": "00ebd0ad-1a14-408c-948c-2407b2ef6ad2"
+  },
+  "icon/common/job1.png": {
+    "source": "../tools.png#1",
+    "width": 96,
+    "height": 96,
+    "frame": "11fd5f5e-f4c7-499d-8f41-ceb35a2f6bce"
+  },
+  "icon/common/job2.png": {
+    "source": "../tools.png#2",
+    "width": 96,
+    "height": 96,
+    "frame": "6d6319ab-a364-476f-8329-b4642d42b379"
+  },
+  "icon/common/job3.png": {
+    "source": "../tools.png#3",
+    "width": 96,
+    "height": 96,
+    "frame": "5648f7ac-d8b6-4552-9d75-0b7cd67483ea"
+  },
+  "icon/common/job4.png": {
+    "source": "../tools.png#4",
+    "width": 96,
+    "height": 96,
+    "frame": "74b0b1a3-aee4-4afd-b95e-0bd712c52f8b"
+  },
+  "icon/common/job5.png": {
+    "source": "../tools.png#5",
+    "width": 96,
+    "height": 96,
+    "frame": "4b7a48b1-f816-4c07-ad61-3d368ed371d1"
+  },
+  "icon/common/job6.png": {
+    "source": "../tools.png#6",
+    "width": 96,
+    "height": 96,
+    "frame": "6203f945-f410-4728-a2f3-15b0d5205679"
+  },
+  "icon/common/job7.png": {
+    "source": "../tools.png#7",
+    "width": 96,
+    "height": 96,
+    "frame": "233c116c-d291-4d29-8369-2caa707595e7"
+  },
+  "icon/common/job8.png": {
+    "source": "../tools.png#8",
+    "width": 96,
+    "height": 96,
+    "frame": "578322e5-c021-497b-bffe-66f19eb0c42f"
+  },
+  "icon/common/job9.png": {
+    "source": "../tools.png#9",
+    "width": 96,
+    "height": 96,
+    "frame": "0bfd28ea-74c5-4d0d-a937-1abe839d1d20"
+  },
+  "icon/common/lockImage.png": {
+    "source": "../icons.png#11",
+    "width": 96,
+    "height": 96,
+    "frame": "7dd682c0-cc14-48ea-a66a-deaa3e7171e6"
+  },
+  "icon/common/machineImage.png": {
+    "source": "../icons.png#15",
+    "width": 96,
+    "height": 96,
+    "frame": "6a52e904-35c0-44eb-8998-55d6884f490c"
+  },
+  "icon/common/reddot.png": {
+    "source": "../icons.png#12",
+    "width": 40,
+    "height": 40,
+    "frame": "ac8ca7c4-b3ba-46ec-b158-71989d8b25ca"
+  },
+  "icon/common/selectImage.png": {
+    "source": "../skins.png#7",
+    "width": 158,
+    "height": 158,
+    "frame": "308ca588-17d9-4331-85d2-e9adb1cfdb62"
+  },
+  "icon/common/skillcanUse.png": {
+    "source": "../skins.png#7",
+    "width": 158,
+    "height": 158,
+    "frame": "fe427bcc-f216-4664-b295-6a1ec7471755"
+  },
+  "icon/common/special_coin_1.png": {
+    "source": "../icons.png#16",
+    "width": 96,
+    "height": 96,
+    "frame": "4ec03da5-dde4-482d-9406-965aa3b4d4d7"
+  },
+  "icon/common/tips.png": {
+    "source": "../icons.png#13",
+    "width": 96,
+    "height": 96,
+    "frame": "1c0816da-7850-4d68-a2c4-2290a7a4039a"
+  },
+  "icon/common/tips_button_image.png": {
+    "source": "../icons.png#14",
+    "width": 96,
+    "height": 96,
+    "frame": "87fe36ca-7d62-44e0-ab0e-52b763bf4ddb"
+  },
+  "icon/fight/atk_image.png": {
+    "source": "../crests.png#1",
+    "width": 96,
+    "height": 96,
+    "frame": "09aa28d4-a413-4222-a8a2-29c720ef0c0f"
+  },
+  "icon/fight/churt_image.png": {
+    "source": "../crests.png#2",
+    "width": 96,
+    "height": 96,
+    "frame": "f46ee719-257a-4243-854a-7533ad40de34"
+  },
+  "icon/fight/clock.png": {
+    "source": "../tools.png#12",
+    "width": 40,
+    "height": 43,
+    "frame": "03aa17b7-01b6-4f84-a29e-14b5ca084d3d"
+  },
+  "icon/fight/crit_image.png": {
+    "source": "../crests.png#3",
+    "width": 96,
+    "height": 96,
+    "frame": "9399baf6-a362-4179-a514-7f93380f8688"
+  },
+  "icon/fight/ga_image.png": {
+    "source": "../crests.png#4",
+    "width": 96,
+    "height": 96,
+    "frame": "37ef39a4-1bd7-4f4a-a500-762e910ed633"
+  },
+  "icon/fight/ma_image.png": {
+    "source": "../crests.png#5",
+    "width": 96,
+    "height": 96,
+    "frame": "3734b26d-3eac-48b1-88c0-597271e97af8"
+  },
+  "icon/fight/q1.png": {
+    "source": "../tools.png#13",
+    "width": 96,
+    "height": 96,
+    "frame": "1331c81f-ba35-4fed-80cc-82e7db1ed99e"
+  },
+  "icon/fight/q2.png": {
+    "source": "../tools.png#14",
+    "width": 96,
+    "height": 96,
+    "frame": "dbe765b0-cb97-46e9-8519-7dd2f5540311"
+  },
+  "icon/fight/q3.png": {
+    "source": "../tools.png#15",
+    "width": 96,
+    "height": 96,
+    "frame": "6b7546ee-77b5-4ebd-9aea-7f47dbc58eb9"
+  },
+  "icon/fight/q4.png": {
+    "source": "../tools.png#16",
+    "width": 96,
+    "height": 96,
+    "frame": "2a6a763d-f073-4979-aba5-cfa360e5464b"
+  },
+  "icon/fight/rage_image.png": {
+    "source": "../crests.png#6",
+    "width": 96,
+    "height": 96,
+    "frame": "e70de0fe-e555-48e4-ab6a-958e9554a457"
+  },
+  "icon/fight/recovery_image.png": {
+    "source": "../crests.png#7",
+    "width": 96,
+    "height": 96,
+    "frame": "12f82e01-b535-4280-acf5-4ea7b6b39de5"
+  },
+  "icon/fight/speed_image.png": {
+    "source": "../crests.png#8",
+    "width": 96,
+    "height": 96,
+    "frame": "f1cdc218-0760-493e-b10b-426051de9d7b"
+  },
+  "inkStage/cinnabar.png": {
+    "source": "../paints.png#2",
+    "width": 700,
+    "height": 138,
+    "frame": "291c3153-5bc4-55f3-bb8c-5fae575d40bf"
+  },
+  "inkStage/crossing1.jpg": {
+    "source": "../inkFigures.png#1",
+    "width": 456,
+    "height": 378,
+    "frame": "80515900-0ef7-5797-98c9-b626d5289c67"
+  },
+  "inkStage/crossing2.jpg": {
+    "source": "../inkFigures.png#2",
+    "width": 456,
+    "height": 378,
+    "frame": "3eb0bfea-cfa0-5323-b59f-0535e233e9af"
+  },
+  "inkStage/crossing3.jpg": {
+    "source": "../vignettes.png#3",
+    "width": 456,
+    "height": 378,
+    "frame": "d6b6f1a9-0fee-5b75-980d-c049765104ef"
+  },
+  "inkStage/crossing4.jpg": {
+    "source": "../inkFigures.png#4",
+    "width": 456,
+    "height": 378,
+    "frame": "7a46b9cf-c388-5a7f-b4af-970d512c3695"
+  },
+  "inkStage/crossing5.jpg": {
+    "source": "../vignettes.png#5",
+    "width": 456,
+    "height": 378,
+    "frame": "68a3df84-7578-599e-a4f3-a0ac8632376f"
+  },
+  "inkStage/crossing6.jpg": {
+    "source": "../inkFigures.png#6",
+    "width": 456,
+    "height": 378,
+    "frame": "d647c808-1ddc-572a-a083-301d575c2359"
+  },
+  "inkStage/dragonDisc.png": {
+    "source": "../circles.png#4",
+    "width": 456,
+    "height": 441,
+    "frame": "ab554580-7d40-5df7-907b-0702e37b3edb"
+  },
+  "inkStage/guard.png": {
+    "source": "../marks.png#1",
+    "width": 456,
+    "height": 170,
+    "frame": "ae67257c-4695-5f8d-8447-5033c2ac1771"
+  },
+  "inkStage/lamp.png": {
+    "source": "../icons.png#8",
+    "width": 120,
+    "height": 199,
+    "frame": "5b422e2f-7945-5397-bb97-99d7514a3107"
+  },
+  "inkStage/mistHill.png": {
+    "source": "../marks.png#5",
+    "width": 456,
+    "height": 174,
+    "frame": "a62537b8-f768-5fdb-82d4-86a7a86ba0dd"
+  },
+  "inkStage/nocturne.png": {
+    "source": "../circles.png#1",
+    "width": 456,
+    "height": 437,
+    "frame": "3cb95ae8-1a61-5b4f-a96f-911ffba59dd0"
+  },
+  "inkStage/onStage.png": {
+    "source": "../rig.png",
+    "width": 800,
+    "height": 256,
+    "frame": "fa0b0b38-d126-5fca-8ec6-9178ca519492"
+  },
+  "inkStage/pendant.png": {
+    "source": "../hangers.png#2",
+    "width": 58,
+    "height": 394,
+    "frame": "f80747f8-de16-512e-91be-22e4918e839e"
+  },
+  "inkStage/poster.png": {
+    "source": "../marks.png#6",
+    "width": 456,
+    "height": 165,
+    "frame": "08426cca-432f-5f77-aa8a-17362c9c2bbd"
+  },
+  "inkStage/reflection.png": {
+    "source": "../passage.png#2",
+    "width": 921,
+    "height": 234,
+    "frame": "d4f19867-eeb9-591d-b672-485517c6e8f5"
+  },
+  "inkStage/seal.png": {
+    "source": "../icons.png#12",
+    "width": 80,
+    "height": 79,
+    "frame": "6076c180-49a1-5d52-8e78-e2c78d6771d5"
+  },
+  "inkStage/sealRed.png": {
+    "source": "../circles.png#2",
+    "width": 200,
+    "height": 194,
+    "frame": "7c62822e-abc4-5054-a68c-a2bd7a7ae4cf"
+  },
+  "inkStage/stageFrame.png": {
+    "source": "../paper.png",
+    "width": 960,
+    "height": 479,
+    "frame": "ab566f2d-e041-50e8-923e-d5fa4cc9fb69"
+  },
+  "inkStage/warFlag.png": {
+    "source": "../marks.png#4",
+    "width": 456,
+    "height": 182,
+    "frame": "58f95b8e-dc7e-5b8b-a221-eb2979475745"
+  }
+}

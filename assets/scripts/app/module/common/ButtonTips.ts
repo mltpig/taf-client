@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import { UIACT } from "../../../framework/utils/Enumer";
 import LayerManager from "../../manager/LayerManager";
 import StaticManager from "../../manager/StaticManager";
@@ -33,7 +34,15 @@ export default class ButtonTips extends GameView {
     clickFunc () {
         let str: string = ""
         let info: TIPSDATA = StaticManager.getStaticValue("static_tips_data", this.tipsIndex.toString())
-        if (info) {
+        const startGuide = this.tipsIndex === 1 && this.node.name === "ruleBtn"
+        if (startGuide) {
+            str = [
+                uiCopy.ButtonTips.clickFunc,
+                uiCopy.ButtonTips.clickFunc2,
+                uiCopy.ButtonTips.clickFunc3,
+                uiCopy.ButtonTips.clickFunc4
+            ].join("\n")
+        } else if (info) {
             str = info.des
         }
 
@@ -43,6 +52,7 @@ export default class ButtonTips extends GameView {
             backClick: true,
             data: {
                 hign: this.tipsHigh,
+                startGuide,
                 txt: str,
             },
         })   

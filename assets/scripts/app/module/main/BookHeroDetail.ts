@@ -1,3 +1,5 @@
+import {uiCopy,formatCopy} from "../pve/ModuTables"
+import {heroStory} from "../pve/InkEvolution"
 import SelectButton from "../../../framework/creator/SelectButton";
 import DisUtils from "../../../framework/utils/DisUtils";
 import EventDispatcher from "../../../framework/utils/EventDispatcher";
@@ -85,7 +87,7 @@ export default class BookHeroDetail extends GameView {
         DisUtils.replaceSprite(PATHS.hero + "/" + this.heroData.res, this.heroIcon)
 
         this.nameTxt.string = this.heroData.name
-        this.desTxt.string = this.heroData.des
+        this.desTxt.string = heroStory(+this.heroData.id,this.heroData.des)
         this.upBtn.node.active = false
     }
 
@@ -111,17 +113,17 @@ export default class BookHeroDetail extends GameView {
         this.attrNode.destroyAllChildren()
         this.costNode.destroyAllChildren()
 
-        this.stageTxt.string = "等阶" + DS(this.heroLocalData.level)
+        this.stageTxt.string = formatCopy(uiCopy.BookHeroDetail.showStageUp, DS(this.heroLocalData.level))
         let heroUpData = StaticManager.getHeroUpData(this.heroData.id, DS(this.heroLocalData.level) + 1) as HEROUPDATA
 
         this.showAttr(heroUpData)
 
         // 满阶
         if (!heroUpData) {
-            this.patchTxt.string = DS(this.heroLocalData.patch) + "/满阶"
+            this.patchTxt.string = formatCopy(uiCopy.BookHeroDetail.showStageUp2, DS(this.heroLocalData.patch))
             this.heroBar.progress = 1
             this.upBtn.node.active = false
-            this.maxTxt.string = "已满阶"
+            this.maxTxt.string = uiCopy.BookHeroDetail.showStageUp3
             this.maxTxt.node.active = true
             return
         }
@@ -173,7 +175,7 @@ export default class BookHeroDetail extends GameView {
         let heroExpData = StaticManager.getHeroExpData(this.heroData.id, DS(this.heroLocalData.exp) + 1)
 
         let exp = curExpData ? DS(curExpData.fight_exp) : 0
-        this.stageTxt.string = "初始经验" + exp
+        this.stageTxt.string = formatCopy(uiCopy.BookHeroDetail.showLvUp, exp)
         this.stageTxt["_forceUpdateRenderData"](true);
 
         this.showAttr()
@@ -181,7 +183,7 @@ export default class BookHeroDetail extends GameView {
         // 满级
         if (!heroExpData) {
             this.upBtn.node.active = false
-            this.maxTxt.string = "已满级"
+            this.maxTxt.string = uiCopy.BookHeroDetail.showLvUp2
             this.maxTxt.node.active = true
             return
         }
@@ -207,7 +209,7 @@ export default class BookHeroDetail extends GameView {
         switch (name) {
             case "upBtn":
                 if (!this.canUp) {
-                    GameUtils.messageHint("材料不足")                    
+                    GameUtils.messageHint(uiCopy.BookHeroDetail.onTouchEnd)
                     return
                 }
 

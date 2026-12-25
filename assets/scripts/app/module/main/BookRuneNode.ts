@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import ListItem from "../../../framework/creator/ListItem";
 import { BOOKLOCKTYPE } from "../../other/Enum";
 import BookRuneItem from "./BookRuneItem";
@@ -41,7 +42,7 @@ export default class BookRuneNode extends ListItem {
         if (index < 0) {
             this.lockNode.opacity = 255
             this.node.setContentSize(this.node.getContentSize().width, 80)
-            let str = index == BOOKLOCKTYPE.rune ? "<-------------------------- 符文 -------------------------->" : "<-------------------------- 神器 -------------------------->"
+            let str = index == BOOKLOCKTYPE.rune ? uiCopy.BookRuneNode.setData : uiCopy.BookRuneNode.setData2
             this.lockTxt.string = str
             return
         }

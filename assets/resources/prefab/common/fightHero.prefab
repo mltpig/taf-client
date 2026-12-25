@@ -552,8 +552,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -613,19 +613,17 @@
     "_string": "",
     "_N$string": "",
     "_fontSize": 32,
-    "_lineHeight": 32,
+    "_lineHeight": 34,
     "_enableWrapText": true,
-    "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
-    "_isSystemFontUsed": false,
+    "_N$file": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -713,14 +711,12 @@
       "__id__": 18
     },
     "_enabled": true,
-    "_fontFamily": "Arial",
-    "_isSystemFontUsed": false,
+    "_fontFamily": "Kaiti SC",
+    "_isSystemFontUsed": true,
     "_N$string": "",
     "_N$horizontalAlign": 0,
     "_N$fontSize": 20,
-    "_N$font": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
+    "_N$font": null,
     "_N$cacheMode": 0,
     "_N$maxWidth": 500,
     "_N$lineHeight": 26,

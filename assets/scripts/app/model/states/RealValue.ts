@@ -2,7 +2,7 @@ import PlayerManager from "../../manager/PlayerManager";
 import Contants from "../../other/Contants";
 import { ATTRTYPE, BUFFGROWTYPE, CAMPTYPE, MONSTERTYPE, SCENETYPE, SKILLTYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
-import { clone, DS, ES, mergeArray } from "../../other/Global";
+import { clone, DS, ES } from "../../other/Global";
 import ActorBase from "../ActorBase";
 import HeroActor from "../hero/HeroActor";
 import MonsterActor from "../monster/MonsterActor";
@@ -25,25 +25,14 @@ export default class RealValue {
     // 其他加成
     public otherAddAttr: Array<BUFFADD> = [];           // 其他加成
 
-    getBuffAdd (): Array<BUFFADD> {
-        let newList: Array<BUFFADD> = []
-        for (let i = 0; i < this.buffAdd.length; i++) {
-            newList.push(this.buffAdd[i])
-        }
-        for (let i = 0; i < this.buffAddSpecial.length; i++) {
-            newList.push(this.buffAddSpecial[i])
-        }
-        for (let i = 0; i < this.otherAddAttr.length; i++) {
-            newList.push(this.otherAddAttr[i])
-        }
-
-        return newList
+    getBuffAdd (): BUFFADD[] {
+        return this.buffAdd.concat(this.buffAddSpecial, this.otherAddAttr)
     }
 
-    getbuffList (): Array<BUFFADD> {
-        return mergeArray(this.buffList, this.buffListSpecial)
+    getbuffList (): BUFFADD[] {
+        return this.buffList.concat(this.buffListSpecial)
     }
-    
+
     constructor (target) {
         this.target = target
     }
@@ -64,11 +53,10 @@ export default class RealValue {
     }
     
     // 获取加成后的数据
-    getFinalAttr (key: string): string {
+    getFinalAttr (key: string, list = this.getBuffAdd()): string {
         let base = DS(this.fight[key])
         
         let num = base
-        let list = this.getBuffAdd()
         for (let i = 0; i < list.length; i++) {
             const e = list[i];
             if (e.key == key) {
@@ -111,47 +99,35 @@ export default class RealValue {
 
     // 更新最新数据
     refresh () {
-        // 旧属性记录
-        let oldReal = this.realFight ? clone(this.realFight) : {}
-        let oldAtkSpeed = this.showAtkSpeed
-        
-        // 当前属性
-        if (this.realFight) {
-            this.realFight.attack = this.getFinalAttr("attack")
-            this.realFight.maxHp = this.getFinalAttr("hp")
-            this.realFight.atkSpeed = this.atkSpeedSwitch(this.getFinalAttr("atkSpeed"))
-            this.realFight.atkSpeedNum = this.getFinalAttr("atkSpeed")
-            this.realFight.speed = this.getFinalAttr("speed")
-            this.realFight.hpGrow = this.getFinalAttr("hpGrow")
-            this.realFight.atkGrow = this.getFinalAttr("atkGrow")
-            this.realFight.crit = this.getFinalAttr("crit")
-            this.realFight.critHurt = this.getFinalAttr("critHurt")
-            this.realFight.rage = this.getFinalAttr("rage")
-            this.realFight.maxRage = this.getFinalAttr("maxRage")
-            this.realFight.exp = this.getFinalAttr("exp")
-            this.realFight.upExp = this.getFinalAttr("upExp")
-        } else {
-            this.realFight = {
-                uid: this.target.uid,
-                pid: this.target._pid,
-                attack : this.getFinalAttr("attack"),
-                hp : this.getFinalAttr("hp"),
-                atkSpeed: this.atkSpeedSwitch(this.getFinalAttr("atkSpeed")),
-                atkSpeedNum: this.getFinalAttr("atkSpeed"),
-                speed : this.getFinalAttr("speed"),
-                hpGrow : this.getFinalAttr("hpGrow"),
-                atkGrow : this.getFinalAttr("atkGrow"),
-                crit : this.getFinalAttr("crit"),
-                critHurt : this.getFinalAttr("critHurt"),
-                rage : this.getFinalAttr("rage"),
-                maxRage : this.getFinalAttr("maxRage"),
-                exp : this.getFinalAttr("exp"),
-                upExp: this.getFinalAttr("upExp"),
-            }
-            this.realFight.maxHp = DS(this.realFight.hp) <= 0 ? ES(1) : this.realFight.hp
+        const show = this.target.campType == CAMPTYPE.hero && this.target.isFight
+        const oldReal = show && this.realFight ? clone(this.realFight) : {}
+        const oldAtkSpeed = this.showAtkSpeed
+        const list = this.getBuffAdd()
+
+        // Projectiles hold this object by reference. Refresh it in place, never
+        // resetting a wounded unit's current HP when a modifier changes.
+        const initial = !this.realFight
+        if (initial) this.realFight = {uid: this.target.uid, pid: this.target._pid}
+        const live = this.realFight
+        live.attack = this.getFinalAttr("attack", list)
+        live.maxHp = this.getFinalAttr("hp", list)
+        if (initial) {
+            live.hp = live.maxHp
+            if (DS(live.hp) <= 0) live.maxHp = ES(1)
         }
-        this.showAtkSpeed = this.getFinalAttr("atkSpeed")
-        
+        this.showAtkSpeed = live.atkSpeedNum = this.getFinalAttr("atkSpeed", list)
+        live.atkSpeed = this.atkSpeedSwitch(live.atkSpeedNum)
+        live.speed = this.getFinalAttr("speed", list)
+        live.hpGrow = this.getFinalAttr("hpGrow", list)
+        live.atkGrow = this.getFinalAttr("atkGrow", list)
+        live.crit = this.getFinalAttr("crit", list)
+        live.critHurt = this.getFinalAttr("critHurt", list)
+        live.rage = this.getFinalAttr("rage", list)
+        live.maxRage = this.getFinalAttr("maxRage", list)
+        live.exp = this.getFinalAttr("exp", list)
+        live.upExp = this.getFinalAttr("upExp", list)
+        if (!show) return
+
         // 表现
         let change: boolean = false
         let index = 0
@@ -172,19 +148,12 @@ export default class RealValue {
             index = index + 1
         }
         
-        if (this.target.campType == CAMPTYPE.hero && this.target.isFight) {
-            for (let i = 0; i < ATTRTYPE.length; i++) {
-                if (i != ATTRTYPE.atkSpeed) {
-                    let key = Contants.ATTRINFO[i]
-                    let num = DS(this.realFight[key]) - DS(oldReal[key])
-                    fly(key, num, pos)
-                }
-            }
-            
-            let num2 = DS(this.showAtkSpeed) - DS(oldAtkSpeed)
-            fly(Contants.ATTRINFO[ATTRTYPE.atkSpeed], num2, pos)
+        for (let i = 0; i < ATTRTYPE.length; i++) {
+            if (i == ATTRTYPE.atkSpeed) continue
+            const key = Contants.ATTRINFO[i]
+            fly(key, DS(live[key]) - DS(oldReal[key]), pos)
         }
-        
+        fly(Contants.ATTRINFO[ATTRTYPE.atkSpeed], DS(this.showAtkSpeed) - DS(oldAtkSpeed), pos)
         if (change) {
             this.target.refresh()
         }
@@ -231,24 +200,19 @@ export default class RealValue {
     
     /************************ buff设置 ************************/
 
-    // buff设置
-    setBuffAdd (item: BUFFADD, special: boolean = false) {
-        if (special) {
-            let add: boolean = false
-            for (let i = 0; i < this.buffAddSpecial.length; i++) {
-                let can = this.buffAddSpecial[i].key == item.key && this.buffAddSpecial[i].per == item.per
-                if (can) {
-                    this.buffAddSpecial[i].value = this.buffAddSpecial[i].value + item.value
-                    add = true
-                    break
-                }
+    private mergePermanent (list: BUFFADD[], item: BUFFADD) {
+        for (const prev of list) {
+            if (prev.key == item.key && prev.per == item.per) {
+                prev.value += item.value
+                return
             }
-            if (!add) {
-                this.buffAddSpecial.push(item)
-            }
-        } else {
-            this.buffAdd.push(item)
         }
+        list.push(item)
+    }
+
+    setBuffAdd (item: BUFFADD, special = false) {
+        if (special) this.mergePermanent(this.buffAddSpecial, item)
+        else this.buffAdd.push(item)
         this.refresh()
         this.updateBuffAddTarget(item.key)
     }
@@ -298,39 +262,13 @@ export default class RealValue {
     }
 
     setOtherAddAttr (item: BUFFADD) {
-        let add: boolean = false
-        for (let i = 0; i < this.otherAddAttr.length; i++) {
-            let can = this.otherAddAttr[i].key == item.key && this.otherAddAttr[i].per == item.per
-            if (can) {
-                this.otherAddAttr[i].value = this.otherAddAttr[i].value + item.value
-                add = true
-                break
-            }
-        }
-        if (!add) {
-            this.otherAddAttr.push(item)
-        }
+        this.mergePermanent(this.otherAddAttr, item)
         this.refresh()
     }
-    
-    // buff
-    setBuffList (item: BUFFADD, special: boolean = false) {
-        if (special) {
-            let add: boolean = false
-            for (let i = 0; i < this.buffListSpecial.length; i++) {
-                let can = this.buffListSpecial[i].key == item.key && this.buffListSpecial[i].per == item.per
-                if (can) {
-                    this.buffListSpecial[i].value = this.buffListSpecial[i].value + item.value
-                    add = true
-                    break
-                }
-            }
-            if (!add) {
-                this.buffListSpecial.push(item)
-            }
-        } else {
-            this.buffList.push(item)
-        }
+
+    setBuffList (item: BUFFADD, special = false) {
+        if (special) this.mergePermanent(this.buffListSpecial, item)
+        else this.buffList.push(item)
     }
 
     // 清除
@@ -343,95 +281,35 @@ export default class RealValue {
         }
     }
 
-    // 增减伤
-    /**
-     * 注意： 目前针对英雄为增伤 针对怪物为受伤 ，如果两边都有对应 则必须分开处理
-     */
-    getGrowHurt (hurt: number, bAttr: BULLETDATA, target: ActorBase): number {
-        let newHurt: number = hurt
-
-        let cal = function(item: BUFFADD) {
-            if (item.per) {
-                newHurt = newHurt + hurt * item.value / 100
-            } else {
-                newHurt = newHurt + item.value
+    // Temporary modifiers always precede permanent ones. The details panel
+    // includes only percent modifiers and has no boss/elemental target.
+    private grow (base: number, type: SKILLTYPE, target?: ActorBase) {
+        let result = base
+        const mob = target && target.campType == CAMPTYPE.monster ? target as MonsterActor : null
+        for (let i = 0; i < 2; i++) {
+            const list = i === 0 ? this.buffList : this.buffListSpecial
+            for (const item of list) {
+                const key = parseInt(item.key)
+                if (key === BUFFGROWTYPE.hurt ||
+                    key === BUFFGROWTYPE.normalHurt && type == SKILLTYPE.normal ||
+                    key === BUFFGROWTYPE.skillHurt && type != SKILLTYPE.normal ||
+                    key === BUFFGROWTYPE.boss && mob && mob.data.type == MONSTERTYPE.boss ||
+                    key === BUFFGROWTYPE.season && mob && mob.season) {
+                    if (item.per) result += base * item.value / 100
+                    else if (target) result += item.value
+                }
             }
         }
-
-        let list = this.getbuffList()
-        for (let i = 0; i < list.length; i++) {
-            const v = list[i];
-            switch (parseInt(v.key)) {
-                case BUFFGROWTYPE.hurt:
-                    cal(v)
-                    break;
-                case BUFFGROWTYPE.normalHurt:
-                    if (bAttr.skillType == SKILLTYPE.normal) {
-                        cal(v)
-                    }
-                    break;
-                case BUFFGROWTYPE.boss:
-                    if (target.campType == CAMPTYPE.monster) {
-                        if ((target as MonsterActor).data.type == MONSTERTYPE.boss) {
-                            cal(v)
-                        }
-                    }
-                    break;
-                case BUFFGROWTYPE.skillHurt:
-                    if (bAttr.skillType != SKILLTYPE.normal) {
-                        cal(v)
-                    }
-                    break;
-                case BUFFGROWTYPE.season:
-                    if (target.campType == CAMPTYPE.monster) {
-                        if ((target as MonsterActor).season) {
-                            cal(v)
-                        }
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return newHurt
+        return result
     }
 
-    /**
-     * 获取详细的技能伤害数据 百分比
-     * @param type 
-     * @returns 
-     */
-    getHurtDetails (type: SKILLTYPE): number {
-        let newHurt: number = 100
+    getGrowHurt (hurt: number, bAttr: BULLETDATA, target: ActorBase): number {
+        if (!this.buffList.length && !this.buffListSpecial.length) return hurt
+        return this.grow(hurt, bAttr && bAttr.skillType, target)
+    }
 
-        let cal = function(item: BUFFADD) {
-            if (item.per) {
-                newHurt = newHurt + 100 * item.value / 100
-            }
-        }
-        
-        let list = this.getbuffList()
-        for (let i = 0; i < list.length; i++) {
-            const v = list[i];
-            switch (parseInt(v.key)) {
-                case BUFFGROWTYPE.hurt:
-                    cal(v)
-                    break;
-                case BUFFGROWTYPE.normalHurt:
-                    if (type == SKILLTYPE.normal) {
-                        cal(v)
-                    }
-                    break;
-                case BUFFGROWTYPE.skillHurt:
-                    if (type != SKILLTYPE.normal) {
-                        cal(v)
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return newHurt
+    getHurtDetails (type: SKILLTYPE): number {
+        return this.grow(100, type)
     }
 
     // 获取最终经验

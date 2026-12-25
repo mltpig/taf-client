@@ -175,7 +175,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "5e18448f-aec9-44c4-8e10-ddb3e30538c0"
+      "__uuid__": "6f97166c-9cd4-4ae5-91e9-d3bc54383d99"
     },
     "_type": 1,
     "_sizeMode": 0,
@@ -222,9 +222,9 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 152,
-      "g": 152,
-      "b": 152,
+      "r": 223,
+      "g": 212,
+      "b": 187,
       "a": 255
     },
     "_contentSize": {
@@ -281,13 +281,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "自选钢铁符文",
-    "_N$string": "自选钢铁符文",
+    "_string": "选择要强化的秘籍",
+    "_N$string": "选择要强化的秘籍",
     "_fontSize": 25,
-    "_lineHeight": 25,
+    "_lineHeight": 27,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -296,7 +296,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 0,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -955,8 +955,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -1013,13 +1013,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "确定",
-    "_N$string": "确定",
+    "_string": "确认强化",
+    "_N$string": "确认强化",
     "_fontSize": 20,
     "_lineHeight": 40,
     "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1028,7 +1028,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 1,
     "_N$cacheMode": 1,
     "_id": ""
@@ -1586,7 +1586,7 @@
     "_lineHeight": 25,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1595,7 +1595,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 0,
     "_N$verticalAlign": 0,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 3,
     "_N$cacheMode": 0,
     "_id": ""
@@ -1696,7 +1696,7 @@
     "_lineHeight": 25,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1705,7 +1705,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 0,
     "_N$verticalAlign": 0,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 3,
     "_N$cacheMode": 0,
     "_id": ""
@@ -1737,7 +1737,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "9582a665-b942-4532-84c2-cf7f399f65ec"
+      "__uuid__": "6f97166c-9cd4-4ae5-91e9-d3bc54383d99"
     },
     "_type": 1,
     "_sizeMode": 0,

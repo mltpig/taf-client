@@ -7,14 +7,6 @@ import LordActor from "./lord/LordActor";
  * 特殊模式：领主守卫
  */
 class LordFightManager extends FightManager {
-    private static cinstance_: LordFightManager
-    static getInstance (): LordFightManager {
-        if (!this.cinstance_) {
-            this.cinstance_ = new LordFightManager()
-        }
-        return LordFightManager.cinstance_
-    }
-
     speedLimit: string;
 
     initModel () {

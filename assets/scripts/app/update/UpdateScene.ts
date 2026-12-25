@@ -72,7 +72,6 @@ export default class UpdateScene extends GameView {
             this.tipsLabel.string = "更新成功";
             cc.log("更新成功");
             GameUtils.addTips("更新成功,点击确定重启游戏", () => {
-                cc.audioEngine.stopAll();
                 cc.game.restart();
             }, TIPSTYPE.ok)
         };

@@ -1,0 +1,1770 @@
+{
+  "ok": true,
+  "passed": 28,
+  "expected": 1355,
+  "counts": {
+    "framesCompared": 1355,
+    "exactFrames": 1355,
+    "emptyPairs": 122,
+    "alphaChanges": 0,
+    "missingPixels": 0,
+    "extraPixels": 0,
+    "intersection": 8267876,
+    "union": 8267876,
+    "changedRGB": 8144775,
+    "boundsChanges": 0,
+    "centroidChanges": 0,
+    "timeChanges": 0,
+    "durationChanges": 0,
+    "maxAlphaDelta": 0,
+    "maxCentroidShiftPx": 0,
+    "minIoU": 1
+  },
+  "iou": 1,
+  "inputs": {
+    "docs/modu/vfxsmith/sources.json": "0c86ed97f112638c12313324dfd453e83385e586aec3d3bb89d7c724e0c5d085",
+    "docs/modu/vfxsmith/atlas.json": "93055cbaa630b32d06c44cd5df1c97a9a0e4f5a46cca447308ec90b4c81309c0",
+    "docs/modu/ink-ensemble/colour-proof/atlas.json": "e866a409bf64b13597c98bb56187ac7d5de54ff03f99adef57daf24c8d795840",
+    "docs/modu/ink-ensemble/colour-proof/SmithFrames.ts": "3ca8fdb52066c20bd09fc30951c51de3516e5ac18088bfec9c6161c9ad3ea736",
+    "docs/modu/ink-ensemble/colour-proof/riverArts.png": "d7703e12cdf9c2ce95ab04b1921be98d21ec253f2051d04b370103baaf561aa6",
+    "docs/modu/ink-ensemble/colour-proof/current.png": "19a3a27a3ba508866a89088e45fc384aad7f8b88ab58b5bd0d32f4311b8713ab"
+  },
+  "groups": [
+    {
+      "key": "taiji",
+      "source": "bagua-taiji-seal",
+      "errors": [],
+      "counts": {
+        "framesCompared": 97,
+        "exactFrames": 97,
+        "emptyPairs": 3,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 454237,
+        "union": 454237,
+        "changedRGB": 423280,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "bagua-taiji-seal-v1-a04fef7a.zip",
+      "sha256": "0ed8d47505cd76ddddaaf23aa36c96081c1d7efa01ed5aa5cb095dcf97a502df",
+      "size": [
+        160,
+        156
+      ],
+      "pivot": [
+        80,
+        128
+      ],
+      "box": [
+        20,
+        19,
+        120,
+        136
+      ],
+      "pivotInBox": [
+        60,
+        109
+      ],
+      "frames": 97,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 97,
+      "durationMs": 3233.3333333333335,
+      "runtimeDurationMs": 3233.3333333333335,
+      "exportDurationMs": 3233,
+      "sourceBox": [
+        20,
+        19,
+        120,
+        136
+      ],
+      "sourceAlphaSHA256": "748b6f56ade735d268c693c2b49cba3f5b24b07d0bcd03a32bed204d4b95458c",
+      "packedAlphaSHA256": "748b6f56ade735d268c693c2b49cba3f5b24b07d0bcd03a32bed204d4b95458c",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "barrage",
+      "source": "spectral-sword-barrage",
+      "errors": [],
+      "counts": {
+        "framesCompared": 33,
+        "exactFrames": 33,
+        "emptyPairs": 7,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 70727,
+        "union": 70727,
+        "changedRGB": 70724,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "spectral-sword-barrage-v1-42ba420a.zip",
+      "sha256": "ba73dec0136e42b64ebc69303466176cd73be74baaf371a149aae94300512240",
+      "size": [
+        240,
+        160
+      ],
+      "pivot": [
+        112,
+        80
+      ],
+      "box": [
+        5,
+        39,
+        202,
+        99
+      ],
+      "pivotInBox": [
+        107,
+        41
+      ],
+      "frames": 33,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 33,
+      "durationMs": 1100,
+      "runtimeDurationMs": 1100,
+      "exportDurationMs": 1100,
+      "sourceBox": [
+        5,
+        39,
+        202,
+        99
+      ],
+      "sourceAlphaSHA256": "db03a16527c92a1ac83893b8454e99acda2b7e4ed4c4d6732e297a2122c6efc5",
+      "packedAlphaSHA256": "db03a16527c92a1ac83893b8454e99acda2b7e4ed4c4d6732e297a2122c6efc5",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "cyclone",
+      "source": "cyclone-launch-slash",
+      "errors": [],
+      "counts": {
+        "framesCompared": 37,
+        "exactFrames": 37,
+        "emptyPairs": 1,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 154001,
+        "union": 154001,
+        "changedRGB": 153973,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "cyclone-launch-slash-v1-dd4a5378.zip",
+      "sha256": "0a89395df53e2b4f7de341c74fc09bd419867da75797c7efc0638a5bbf13ec90",
+      "size": [
+        148,
+        128
+      ],
+      "pivot": [
+        72,
+        106
+      ],
+      "box": [
+        6,
+        1,
+        132,
+        124
+      ],
+      "pivotInBox": [
+        66,
+        105
+      ],
+      "frames": 37,
+      "fps": 24,
+      "atlasFPS": 24,
+      "runtimeFPS": 24,
+      "runtimeFrames": 37,
+      "durationMs": 1541.6666666666667,
+      "runtimeDurationMs": 1541.6666666666667,
+      "exportDurationMs": 1542,
+      "sourceBox": [
+        6,
+        1,
+        132,
+        124
+      ],
+      "sourceAlphaSHA256": "79e286e4b1e419375b1a089090445862cc60dfc8b033cd590458f9db96964f31",
+      "packedAlphaSHA256": "79e286e4b1e419375b1a089090445862cc60dfc8b033cd590458f9db96964f31",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "voidCut",
+      "source": "void-rift-slash",
+      "errors": [],
+      "counts": {
+        "framesCompared": 66,
+        "exactFrames": 66,
+        "emptyPairs": 9,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 294621,
+        "union": 294621,
+        "changedRGB": 294621,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "void-rift-slash-v1-30979ac7.zip",
+      "sha256": "15328c16d77f989108f29d8b88d9440f0e573deda72a4398ea59603eb8dc6b99",
+      "size": [
+        212,
+        142
+      ],
+      "pivot": [
+        58,
+        102
+      ],
+      "box": [
+        40,
+        2,
+        138,
+        128
+      ],
+      "pivotInBox": [
+        18,
+        100
+      ],
+      "frames": 66,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 66,
+      "durationMs": 1100,
+      "runtimeDurationMs": 1100,
+      "exportDurationMs": 1100,
+      "sourceBox": [
+        40,
+        2,
+        138,
+        128
+      ],
+      "sourceAlphaSHA256": "ce7ad54c3b06994d4f791e815a7d17b17aae294f90c845cf1bbc9a5f7d29465f",
+      "packedAlphaSHA256": "ce7ad54c3b06994d4f791e815a7d17b17aae294f90c845cf1bbc9a5f7d29465f",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "delayCut",
+      "source": "dimension-cut-delay",
+      "errors": [],
+      "counts": {
+        "framesCompared": 36,
+        "exactFrames": 36,
+        "emptyPairs": 4,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 187106,
+        "union": 187106,
+        "changedRGB": 168803,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "dimension-cut-delay-v1-7a828513.zip",
+      "sha256": "28e700e5e1535ecf7b968f6e7599abe5525c20da37f6c4e48fd346671a63219d",
+      "size": [
+        228,
+        160
+      ],
+      "pivot": [
+        114,
+        106
+      ],
+      "box": [
+        13,
+        8,
+        205,
+        128
+      ],
+      "pivotInBox": [
+        101,
+        98
+      ],
+      "frames": 36,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 36,
+      "durationMs": 1200,
+      "runtimeDurationMs": 1200,
+      "exportDurationMs": 1200,
+      "sourceBox": [
+        13,
+        8,
+        205,
+        128
+      ],
+      "sourceAlphaSHA256": "60e70e74a8a88ff0b1bbfcf8fe05289f99fa4453e010170ace28164528d27ff7",
+      "packedAlphaSHA256": "60e70e74a8a88ff0b1bbfcf8fe05289f99fa4453e010170ace28164528d27ff7",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "arc",
+      "source": "homing-arcane-arrows",
+      "errors": [],
+      "counts": {
+        "framesCompared": 57,
+        "exactFrames": 57,
+        "emptyPairs": 5,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 115890,
+        "union": 115890,
+        "changedRGB": 112268,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "homing-arcane-arrows-v1-24e77ab2.zip",
+      "sha256": "5ac754fcd900b2ffe8be4852bf5bfa34e84ff209964e6b66e0f676852b134dab",
+      "size": [
+        268,
+        136
+      ],
+      "pivot": [
+        40,
+        112
+      ],
+      "box": [
+        25,
+        22,
+        233,
+        102
+      ],
+      "pivotInBox": [
+        15,
+        90
+      ],
+      "frames": 57,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 57,
+      "durationMs": 1900,
+      "runtimeDurationMs": 1900,
+      "exportDurationMs": 1900,
+      "sourceBox": [
+        25,
+        22,
+        233,
+        102
+      ],
+      "sourceAlphaSHA256": "8f7aadf8e68218a5f709dbda30ed3f0bec09105f229f369a898d8dc05c891e5f",
+      "packedAlphaSHA256": "8f7aadf8e68218a5f709dbda30ed3f0bec09105f229f369a898d8dc05c891e5f",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "moon",
+      "source": "crescent-sword-wave",
+      "errors": [],
+      "counts": {
+        "framesCompared": 22,
+        "exactFrames": 22,
+        "emptyPairs": 0,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 48944,
+        "union": 48944,
+        "changedRGB": 44392,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "crescent-sword-wave-v1-6558fb9c.zip",
+      "sha256": "d80a5eecae52d654949084cca91cd6c154af2a36f106f6c35ca6ac5f8dda4cc9",
+      "size": [
+        176,
+        100
+      ],
+      "pivot": [
+        126,
+        50
+      ],
+      "box": [
+        80,
+        21,
+        76,
+        58
+      ],
+      "pivotInBox": [
+        46,
+        29
+      ],
+      "frames": 22,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 22,
+      "durationMs": 733.3333333333334,
+      "runtimeDurationMs": 733.3333333333334,
+      "exportDurationMs": 733,
+      "sourceBox": [
+        80,
+        21,
+        76,
+        58
+      ],
+      "sourceAlphaSHA256": "dd41ec4295d43a4e58ddd10804db49c7f43d0d03c136fd0b30552832cc494f96",
+      "packedAlphaSHA256": "dd41ec4295d43a4e58ddd10804db49c7f43d0d03c136fd0b30552832cc494f96",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "cut",
+      "source": "iai-line",
+      "errors": [],
+      "counts": {
+        "framesCompared": 37,
+        "exactFrames": 37,
+        "emptyPairs": 1,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 56445,
+        "union": 56445,
+        "changedRGB": 56443,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "iai-line-v1-3a74e03b.zip",
+      "sha256": "f2e9232cf3057324db27df450fe759d10214337319e9395554ee74b57afc9ace",
+      "size": [
+        224,
+        108
+      ],
+      "pivot": [
+        42,
+        84
+      ],
+      "box": [
+        21,
+        16,
+        193,
+        71
+      ],
+      "pivotInBox": [
+        21,
+        68
+      ],
+      "frames": 37,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 37,
+      "durationMs": 616.6666666666666,
+      "runtimeDurationMs": 616.6666666666666,
+      "exportDurationMs": 617,
+      "sourceBox": [
+        21,
+        16,
+        193,
+        71
+      ],
+      "sourceAlphaSHA256": "fe39a67e457bbdbb75d35e4556202a0287d36fcfb1de54d2a8828decf1e9f062",
+      "packedAlphaSHA256": "fe39a67e457bbdbb75d35e4556202a0287d36fcfb1de54d2a8828decf1e9f062",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "snow",
+      "source": "blizzard-storm-zone",
+      "errors": [],
+      "counts": {
+        "framesCompared": 60,
+        "exactFrames": 60,
+        "emptyPairs": 0,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 976028,
+        "union": 976028,
+        "changedRGB": 966297,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "blizzard-storm-zone-v1-81937c14.zip",
+      "sha256": "e14843877d4089713b4f6878eece77ec4ab621cdf65119f1bc4ee7b7edc51676",
+      "size": [
+        208,
+        160
+      ],
+      "pivot": [
+        104,
+        134
+      ],
+      "box": [
+        28,
+        2,
+        162,
+        155
+      ],
+      "pivotInBox": [
+        76,
+        132
+      ],
+      "frames": 60,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 60,
+      "durationMs": 2000,
+      "runtimeDurationMs": 2000,
+      "exportDurationMs": 2000,
+      "sourceBox": [
+        28,
+        2,
+        162,
+        155
+      ],
+      "sourceAlphaSHA256": "7eef19614d25977a8a61b929b8edcc2301970d16043982fc81179c6896fda085",
+      "packedAlphaSHA256": "7eef19614d25977a8a61b929b8edcc2301970d16043982fc81179c6896fda085",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "brush",
+      "source": "calligraphy-dry-brush-slash",
+      "errors": [],
+      "counts": {
+        "framesCompared": 18,
+        "exactFrames": 18,
+        "emptyPairs": 1,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 35781,
+        "union": 35781,
+        "changedRGB": 34235,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "calligraphy-dry-brush-slash-v1-65cd9815.zip",
+      "sha256": "b72423947955fa111fad73cd6422cfe036de358e760e1fd166dd61f69cf3ed7d",
+      "size": [
+        164,
+        124
+      ],
+      "pivot": [
+        52,
+        96
+      ],
+      "box": [
+        2,
+        48,
+        138,
+        74
+      ],
+      "pivotInBox": [
+        50,
+        48
+      ],
+      "frames": 18,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 18,
+      "durationMs": 600,
+      "runtimeDurationMs": 600,
+      "exportDurationMs": 600,
+      "sourceBox": [
+        2,
+        48,
+        138,
+        74
+      ],
+      "sourceAlphaSHA256": "26e2cbce1ecb55c995e19d956c53361e32cff832a1c86db37354d71d0e1c54a0",
+      "packedAlphaSHA256": "26e2cbce1ecb55c995e19d956c53361e32cff832a1c86db37354d71d0e1c54a0",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "scroll",
+      "source": "calligraphy-scroll-spin",
+      "errors": [],
+      "counts": {
+        "framesCompared": 18,
+        "exactFrames": 18,
+        "emptyPairs": 3,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 46615,
+        "union": 46615,
+        "changedRGB": 46615,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "calligraphy-scroll-spin-v1-c151fc79.zip",
+      "sha256": "6f6b36637fd4cd48ba72fd78e50a2d3f8df712c6ade200a01f1f45ad5c6fa0d9",
+      "size": [
+        176,
+        116
+      ],
+      "pivot": [
+        84,
+        92
+      ],
+      "box": [
+        22,
+        23,
+        134,
+        91
+      ],
+      "pivotInBox": [
+        62,
+        69
+      ],
+      "frames": 18,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 18,
+      "durationMs": 600,
+      "runtimeDurationMs": 600,
+      "exportDurationMs": 600,
+      "sourceBox": [
+        22,
+        23,
+        134,
+        91
+      ],
+      "sourceAlphaSHA256": "b2e52305c90b10be17881484538dee90e72039302dcf0ec3431a966a0db69f20",
+      "packedAlphaSHA256": "b2e52305c90b10be17881484538dee90e72039302dcf0ec3431a966a0db69f20",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "altar",
+      "source": "crimson-eclipse-blood-altar",
+      "errors": [],
+      "counts": {
+        "framesCompared": 67,
+        "exactFrames": 67,
+        "emptyPairs": 3,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 864026,
+        "union": 864026,
+        "changedRGB": 864026,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "crimson-eclipse-blood-altar-v1-1cf20fdd.zip",
+      "sha256": "0831444f36f182cf9c9d89fa8adc6f18223580e89bb1c8c86bb4829439ac9115",
+      "size": [
+        256,
+        192
+      ],
+      "pivot": [
+        128,
+        162
+      ],
+      "box": [
+        12,
+        20,
+        233,
+        166
+      ],
+      "pivotInBox": [
+        116,
+        142
+      ],
+      "frames": 67,
+      "fps": 24,
+      "atlasFPS": 24,
+      "runtimeFPS": 24,
+      "runtimeFrames": 67,
+      "durationMs": 2791.6666666666665,
+      "runtimeDurationMs": 2791.6666666666665,
+      "exportDurationMs": 2792,
+      "sourceBox": [
+        12,
+        20,
+        233,
+        166
+      ],
+      "sourceAlphaSHA256": "12c4572d26d2aeb42bbccba4bd4dacae0bf28edb7b348fca2f7b7bc2ecc6c5d9",
+      "packedAlphaSHA256": "12c4572d26d2aeb42bbccba4bd4dacae0bf28edb7b348fca2f7b7bc2ecc6c5d9",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "roar",
+      "source": "feral-roar-howl",
+      "errors": [],
+      "counts": {
+        "framesCompared": 72,
+        "exactFrames": 72,
+        "emptyPairs": 13,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 409401,
+        "union": 409401,
+        "changedRGB": 409401,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "feral-roar-howl-v1-8239b663.zip",
+      "sha256": "b9c439662db0175e6603aa5c7b889a48fea21d4c315020ccb059351a09df66e1",
+      "size": [
+        248,
+        144
+      ],
+      "pivot": [
+        42,
+        98
+      ],
+      "box": [
+        11,
+        25,
+        224,
+        86
+      ],
+      "pivotInBox": [
+        31,
+        73
+      ],
+      "frames": 72,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 72,
+      "durationMs": 1200,
+      "runtimeDurationMs": 1200,
+      "exportDurationMs": 1200,
+      "sourceBox": [
+        11,
+        25,
+        224,
+        86
+      ],
+      "sourceAlphaSHA256": "0333dcbb4f713264759897c1ed01556f7152dd1906d56856b04e2f580e03e72c",
+      "packedAlphaSHA256": "0333dcbb4f713264759897c1ed01556f7152dd1906d56856b04e2f580e03e72c",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "cross",
+      "source": "katana-sheathe-cross",
+      "errors": [],
+      "counts": {
+        "framesCompared": 52,
+        "exactFrames": 52,
+        "emptyPairs": 8,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 316668,
+        "union": 316668,
+        "changedRGB": 316668,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "katana-sheathe-cross-v1-eea85864.zip",
+      "sha256": "e47967344c1b17d31819eb81f8bd538982f87bbff64c542c2727c1784fad3140",
+      "size": [
+        160,
+        160
+      ],
+      "pivot": [
+        80,
+        80
+      ],
+      "box": [
+        3,
+        5,
+        154,
+        151
+      ],
+      "pivotInBox": [
+        77,
+        75
+      ],
+      "frames": 52,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 52,
+      "durationMs": 866.6666666666666,
+      "runtimeDurationMs": 866.6666666666666,
+      "exportDurationMs": 867,
+      "sourceBox": [
+        3,
+        5,
+        154,
+        151
+      ],
+      "sourceAlphaSHA256": "b4e4ea72571711ccdace700d05f443008c3924bc7ec2a141a1eccafaa3da73d7",
+      "packedAlphaSHA256": "b4e4ea72571711ccdace700d05f443008c3924bc7ec2a141a1eccafaa3da73d7",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "lance",
+      "source": "lance-pierce-spiral",
+      "errors": [],
+      "counts": {
+        "framesCompared": 31,
+        "exactFrames": 31,
+        "emptyPairs": 4,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 147630,
+        "union": 147630,
+        "changedRGB": 137254,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "lance-pierce-spiral-v1-79b274bc.zip",
+      "sha256": "b513821019da9530540d9ba2e4ee45beea27bd05f5a05602036a554500a1a4b6",
+      "size": [
+        192,
+        96
+      ],
+      "pivot": [
+        28,
+        48
+      ],
+      "box": [
+        3,
+        5,
+        188,
+        86
+      ],
+      "pivotInBox": [
+        25,
+        43
+      ],
+      "frames": 31,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 31,
+      "durationMs": 516.6666666666666,
+      "runtimeDurationMs": 516.6666666666666,
+      "exportDurationMs": 517,
+      "sourceBox": [
+        3,
+        5,
+        188,
+        86
+      ],
+      "sourceAlphaSHA256": "f28c044b97599d1c80bed8f76627fc639ecfdf92794a232a5410a6b5ecffa016",
+      "packedAlphaSHA256": "f28c044b97599d1c80bed8f76627fc639ecfdf92794a232a5410a6b5ecffa016",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "fan",
+      "source": "multishot-fan-volley",
+      "errors": [],
+      "counts": {
+        "framesCompared": 66,
+        "exactFrames": 66,
+        "emptyPairs": 12,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 341992,
+        "union": 341992,
+        "changedRGB": 341985,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "multishot-fan-volley-v1-ee42d3a7.zip",
+      "sha256": "befea7ecdce1255fb1a2666c33fb16e03fe6d09bbd28331f18dde7e56b3a4d4f",
+      "size": [
+        252,
+        176
+      ],
+      "pivot": [
+        44,
+        88
+      ],
+      "box": [
+        5,
+        1,
+        236,
+        174
+      ],
+      "pivotInBox": [
+        39,
+        87
+      ],
+      "frames": 66,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 66,
+      "durationMs": 1100,
+      "runtimeDurationMs": 1100,
+      "exportDurationMs": 1100,
+      "sourceBox": [
+        5,
+        1,
+        236,
+        174
+      ],
+      "sourceAlphaSHA256": "5c4ef9e6259921f08d9bd976928cd1fcaa37601a06dc57b062c5c2f35e9cb2d4",
+      "packedAlphaSHA256": "5c4ef9e6259921f08d9bd976928cd1fcaa37601a06dc57b062c5c2f35e9cb2d4",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "sickle",
+      "source": "scythe-reap-crescent",
+      "errors": [],
+      "counts": {
+        "framesCompared": 21,
+        "exactFrames": 21,
+        "emptyPairs": 1,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 99647,
+        "union": 99647,
+        "changedRGB": 96241,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "scythe-reap-crescent-v1-aabba66f.zip",
+      "sha256": "eea9f0f5e073141320bcdc4b40cd5e2336c2ce59822cd9836a163887782ca55a",
+      "size": [
+        160,
+        144
+      ],
+      "pivot": [
+        76,
+        74
+      ],
+      "box": [
+        11,
+        5,
+        144,
+        138
+      ],
+      "pivotInBox": [
+        65,
+        69
+      ],
+      "frames": 21,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 21,
+      "durationMs": 700,
+      "runtimeDurationMs": 700,
+      "exportDurationMs": 700,
+      "sourceBox": [
+        11,
+        5,
+        144,
+        138
+      ],
+      "sourceAlphaSHA256": "9d469b8dcbaba29906ef6422cf53934ce43d03d94531f1a0be5fe81eecb82ea2",
+      "packedAlphaSHA256": "9d469b8dcbaba29906ef6422cf53934ce43d03d94531f1a0be5fe81eecb82ea2",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "grasp",
+      "source": "shadow-crush-hand",
+      "errors": [],
+      "counts": {
+        "framesCompared": 54,
+        "exactFrames": 54,
+        "emptyPairs": 3,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 275319,
+        "union": 275319,
+        "changedRGB": 274528,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "shadow-crush-hand-v1-c23b94ab.zip",
+      "sha256": "3e52c3f92fdab463e0cb8dd36ef0c5fcfb2b39efba883f4e21b09daa5b6fba68",
+      "size": [
+        204,
+        132
+      ],
+      "pivot": [
+        36,
+        68
+      ],
+      "box": [
+        25,
+        18,
+        166,
+        112
+      ],
+      "pivotInBox": [
+        11,
+        50
+      ],
+      "frames": 54,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 54,
+      "durationMs": 1800,
+      "runtimeDurationMs": 1800,
+      "exportDurationMs": 1800,
+      "sourceBox": [
+        25,
+        18,
+        166,
+        112
+      ],
+      "sourceAlphaSHA256": "03ee28d1756dc9120778ac004559ed4d3eafafe36eee65365e527b4a834187dc",
+      "packedAlphaSHA256": "03ee28d1756dc9120778ac004559ed4d3eafafe36eee65365e527b4a834187dc",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "rain",
+      "source": "sword-rain",
+      "errors": [],
+      "counts": {
+        "framesCompared": 103,
+        "exactFrames": 103,
+        "emptyPairs": 21,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 231220,
+        "union": 231220,
+        "changedRGB": 231201,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "sword-rain-v1-22ab07f7.zip",
+      "sha256": "4af96ef88e5eabf4c75299e0e1579d751801df2dea2d39969cf3d13f2a3d9953",
+      "size": [
+        244,
+        192
+      ],
+      "pivot": [
+        124,
+        166
+      ],
+      "box": [
+        39,
+        21,
+        164,
+        161
+      ],
+      "pivotInBox": [
+        85,
+        145
+      ],
+      "frames": 103,
+      "fps": 60,
+      "atlasFPS": 60,
+      "runtimeFPS": 60,
+      "runtimeFrames": 103,
+      "durationMs": 1716.6666666666667,
+      "runtimeDurationMs": 1716.6666666666667,
+      "exportDurationMs": 1717,
+      "sourceBox": [
+        39,
+        21,
+        164,
+        161
+      ],
+      "sourceAlphaSHA256": "a1f9e54c6d5233187bd3b9473b21dd7a066039e856b88599a2aaf61149a4adda",
+      "packedAlphaSHA256": "a1f9e54c6d5233187bd3b9473b21dd7a066039e856b88599a2aaf61149a4adda",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "dash",
+      "source": "td-katana-iai-dash",
+      "errors": [],
+      "counts": {
+        "framesCompared": 26,
+        "exactFrames": 26,
+        "emptyPairs": 7,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 44876,
+        "union": 44876,
+        "changedRGB": 44839,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "td-katana-iai-dash-v1-3a5f2401.zip",
+      "sha256": "ce76173a1b7677b18a0c4f25e6f6ee886a0ede6f789500fbf8b293a939f25e5b",
+      "size": [
+        136,
+        136
+      ],
+      "pivot": [
+        52,
+        68
+      ],
+      "box": [
+        1,
+        41,
+        134,
+        69
+      ],
+      "pivotInBox": [
+        51,
+        27
+      ],
+      "frames": 26,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 26,
+      "durationMs": 866.6666666666666,
+      "runtimeDurationMs": 866.6666666666666,
+      "exportDurationMs": 867,
+      "sourceBox": [
+        1,
+        41,
+        134,
+        69
+      ],
+      "sourceAlphaSHA256": "11d39b021870dfe91d4409f4da603da55b03e087a044566172a20f67d97b702e",
+      "packedAlphaSHA256": "11d39b021870dfe91d4409f4da603da55b03e087a044566172a20f67d97b702e",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "laser",
+      "source": "td-laser-beam-sweep",
+      "errors": [],
+      "counts": {
+        "framesCompared": 29,
+        "exactFrames": 29,
+        "emptyPairs": 4,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 61649,
+        "union": 61649,
+        "changedRGB": 61646,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "td-laser-beam-sweep-v1-d5c3850b.zip",
+      "sha256": "9ee975e0bddf6bec01ef386b764f6f85450ff506876f3fafb6e060338f4f3035",
+      "size": [
+        136,
+        136
+      ],
+      "pivot": [
+        52,
+        68
+      ],
+      "box": [
+        43,
+        2,
+        91,
+        131
+      ],
+      "pivotInBox": [
+        9,
+        66
+      ],
+      "frames": 29,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 29,
+      "durationMs": 966.6666666666666,
+      "runtimeDurationMs": 966.6666666666666,
+      "exportDurationMs": 967,
+      "sourceBox": [
+        43,
+        2,
+        91,
+        131
+      ],
+      "sourceAlphaSHA256": "539ad1d2b85d207969b3118705e48427c1a076fbb7c6fda2ed3aa8566dd8e2c8",
+      "packedAlphaSHA256": "539ad1d2b85d207969b3118705e48427c1a076fbb7c6fda2ed3aa8566dd8e2c8",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "storm",
+      "source": "tempest-thunder-matrix",
+      "errors": [],
+      "counts": {
+        "framesCompared": 67,
+        "exactFrames": 67,
+        "emptyPairs": 2,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 877640,
+        "union": 877640,
+        "changedRGB": 877578,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "tempest-thunder-matrix-v1-ef2437d1.zip",
+      "sha256": "26172150e2731a14575e7562462534895096f6ce171342741bc55f4ce68980b1",
+      "size": [
+        256,
+        192
+      ],
+      "pivot": [
+        128,
+        162
+      ],
+      "box": [
+        8,
+        9,
+        241,
+        175
+      ],
+      "pivotInBox": [
+        120,
+        153
+      ],
+      "frames": 67,
+      "fps": 24,
+      "atlasFPS": 24,
+      "runtimeFPS": 24,
+      "runtimeFrames": 67,
+      "durationMs": 2791.6666666666665,
+      "runtimeDurationMs": 2791.6666666666665,
+      "exportDurationMs": 2792,
+      "sourceBox": [
+        8,
+        9,
+        241,
+        175
+      ],
+      "sourceAlphaSHA256": "54680a4dc6cd71d41d5e042042c1cb9c6cad714edebe9bf6a6ff94d037cbe40d",
+      "packedAlphaSHA256": "54680a4dc6cd71d41d5e042042c1cb9c6cad714edebe9bf6a6ff94d037cbe40d",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "rift",
+      "source": "void-rift-collapse",
+      "errors": [],
+      "counts": {
+        "framesCompared": 67,
+        "exactFrames": 67,
+        "emptyPairs": 4,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 705826,
+        "union": 705826,
+        "changedRGB": 680536,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "void-rift-collapse-v1-901ff649.zip",
+      "sha256": "f495c3ffc9fc3b2e1f4e010d8166d52ec44d06b083e8b52619b5539a5aa35fcf",
+      "size": [
+        256,
+        192
+      ],
+      "pivot": [
+        128,
+        158
+      ],
+      "box": [
+        22,
+        1,
+        211,
+        189
+      ],
+      "pivotInBox": [
+        106,
+        157
+      ],
+      "frames": 67,
+      "fps": 24,
+      "atlasFPS": 24,
+      "runtimeFPS": 24,
+      "runtimeFrames": 67,
+      "durationMs": 2791.6666666666665,
+      "runtimeDurationMs": 2791.6666666666665,
+      "exportDurationMs": 2792,
+      "sourceBox": [
+        22,
+        1,
+        211,
+        189
+      ],
+      "sourceAlphaSHA256": "ddbe0bfce44b3d043a7e7cf1327e49d6be46ff6b320ea42c12faac4b57528c87",
+      "packedAlphaSHA256": "ddbe0bfce44b3d043a7e7cf1327e49d6be46ff6b320ea42c12faac4b57528c87",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "razor",
+      "source": "razor-blade-barrier",
+      "errors": [],
+      "counts": {
+        "framesCompared": 36,
+        "exactFrames": 36,
+        "emptyPairs": 0,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 138374,
+        "union": 138374,
+        "changedRGB": 138345,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "razor-blade-barrier-v1-e61e7028.zip",
+      "sha256": "8fcadc31dd60f722f6cf2ee8558a3494dad5ddd7448ade37646f6843c3210b14",
+      "size": [
+        160,
+        122
+      ],
+      "pivot": [
+        80,
+        90
+      ],
+      "box": [
+        19,
+        36,
+        118,
+        66
+      ],
+      "pivotInBox": [
+        61,
+        54
+      ],
+      "frames": 36,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 36,
+      "durationMs": 1200,
+      "runtimeDurationMs": 1200,
+      "exportDurationMs": 1200,
+      "sourceBox": [
+        19,
+        36,
+        118,
+        66
+      ],
+      "sourceAlphaSHA256": "12952fdaa8f762740ea058c4b1f20a84f4f891e5b7ca044d343a56359be2c5ab",
+      "packedAlphaSHA256": "12952fdaa8f762740ea058c4b1f20a84f4f891e5b7ca044d343a56359be2c5ab",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "water",
+      "source": "sacred-water-baptism",
+      "errors": [],
+      "counts": {
+        "framesCompared": 58,
+        "exactFrames": 58,
+        "emptyPairs": 2,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 551658,
+        "union": 551658,
+        "changedRGB": 537491,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "sacred-water-baptism-v1-924a354d.zip",
+      "sha256": "0b051c3eb117aee07639b4564909899ebc73857adfdc8230ff498455c9c655ad",
+      "size": [
+        220,
+        196
+      ],
+      "pivot": [
+        110,
+        120
+      ],
+      "box": [
+        22,
+        11,
+        177,
+        167
+      ],
+      "pivotInBox": [
+        88,
+        109
+      ],
+      "frames": 58,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 58,
+      "durationMs": 1933.3333333333333,
+      "runtimeDurationMs": 1933.3333333333333,
+      "exportDurationMs": 1933,
+      "sourceBox": [
+        22,
+        11,
+        177,
+        167
+      ],
+      "sourceAlphaSHA256": "875a7fdc9f3c8ef2ea36a70e532ad6521c9b86475171f0120e68ca37ef5858a9",
+      "packedAlphaSHA256": "875a7fdc9f3c8ef2ea36a70e532ad6521c9b86475171f0120e68ca37ef5858a9",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "ward",
+      "source": "soul-lantern-ward",
+      "errors": [],
+      "counts": {
+        "framesCompared": 48,
+        "exactFrames": 48,
+        "emptyPairs": 0,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 388596,
+        "union": 388596,
+        "changedRGB": 388596,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "soul-lantern-ward-v1-ad164b4b.zip",
+      "sha256": "03c50847b804a4477bce34a52ea6d4e3b112de1842a9e8792a4d3d7c4d80f673",
+      "size": [
+        224,
+        196
+      ],
+      "pivot": [
+        112,
+        102
+      ],
+      "box": [
+        31,
+        28,
+        162,
+        138
+      ],
+      "pivotInBox": [
+        81,
+        74
+      ],
+      "frames": 48,
+      "fps": 24,
+      "atlasFPS": 24,
+      "runtimeFPS": 24,
+      "runtimeFrames": 48,
+      "durationMs": 2000,
+      "runtimeDurationMs": 2000,
+      "exportDurationMs": 2000,
+      "sourceBox": [
+        31,
+        28,
+        162,
+        138
+      ],
+      "sourceAlphaSHA256": "168e6aa61fd971c0376019a51015bbbfab84e579a03a017b85c177a8869e1b86",
+      "packedAlphaSHA256": "168e6aa61fd971c0376019a51015bbbfab84e579a03a017b85c177a8869e1b86",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "bloom",
+      "source": "heal-single-bloom",
+      "errors": [],
+      "counts": {
+        "framesCompared": 34,
+        "exactFrames": 34,
+        "emptyPairs": 2,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 114168,
+        "union": 114168,
+        "changedRGB": 114168,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "heal-single-bloom-v1-ac5bae02.zip",
+      "sha256": "fdc4ae6c618effb0f0757c8edbfc8620b47371bd9e343e7d238da985671d5192",
+      "size": [
+        148,
+        148
+      ],
+      "pivot": [
+        74,
+        94
+      ],
+      "box": [
+        24,
+        29,
+        100,
+        98
+      ],
+      "pivotInBox": [
+        50,
+        65
+      ],
+      "frames": 34,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 34,
+      "durationMs": 1133.3333333333333,
+      "runtimeDurationMs": 1133.3333333333333,
+      "exportDurationMs": 1133,
+      "sourceBox": [
+        24,
+        29,
+        100,
+        98
+      ],
+      "sourceAlphaSHA256": "6c7b716c0be20aab4ff30b9dd6b50242b05c6cf000a358b6bf32ce9658bb8b86",
+      "packedAlphaSHA256": "6c7b716c0be20aab4ff30b9dd6b50242b05c6cf000a358b6bf32ce9658bb8b86",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    },
+    {
+      "key": "rank",
+      "source": "level-up-gold-pillar",
+      "errors": [],
+      "counts": {
+        "framesCompared": 43,
+        "exactFrames": 43,
+        "emptyPairs": 2,
+        "alphaChanges": 0,
+        "missingPixels": 0,
+        "extraPixels": 0,
+        "intersection": 258791,
+        "union": 258791,
+        "changedRGB": 258621,
+        "boundsChanges": 0,
+        "centroidChanges": 0,
+        "timeChanges": 0,
+        "durationChanges": 0,
+        "maxAlphaDelta": 0,
+        "maxCentroidShiftPx": 0,
+        "minIoU": 1
+      },
+      "zip": "level-up-gold-pillar-v1-2162430a.zip",
+      "sha256": "a2ea5a8b2a86690a21dadbfedcc386eb81148e3075eee047e5e8c1d3e134fd36",
+      "size": [
+        168,
+        176
+      ],
+      "pivot": [
+        84,
+        118
+      ],
+      "box": [
+        19,
+        25,
+        130,
+        136
+      ],
+      "pivotInBox": [
+        65,
+        93
+      ],
+      "frames": 43,
+      "fps": 30,
+      "atlasFPS": 30,
+      "runtimeFPS": 30,
+      "runtimeFrames": 43,
+      "durationMs": 1433.3333333333333,
+      "runtimeDurationMs": 1433.3333333333333,
+      "exportDurationMs": 1433,
+      "sourceBox": [
+        19,
+        25,
+        130,
+        136
+      ],
+      "sourceAlphaSHA256": "cede3a65fd6ebf7bbb82dc04a460e9e842c1b4623a87c1c80577b4bff18c5060",
+      "packedAlphaSHA256": "cede3a65fd6ebf7bbb82dc04a460e9e842c1b4623a87c1c80577b4bff18c5060",
+      "orderedAlphaEqual": true,
+      "iou": 1,
+      "ok": true
+    }
+  ]
+}

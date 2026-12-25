@@ -126,7 +126,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 190,
-      "height": 200
+      "height": 210
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -178,7 +178,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "9582a665-b942-4532-84c2-cf7f399f65ec"
+      "__uuid__": "6d2f3a57-e54f-4276-8a0b-162f5eca49f2"
     },
     "_type": 1,
     "_sizeMode": 0,
@@ -232,8 +232,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 40,
-      "height": 36
+      "width": 78,
+      "height": 78
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -244,8 +244,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
+        15,
         0,
-        2.804,
         0,
         0,
         0,
@@ -288,7 +288,7 @@
       "__uuid__": "8cdb44ac-a3f6-449f-b354-7cd48cf84061"
     },
     "_type": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
@@ -359,7 +359,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        -76.388,
+        -62,
         0,
         0,
         0,
@@ -728,27 +728,27 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 95,
-      "g": 249,
-      "b": 246,
+      "r": 64,
+      "g": 35,
+      "b": 26,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 13,
-      "height": 24
+      "width": 46,
+      "height": 65
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
-      "x": 0,
-      "y": 1
+      "x": 0.5,
+      "y": 0.5
     },
     "_trs": {
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        -77.487,
-        -6.727,
+        -40,
+        0,
         0,
         0,
         0,
@@ -790,10 +790,10 @@
     "_string": "1",
     "_N$string": "1",
     "_fontSize": 18,
-    "_lineHeight": 20,
+    "_lineHeight": 23,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -802,7 +802,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 0,
     "_N$verticalAlign": 0,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 2,
     "_id": ""
@@ -814,7 +814,7 @@
     "node": {
       "__id__": 18
     },
-    "_enabled": true,
+    "_enabled": false,
     "_color": {
       "__type__": "cc.Color",
       "r": 0,
@@ -856,15 +856,15 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 64,
+      "g": 35,
+      "b": 26,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 76.67,
-      "height": 23
+      "width": 148,
+      "height": 35
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -876,7 +876,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        59.037,
+        51,
         0,
         0,
         0,
@@ -915,13 +915,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "爆炸鸡",
-    "_N$string": "爆炸鸡",
+    "_string": "",
+    "_N$string": "",
     "_fontSize": 23,
-    "_lineHeight": 23,
-    "_enableWrapText": true,
+    "_lineHeight": 29,
+    "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -930,9 +930,9 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
-    "_N$overflow": 0,
-    "_N$cacheMode": 2,
+    "_N$fontFamily": "Kaiti SC",
+    "_N$overflow": 2,
+    "_N$cacheMode": 0,
     "_id": ""
   },
   {
@@ -966,15 +966,15 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 64,
+      "g": 35,
+      "b": 26,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 33,
-      "height": 22
+      "width": 128,
+      "height": 25
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -985,8 +985,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        2.177,
-        -59.902,
+        0,
+        -49,
         0,
         0,
         0,
@@ -1027,11 +1027,11 @@
     "_dstBlendFactor": 771,
     "_string": "0/0",
     "_N$string": "0/0",
-    "_fontSize": 22,
-    "_lineHeight": 22,
+    "_fontSize": 19,
+    "_lineHeight": 24,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1040,7 +1040,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 2,
     "_id": ""

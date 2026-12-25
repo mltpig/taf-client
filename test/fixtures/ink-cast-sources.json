@@ -1,0 +1,42 @@
+{
+  "paper": {
+    "paperPlayers": ["usPy5qOIPUHCFUOydY7cWQ67gUx2OTjqnIatq/zjZPM=","C+B/EN6OwooGBRtBw/dFoXxpFn8eJGzTIOcCFA5ZstU="],
+    "paperPlayersB": ["PCALHNsK7y/qnOk/jTpU2Inqwt9jKyFFeASsh40EP9w=","6HB2zW1k6qTtIq3ngFeNwOyF/mARbueFIFFarOLQ5fY="],
+    "paperPlayersC": ["nlTaxYWQF1w3KEaN4ECnyCv12KerUio2NyRxzVWCGhw=","0OL9c58c7/iyABnogpDIaL/qwaDmgMXAd04JZeINWtw="],
+    "paperPlayersD": ["w+U3dODGluPgkgTZOklhQt5lrlrSMObCNjXYvfYYiP0=","A/+NjDd2uPGO0Dpm3lkSKPyrDwJU1CcF+Bakbtj4qAU="]
+  },
+  "heroes": {
+    "10001": ["沈照红","paper1#1","垂剑照水","4SYJaukUq9sNffV/XFBNpuFO5vtVIua3KlphlJ7G6Jc="],
+    "10002": ["陆横舟","paper1#2","伏浪拔刀","/j8qGyXnpBc1FGAevwsWlG8GoYTufdrMiB4GO5M32Bg="],
+    "10003": ["秦听雨","paper1#3","拈针听雨","AnuReePBsVNotf3KjdD+sEBkDNZhJMHiaJ4H78BkEvY=","iiX/ZXijaB81nakOx0LHk5p/zdSIs2OZ7lpOUfITgcI="],
+    "10004": ["迟星野","paper1#4","星盘入定","d/Yqed2k/lQEsTXlKrOmaARp0xoleD4y477xJCxBAoE="],
+    "10005": ["石千叠","paper2#1","披山横槌","0je6VDUSDWqbnvcqCSWsYXRoyTg6zuSJaLMt7Gruq+w=","sjIcZGwP+9OJi71qDRVxNdj6dD53/PHSmBra5AZlrZk="],
+    "10006": ["祝飞焰","paper2#2","托焰凝神","8s78J3Jbg4QBgicCtGwJnhFGZt3IiyTqTFX6GY+ef6w="],
+    "10007": ["顾雁行","paper2#3","雁翎垂枪","+/xfbAOCw8cIPkLGM2q6vasAmL7yiuxP3FRPto/MB0A="],
+    "10008": ["雷引秋","paper2#4","起指引霆","IWsNVqHxnEISwisIv3HIK+yEOy7beHPa5jHgZ5Z6aDo="],
+    "10009": ["巫青篆","paper3#1","合印悬身","XTjqfpBovFJkI85YnnCso5s4OBOw8Iai7rVD9mfM5U0="],
+    "10010": ["白凝霜","mist-selected#1","悬莲听雪","tb7l89DNh9O4eDB6YhDj/YGJEAITIPhx4Iik5yHYbhk="],
+    "10011": ["晏无咎","paper3#3","悬笔点朱","iF/cNfMEgI+ZJhRnjhroE8nZ84VJsEYVpJVmjs5+Xfs="],
+    "10012": ["苏长明","paper3#4","抱灯调息","Dh5OwDBFmlT3Q9EHhYrxO9QHT0JebARP8GxU2Nm9T+0="],
+    "10013": ["凌逐浪","paper4#1","凌波转桨","fYquT9S2rxXz8jaVM2F//ZXJwUK5Z5B1or7R7/ZnmNk="],
+    "10015": ["金砺","paper4#2","扶锤磨锋","226FUIGirLuXTq864rvh+9ZNg9rZdTWxPm0+Y/UpgK4="],
+    "10016": ["洛飞雪","paper4#3","垂腕凝雪","C/f6Ulb8mAKLfpaupHxpLcMFF8XPXL+QmmFWJ2TCQJc="],
+    "10017": ["燕北川","paper4#4","倚弓候雁","kEJD8wd1YDb2ncxurQoPzNiCh9XY28wPzyS0Vxwq+yM="],
+    "10018": ["骆乘风","paper5#1","垂缨御风","FK4Ek6Ax7HCuQYTmLWvrk/PPqvtf8U0OsjXbKdXVqnM="],
+    "10019": ["闻九章","paper5#2","扶戟镇渡","WUym/ZmlY0sszOxbwzdzqMB5eEs4N++Qyu4wqJSZEbs="],
+    "10020": ["机衡","paper5#3","跪弩连发","MiO0W812AveHdkFRD072OS3UBPrtbqzaRs5p0ZDQJOo="],
+    "10021": ["墨连丝","paper5#4","揽镜照花","4HJqGwV5dlPZeiX9JHTA1ZIDjNzDPIhpyCXnJu+v188="],
+    "10022": ["许抱瓮","paper6#1","抱瓮纳川","33E7hXyEymIq4X3MrHtSwNswelT6zFhr0VIzpMFi7wA="],
+    "10023": ["裴止戈","paper6#2","负剑御风","1dRSRn0fmXGc/hOdx6CxigfurqB6i1QXYBRwBAorXNQ="],
+    "10024": ["温含烟","paper6#3","提炉含烟","2Iibfp96fuovYamlKHpHVauF9MonRQ4c2yrN1kTS6XA="],
+    "10025": ["唐小满","paper6#4","屈身放灯","UNP/S4K45JM4Ucb2aFEowIlJy6MlQwbEfsPimV3vZmY="],
+    "10026": ["贺三更","paper7#1","翻鹤衔刃","bPyQFUoAVqRn2jA5Z14eGXVu2NVSnPWP0/qFS41g/5M="],
+    "10027": ["桑寄舟","paper7#2","悬丝提影","bz51aCo5jXsdmrzuBGvhTYWcZ1ozITZ2AnDwiheMIKY="],
+    "10028": ["常青山","paper7#3","盘根行气","Q7+pEM2iS4Bnh5UbzFtYUyxGIcZ5d2eIttuESc364xE="],
+    "10029": ["棠惊蛰","paper7#4","收拳惊蛰","U+nGmXJ43OEiSLdJWt4+XARiqQFloDuPmAskGDvIv5M="],
+    "10030": ["柳十音","paper8#1","抱琵坐莲","uO/W9GBFSF3GB+mKaiguVMHnNwkkOVM+TIhNrx9weUw="],
+    "10031": ["汐问潮","paper8#2","倚笛问潮","GJCvSFcH8s5njb8dFbQiPZ8Bf9XU8Q2Up3OOyI8ofAM="],
+    "10032": ["瞿照水","paper8#3","捧日照江","wlRa+Kv5F8yvUMLkgaZM3E8JBqFdXohiyyBldqucL+I="],
+    "10033": ["卓忘年","paper8#4","垂须传火","NR5cfuhjQicZ3Cx4AcrvY3xwl29hKvvwow4WXZyBbJo="]
+  }
+}

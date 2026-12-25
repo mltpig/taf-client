@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "./ModuTables"
 import Base64 from "../../../framework/utils/Base64";
 import { UIACT } from "../../../framework/utils/Enumer";
 import EventDispatcher from "../../../framework/utils/EventDispatcher";
@@ -16,7 +17,7 @@ import { DS, ES } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
 
-const {ccclass, property} = cc._decorator;
+const {ccclass} = cc._decorator;
 
 /**
  * 战斗结算
@@ -35,7 +36,7 @@ export default class PveResult extends GameView {
     private isWin: boolean;
     private rewardData: Array<AWARDDATA>;
     private getAward: boolean = false;
-    private normal: boolean;
+    protected get special() { return false }
 
     private fm = GameManager.getFM();
 
@@ -48,8 +49,10 @@ export default class PveResult extends GameView {
         this.awardNode = this.getNode("awardNode")
         this.exitBtn = this.getNode("exitBtn")
         this.fightBtn = this.getNode("fightBtn")
-        this.exitBtn.active = false
-        this.fightBtn.active = false
+        if (!this.special) {
+            this.exitBtn.active = false
+            this.fightBtn.active = false
+        }
 
         this.adBtn = this.getNode("adBtn")
         this.adTxt = this.getCpByType("adTxt", cc.Label)
@@ -61,7 +64,7 @@ export default class PveResult extends GameView {
         this.initView()
 
         this.adBtn.active = !this.getAward && this.rewardData.length > 0
-        this.adTxt.string = "直接领取额外奖励"
+        this.adTxt.string = uiCopy.PveResult.showComplete_
     }
 
     onTouchEnd (name: string) {
@@ -75,7 +78,7 @@ export default class PveResult extends GameView {
             case "fightBtn":
                 // 重新战斗
                 GameUtils.loadScene({
-                    type: SCENETYPE.pve,
+                    type: this.special ? this.fm.pveType : SCENETYPE.pve,
                     name: "pve",
                     mapId: this.fm.mapId,
                     waveId: this.fm.waveId,
@@ -103,107 +106,59 @@ export default class PveResult extends GameView {
     }
 
     initView () {
-        this.winTxt.string = this.isWin ? "战斗胜利" : "战斗失败"
-        this.waveTxt.string = "结算波次：" + DS(this.fm.curWave)
-        this.scoreTxt.string = "总计积分：" + DS(this.fm.curScore)
+        this.winTxt.string = this.isWin ? uiCopy.PveResult.initView : uiCopy.PveResult.initView2
+        this.waveTxt.string = formatCopy(uiCopy.PveResult.initView3, DS(this.fm.curWave))
+        this.scoreTxt.string = formatCopy(uiCopy.PveResult.initView4, DS(this.fm.curScore))
 
-        let mapId = this.fm.mapId;
-        let waveId = this.fm.waveId;
-        let awards = this.fm.awards                                // 随机奖励
-        let lastAwards = PlayerManager.addProp(awards, false)           // 最终奖励
-        this.rewardData = lastAwards
-        GameUtils.addAward(lastAwards, this.awardNode)
-        
-        EventDispatcher.dispatchEvent(Events.game_logic_event, {
-            type: COMMONLOGICTYPE.map
-        })
+        const {mapId, waveId, curWave, curScore} = this.fm
+        this.rewardData = PlayerManager.addProp(this.fm.awards, false)
+        GameUtils.addAward(this.rewardData, this.awardNode)
+        if (!this.special) EventDispatcher.dispatchEvent(Events.game_logic_event, {type: COMMONLOGICTYPE.map})
 
-        // 结算
-        let d = StaticManager.getWaveData(waveId) as WAVEDATA
-        this.normal = d.type != PVETYPE.endless
-        let locald = PlayerManager.mapData
-        let data: MAPLOCALDATA;
-        for (let i = 0; i < locald.length; i++) {
-            if (locald[i].id == mapId) {
-                data = locald[i]
-                break
-            }
-        }
-        
-        let fix: boolean = false
-        if (this.isWin) {
-            if (this.normal) {
-                // 打当前已解锁最大关卡
-                if (parseInt(waveId) == parseInt(data.waveId)) {
-                    data.waveId = d.nextId.toString()
-                    data.wave = ES(0)
-                    data.score = ES(0)
-                    fix = true
-
-                    EventDispatcher.dispatchEvent(Events.game_logic_event, {
-                        type: COMMONLOGICTYPE.diff,
-                        value: parseInt(d.id.toString()),
-                        mapId: mapId.toString(),
-                    })
-                }
-            }
-        } else {
-            if (this.normal) {
-                let change = DS(this.fm.curWave) > DS(data.wave)
-                data.wave = change ? this.fm.curWave : data.wave
-                data.score = change ? this.fm.curScore : data.score
-                fix = change
-            } else {
-                let change = DS(this.fm.curScore) > DS(data.endlessScore)
-                data.endlessWave = change ? this.fm.curWave : data.endlessWave
-                data.endlessScore = change ? this.fm.curScore : data.endlessScore
-                fix = change
-            }
-        }
-        // 本地数据更新
-        if (fix) {
-            PlayerManager.mapCommand(data)
+        const stage = StaticManager.getWaveData(waveId)
+        const normal = stage.type != PVETYPE.endless
+        const save = PlayerManager.mapData.find(row => row.id == mapId)
+        if (this.isWin && normal && parseInt(waveId) === parseInt(save.waveId)) {
+            save.waveId = stage.nextId.toString()
+            save.wave = ES(0)
+            save.score = ES(0)
+            if (!this.special) EventDispatcher.dispatchEvent(Events.game_logic_event, {
+                type: COMMONLOGICTYPE.diff,
+                value: parseInt(stage.id.toString()),
+                mapId: mapId.toString()
+            })
+            PlayerManager.mapCommand(save)
+        } else if (!this.isWin && normal && DS(curWave) > DS(save.wave)) {
+            save.wave = curWave
+            save.score = curScore
+            PlayerManager.mapCommand(save)
+        } else if (!this.isWin && !normal && DS(curScore) > DS(save.endlessScore)) {
+            save.endlessWave = curWave
+            save.endlessScore = curScore
+            PlayerManager.mapCommand(save)
         }
         PlayerManager.updateTaskState()
-        
-        let self = this
-        let updateEnd = function () {
-            if (!cc.isValid(self)) return
-            self.exitBtn.active = true
-            self.fightBtn.active = true
-        }
+        if (this.special && this.fm.pveType === SCENETYPE.common) return
 
-        if (this.normal) { 
-            updateEnd()
-            return 
+        const updateEnd = () => {
+            if (!cc.isValid(this)) return
+            this.exitBtn.active = true
+            this.fightBtn.active = true
         }
-        
-        EventDispatcher.dispatchEvent(Events.game_logic_event, {
-            type: COMMONLOGICTYPE.wave,
-            value: DS(this.fm.curWave),
+        if (normal) return updateEnd()
+        if (!this.special) EventDispatcher.dispatchEvent(Events.game_logic_event, {
+            type: COMMONLOGICTYPE.wave, value: DS(curWave)
         })
-        
-        // 离线模式
-        if (PlayerManager.isOutLine) {
-            updateEnd()
-            return 
-        }
+        if (PlayerManager.isOutLine) return updateEnd()
 
-        let mapData: MAPDATA = StaticManager.getStaticValue("static_map_data", mapId)
-        let index = mapData.index
-
-        let secret = Base64.encode(PlayerManager.uid + DS(this.fm.curWave) + DS(this.fm.curScore))
+        const table = this.special ? "static_special_map_data" : "static_map_data"
+        const mapData: MAPDATA = StaticManager.getStaticValue(table, mapId)
+        const wave = DS(curWave), score = DS(curScore), uid = PlayerManager.uid
         new CloudCommand(CLOUDFUN.updateServerRank, {
-            uid: PlayerManager.uid,
-            index: index,
+            uid,
+            index: mapData.index,
             runeType: GameManager.runeType,
-            data: {
-                uid: PlayerManager.uid,
-                name: PlayerManager.playerData.name,
-                wave: DS(this.fm.curWave),
-                score: DS(this.fm.curScore),
-                secret: secret,
-            }
+            data: {uid, name: PlayerManager.playerData.name, wave, score, secret: Base64.encode(uid + wave + score)}
         }, updateEnd, updateEnd)
     }
 }

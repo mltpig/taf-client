@@ -1,5 +1,6 @@
-import { ATTRTYPE, CAMPTYPE, CONDITIONTYPE, STATETYPE } from "../../other/FightEnum";
-import { DS, random2, spliceArray } from "../../other/Global";
+import {evolutionInterval} from "../../module/pve/InkCombat"
+import { ATTRTYPE, CAMPTYPE, CONDITIONTYPE } from "../../other/FightEnum";
+import { random2 } from "../../other/Global";
 import ActorBase from "../ActorBase";
 import MonsterActor from "../monster/MonsterActor";
 import RealValue from "./RealValue";
@@ -43,73 +44,8 @@ export default class Condition {
         }
     }
 
-    // 实时的条件判断
-    checkCurrent (condition: Array<Array<any>>) {
-        // 且 逻辑
-        let can = true
-        for (let i = 0; i < condition.length; i++) {
-            const v = condition[i];
-            switch (v[0]) {
-                // 0 类型 1 计算方式 2 数量 3... 条件
-                case CONDITIONTYPE.hp:
-                    if (!this.check1(v[1], this.getHpPer(), v[2])) {
-                        can = false
-                    }
-                    break;
-                case CONDITIONTYPE.aim:
-                    let ndef = this.target._addition.getSkillData(this.target.normalSkill)
-                    let ntarget = this.target.checkTarget(ndef)
-                    if (!ntarget) {
-                        can = false
-                    }
-                    break;
-                case CONDITIONTYPE.pro:
-                    if (!this.check1(4, random2(0,100), v[2])) {
-                        can = false
-                    }
-                    break;
-                case CONDITIONTYPE.monsterType:
-                    let hit: boolean = false
-                    if (this.target.campType == CAMPTYPE.monster) {
-                        let newt = this.target as MonsterActor
-                        if (this.check1(v[1], newt.data.type, v[2])) {
-                            hit = true
-                        }
-                    }
-                    if (!hit) { can = false }
-                    break;
-                case CONDITIONTYPE.rangeMonster:
-                    // 范围内不存在敌人
-                    let range = v[2] 
-                    let camp = v[3]
-                    let actors = this.target.fm.getActorsByCamp(camp)
-                    for (let i1 = 0; i1 < actors.length; i1++) {
-                        let v1 = actors[i1]
-                        let can1 = this.target.node.position.sub(v1.node.position).mag() <= range
-                        if (can1) {
-                            can = false
-                            break
-                        }
-                    }
-                    break;
-                case CONDITIONTYPE.atkSpeed:
-                case CONDITIONTYPE.cd:
-                case CONDITIONTYPE.skill:
-                case CONDITIONTYPE.kill:
-                case CONDITIONTYPE.target:
-                case CONDITIONTYPE.timer:
-                case CONDITIONTYPE.atkNum:
-                default:
-                    can = false
-                    break;
-            }
-
-            if (can == false) {
-                break
-            }
-        }   
-        
-        return can
+    checkCurrent (conditions: any[][]) {
+        return this.matches(conditions)
     }
 
     // condition 0 类型 1 计算方式 2 数量 3... 条件
@@ -128,7 +64,7 @@ export default class Condition {
                     case CONDITIONTYPE.skill:
                     case CONDITIONTYPE.kill:
                     case CONDITIONTYPE.atkNum:
-                        let newData = spliceArray(v,0,3)
+                        let newData = v.slice(3)
                         this.target._notes.addTimeNotes(state.uid, v[0], newData)
                         break;
                     default:
@@ -137,89 +73,55 @@ export default class Condition {
             }
         }
 
-        // 且 逻辑
-        let can = true
-        for (let i = 0; i < condition.length; i++) {
-            const v = condition[i];
-            switch (v[0]) {
-                // 0 类型 1 计算方式 2 数量 3... 条件
+        return this.matches(condition, state)
+    }
+
+    // Instant checks have no state counters. Keep short-circuit and RNG order.
+    private matches (conditions: any[][], state?: STATEDATA) {
+        const actor = this.target
+        for (const v of conditions) {
+            const type = v[0], op = v[1], value = v[2]
+            switch (type) {
                 case CONDITIONTYPE.hp:
-                    if (!this.check1(v[1], this.getHpPer(), v[2])) {
-                        can = false
-                    }
-                    break;
+                    if (!this.check1(op, this.getHpPer(), value)) return false
+                    break
                 case CONDITIONTYPE.aim:
-                    let ndef = this.target._addition.getSkillData(this.target.normalSkill)
-                    let ntarget = this.target.checkTarget(ndef)
-                    if (!ntarget) {
-                        can = false
-                    }
-                    break;
+                    if (!actor.hasTarget(actor._addition.getSkillData(actor.normalSkill))) return false
+                    break
                 case CONDITIONTYPE.target:
-                    let def = this.target._addition.getSkillData(state.skillId)
-                    let target = this.target.checkTarget(def)
-                    if (!target) {
-                        can = false
-                    }
-                    break;
+                    if (!state || !actor.hasTarget(actor._addition.getSkillData(state.skillId))) return false
+                    break
                 case CONDITIONTYPE.atkSpeed:
-                    let curAtkSpeed = this.target._notes.getTimeNotes(state.uid, v[0])
-                    let atkSpeed = this.target._realValue.getUseAttr(ATTRTYPE.atkSpeed)
-                    if (!this.check1(v[1], curAtkSpeed, atkSpeed)) {
-                        can = false
-                    }
-                    break;
+                    if (!state || !this.check1(op, actor._notes.getTimeNotes(state.uid, type),
+                        actor._realValue.getUseAttr(ATTRTYPE.atkSpeed)*evolutionInterval(actor))) return false
+                    break
                 case CONDITIONTYPE.pro:
-                    if (!this.check1(4, random2(0,100), v[2])) {
-                        can = false
-                        // 清除记录
-                        this.target._notes.clearNotes(state.uid)
+                    if (!this.check1(4, random2(0, 100), value)) {
+                        if (state) actor._notes.clearNotes(state.uid)
+                        return false
                     }
-                    break;
+                    break
                 case CONDITIONTYPE.monsterType:
-                    let hit: boolean = false
-                    if (this.target.campType == CAMPTYPE.monster) {
-                        let newt = this.target as MonsterActor
-                        if (this.check1(v[1], newt.data.type, v[2])) {
-                            hit = true
-                        }
-                    }
-                    if (!hit) { can = false }
-                    break;
+                    if (actor.campType != CAMPTYPE.monster ||
+                        !this.check1(op, (actor as MonsterActor).data.type, value)) return false
+                    break
                 case CONDITIONTYPE.rangeMonster:
-                    // 范围内不存在敌人
-                    let range = v[2] 
-                    let camp = v[3]
-                    let actors = this.target.fm.getActorsByCamp(camp)
-                    for (let i1 = 0; i1 < actors.length; i1++) {
-                        let v1 = actors[i1]
-                        let can1 = this.target.node.position.sub(v1.node.position).mag() <= range
-                        if (can1) {
-                            can = false
-                            break
-                        }
+                    for (const other of actor.fm.getActorsByCamp(v[3])) {
+                        if (actor.inRange(other, value)) return false
                     }
-                    break;
+                    break
                 case CONDITIONTYPE.cd:
-                case CONDITIONTYPE.skill:   //    技能类型
+                case CONDITIONTYPE.skill:
                 case CONDITIONTYPE.kill:
                 case CONDITIONTYPE.timer:
                 case CONDITIONTYPE.atkNum:
-                    let curNum = this.target._notes.getTimeNotes(state.uid, v[0])
-                    if (!this.check1(v[1], curNum, v[2])) {
-                        can = false
-                    }
-                    break;
+                    if (!state || !this.check1(op, actor._notes.getTimeNotes(state.uid, type), value)) return false
+                    break
                 default:
-                    break;
+                    if (!state) return false
             }
-
-            if (can == false) {
-                break
-            }
-        }   
-
-        return can
+        }
+        return true
     }
 
     getHpPer (): number {

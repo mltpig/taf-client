@@ -3,35 +3,17 @@ import { PATHS } from "../other/Paths";
 /**
  * 资源管理类
  */
- class AssetManager {
-    private static instance_: AssetManager
-    static getInstance (): AssetManager {
-        if (!this.instance_) {
-            this.instance_ = new AssetManager()
-        }
-        return AssetManager.instance_
-    }
-
+class AssetManager {
     // 预制体
     prefabs: Map<string, cc.Prefab> = new Map();
     
-    // 游戏内常用预制体
-    commonPrefabs: Array<string> = [
-        "awardPanel",
-    ]
-
-    init () {
-        let self = this
-        for (let i = 0; i < this.commonPrefabs.length; i++) {
-            let key = this.commonPrefabs[i]
-            cc.resources.load(PATHS.common + "/" + key, function (err, prefab) {
-                if (err) {
-                    console.log(err)
-                } else {
-                    self.prefabs.set(key, <cc.Prefab>prefab)
-                }
-            });
-        }
+    init (ready: (err?: Error) => void) {
+        if (this.prefabs.has("awardPanel")) return ready()
+        cc.resources.load(PATHS.common + "/awardPanel", cc.Prefab, (err, prefab) => {
+            if (err || !prefab) return ready(err || new Error("awardPanel"))
+            this.prefabs.set("awardPanel", prefab.addRef() as cc.Prefab)
+            ready()
+        })
     }
 
     getPrefab (name: string) {
@@ -73,4 +55,4 @@ import { PATHS } from "../other/Paths";
     }
 }
 
-export default AssetManager.getInstance()
+export default new AssetManager()

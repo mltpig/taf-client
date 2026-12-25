@@ -1,3 +1,4 @@
+import {uiCopy} from "./ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import { UIACT } from "../../../framework/utils/Enumer";
 import GameManager from "../../manager/GameManager";
@@ -90,7 +91,8 @@ export default class PveSet extends GameView {
                         this.dispatchEvent_(Events.fight_resumeGame_event)
                     }
                 }.bind(this)
-                GameUtils.addTips("是否立即结束战斗并结算?", cb, TIPSTYPE.all, 0)
+                GameUtils.addTips(uiCopy.PveSet.onTouchEnd, cb, TIPSTYPE.all, 0,
+                    { title:uiCopy.PveSet.onTouchEnd2, accept:uiCopy.PveSet.onTouchEnd3, cancel:uiCopy.PveSet.resume })
             break;
             case "fightBtn":
                 this.close_()

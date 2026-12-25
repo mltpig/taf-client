@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "83674369-66c0-422e-be58-b00cafdf01df",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": false,
+  "width": 128,
+  "height": 128,
+  "platformSettings": {},
+  "subMetas": {
+    "moonScroll": {
+      "ver": "1.0.6",
+      "uuid": "be16ade9-3a29-4923-a57f-ac123b514172",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "83674369-66c0-422e-be58-b00cafdf01df",
+      "trimType": "none",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 128,
+      "height": 128,
+      "rawWidth": 128,
+      "rawHeight": 128,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

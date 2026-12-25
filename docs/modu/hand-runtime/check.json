@@ -1,0 +1,442 @@
+{
+  "scope": "Decoded PNG alpha, TS runtime with mocked Creator renderer and game services",
+  "summary": {
+    "clips": 105,
+    "primary": 27,
+    "derived": 78,
+    "frameCount": 1514,
+    "emptyTimingFrames": 1,
+    "majors": 19,
+    "passives": 4,
+    "attacks": 19,
+    "swift": 19,
+    "frames": 133,
+    "maxDrift": 7.105427357601002e-14,
+    "contacts": 19,
+    "assists": 0,
+    "denseHits": 350,
+    "denseLayers": 46,
+    "remaining": 0
+  },
+  "frameTableHash": "c3e34aeab4385dbe88df64a145d79a53f40ec2e3e3d7e40576d21f6dadaac730",
+  "paint": {
+    "sourceSheets": 22,
+    "outputs": 6,
+    "majorRampSamples": {
+      "bloodRain": 9011,
+      "bloodPoint": 130,
+      "dharma": 1117,
+      "windTip": 749,
+      "windBreak": 6153,
+      "brush": 5913,
+      "arc": 5346,
+      "strike_blue": 181,
+      "needleJet": 151,
+      "roar": 9072,
+      "altar": 58352,
+      "sickle": 1036,
+      "sickle2": 2146,
+      "sickle3": 1605,
+      "sickle4": 1052,
+      "sickle5": 5333,
+      "taiji": 34314,
+      "snow": 11993,
+      "hail": 266,
+      "grasp": 13780,
+      "claw": 13780,
+      "fan": 7373,
+      "strike_amber": 181,
+      "fletch": 615,
+      "cyclone": 9495,
+      "rain": 19449,
+      "smite": 538,
+      "laser": 7276,
+      "flare": 181,
+      "laserCore": 1377,
+      "voidCut": 4180,
+      "barrage": 8697,
+      "rift": 32117,
+      "higan": 31355,
+      "pistil": 198,
+      "delayCut": 13028,
+      "storm": 52369,
+      "cross": 7517
+    },
+    "uniqueMajorTones": 19,
+    "registeredAnchors": 26,
+    "pooledFrames": 64
+  },
+  "textures": [
+    {
+      "name": "riverArts",
+      "width": 4020,
+      "height": 4029,
+      "sha256": "75c2f58df0bd3aa84b3ffc9763553d83395af89bc12f9523137ca09f4edce139"
+    },
+    {
+      "name": "current",
+      "width": 4020,
+      "height": 4030,
+      "sha256": "5eb381fe1ce519146591c9c91480fc98e6d8e9d808477e24d2084fef3b449fc5"
+    }
+  ],
+  "poses": {
+    "dharma": {
+      "frames": 18,
+      "visible": 18
+    },
+    "windTip": {
+      "frames": 12,
+      "visible": 12
+    },
+    "windBreak": {
+      "frames": 14,
+      "visible": 14
+    },
+    "higan": {
+      "frames": 30,
+      "visible": 30
+    },
+    "pistil": {
+      "frames": 10,
+      "visible": 10
+    },
+    "bloodRain": {
+      "frames": 42,
+      "visible": 41
+    },
+    "bloodPoint": {
+      "frames": 8,
+      "visible": 8
+    },
+    "lance": {
+      "frames": 19,
+      "visible": 19
+    },
+    "dash": {
+      "frames": 20,
+      "visible": 20
+    },
+    "cut": {
+      "frames": 17,
+      "visible": 17
+    },
+    "brush": {
+      "frames": 16,
+      "visible": 16
+    },
+    "arc": {
+      "frames": 25,
+      "visible": 25
+    },
+    "roar": {
+      "frames": 28,
+      "visible": 28
+    },
+    "altar": {
+      "frames": 44,
+      "visible": 44
+    },
+    "sickle": {
+      "frames": 8,
+      "visible": 8
+    },
+    "taiji": {
+      "frames": 27,
+      "visible": 27
+    },
+    "snow": {
+      "frames": 19,
+      "visible": 19
+    },
+    "grasp": {
+      "frames": 26,
+      "visible": 26
+    },
+    "fan": {
+      "frames": 19,
+      "visible": 19
+    },
+    "cyclone": {
+      "frames": 20,
+      "visible": 20
+    },
+    "rain": {
+      "frames": 38,
+      "visible": 38
+    },
+    "laser": {
+      "frames": 24,
+      "visible": 24
+    },
+    "voidCut": {
+      "frames": 18,
+      "visible": 18
+    },
+    "barrage": {
+      "frames": 23,
+      "visible": 23
+    },
+    "rift": {
+      "frames": 43,
+      "visible": 43
+    },
+    "scroll": {
+      "frames": 21,
+      "visible": 21
+    },
+    "delayCut": {
+      "frames": 30,
+      "visible": 30
+    },
+    "storm": {
+      "frames": 31,
+      "visible": 31
+    },
+    "cross": {
+      "frames": 20,
+      "visible": 20
+    },
+    "moon": {
+      "frames": 20,
+      "visible": 20
+    },
+    "razor": {
+      "frames": 25,
+      "visible": 25
+    },
+    "water": {
+      "frames": 17,
+      "visible": 17
+    },
+    "bloom": {
+      "frames": 20,
+      "visible": 20
+    },
+    "rank": {
+      "frames": 27,
+      "visible": 27
+    }
+  },
+  "waves": [
+    {
+      "id": 100011,
+      "style": "voidCut",
+      "jet": "wave_100011",
+      "hit": "seal_100011",
+      "route": "thread",
+      "tone": "rouge",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100021,
+      "style": "brush",
+      "jet": "wave_100021",
+      "hit": "seal_100021",
+      "route": "thread",
+      "tone": "honey",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100031,
+      "style": "brush",
+      "jet": "wave_100031",
+      "hit": "seal_100031",
+      "route": "thread",
+      "tone": "cobalt",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100041,
+      "style": "voidCut",
+      "jet": "wave_100041",
+      "hit": "seal_100041",
+      "route": "thread",
+      "tone": "iris",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100061,
+      "style": "brush",
+      "jet": "wave_100061",
+      "hit": "seal_100061",
+      "route": "thread",
+      "tone": "vermilion",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100071,
+      "style": "brush",
+      "jet": "wave_100071",
+      "hit": "seal_100071",
+      "route": "thread",
+      "tone": "kingfisher",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100091,
+      "style": "voidCut",
+      "jet": "wave_100091",
+      "hit": "seal_100091",
+      "route": "thread",
+      "tone": "lagoon",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100101,
+      "style": "voidCut",
+      "jet": "wave_100101",
+      "hit": "seal_100101",
+      "route": "thread",
+      "tone": "glacier",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100111,
+      "style": "brush",
+      "jet": "wave_100111",
+      "hit": "seal_100111",
+      "route": "thread",
+      "tone": "wine",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100171,
+      "style": "brush",
+      "jet": "wave_100171",
+      "hit": "seal_100171",
+      "route": "thread",
+      "tone": "marigold",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100181,
+      "style": "voidCut",
+      "jet": "wave_100181",
+      "hit": "seal_100181",
+      "route": "thread",
+      "tone": "lapisBlue",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100191,
+      "style": "brush",
+      "jet": "wave_100191",
+      "hit": "seal_100191",
+      "route": "thread",
+      "tone": "bronze",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100212,
+      "style": "voidCut",
+      "jet": "wave_100212",
+      "hit": "seal_100212",
+      "route": "thread",
+      "tone": "plum",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100231,
+      "style": "voidCut",
+      "jet": "wave_100231",
+      "hit": "seal_100231",
+      "route": "thread",
+      "tone": "steel",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100241,
+      "style": "brush",
+      "jet": "wave_100241",
+      "hit": "seal_100241",
+      "route": "thread",
+      "tone": "malachite",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100253,
+      "style": "brush",
+      "jet": "wave_100253",
+      "hit": "seal_100253",
+      "route": "thread",
+      "tone": "persimmon",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100271,
+      "style": "voidCut",
+      "jet": "wave_100271",
+      "hit": "seal_100271",
+      "route": "thread",
+      "tone": "inkBlue",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    },
+    {
+      "id": 100291,
+      "style": "brush",
+      "jet": "wave_100291",
+      "hit": "seal_100291",
+      "route": "thread",
+      "tone": "redGold",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 10
+    },
+    {
+      "id": 100301,
+      "style": "voidCut",
+      "jet": "wave_100301",
+      "hit": "seal_100301",
+      "route": "thread",
+      "tone": "sakura",
+      "beat": "strike",
+      "threadFrames": 5,
+      "contactFrames": 14
+    }
+  ],
+  "audio": [
+    [
+      "light",
+      0.45
+    ],
+    [
+      "finish",
+      0.5
+    ]
+  ]
+}

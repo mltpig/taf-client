@@ -1,5 +1,4 @@
 import EventDispatcher from "../framework/utils/EventDispatcher";
-import AudioManager from "./manager/AudioManager";
 import GameManager from "./manager/GameManager";
 import LogicManager from "./manager/LogicManager";
 
@@ -31,7 +30,6 @@ export default class StartGame extends cc.Component {
         EventDispatcher.init()
         GameManager.init()
         LogicManager.init()
-        AudioManager.init()
     }   
 
     synchroGameSpeed () {

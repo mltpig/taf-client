@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>墨渡 · 从开场到开战</title>
+<link rel="icon" type="image/png" href="art/routeLamp.png">
+<link rel="stylesheet" href="flow.css">
+<body>
+<header>
+  <button class="brand" data-act="overview">墨渡<span>方案对比</span></button>
+  <nav id="themes" aria-label="方案">
+    <button data-theme="a">A　推荐开局</button>
+    <button data-theme="b">B　地图选关</button>
+    <button data-theme="c">C　棋盘主页</button>
+  </nav>
+  <nav id="steps" aria-label="切换画面">
+    <button data-step="start">开始页</button><button data-step="home">主页</button><button data-step="plan">布阵</button>
+  </nav>
+  <button data-act="overview" class="nine">九图总览</button>
+  <button data-act="full" class="fs" title="切换全屏" aria-label="全屏">⛶</button>
+</header>
+<main>
+  <section id="stage">
+    <div id="world"></div>
+    <div id="ui"></div>
+    <div id="sheet"></div>
+    <output id="message" role="status"></output>
+    <button id="end" data-act="exitGame">返回选稿</button>
+  </section>
+  <aside id="overview"></aside>
+</main>
+<footer><span id="caption"></span><span>离线试玩 · 与正式存档隔离　　← → 换方案　↑ ↓ 换页面</span></footer>
+<script src="flow.js"></script>
+</body></html>

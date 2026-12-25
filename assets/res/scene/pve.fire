@@ -269,15 +269,15 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 255,
+      "g": 255,
+      "b": 255,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1560,
-      "height": 720
+      "width": 1440,
+      "height": 800
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -329,7 +329,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "0b2848ef-76c3-4547-bdb6-522ff8c0d9e2"
+      "__uuid__": "65b7fe45-29d9-443d-bc3f-acb4febd06e0"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -360,7 +360,7 @@
       }
     ],
     "_prefab": null,
-    "_opacity": 255,
+    "_opacity": 0,
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
@@ -615,15 +615,15 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 123,
-      "g": 242,
-      "b": 255,
+      "r": 255,
+      "g": 237,
+      "b": 188,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 800,
-      "height": 25
+      "width": 397,
+      "height": 41
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -634,8 +634,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        23.307,
-        41.724,
+        -45,
+        47,
         0,
         0,
         0,
@@ -674,23 +674,23 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "拖拽英雄上阵，当前可上阵人数：               长按英雄可以查看英雄技能",
-    "_N$string": "拖拽英雄上阵，当前可上阵人数：               长按英雄可以查看英雄技能",
-    "_fontSize": 20,
-    "_lineHeight": 20,
-    "_enableWrapText": true,
+    "_string": "拖拽侠客至亮格布阵　可上阵",
+    "_N$string": "拖拽侠客至亮格布阵　可上阵",
+    "_fontSize": 24,
+    "_lineHeight": 29,
+    "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
-    "_N$horizontalAlign": 0,
-    "_N$verticalAlign": 0,
-    "_N$fontFamily": "Arial",
-    "_N$overflow": 1,
+    "_N$horizontalAlign": 1,
+    "_N$verticalAlign": 1,
+    "_N$fontFamily": "Kaiti SC",
+    "_N$overflow": 2,
     "_N$cacheMode": 0,
     "_id": "b2Hw5LYJJHhrvsNUZML+sk"
   },
@@ -712,15 +712,15 @@
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
-      "r": 123,
-      "g": 242,
-      "b": 255,
+      "r": 246,
+      "g": 205,
+      "b": 131,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 350,
-      "height": 25
+      "width": 95,
+      "height": 35
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -731,8 +731,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        130.742,
-        41.724,
+        147,
+        47,
         0,
         0,
         0,
@@ -773,22 +773,22 @@
     "_dstBlendFactor": 771,
     "_string": "1/4",
     "_N$string": "1/4",
-    "_fontSize": 20,
-    "_lineHeight": 20,
-    "_enableWrapText": true,
+    "_fontSize": 24,
+    "_lineHeight": 29,
+    "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_batchAsBitmap": false,
     "_styleFlags": 0,
     "_underlineHeight": 0,
-    "_N$horizontalAlign": 0,
-    "_N$verticalAlign": 0,
-    "_N$fontFamily": "Arial",
-    "_N$overflow": 1,
-    "_N$cacheMode": 2,
+    "_N$horizontalAlign": 1,
+    "_N$verticalAlign": 1,
+    "_N$fontFamily": "Kaiti SC",
+    "_N$overflow": 2,
+    "_N$cacheMode": 0,
     "_id": "57wcbKq8FE+pDrnb22+t2f"
   },
   {
@@ -1144,7 +1144,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "325d4dee-c3a0-4964-9540-ab696ff4d958"
+      "__uuid__": "63cf8c85-ded0-5f07-9c7d-91c846d6c47e"
     },
     "_type": 1,
     "_sizeMode": 0,
@@ -1313,9 +1313,9 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "325d4dee-c3a0-4964-9540-ab696ff4d958"
+      "__uuid__": "7c62822e-abc4-5054-a68c-a2bd7a7ae4cf"
     },
-    "_type": 1,
+    "_type": 0,
     "_sizeMode": 0,
     "_fillType": 0,
     "_fillCenter": {
@@ -1375,14 +1375,14 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 237,
+      "b": 188,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 120,
-      "height": 120
+      "width": 94,
+      "height": 52
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1394,7 +1394,7 @@
       "ctor": "Float64Array",
       "array": [
         0,
-        0,
+        1,
         0,
         0,
         0,
@@ -1433,13 +1433,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "开始\n战斗",
-    "_N$string": "开始\n战斗",
-    "_fontSize": 32,
-    "_lineHeight": 32,
+    "_string": "开战",
+    "_N$string": "开战",
+    "_fontSize": 34,
+    "_lineHeight": 41,
     "_enableWrapText": false,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1448,9 +1448,9 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
-    "_N$overflow": 1,
-    "_N$cacheMode": 1,
+    "_N$fontFamily": "Kaiti SC",
+    "_N$overflow": 2,
+    "_N$cacheMode": 0,
     "_id": "09F/wxHFJB9Yt/WT/gl7R0"
   },
   {
@@ -1551,7 +1551,7 @@
         "__uuid__": "fb878640-46e8-48fa-bcbc-9b2dbaad1475"
       }
     ],
-    "playOnLoad": true,
+    "playOnLoad": false,
     "_id": "9cOt1h1yFD8orE9/+80c4T"
   },
   {
@@ -1642,8 +1642,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 240,
+      "b": 211,
       "a": 255
     },
     "_contentSize": {
@@ -1703,10 +1703,10 @@
     "_string": "拖拽到位置可以上阵，松开取消上阵",
     "_N$string": "拖拽到位置可以上阵，松开取消上阵",
     "_fontSize": 40,
-    "_lineHeight": 40,
+    "_lineHeight": 42,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1715,7 +1715,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": "ecmqP+D8BJiLkdnecuw7ib"
@@ -1736,7 +1736,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "325d4dee-c3a0-4964-9540-ab696ff4d958"
+      "__uuid__": "63cf8c85-ded0-5f07-9c7d-91c846d6c47e"
     },
     "_type": 1,
     "_sizeMode": 0,
@@ -1930,13 +1930,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "附身英雄:",
-    "_N$string": "附身英雄:",
+    "_string": "附身侠客:",
+    "_N$string": "附身侠客:",
     "_fontSize": 20,
-    "_lineHeight": 20,
+    "_lineHeight": 22,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -1945,7 +1945,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 1,
     "_id": "8b/L2klCNMt7NSp+9RXz9C"

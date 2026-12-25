@@ -1,7 +1,7 @@
-import CCAnimation from "../../../framework/creator/CCAnimation";
 import { getMoveAngle } from "../../../framework/utils/MoveUtil";
 import { CAMPTYPE, STATETYPE } from "../../other/FightEnum";
 import ActorBase from "../ActorBase";
+import {swift} from "../InkRepertoire";
 import BulletBase from "./BulletBase";
 
 /**
@@ -18,6 +18,8 @@ export default class BulletLaser extends BulletBase {
     private sustainNum: number = 0;
     private intervalNum: number = 0;
     private recordTime: number = 0;
+    private gas=false
+    private age=0
     private wide: number = 0;   
     private curSustain: number = 0;
 
@@ -35,15 +37,22 @@ export default class BulletLaser extends BulletBase {
         this.node.removeComponent(cc.BoxCollider)
         this.node.removeComponent(cc.CircleCollider)
 
+        // The mirrored basic attack keeps the laser hit timer only.
+        if(swift.has(+data.id%900000000)){
+            this.gas=false
+            this.showFlight()
+            return
+        }
         // 子弹样式
         if (parseInt(this.data.res) != 0) {
+            this.gas=this.fm.ink.bindBeam(+data.id,this.aniNode)
+            if (!this.gas) {
+                this.showFlight()
+                let sprite = this.aniNode.getComponent(cc.Sprite)
+                sprite.type = cc.Sprite.Type.SLICED
+                sprite.sizeMode = cc.Sprite.SizeMode.CUSTOM
+            }
             this.aniNode.setAnchorPoint(0, 0.5)
-            let sprite = this.aniNode.getComponent(cc.Sprite)
-            sprite.type = cc.Sprite.Type.SLICED
-            sprite.sizeMode = cc.Sprite.SizeMode.CUSTOM
-
-            let effect = this.aniNode.getComponent(CCAnimation)
-            this.fm.playEffect(effect, "bullet/", this.data.res, cc.WrapMode.Loop)
         }
     }
 
@@ -72,8 +81,15 @@ export default class BulletLaser extends BulletBase {
         let targetPos = cc.v2(this.target.node.x, this.target.node.y)
         let degree = getMoveAngle(this.node.x, this.node.y, targetPos.x, targetPos.y)
         this.aniNode.angle = degree
-        
+        this.aniNode.width = targetPos.sub(this.node.getPosition()).mag()
+
         this.recordTime = this.recordTime + dt
+        const phase = Math.min(1,this.recordTime / Math.max(this.intervalNum,.016))
+        if (this.gas) {
+            this.age+=dt
+            this.aniNode.height=this.wide*(1.2+.8*phase*phase)
+            this.fm.ink.tide.sample(this.aniNode,this.age)
+        } else this.aniNode.height = this.wide*(.56+.27*phase*phase)
         if (this.recordTime >= this.intervalNum) {
             this.recordTime = 0
             this.hitTarget()
@@ -83,7 +99,8 @@ export default class BulletLaser extends BulletBase {
     // 攻击
     hitTarget () {
         if (this.target == null || this.target.onState(STATETYPE.finish)) { return }
-        this.target._hurtDeal.addHurt(this.data, this.realFight)
+        if(!swift.has(+this.data.id%900000000))this.fm.ink.beam(this.node,this.target.node,this.wide)
+        this.target._hurtDeal.addHurt(this.data, this.realFight, this.aniNode.angle)
         this.curSustain = this.curSustain + 1
         
         if (this.curSustain == this.sustainNum) {
@@ -93,6 +110,7 @@ export default class BulletLaser extends BulletBase {
     
     // 移除 不放入对象池
     clear () {
+        if (this.gas) this.fm.ink.tide.release(this.aniNode)
         this.node.destroy()
     }
 }

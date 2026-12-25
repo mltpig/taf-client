@@ -1,3 +1,5 @@
+import InkTheatre from "../InkTheatre"
+import {passives} from "../InkRepertoire"
 import StaticManager from "../../manager/StaticManager";
 import { BUFFTYPE, CAMPTYPE, STATETYPE } from "../../other/FightEnum";
 import ActorBase from "../ActorBase";
@@ -161,6 +163,9 @@ export default class BuffOwner {
         this.addBuffEffect(def.effect, def.wrapMode)
 
         this.buffList.push(script)
+        if (passives[+id] && +id !== 0 && bAttr) {
+            InkTheatre.cue(this.target.fm.ink, +id, 'passive', this.target.node)
+        }
     }
 
     // 针对英雄无效化的buff
@@ -262,6 +267,13 @@ export default class BuffOwner {
         } else {
             let node = new cc.Node()
             node.setPosition(0,0)
+            // The seal is persistent. Keep the fish at foot level so they
+            // do not cover the face or overlay a second colour on each hit.
+            if (parseInt(res)===30005) {
+                node.y=-20
+                node.scale=.52
+                node.opacity=184
+            }
             this.target.buffNode.addChild(node)
 
             let effect = node.addComponent(CCAnimation)

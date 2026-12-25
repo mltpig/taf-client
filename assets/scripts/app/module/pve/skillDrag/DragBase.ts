@@ -19,6 +19,7 @@ export default class DragBase extends cc.Component {
     public dragData: Array<number> = [];
     public pos: cc.Vec2;
     public attacker: ActorBase;
+    private attackerDepth: number;
 
     public target: ActorBase;
     public targetPos: cc.Vec2;
@@ -45,6 +46,7 @@ export default class DragBase extends cc.Component {
         TSCENE().addChild(this.maskLayer, UI_ZORDER.dragZoder-1)
 
         if (this.attacker) {
+            this.attackerDepth = this.attacker.node.zIndex
             this.upZoder(this.attacker)
         }
     }
@@ -91,7 +93,7 @@ export default class DragBase extends cc.Component {
             this.maskLayer.destroy()
         }
         if (this.attacker) {
-            this.attacker.node.zIndex = UI_ZORDER.heroZoder + this.attacker.node.y
+            this.attacker.node.zIndex = this.attackerDepth ?? UI_ZORDER.heroZoder + this.attacker.node.y
         }
         this.node.destroy()
     }

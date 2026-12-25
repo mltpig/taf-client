@@ -3,7 +3,7 @@
   "_name": "skillIconAnimation",
   "_objFlags": 0,
   "_native": "",
-  "_duration": 0.75,
+  "_duration": 2,
   "sample": 60,
   "speed": 1,
   "wrapMode": 2,
@@ -11,28 +11,96 @@
     "paths": {
       "skillIcon_1": {
         "props": {
-          "angle": [
+          "y": [
+            {
+              "frame": 0,
+              "value": -5
+            },
+            {
+              "frame": 1.8,
+              "value": 9
+            },
+            {
+              "frame": 2,
+              "value": -5
+            }
+          ],
+          "opacity": [
             {
               "frame": 0,
               "value": 0
             },
             {
-              "frame": 0.75,
-              "value": 360
+              "frame": 0.45,
+              "value": 149
+            },
+            {
+              "frame": 0.85,
+              "value": 202
+            },
+            {
+              "frame": 1.25,
+              "value": 136
+            },
+            {
+              "frame": 1.8,
+              "value": 0
+            },
+            {
+              "frame": 2,
+              "value": 0
             }
           ]
         }
       },
       "skillIcon_2": {
         "props": {
-          "angle": [
+          "y": [
             {
               "frame": 0,
+              "value": 2
+            },
+            {
+              "frame": 0.8,
+              "value": 9
+            },
+            {
+              "frame": 1,
+              "value": -5
+            },
+            {
+              "frame": 2,
+              "value": 2
+            }
+          ],
+          "opacity": [
+            {
+              "frame": 0,
+              "value": 175
+            },
+            {
+              "frame": 0.25,
+              "value": 136
+            },
+            {
+              "frame": 0.8,
               "value": 0
             },
             {
-              "frame": 0.75,
-              "value": -360
+              "frame": 1,
+              "value": 0
+            },
+            {
+              "frame": 1.45,
+              "value": 149
+            },
+            {
+              "frame": 1.85,
+              "value": 202
+            },
+            {
+              "frame": 2,
+              "value": 175
             }
           ]
         }

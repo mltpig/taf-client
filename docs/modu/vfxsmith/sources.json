@@ -1,0 +1,478 @@
+{
+  "bagua-taiji-seal": {
+    "zip": "bagua-taiji-seal-v1-a04fef7a.zip",
+    "name": "Bagua taiji seal",
+    "frames": 97,
+    "fps": 30,
+    "size": [
+      160,
+      156
+    ],
+    "pivot": [
+      80,
+      128
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/cultivation/bagua-taiji-seal/",
+    "sha256": "0ed8d47505cd76ddddaaf23aa36c96081c1d7efa01ed5aa5cb095dcf97a502df"
+  },
+  "blizzard-storm-zone": {
+    "zip": "blizzard-storm-zone-v1-81937c14.zip",
+    "name": "Blizzard Storm Zone",
+    "frames": 60,
+    "fps": 30,
+    "size": [
+      208,
+      160
+    ],
+    "pivot": [
+      104,
+      134
+    ],
+    "loop": true,
+    "url": "https://vfxsmith.com/effects/mage-spells/blizzard-storm-zone/",
+    "sha256": "e14843877d4089713b4f6878eece77ec4ab621cdf65119f1bc4ee7b7edc51676"
+  },
+  "calligraphy-dry-brush-slash": {
+    "zip": "calligraphy-dry-brush-slash-v1-65cd9815.zip",
+    "name": "Calligraphy dry-brush slash",
+    "frames": 18,
+    "fps": 30,
+    "size": [
+      164,
+      124
+    ],
+    "pivot": [
+      52,
+      96
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/mystic-elements/calligraphy-dry-brush-slash/",
+    "sha256": "b72423947955fa111fad73cd6422cfe036de358e760e1fd166dd61f69cf3ed7d"
+  },
+  "calligraphy-scroll-spin": {
+    "zip": "calligraphy-scroll-spin-v1-c151fc79.zip",
+    "name": "Calligraphy scroll spin",
+    "frames": 18,
+    "fps": 30,
+    "size": [
+      176,
+      116
+    ],
+    "pivot": [
+      84,
+      92
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/mystic-elements/calligraphy-scroll-spin/",
+    "sha256": "6f6b36637fd4cd48ba72fd78e50a2d3f8df712c6ade200a01f1f45ad5c6fa0d9"
+  },
+  "crescent-sword-wave": {
+    "zip": "crescent-sword-wave-v1-6558fb9c.zip",
+    "name": "Crescent sword wave",
+    "frames": 22,
+    "fps": 30,
+    "size": [
+      176,
+      100
+    ],
+    "pivot": [
+      126,
+      50
+    ],
+    "loop": true,
+    "url": "https://vfxsmith.com/effects/elem-projectiles/crescent-sword-wave/",
+    "sha256": "d80a5eecae52d654949084cca91cd6c154af2a36f106f6c35ca6ac5f8dda4cc9"
+  },
+  "crimson-eclipse-blood-altar": {
+    "zip": "crimson-eclipse-blood-altar-v1-1cf20fdd.zip",
+    "name": "Crimson eclipse blood altar",
+    "frames": 67,
+    "fps": 24,
+    "size": [
+      256,
+      192
+    ],
+    "pivot": [
+      128,
+      162
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/grand-spells/crimson-eclipse-blood-altar/",
+    "sha256": "0831444f36f182cf9c9d89fa8adc6f18223580e89bb1c8c86bb4829439ac9115"
+  },
+  "cyclone-launch-slash": {
+    "zip": "cyclone-launch-slash-v1-dd4a5378.zip",
+    "name": "Cyclone launch slash",
+    "frames": 37,
+    "fps": 24,
+    "size": [
+      148,
+      128
+    ],
+    "pivot": [
+      72,
+      106
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/combat/cyclone-launch-slash/",
+    "sha256": "0a89395df53e2b4f7de341c74fc09bd419867da75797c7efc0638a5bbf13ec90"
+  },
+  "dimension-cut-delay": {
+    "zip": "dimension-cut-delay-v1-7a828513.zip",
+    "name": "Dimension delay cut",
+    "frames": 36,
+    "fps": 30,
+    "size": [
+      228,
+      160
+    ],
+    "pivot": [
+      114,
+      106
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/action-cinema/dimension-cut-delay/",
+    "sha256": "28e700e5e1535ecf7b968f6e7599abe5525c20da37f6c4e48fd346671a63219d"
+  },
+  "feral-roar-howl": {
+    "zip": "feral-roar-howl-v1-8239b663.zip",
+    "name": "Feral sonic roar",
+    "frames": 72,
+    "fps": 60,
+    "size": [
+      248,
+      144
+    ],
+    "pivot": [
+      42,
+      98
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/beasts/feral-roar-howl/",
+    "sha256": "b9c439662db0175e6603aa5c7b889a48fea21d4c315020ccb059351a09df66e1"
+  },
+  "heal-single-bloom": {
+    "zip": "heal-single-bloom-v1-ac5bae02.zip",
+    "name": "Heal single bloom",
+    "frames": 34,
+    "fps": 30,
+    "size": [
+      148,
+      148
+    ],
+    "pivot": [
+      74,
+      94
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/holy-support/heal-single-bloom/",
+    "sha256": "fdc4ae6c618effb0f0757c8edbfc8620b47371bd9e343e7d238da985671d5192"
+  },
+  "homing-arcane-arrows": {
+    "zip": "homing-arcane-arrows-v1-24e77ab2.zip",
+    "name": "Homing arcane arrows",
+    "frames": 57,
+    "fps": 30,
+    "size": [
+      268,
+      136
+    ],
+    "pivot": [
+      40,
+      112
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/ranged-arsenal/homing-arcane-arrows/",
+    "sha256": "5ac754fcd900b2ffe8be4852bf5bfa34e84ff209964e6b66e0f676852b134dab"
+  },
+  "iai-line": {
+    "zip": "iai-line-v1-3a74e03b.zip",
+    "name": "Iai draw cut",
+    "frames": 37,
+    "fps": 60,
+    "size": [
+      224,
+      108
+    ],
+    "pivot": [
+      42,
+      84
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/expansion/iai-line/",
+    "sha256": "f2e9232cf3057324db27df450fe759d10214337319e9395554ee74b57afc9ace"
+  },
+  "katana-sheathe-cross": {
+    "zip": "katana-sheathe-cross-v1-eea85864.zip",
+    "name": "Katana judgement cut",
+    "frames": 52,
+    "fps": 60,
+    "size": [
+      160,
+      160
+    ],
+    "pivot": [
+      80,
+      80
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/combat/katana-sheathe-cross/",
+    "sha256": "e47967344c1b17d31819eb81f8bd538982f87bbff64c542c2727c1784fad3140"
+  },
+  "lance-pierce-spiral": {
+    "zip": "lance-pierce-spiral-v1-79b274bc.zip",
+    "name": "Spiral lance thrust",
+    "frames": 31,
+    "fps": 60,
+    "size": [
+      192,
+      96
+    ],
+    "pivot": [
+      28,
+      48
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/combat/lance-pierce-spiral/",
+    "sha256": "b513821019da9530540d9ba2e4ee45beea27bd05f5a05602036a554500a1a4b6"
+  },
+  "level-up-gold-pillar": {
+    "zip": "level-up-gold-pillar-v1-2162430a.zip",
+    "name": "Level up gold pillar",
+    "frames": 43,
+    "fps": 30,
+    "size": [
+      168,
+      176
+    ],
+    "pivot": [
+      84,
+      118
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/holy-support/level-up-gold-pillar/",
+    "sha256": "a2ea5a8b2a86690a21dadbfedcc386eb81148e3075eee047e5e8c1d3e134fd36"
+  },
+  "multishot-fan-volley": {
+    "zip": "multishot-fan-volley-v1-ee42d3a7.zip",
+    "name": "Multishot fan volley",
+    "frames": 66,
+    "fps": 60,
+    "size": [
+      252,
+      176
+    ],
+    "pivot": [
+      44,
+      88
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/shinobi/multishot-fan-volley/",
+    "sha256": "befea7ecdce1255fb1a2666c33fb16e03fe6d09bbd28331f18dde7e56b3a4d4f"
+  },
+  "razor-blade-barrier": {
+    "zip": "razor-blade-barrier-v1-e61e7028.zip",
+    "name": "Razor blade barrier",
+    "frames": 36,
+    "fps": 30,
+    "size": [
+      160,
+      122
+    ],
+    "pivot": [
+      80,
+      90
+    ],
+    "loop": true,
+    "url": "https://vfxsmith.com/effects/sustains/razor-blade-barrier/",
+    "sha256": "8fcadc31dd60f722f6cf2ee8558a3494dad5ddd7448ade37646f6843c3210b14"
+  },
+  "sacred-water-baptism": {
+    "zip": "sacred-water-baptism-v1-924a354d.zip",
+    "name": "Sacred water baptism",
+    "frames": 58,
+    "fps": 30,
+    "size": [
+      220,
+      196
+    ],
+    "pivot": [
+      110,
+      120
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/holy-support/sacred-water-baptism/",
+    "sha256": "0b051c3eb117aee07639b4564909899ebc73857adfdc8230ff498455c9c655ad"
+  },
+  "scythe-reap-crescent": {
+    "zip": "scythe-reap-crescent-v1-aabba66f.zip",
+    "name": "Reaper scythe crescent",
+    "frames": 21,
+    "fps": 30,
+    "size": [
+      160,
+      144
+    ],
+    "pivot": [
+      76,
+      74
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/combat/scythe-reap-crescent/",
+    "sha256": "eea9f0f5e073141320bcdc4b40cd5e2336c2ce59822cd9836a163887782ca55a"
+  },
+  "shadow-crush-hand": {
+    "zip": "shadow-crush-hand-v1-c23b94ab.zip",
+    "name": "Shadow crush hand",
+    "frames": 54,
+    "fps": 30,
+    "size": [
+      204,
+      132
+    ],
+    "pivot": [
+      36,
+      68
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/expansion/shadow-crush-hand/",
+    "sha256": "3e52c3f92fdab463e0cb8dd36ef0c5fcfb2b39efba883f4e21b09daa5b6fba68"
+  },
+  "soul-lantern-ward": {
+    "zip": "soul-lantern-ward-v1-ad164b4b.zip",
+    "name": "Soul lantern ward",
+    "frames": 48,
+    "fps": 24,
+    "size": [
+      224,
+      196
+    ],
+    "pivot": [
+      112,
+      102
+    ],
+    "loop": true,
+    "url": "https://vfxsmith.com/effects/survivor/soul-lantern-ward/",
+    "sha256": "03c50847b804a4477bce34a52ea6d4e3b112de1842a9e8792a4d3d7c4d80f673"
+  },
+  "spectral-sword-barrage": {
+    "zip": "spectral-sword-barrage-v1-42ba420a.zip",
+    "name": "Spectral Sword Barrage",
+    "frames": 33,
+    "fps": 30,
+    "size": [
+      240,
+      160
+    ],
+    "pivot": [
+      112,
+      80
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/grand-spells/spectral-sword-barrage/",
+    "sha256": "ba73dec0136e42b64ebc69303466176cd73be74baaf371a149aae94300512240"
+  },
+  "sword-rain": {
+    "zip": "sword-rain-v1-22ab07f7.zip",
+    "name": "Sword rain components",
+    "frames": 103,
+    "fps": 60,
+    "size": [
+      244,
+      192
+    ],
+    "pivot": [
+      124,
+      166
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/expansion/sword-rain/",
+    "sha256": "4af96ef88e5eabf4c75299e0e1579d751801df2dea2d39969cf3d13f2a3d9953"
+  },
+  "td-katana-iai-dash": {
+    "zip": "td-katana-iai-dash-v1-3a5f2401.zip",
+    "name": "Katana iai quick-draw dash",
+    "frames": 26,
+    "fps": 30,
+    "size": [
+      136,
+      136
+    ],
+    "pivot": [
+      52,
+      68
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/topdown-combat/td-katana-iai-dash/",
+    "sha256": "ce76173a1b7677b18a0c4f25e6f6ee886a0ede6f789500fbf8b293a939f25e5b"
+  },
+  "td-laser-beam-sweep": {
+    "zip": "td-laser-beam-sweep-v1-d5c3850b.zip",
+    "name": "Sweeping plasma laser beam",
+    "frames": 29,
+    "fps": 30,
+    "size": [
+      136,
+      136
+    ],
+    "pivot": [
+      52,
+      68
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/topdown-combat/td-laser-beam-sweep/",
+    "sha256": "9ee975e0bddf6bec01ef386b764f6f85450ff506876f3fafb6e060338f4f3035"
+  },
+  "tempest-thunder-matrix": {
+    "zip": "tempest-thunder-matrix-v1-ef2437d1.zip",
+    "name": "Tempest thunder matrix",
+    "frames": 67,
+    "fps": 24,
+    "size": [
+      256,
+      192
+    ],
+    "pivot": [
+      128,
+      162
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/grand-spells/tempest-thunder-matrix/",
+    "sha256": "26172150e2731a14575e7562462534895096f6ce171342741bc55f4ce68980b1"
+  },
+  "void-rift-collapse": {
+    "zip": "void-rift-collapse-v1-901ff649.zip",
+    "name": "Void rift collapse",
+    "frames": 67,
+    "fps": 24,
+    "size": [
+      256,
+      192
+    ],
+    "pivot": [
+      128,
+      158
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/grand-spells/void-rift-collapse/",
+    "sha256": "f495c3ffc9fc3b2e1f4e010d8166d52ec44d06b083e8b52619b5539a5aa35fcf"
+  },
+  "void-rift-slash": {
+    "zip": "void-rift-slash-v1-30979ac7.zip",
+    "name": "Void-rift dimensional slash",
+    "frames": 66,
+    "fps": 60,
+    "size": [
+      212,
+      142
+    ],
+    "pivot": [
+      58,
+      102
+    ],
+    "loop": false,
+    "url": "https://vfxsmith.com/effects/elem-blades/void-rift-slash/",
+    "sha256": "15328c16d77f989108f29d8b88d9440f0e573deda72a4398ea59603eb8dc6b99"
+  }
+}

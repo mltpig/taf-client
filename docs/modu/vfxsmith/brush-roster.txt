@@ -1,0 +1,10 @@
+1 芦灯渡 casts 4 heroes 10001,10002,10003,10004 manual aim 10003
+2 走马堤 casts 4 heroes 10006,10007,10009,10010 manual aim 10006
+3 回声闸 casts 4 heroes 10011,10017,10018,10019 manual aim 10011
+4 寄书滩 casts 4 heroes 10021,10023,10024,10025 manual aim 10024
+5 双生埠 casts 4 heroes 10027,10029,10030,10001 manual aim 10029
+6 无名津 casts 4 heroes 10002,10003,10004,10006 manual aim 10004
+7 夜灯浦 casts 5 heroes 10007,10009,10010,10011 manual aim 10007,10011
+8 青崖涧 casts 4 heroes 10017,10018,10019,10021 manual aim none
+9 孤灯城 casts 5 heroes 10001,10010,10006,10007 manual aim 10001,10006
+9 chapters, 19 unique heroes, 38 native arts equipped, single-body firing verified

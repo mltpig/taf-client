@@ -1,3 +1,6 @@
+import { installTables } from "../module/pve/ModuTables"
+import {playable} from "../model/SmithRoster"
+import {ITEMTYPE} from "../other/Enum"
 import { JOBTYPE, SEASONTYPE } from "../other/FightEnum";
 import { clone, random2, sortByKey } from "../other/Global";
 import { PATHS } from "../other/Paths";
@@ -6,23 +9,24 @@ import SecretManager from "./SecretManager";
 // 静态数据表格
 
 class StaticManager {
-    private static instance_: StaticManager
-    static getInstance (): StaticManager {
-        if (!this.instance_) {
-            this.instance_ = new StaticManager()
-        }
-        return StaticManager.instance_
-    }
-
     // 表格
     private file = {};
+    private byId = new WeakMap<any[], Map<string, any>>()
     
     loadFile (callback) {
         let self = this
         cc.resources.loadDir(PATHS.json, function (err, jsonAsset) {
+            if (err) return callback(err)
+            try {
+                const raw = Object.create(null)
+                for (const asset of jsonAsset as cc.JsonAsset[]) raw[asset.name] = asset.json
+                installTables(raw)
+            } catch (error) {
+                return callback(error)
+            }
             for (const key in jsonAsset) {
                 const element = <any>jsonAsset[key];
-                // 加密处理
+                if (element.name.indexOf("modu_") === 0) continue
                 let newData = SecretManager.secret(element.name, element.json)
                 self.file[element.name] = newData
             }
@@ -32,18 +36,22 @@ class StaticManager {
 
     // 获取静态表数据
     getStaticValue (name: string, key: string) {
-        key = key.toString()
-        let table = this.file[name]
-        if (table) {
-            for (let i = 0; i < table.length; i++) {
-                if (table[i].id.toString() == key.toString()) {
-                    return clone(table[i])
-                }
+        const table = this.file[name]
+        if (!table) return null
+        // Keep table order for list/rand calls and isolate callers that mutate rows.
+        let index = this.byId.get(table)
+        if (!index) {
+            index = new Map<string, any>()
+            for (const row of table) {
+                const id = String(row.id)
+                if (!index.has(id)) index.set(id, row)
             }
+            this.byId.set(table, index)
         }
-        return null
+        const row = index.get(String(key))
+        return row ? clone(row) : null
     }
-    
+
     getStaticValues (name: string) {
         let table = this.file[name]
         return clone(table)
@@ -56,6 +64,11 @@ class StaticManager {
         if (this.boxList.size == 0) {
             let t = this.getStaticValues("static_box") as Array<BOXDATA>
             for (let i = 0; i < t.length; i++) {
+                const reward=JSON.parse(t[i].item)
+                if (reward.type===ITEMTYPE.patch) {
+                    const item=this.getStaticValue("static_item",String(reward.bid)) as PROPDATA
+                    if(item && !playable(JSON.parse(item.value)[0])) continue
+                }
                 let box = t[i].box.toString()
                 if (!this.boxList.get(box)) {
                     this.boxList.set(box, new Map())
@@ -96,55 +109,32 @@ class StaticManager {
         return boxData
     }
 
-    // 升阶数据
-    private heroUpData_: Map<string, Array<HEROUPDATA>> = new Map();
-    get heroUpData (): Map<string, Array<HEROUPDATA>> {
-        if (this.heroUpData_.size == 0) {
-            let t = this.getStaticValues("static_hero_level") as Array<HEROUPDATA>
-            for (let i = 0; i < t.length; i++) {
-                let heroid = t[i].hero.toString()
-                if (!this.heroUpData_.get(heroid)) {
-                    this.heroUpData_.set(heroid, [])
-                }
-                this.heroUpData_.get(heroid).push(t[i])
-            }
+    private heroLevels<T extends {hero: string | number, level: number}> (name: string) {
+        const groups = new Map<string, T[]>()
+        for (const row of this.getStaticValues(name) as T[]) {
+            const id = String(row.hero)
+            if (!groups.has(id)) groups.set(id, [])
+            groups.get(id).push(row)
         }
-        return this.heroUpData_
+        return groups
     }
 
-    getHeroUpData (id: string, lv: number): HEROUPDATA {
-        let d = this.heroUpData.get(id.toString())
-        for (let i = 0; i < d.length; i++) {
-            if (d[i].level == lv) {
-                return d[i]
-            }
-        }
-        return
+    private heroUpData_: Map<string, HEROUPDATA[]>
+    get heroUpData () {
+        if (!this.heroUpData_) this.heroUpData_ = this.heroLevels<HEROUPDATA>("static_hero_level")
+        return this.heroUpData_
     }
-    
-    // 升级数据
-    private heroExpData_: Map<string, Array<HEROEXPDATA>> = new Map();
-    get heroExpData (): Map<string, Array<HEROEXPDATA>> {
-        if (this.heroExpData_.size == 0) {
-            let t = this.getStaticValues("static_hero_level_up") as Array<HEROEXPDATA>
-            for (let i = 0; i < t.length; i++) {
-                let heroid = t[i].hero.toString()
-                if (!this.heroExpData_.get(heroid)) {
-                    this.heroExpData_.set(heroid, [])
-                }
-                this.heroExpData_.get(heroid).push(t[i])
-            }
-        }
+    getHeroUpData (id: string, lv: number) {
+        return this.heroUpData.get(String(id)).find(row => row.level == lv)
+    }
+
+    private heroExpData_: Map<string, HEROEXPDATA[]>
+    get heroExpData () {
+        if (!this.heroExpData_) this.heroExpData_ = this.heroLevels<HEROEXPDATA>("static_hero_level_up")
         return this.heroExpData_
     }
     getHeroExpData (id: string, lv: number) {
-        let d = this.heroExpData.get(id.toString())
-        for (let i = 0; i < d.length; i++) {
-            if (d[i].level == lv) {
-                return d[i]
-            }
-        }
-        return
+        return this.heroExpData.get(String(id)).find(row => row.level == lv)
     }
 
     // 关卡相关
@@ -173,16 +163,11 @@ class StaticManager {
      */
     getPveStages (sid: string): Array<WAVESTAGEDATA> {
         sid = sid.toString()
-        let waveDats: Array<WAVESTAGEDATA> = [];
-        let getNext = (id: string) => {
-            let wd = this.getPveStage(id)
-            if (wd) {
-                waveDats.push(wd)
-                getNext(wd.next_id.toString())
-            }
+        const stages: WAVESTAGEDATA[] = []
+        for (let stage = this.getPveStage(sid); stage; stage = this.getPveStage(String(stage.next_id))) {
+            stages.push(stage)
         }
-        getNext(sid)
-        return waveDats
+        return stages
     }
 
     /**
@@ -292,53 +277,30 @@ class StaticManager {
     }
 
 
-    /************************ 多重 ************************/
+    private runeTable (name: string, type?: number) {
+        return (type || GameManager.runeType) == 1 ? name : name + "2"
+    }
 
-    getRune (type?: number): Array<RUNEDATA> {
-        let ntype = type ? type : GameManager.runeType
-        if (ntype == 1) {
-            return this.getStaticValues("static_rune")
-        } else {
-            return this.getStaticValues("static_rune2")
-        }
+    getRune (type?: number): RUNEDATA[] {
+        return this.getStaticValues(this.runeTable("static_rune", type))
     }
 
     getRuneById (id: string, type?: number): RUNEDATA {
-        let ntype = type ? type : GameManager.runeType
-        if (ntype == 1) {
-            return this.getStaticValue("static_rune", id)
-        } else {
-            return this.getStaticValue("static_rune2", id)
-        }
+        return this.getStaticValue(this.runeTable("static_rune", type), id)
     }
 
-    getRuneSuper (type?: number): Array<RUNEDATA> {
-        let ntype = type ? type : GameManager.runeType
-        if (ntype == 1) {
-            return this.getStaticValues("static_rune_super")
-        } else {
-            return this.getStaticValues("static_rune_super2")
-        }
+    getRuneSuper (type?: number): RUNEDATA[] {
+        return this.getStaticValues(this.runeTable("static_rune_super", type))
     }
 
     getRuneSuperById (id: string, type?: number): RUNEDATA {
-        let ntype = type ? type : GameManager.runeType
-        if (ntype == 1) {
-            return this.getStaticValue("static_rune_super", id)
-        } else {
-            return this.getStaticValue("static_rune_super2", id)
-        }
+        return this.getStaticValue(this.runeTable("static_rune_super", type), id)
     }
 
     getRuneSuperSamsaraById (id: string, type?: number): SUPERRUNEDATA {
-        let ntype = type ? type : GameManager.runeType
-        if (ntype == 1) {
-            return this.getStaticValue("static_special_wave_samsara", id)
-        } else {
-            return this.getStaticValue("static_special_wave_samsara2", id)
-        }
+        return this.getStaticValue(this.runeTable("static_special_wave_samsara", type), id)
     }
 
 }
 
-export default StaticManager.getInstance()
+export default new StaticManager()

@@ -1,3 +1,5 @@
+import {uiCopy,formatCopy} from "./ModuTables"
+import { runeText } from "./FerryRuneText";
 import List from "../../../framework/creator/List";
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
@@ -54,7 +56,7 @@ export default class RuneSelectLayer extends GameView {
         if (this.selectType == RUNESELECTTYPE.single) {
             this.runeList2.node.active = false
             this.curList = this.runeList
-            this.tipsTxt.string = "首次可选任意符文/神器!"
+            this.tipsTxt.string = uiCopy.RuneSelectLayer.start
         } else {
             this.runeList.node.active = false
             this.curList = this.runeList2
@@ -108,7 +110,7 @@ export default class RuneSelectLayer extends GameView {
     }
 
     showSelectTxt (num: number) {
-        this.tipsTxt.string = "可选任意符文/神器(当前已选中:" + num + " 共计可选择:" + this.fm.getRandom() + ")"
+        this.tipsTxt.string = formatCopy(uiCopy.RuneSelectLayer.showSelectTxt, num, this.fm.getRandom())
     }
 
     onRuneListRender (item: cc.Node, idx: number) {
@@ -136,9 +138,9 @@ export default class RuneSelectLayer extends GameView {
 
         DisUtils.replaceSprite(PATHS.rune + "/" + d.img, this.runeIcon)
         this.nameTxt.string = d.name
-        this.runeDes.string = d.des
-        this.typeTxt.node.color = d.type == RUNETYPE.rune ? cc.Color.GREEN : cc.Color.YELLOW
-        this.typeTxt.string = d.type == RUNETYPE.rune ? "符文" : "神器"
+        this.runeDes.string = runeText(d)
+        this.typeTxt.node.color = d.type == RUNETYPE.rune ? cc.color(21, 89, 72) : cc.color(157, 43, 30)
+        this.typeTxt.string = d.type == RUNETYPE.rune ? uiCopy.RuneSelectLayer.showSelectRune : uiCopy.RuneSelectLayer.showSelectRune2
     }
 
     //检查选择
@@ -187,10 +189,6 @@ export default class RuneSelectLayer extends GameView {
                     this.dispatchEvent_(Events.game_logic_event, {
                         type: COMMONLOGICTYPE.rune
                     })
-                }
-                
-                if (this.selectRunes.length > 0 && this.selectType == RUNESELECTTYPE.single) {
-                    this.fm.runeStart = false
                 }
 
                 this.dispatchEvent_(Events.fight_resumeGame_event)

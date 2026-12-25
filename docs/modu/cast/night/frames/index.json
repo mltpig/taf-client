@@ -1,0 +1,4242 @@
+[
+  {
+    "id": 50001,
+    "name": "伏苇爪",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 50002,
+    "name": "踏浪伥",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 50011,
+    "name": "赤蹄影",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 50012,
+    "name": "驮碑兽",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 50021,
+    "name": "窥闸鱼",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 50022,
+    "name": "骨鳍游",
+    "form": "恶灵",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 4
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 4
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 50031,
+    "name": "衔书鸦",
+    "form": "九尾狐",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 50032,
+    "name": "空囊鬼",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 4
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 4
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 4
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 4
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 4
+      }
+    ]
+  },
+  {
+    "id": 50041,
+    "name": "照面奴",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 4
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 4
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 50042,
+    "name": "背面奴",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 50051,
+    "name": "朱线傀",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 50052,
+    "name": "剪线傀",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90001,
+    "name": "焦灯蠹",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90011,
+    "name": "折纸童",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90012,
+    "name": "重折童",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90031,
+    "name": "逐风鸢",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 1
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90032,
+    "name": "逆风鸢",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90041,
+    "name": "潭底鳄",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90051,
+    "name": "角面侍",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 90061,
+    "name": "伏城爪",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 2
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": 90071,
+    "name": "影碑",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 2
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 2
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 90081,
+    "name": "照卷鱼",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 4
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 4
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 100001,
+    "name": "金纹影",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 4
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 4
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 100002,
+    "name": "水纹影",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 4
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 4
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 4
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 4
+      }
+    ]
+  },
+  {
+    "id": 100003,
+    "name": "火纹影",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 3
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 3
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 2
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 3
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  },
+  {
+    "id": 100004,
+    "name": "风雷影",
+    "rate": 30,
+    "frames": [
+      {
+        "name": "front",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 1,
+        "duration": null
+      },
+      {
+        "name": "side",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 2,
+        "duration": null
+      },
+      {
+        "name": "back",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 3,
+        "duration": null
+      },
+      {
+        "name": "recoil",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 4,
+        "duration": null
+      },
+      {
+        "name": "walk1",
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 5,
+        "duration": 3
+      },
+      {
+        "name": "walk2",
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 6,
+        "duration": 2
+      },
+      {
+        "name": "walk3",
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 7,
+        "duration": 3
+      },
+      {
+        "name": "walk4",
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 8,
+        "duration": 2
+      },
+      {
+        "name": "walk5",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 9,
+        "duration": 3
+      },
+      {
+        "name": "walk6",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 10,
+        "duration": 3
+      },
+      {
+        "name": "walk7",
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 11,
+        "duration": 2
+      },
+      {
+        "name": "walk8",
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "origin": [
+          128,
+          128
+        ],
+        "source": 12,
+        "duration": 3
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import List from "../../../framework/creator/List";
 import SelectButton from "../../../framework/creator/SelectButton";
 import { CLOUDFUN } from "../../manager/CloundKey";
@@ -64,7 +65,7 @@ export default class RankLayer extends GameView {
         this.specialData2 = this.specialData
 
         this.addTitleLayer_({
-            name: "排行",
+            name: uiCopy.RankLayer.onLoad,
             cb: this.close_.bind(this),
         })
     }

@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import ListItem from "../../../framework/creator/ListItem";
 import PlayerManager from "../../manager/PlayerManager";
 import StaticManager from "../../manager/StaticManager";
@@ -37,8 +38,8 @@ export default class AchieveItem extends ListItem {
         this.achieveData = StaticManager.getStaticValue("static_achieve_data", data.id)
 
         const free = data.type === ACHIEVETYPE.ad
-        this.nameTxt.string = free ? "直接领取" : this.achieveData.name
-        this.desTxt.string = free ? "在瓜摊或结算页领取奖励" : this.achieveData.des
+        this.nameTxt.string = free ? uiCopy.AchieveItem.setData : this.achieveData.name
+        this.desTxt.string = free ? uiCopy.AchieveItem.setData2 : this.achieveData.des
         let nowNum = DS(data.num)
         let maxNum = this.achieveData.num
         this.numTxt.string = nowNum + "/" + maxNum
@@ -50,12 +51,12 @@ export default class AchieveItem extends ListItem {
 
         let str = ""
         if (data.get) {
-            str = "已领取"
+            str = uiCopy.AchieveItem.setData3
         } else {
             if (nowNum < maxNum) {
-                str = "未达成"
+                str = uiCopy.AchieveItem.setData4
             } else {
-                str = "领取"
+                str = uiCopy.AchieveItem.claim
             }
         }
         this.clickTxt.string = str
@@ -68,7 +69,7 @@ export default class AchieveItem extends ListItem {
 
         let oldWave: WAVEDATA = StaticManager.getWaveData(DS(this.data.num).toString())
         let upWave: WAVEDATA = StaticManager.getWaveData(this.achieveData.num.toString())
-        let str = oldWave ? oldWave.name : "无"
+        let str = oldWave ? oldWave.name : uiCopy.AchieveItem.showWave
 
         this.numTxt.string = str + "/" + upWave.name
     }

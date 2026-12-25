@@ -1,0 +1,46 @@
+{
+  "version": "2.4.6",
+  "inventory": {
+    "icon/rune": 105,
+    "animation/buff": 26,
+    "animation/hitEffect": 22,
+    "inkFx": 1,
+    "particle": 1,
+    "bullets": 23,
+    "stroke": 32,
+    "drag": 6
+  },
+  "stats": {
+    "bullets": {
+      "100011": 1,
+      "100012": 1,
+      "100021": 2,
+      "100022": 1,
+      "100102": 10,
+      "100172": 6,
+      "100192": 15
+    },
+    "pulses": {
+      "100021": 2,
+      "100102": 10,
+      "100192": 28
+    },
+    "hits": 85,
+    "losses": 85,
+    "angles": [
+      25,
+      15,
+      5,
+      -5,
+      -15,
+      -25
+    ],
+    "guards": 1,
+    "peak": 79,
+    "reuses": 12,
+    "doubleStep": 0.033333333333333326,
+    "rapid": 2,
+    "iceFinal": 1,
+    "fields": 14
+  }
+}

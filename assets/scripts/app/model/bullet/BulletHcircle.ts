@@ -4,6 +4,7 @@ import GameUtils from "../../other/GameUtils";
 import { spliceByValue } from "../../other/Global";
 import ActorBase from "../ActorBase";
 import BulletBase from "./BulletBase";
+import InkTheatre from "../InkTheatre";
 
 const {ccclass, menu, property} = cc._decorator;
 
@@ -16,10 +17,12 @@ export default class BulletHcircle extends BulletBase {
     private timer: number = 0;
     private actors: Array<ActorBase> = [];
     private dragAngle: number;
+    private sweepStep: number;
 
     setData (data: BULLETDATA) {
         super.setData(data)
         this.hurtTime = JSON.parse(this.data.hurtTime)
+        this.sweepStep = 0
         this.dragAngle = JSON.parse(this.data.dragData)[1] / 2
     }
 
@@ -68,6 +71,9 @@ export default class BulletHcircle extends BulletBase {
     bulletEnd () {
         let degree = getMoveAngle(this.node.x, this.node.y, this.targetPos.x, this.targetPos.y)
 
+        const step=this.sweepStep++
+        const sweep=this.fm.ink.visible && +this.data.id%900000000===100072
+        let distance=0,count=0
         for (let i = 0; i < this.actors.length; i++) {
             const act = this.actors[i];
 
@@ -78,8 +84,17 @@ export default class BulletHcircle extends BulletBase {
                 angleBtw = 360 - angleBtw
             }
             if (angleBtw <= this.dragAngle) {
+                if(sweep){
+                    distance+=Math.hypot(act.node.x-this.node.x,act.node.y-this.node.y)
+                    count++
+                }
                 act._hurtDeal.addHurt(this.data, this.realFight)
             }
+        }
+        if(sweep){
+            const disk=this.node.getComponent(cc.CircleCollider)
+            if(disk)InkTheatre.cue(this.fm.ink,+this.data.id,'sweep',this.node,
+                this.targetPos,0,count?distance/count:disk.radius*.59,this.dragAngle,undefined,step)
         }
     }
 }

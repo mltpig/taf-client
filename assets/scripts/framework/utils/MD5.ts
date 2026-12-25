@@ -8,50 +8,14 @@ export default class MD5 {
         return this._instance;
     }
     private hexcase = 0;   /* hex output format. 0 - lowercase; 1 - uppercase        */
-    private b64pad = "";  /* base-64 pad character. "=" for strict RFC compliance   */
 
-    /*
-    * These are the privates you'll usually want to call
-    * They take string arguments and return either hex or base-64 encoded strings
-    */
     public hex_md5(s) { return this.rstr2hex(this.rstr_md5(this.str2rstr_utf8(s))); }//这个函数就行了，
-    private b64_md5(s) { return this.rstr2b64(this.rstr_md5(this.str2rstr_utf8(s))); }
-    private any_md5(s, e) { return this.rstr2any(this.rstr_md5(this.str2rstr_utf8(s)), e); }
-    private hex_hmac_md5(k, d)
-    { return this.rstr2hex(this.rstr_hmac_md5(this.str2rstr_utf8(k), this.str2rstr_utf8(d))); }
-    private b64_hmac_md5(k, d)
-    { return this.rstr2b64(this.rstr_hmac_md5(this.str2rstr_utf8(k), this.str2rstr_utf8(d))); }
-    private any_hmac_md5(k, d, e)
-    { return this.rstr2any(this.rstr_hmac_md5(this.str2rstr_utf8(k), this.str2rstr_utf8(d)), e); }
 
-    /*
-    * Calculate the MD5 of a raw string
-    */
     private rstr_md5(s) {
 
         return this.binl2rstr(this.binl_md5(this.rstr2binl(s), s.length * 8));
     }
 
-    /*
-    * Calculate the HMAC-MD5, of a key and some data (raw strings)
-    */
-    private rstr_hmac_md5(key, data) {
-        var bkey = this.rstr2binl(key);
-        if (bkey.length > 16) bkey = this.binl_md5(bkey, key.length * 8);
-
-        var ipad = Array(16), opad = Array(16);
-        for (var i = 0; i < 16; i++) {
-            ipad[i] = bkey[i] ^ 0x36363636;
-            opad[i] = bkey[i] ^ 0x5C5C5C5C;
-        }
-
-        var hash = this.binl_md5(ipad.concat(this.rstr2binl(data)), 512 + data.length * 8);
-        return this.binl2rstr(this.binl_md5(opad.concat(hash), 512 + 128));
-    }
-
-    /*
-    * Convert a raw string to a hex string
-    */
     private rstr2hex(input) {
         try { this.hexcase } catch (e) { this.hexcase = 0; }
         var hex_tab = this.hexcase ? "0123456789ABCDEF" : "0123456789abcdef";
@@ -65,74 +29,6 @@ export default class MD5 {
         return output;
     }
 
-    /*
-    * Convert a raw string to a base-64 string
-    */
-    private rstr2b64(input) {
-        try { this.b64pad } catch (e) { this.b64pad = ''; }
-        var tab = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-        var output = "";
-        var len = input.length;
-        for (var i = 0; i < len; i += 3) {
-            var triplet = (input.charCodeAt(i) << 16)
-                | (i + 1 < len ? input.charCodeAt(i + 1) << 8 : 0)
-                | (i + 2 < len ? input.charCodeAt(i + 2) : 0);
-            for (var j = 0; j < 4; j++) {
-                if (i * 8 + j * 6 > input.length * 8) output += this.b64pad;
-                else output += tab.charAt((triplet >>> 6 * (3 - j)) & 0x3F);
-            }
-        }
-        return output;
-    }
-
-    /*
-    * Convert a raw string to an arbitrary string encoding
-    */
-    private rstr2any(input, encoding) {
-        var divisor = encoding.length;
-        var i, j, q, x, quotient;
-
-        /* Convert to an array of 16-bit big-endian values, forming the dividend */
-        var dividend = Array(Math.ceil(input.length / 2));
-        for (i = 0; i < dividend.length; i++) {
-            dividend[i] = (input.charCodeAt(i * 2) << 8) | input.charCodeAt(i * 2 + 1);
-        }
-
-        /*
-        * Repeatedly perform a long division. The binary array forms the dividend,
-        * the length of the encoding is the divisor. Once computed, the quotient
-        * forms the dividend for the next step. All remainders are stored for later
-        * use.
-        */
-        var full_length = Math.ceil(input.length * 8 /
-            (Math.log(encoding.length) / Math.log(2)));
-        var remainders = Array(full_length);
-        for (j = 0; j < full_length; j++) {
-            quotient = Array();
-            x = 0;
-            for (i = 0; i < dividend.length; i++) {
-                x = (x << 16) + dividend[i];
-                q = Math.floor(x / divisor);
-                x -= q * divisor;
-                if (quotient.length > 0 || q > 0)
-                    quotient[quotient.length] = q;
-            }
-            remainders[j] = x;
-            dividend = quotient;
-        }
-
-        /* Convert the remainders to the output string */
-        var output = "";
-        for (i = remainders.length - 1; i >= 0; i--)
-            output += encoding.charAt(remainders[i]);
-
-        return output;
-    }
-
-    /*
-    * Encode a string as utf-8.
-    * For efficiency, this assumes the input is valid utf-16.
-    */
     private str2rstr_utf8(input) {
         var output = "";
         var i = -1;
@@ -166,29 +62,6 @@ export default class MD5 {
         return output;
     }
 
-    /*
-    * Encode a string as utf-16
-    */
-    private str2rstr_utf16le(input) {
-        var output = "";
-        for (var i = 0; i < input.length; i++)
-            output += String.fromCharCode(input.charCodeAt(i) & 0xFF,
-                (input.charCodeAt(i) >>> 8) & 0xFF);
-        return output;
-    }
-
-    private str2rstr_utf16be(input) {
-        var output = "";
-        for (var i = 0; i < input.length; i++)
-            output += String.fromCharCode((input.charCodeAt(i) >>> 8) & 0xFF,
-                input.charCodeAt(i) & 0xFF);
-        return output;
-    }
-
-    /*
-    * Convert a raw string to an array of little-endian words
-    * Characters >255 have their high-byte silently ignored.
-    */
     private rstr2binl(input) {
         var output = Array(input.length >> 2);
         for (var i = 0; i < output.length; i++)

@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "./ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
 import HeroManager from "../../manager/HeroManager";
@@ -126,8 +127,9 @@ export default class CrewItem extends GameView {
         this.deputyId = (this.hero as PossessHeroActor).deputyId
         DisUtils.replaceSprite(PATHS.hero + "/" + this.hero.data.res, this.heroIcon)
         
+        this.heroIcon.scale = 1
+        this.deputyIcon.active = !!this.deputyId
         if (this.deputyId) {
-            this.deputyIcon.active = true
             let heroInfo = HeroManager.getHeroDataById(this.deputyId)
             DisUtils.replaceSprite(PATHS.hero + "/" + heroInfo.res, this.deputyIcon)
         }
@@ -243,6 +245,9 @@ export default class CrewItem extends GameView {
     update (dt: number) {
         if (this.fm.isPause) { return }
         
+        if (this.hero && cc.isValid(this.hero)) {
+            this.heroIcon.scale = 1 + .06 * Math.sin(this.hero.attackProgress * Math.PI)
+        }
         this.timer = this.timer + dt
         this.showRuneProgress()
         if (this.timer < 0.3) { return }
@@ -268,7 +273,7 @@ export default class CrewItem extends GameView {
         let progress = curHurt / allHurt
         this.hurtBar.progress = progress
         let pro = toDecimal(progress * 100, 1)
-        this.hurtTxt.string = "伤害占比" + pro + "%"
+        this.hurtTxt.string = formatCopy(uiCopy.CrewItem.refreshHurt, pro)
         this.hurtNumTxt.string = numStr(curHurt)
     }
 

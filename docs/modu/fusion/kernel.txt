@@ -1,0 +1,7 @@
+96 strokes, ordered recovery, pause, FX toggle, health layer and reuse passed
+Simulation checks passed 58 events
+Simulation kernel median ms, 5000 queries + 400000 HP/speed reads {
+  before: 252.24524999999994,
+  after: 34.26429099999996,
+  ratio: 7.361753085741662
+}

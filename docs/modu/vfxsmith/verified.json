@@ -1,0 +1,53 @@
+{
+  "sources": 28,
+  "sourceFrames": 1355,
+  "packedFrames": 2070,
+  "clips": 81,
+  "normalEffects": 17,
+  "normalHeroes": 17,
+  "alignment": {
+    "waveSamples": 883,
+    "contactSamples": 6266,
+    "targetedShots": 5,
+    "misses": 1
+  },
+  "active": 19,
+  "passives": 5,
+  "unavailable": [
+    "石千叠",
+    "雷引秋",
+    "苏长明",
+    "凌逐浪",
+    "金砺",
+    "洛飞雪",
+    "机衡",
+    "许抱瓮",
+    "贺三更",
+    "常青山",
+    "汐问潮",
+    "瞿照水",
+    "卓忘年"
+  ],
+  "verifiedFrames": 4008,
+  "multiHits": 1209,
+  "peak": 46,
+  "screen": 0,
+  "renderedSources": 28,
+  "nativeFrames": 2070,
+  "atlases": [
+    [
+      3360,
+      3386
+    ],
+    [
+      3360,
+      3376
+    ]
+  ],
+  "postHitCircles": 0,
+  "castAccents": {
+    "10002": "cut",
+    "10003": "arc",
+    "10023": "barrage"
+  }
+}

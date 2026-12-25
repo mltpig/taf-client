@@ -118,8 +118,6 @@ interface BULLETDATA {
     hitDownEffect: string,
     hitEffect: string,
     effectDelay: number,
-    launchSound: string,    // 攻击音效
-    hitSound: string,       // 受击音效
 }
 
 // buff

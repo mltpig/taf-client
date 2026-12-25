@@ -18,10 +18,10 @@
     "_parent": null,
     "_children": [
       {
-        "__id__": 2
+        "__id__": 5
       },
       {
-        "__id__": 5
+        "__id__": 2
       },
       {
         "__id__": 14
@@ -31,6 +31,12 @@
     "_components": [
       {
         "__id__": 17
+      },
+      {
+        "__id__": 19
+      },
+      {
+        "__id__": 20
       }
     ],
     "_prefab": {
@@ -154,7 +160,7 @@
     "node": {
       "__id__": 2
     },
-    "_enabled": true,
+    "_enabled": false,
     "_materials": [
       {
         "__uuid__": "eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432"
@@ -162,9 +168,7 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_spriteFrame": {
-      "__uuid__": "9af07927-32d1-4e44-a988-342c7c9ba994"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_sizeMode": 0,
     "_fillType": 0,
@@ -205,7 +209,7 @@
         "__id__": 9
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 12
@@ -236,8 +240,8 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        -0.435,
-        -1.719,
+        0,
+        0,
         0,
         0,
         0,
@@ -278,18 +282,18 @@
     "_prefab": {
       "__id__": 8
     },
-    "_opacity": 255,
+    "_opacity": 0,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 97,
+      "g": 200,
+      "b": 202,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 80,
-      "height": 80
+      "width": 73,
+      "height": 68
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -341,7 +345,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "991c40dd-1cf3-46fb-b074-003ca8e6bdfe"
+      "__uuid__": "c11c528f-aef8-4510-99c3-a198eab38ce3"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -385,18 +389,18 @@
     "_prefab": {
       "__id__": 11
     },
-    "_opacity": 255,
+    "_opacity": 175,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 126,
+      "g": 232,
+      "b": 214,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 70,
-      "height": 70
+      "width": 71,
+      "height": 66
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -414,7 +418,7 @@
         0,
         0,
         1,
-        1,
+        -1,
         1,
         1
       ]
@@ -448,7 +452,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "991c40dd-1cf3-46fb-b074-003ca8e6bdfe"
+      "__uuid__": "c11c528f-aef8-4510-99c3-a198eab38ce3"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -646,5 +650,95 @@
     },
     "fileId": "",
     "sync": false
+  },
+  {
+    "__type__": "2d957abK3Jd7K1zGGjk4UUn",
+    "_name": "",
+    "_objFlags": 0,
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "sheet": {
+      "__uuid__": "b679b677-1195-5d21-b2cb-af09d50aa0f1"
+    },
+    "_id": "",
+    "players": [
+      {
+        "__uuid__": "1ecfc300-2eac-5f92-a7f0-f00ebc3c05d3"
+      },
+      {
+        "__uuid__": "f7a33d25-4db5-51e3-96d5-72a957c07e48"
+      },
+      {
+        "__uuid__": "1f86aaa9-5a66-5e5f-8a3c-4d6d2c153349"
+      },
+      {
+        "__uuid__": "2c4e2670-006a-51b4-80be-f78437e0d683"
+      },
+      {
+        "__uuid__": "16cbc735-2922-5d92-8344-bd2273ca228c"
+      },
+      {
+        "__uuid__": "3ea8e835-9d78-51f9-ab1c-834de344eb3b"
+      },
+      {
+        "__uuid__": "8cf88e22-e185-5281-9ebe-e9213e175dee"
+      },
+      {
+        "__uuid__": "0da99289-4fbb-5187-99ac-5eba8443a29f"
+      },
+      {
+        "__uuid__": "1327ea7b-0570-5e77-9f9e-ca61baa15eca"
+      },
+      {
+        "__uuid__": "f191b658-8a90-564f-b22f-5d87b4de699f"
+      },
+      {
+        "__uuid__": "dd7a1e4d-64b8-56a5-8296-e35f5f4d49f0"
+      },
+      {
+        "__uuid__": "8fd29dc4-1b0e-572e-afb1-58802648118a"
+      },
+      {
+        "__uuid__": "c281fe76-d428-5406-852b-0453ef055f3a"
+      },
+      {
+        "__uuid__": "2bfd97b2-2863-53f0-b0e7-5530b2d92528"
+      },
+      {
+        "__uuid__": "8c92e412-8a2a-5b93-934e-eba6856d7a64"
+      },
+      {
+        "__uuid__": "508065bf-e04e-59de-8f70-58c974858db5"
+      }
+    ],
+    "costumes": [
+      {
+        "__uuid__": "7982a750-7c5c-47bc-a982-2c42da73fbff"
+      },
+      {
+        "__uuid__": "04c60dc0-b074-41ca-85e9-2ed56ba77527"
+      },
+      {
+        "__uuid__": "a56857ba-de56-4a06-aa11-bcca108e6dcb"
+      },
+      {
+        "__uuid__": "a6d6b89c-1392-45ee-9937-de17756420fe"
+      }
+    ]
+  },
+  {
+    "__type__": "cc767YDIAlDnYjWBZP7833O",
+    "_name": "",
+    "_objFlags": 0,
+    "node": {
+      "__id__": 1
+    },
+    "_enabled": true,
+    "wash": {
+      "__uuid__": "f905e359-7c5c-48c7-a84d-f8a72ac0e454"
+    },
+    "_id": ""
   }
 ]

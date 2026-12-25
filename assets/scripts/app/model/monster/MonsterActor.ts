@@ -1,12 +1,11 @@
-import DisUtils from "../../../framework/utils/DisUtils";
+import {evolutionSpeed} from "../../module/pve/InkCombat"
+import InkCast from "../hero/InkCast";
 import { UI_ZORDER } from "../../../framework/utils/Enumer";
 import EventDispatcher from "../../../framework/utils/EventDispatcher";
 import { getMoveVector } from "../../../framework/utils/MoveUtil";
-import AudioManager from "../../manager/AudioManager";
 import Events from "../../other/Events";
 import { ATTRTYPE, CAMPTYPE, MONSTERTYPE, NODEPOOLTYPE, SKILLTYPE, SPECIALTYPE, STATETYPE } from "../../other/FightEnum";
 import { DS, ES } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
 import ActorBase from "../ActorBase";
 import { monsterState } from "../states/StateBase";
 
@@ -34,6 +33,7 @@ export default class MonsterActor extends ActorBase {
     private startPos: cc.Vec2;
 
     public headIcon: cc.Node;
+    protected cast: InkCast;
     private isStart: boolean = false;
     public season: boolean = false; // 元素化
 
@@ -46,6 +46,7 @@ export default class MonsterActor extends ActorBase {
     }
 
     setId (id: string) {
+        this.headIcon.active = true
         this.id = id
         this.data = this.fm.getCacheMonster(id, true)
         let size = JSON.parse(this.data.size)
@@ -56,7 +57,7 @@ export default class MonsterActor extends ActorBase {
         this.headIcon.setContentSize(this.nsize)
 
         this.headIcon.scaleX = -1
-        this.resetIcon()
+        this.cast = this.getComponent(InkCast)
 
         this.bloodItem = this.addBloodItem()
         this.bloodItem.hpActive = true
@@ -73,13 +74,13 @@ export default class MonsterActor extends ActorBase {
         }
 
         this.setIdModel()
+        this.updateDrawOrder()
+        this.bloodItem.node.y = this.nsize.height / 2 + 5
     }
     
-    resetIcon () {
-        DisUtils.replaceSprite(PATHS.monster + "/" + this.data.res, this.headIcon)
+    setIdModel () {
+        this.cast.dress(this._pid, this.nsize, this.fm, this.data.type === MONSTERTYPE.boss)
     }
-
-    setIdModel () {}
 
     // 设置等级和系数
     setRate (rate: string, level: string) {
@@ -112,6 +113,7 @@ export default class MonsterActor extends ActorBase {
     }
 
     checkAppear () {
+        if (this.fm.pveScene.scroll.emerge(this.paths[0])) this.cast.surface()
         this.fm.dealGlobalSpecial(SPECIALTYPE.appear, {
             target: this
         })
@@ -146,7 +148,24 @@ export default class MonsterActor extends ActorBase {
         }
     }
     
+    // Walk backward along the authored path. Never wrap past its entry.
+    pushBack(distance:number) {
+        while(distance>0 && this.curIndex>=0){
+            const p=this.fm.getCachPos(this.paths[this.curIndex])
+            const dx=p.x-this.node.x,dy=p.y-this.node.y,d=Math.hypot(dx,dy)
+            if(d>distance){
+                this.node.setPosition(this.node.x+dx*distance/d,this.node.y+dy*distance/d)
+                return
+            }
+            this.node.setPosition(p)
+            if(!this.curIndex)return
+            this.curIndex--
+            distance-=d
+        }
+    }
+
     updateMove (dt: number) {
+        this.cast.walk(false)
         if (!this.onState(STATETYPE.walk)) {
             return
         }
@@ -162,14 +181,35 @@ export default class MonsterActor extends ActorBase {
 
         //check
         let oldx = this.node.x
-        let speed = this._realValue.getUseAttr(ATTRTYPE.speed)
+        const speed = this._realValue.getUseAttr(ATTRTYPE.speed)
+        if (this.fm.brush) {
+            const pos = this.fm.brush.travel(this, speed, dt)
+            if (!pos) return
+            const moved = Math.hypot(pos.x - oldx, pos.y - this.node.y)
+            this.cast.walk(moved > .01, moved)
+            if (Math.abs(pos.x - oldx) > .01) this.headIcon.scaleX = pos.x > oldx ? -1 : 1
+            this.node.setPosition(pos)
+            this.updateDrawOrder()
+            return
+        }
+        dt*=evolutionSpeed(this)
+        if(!dt)return
         let newP = this.getNextPos(speed * dt)
         if (newP) {
+            this.cast.walk(speed > 0, speed * dt)
             this.node.setPosition(newP.movePoint)
         }
 
         this.headIcon.scaleX = newP.movePoint.x > oldx ? -1 : 1
-        this.node.zIndex = UI_ZORDER.actorZoder + this.node.y
+        this.updateDrawOrder()
+    }
+
+    private updateDrawOrder () {
+        // Keep oversized puppets behind nearby enemies without shrinking their hit areas.
+        const offset = this.nsize.height > 150 ? this.nsize.height : 0
+        // Creator stores integer z but compares the incoming value before truncating.
+        const z = Math.trunc(UI_ZORDER.actorZoder + this.node.y - offset)
+        if (this.node.zIndex !== z) this.node.zIndex = z
     }
     
     /************************** state **************************/
@@ -188,9 +228,12 @@ export default class MonsterActor extends ActorBase {
     
     dodead (state: STATEDATA) {
         super.dodead(state)
-
-        // 死亡音效
-        AudioManager.playEffect("deadMusic")
+        if (this.fm.brush) this.fm.brush.killed(this)
+        else this.fm.pveScene?.telemetry?.killed(this)
+        if (this._pid !== "50000" && this._pid !== "90000" && this.node.opacity) {
+            this.fm.ink.residue.burst(this.node, this.data.type === MONSTERTYPE.boss)
+        }
+        this.cast.fall()
 
         if (this.data.type == MONSTERTYPE.random) {
             EventDispatcher.dispatchEvent(Events.fight_random_event)
@@ -204,7 +247,11 @@ export default class MonsterActor extends ActorBase {
     }
     
     clear () {
+        if (!this.fm.brush) this.fm.pveScene?.telemetry?.gone(this)
         // 获取积分
+        const parcel=this.node.getChildByName("brushParcel")
+        if(parcel){parcel.removeFromParent();parcel.destroy()}
+        this.cast.retire()
         this.fm.updateScore()
         
         this.effectNode.destroyAllChildren()

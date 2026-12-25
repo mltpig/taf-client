@@ -249,8 +249,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50.4,
-      "height": 55.8
+      "width": 39,
+      "height": 54
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -261,14 +261,14 @@
       "__type__": "TypedArray",
       "ctor": "Float64Array",
       "array": [
-        -205,
-        0.64,
+        -129,
+        0,
         0,
         0,
         0,
         0,
         1,
-        -1,
+        1,
         1,
         -1
       ]
@@ -302,7 +302,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "36cd2309-9613-494c-9473-5507d5019a91"
+      "__uuid__": "5b422e2f-7945-5397-bb97-99d7514a3107"
     },
     "_type": 0,
     "_sizeMode": 0,
@@ -344,13 +344,13 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "紧张刺激的游戏提示信息",
-    "_N$string": "紧张刺激的游戏提示信息",
+    "_string": "玩法帮助",
+    "_N$string": "玩法帮助",
     "_fontSize": 28,
-    "_lineHeight": 28,
+    "_lineHeight": 30,
     "_enableWrapText": true,
     "_N$file": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+      "__uuid__": "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -359,7 +359,7 @@
     "_underlineHeight": 0,
     "_N$horizontalAlign": 1,
     "_N$verticalAlign": 1,
-    "_N$fontFamily": "Arial",
+    "_N$fontFamily": "Kaiti SC",
     "_N$overflow": 0,
     "_N$cacheMode": 0,
     "_id": ""
@@ -477,14 +477,12 @@
       "__id__": 10
     },
     "_enabled": true,
-    "_fontFamily": "Arial",
-    "_isSystemFontUsed": false,
+    "_fontFamily": "Kaiti SC",
+    "_isSystemFontUsed": true,
     "_N$string": "",
     "_N$horizontalAlign": 0,
     "_N$fontSize": 20,
-    "_N$font": {
-      "__uuid__": "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
-    },
+    "_N$font": null,
     "_N$cacheMode": 0,
     "_N$maxWidth": 500,
     "_N$lineHeight": 23,
@@ -546,7 +544,7 @@
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
     "_spriteFrame": {
-      "__uuid__": "9582a665-b942-4532-84c2-cf7f399f65ec"
+      "__uuid__": "6f97166c-9cd4-4ae5-91e9-d3bc54383d99"
     },
     "_type": 1,
     "_sizeMode": 0,

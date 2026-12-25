@@ -42,6 +42,7 @@ interface STATEDATA {
 }
 
 interface ATTRDATA {
+    inkDouble?: boolean, // second release, same owner and stat snapshot
     uid?: string,
     pid?: string,  // 角色id
     attack?: string,
@@ -299,7 +300,6 @@ interface FIGHTBACKDATA {
     curScore: string,
     curRandom: string,
     curJob: string,
-    runeRefresh: string,
     allHurt: string,
     equips: Array<string>,
     artifacts: Array<string>,

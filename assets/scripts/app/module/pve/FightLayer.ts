@@ -1,3 +1,5 @@
+import {uiCopy,formatCopy} from "./ModuTables"
+import { runeText } from "./FerryRuneText";
 import List from "../../../framework/creator/List";
 import SelectButton from "../../../framework/creator/SelectButton";
 import TimeUtils from "../../../framework/utils/TimeUtils";
@@ -147,9 +149,8 @@ export default class FightLayer extends GameView {
             this.waveCampTxt.node.active = true
             this.waveCampTxt.string = ""
         } else if (this.fm.pveType == SCENETYPE.lord) {
-            this.monsterNumTxt2.string = "尘: "
+            this.monsterNumTxt2.string = uiCopy.FightLayer.onLoad
             this.monsterNumTxt.node.color = cc.Color.YELLOW
-            this.monsterNumTxt.node.setPosition(280,300)
             this.monsterNumTxt.string = ""
         }
 
@@ -205,7 +206,7 @@ export default class FightLayer extends GameView {
             if (campStr == 0) {
                 this.waveCampTxt.string = ""
             } else {
-                this.waveCampTxt.string = "再出" + campStr.toString() + "只怪物进入下一波"
+                this.waveCampTxt.string = formatCopy(uiCopy.FightLayer.update, campStr.toString())
             }
 
         } else if (this.fm.pveType == SCENETYPE.lord) {
@@ -458,7 +459,7 @@ export default class FightLayer extends GameView {
 
     showSelectEquip () {
         if (this.selectEquip.selectData) {
-            this.heroPropDes.string = this.selectEquip.selectData.des
+            this.heroPropDes.string = runeText(this.selectEquip.selectData)
         }
     }
 
@@ -530,7 +531,7 @@ export default class FightLayer extends GameView {
 
                 let self = this
                 this.fm.pauseGame()
-                GameUtils.addTips("**哈撒给**\n\n直接对场上除四大元素以外的怪物造成【当前生命值85%】的伤害", (confirm)=> {
+                GameUtils.addTips(uiCopy.FightLayer.onTouchEnd, (confirm)=> {
                     if (confirm) {
                         self.fm.costDevil()
                         self.fm.killAll()
@@ -548,7 +549,7 @@ export default class FightLayer extends GameView {
                 this.isHide = !this.isHide
                 this.heroBtn.node.active = !this.isHide
                 this.artifactBtn.node.active = !this.isHide
-                this.hideTxt.string = this.isHide ? "显示" : "隐藏"
+                this.hideTxt.string = this.isHide ? uiCopy.FightLayer.onTouchEnd2 : uiCopy.FightLayer.onTouchEnd3
 
                 this.heroTabNode.active = !this.isHide && this.tabType == SELECTBTNTYPE.hero
                 this.artifactTabNode.active = !this.isHide && this.tabType == SELECTBTNTYPE.artifact

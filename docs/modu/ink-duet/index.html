@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨渡 · 两式彩墨试映</title>
+<style>
+:root{color-scheme:dark;--accent:#ffa185;--paper:#f5e6c7;--soft:#acc3bd;--line:#344647}
+*{box-sizing:border-box}body{margin:0;background:#0c1719;color:var(--paper);font:15px/1.5 'PingFang SC',sans-serif}
+body[data-skill="1"]{--accent:#8bd3ff}
+main{max-width:1488px;padding:26px clamp(14px,3vw,48px);margin:auto}
+header,section,nav,footer,.row,.group{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,nav,section,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:17px}aside,footer,.label{color:var(--soft);font-size:14px}
+h1{font:600 25px 'Songti SC',serif;margin:0;letter-spacing:3px}h1 span{color:var(--soft);font:14px 'PingFang SC',sans-serif;letter-spacing:2px;margin-left:18px}
+button,a{background:none;border:0;color:var(--soft);text-decoration:none;cursor:pointer;font:inherit;padding:7px 12px}button[aria-pressed=true]{color:var(--accent);background:#243233;box-shadow:inset 0 -2px var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid var(--accent)}button:hover,a:hover{color:var(--paper);background:#233031}
+nav{margin:18px auto 12px}.group{gap:4px}.hero{color:var(--soft);font-size:14px}.skill{font:600 24px 'Songti SC',serif}
+#player{max-width:100%;margin:auto}#player:not([data-view=both]){max-width:min(100%,1080px)}
+.stage{overflow:hidden;background:#1e292c;position:relative}
+video{display:block;width:100%;aspect-ratio:1728 / 520;pointer-events:none}
+#player:not([data-view=both]) video{width:200%}
+[data-view=paint] video{transform:translateX(-50%)}
+.labels{display:flex;margin-bottom:7px}.labels span{flex:1;color:var(--soft)}.labels span:last-child{color:var(--accent);padding-left:12px}
+[data-view=paint] .labels>span:first-child,[data-view=old] .labels>span:last-child{display:none}
+[data-view=paint] .labels span:last-child{padding-left:0}
+[data-view=both] .stage:after{content:"";position:absolute;background:#0c1719;width:5px;left:calc(50% - 2px);inset-block:0}
+input{width:100%;margin:16px auto 10px;accent-color:var(--accent);cursor:pointer}
+#toggle{background:var(--accent);color:#101817;min-width:76px;font-weight:600}
+output{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:125px}
+#moments{margin:14px 0 18px;gap:8px}#moments button{border:1px solid var(--line);font-size:14px}#moments button:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:770px){main{padding-top:15px}.hero{display:none}.skill{font-size:20px}button{padding:6px 9px}aside{font-size:12px}header a{display:none}#player{margin-top:17px}}
+</style>
+<main>
+<header><h1>墨渡<span>招式试映</span></h1><aside>同一组敌人 · 同一施法位置 · 实战画面裁切</aside><a href="duet.mp4">查看完整短片 ↗</a></header>
+<nav>
+<div class="group"><button class="skill" data-id="0">三轮流火　<span class="hero">祝飞焰</span></button><button class="skill" data-id="1">惊蛰　<span class="hero">棠惊蛰</span></button></div>
+<div class="group"><button data-mode="old">只看原版</button><button data-mode="both">并排对照</button><button data-mode="paint">只看重绘</button></div>
+</nav>
+<div id="player" data-view="both">
+<div class="labels"><span>原版 · 像素</span><span>重绘 · 彩墨</span></div>
+<div class="stage"><video muted loop playsinline autoplay preload="auto" aria-label="两版逐帧同步的战斗录制"></video></div>
+<input id="time" type="range" min="0" value="0" step="1" aria-label="选择画面帧">
+<section><div class="group"><button id="toggle">暂停</button><button id="back">上一帧</button><button id="next">下一帧</button><output></output></div>
+<div class="group"><button data-rate=".25">0.25 ×</button><button data-rate=".5">0.5 ×</button><button data-rate="1">原速</button></div></section>
+<div class="row" id="moments"></div>
+</div>
+<footer><span id="desc"></span><span>空格播放或暂停　← → 逐帧查看</span></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],video=q('video'),range=q('#time')
+const studies=[
+ ['fire.mp4',150,'朱砂起笔，三次卷焰。每一处飞火随实际命中出现。',[['起笔',36],['第一轮',51],['第二轮',69],['第三轮',87],['飞灰',115]]],
+ ['thunder.mp4',93,'靛青聚云，主雷在伤害生效时分向六名敌人。',[['聚云',38],['将落',43],['同时命中',45],['雷涌',52],['散云',76]]]]
+let study,rate=1
+function pressed(sel,match){for(const b of all(sel))b.setAttribute('aria-pressed',match(b)?'true':'false')}
+function show(i){range.value=i;q('output').textContent='　'+String(i+1).padStart(3,'0')+' / '+study[1]+' 帧'}
+function tick(){if(study&&!video.paused)show(Math.min(study[1]-1,Math.floor(video.currentTime*60)));requestAnimationFrame(tick)}
+function seek(i){video.pause();const frame=Math.max(0,Math.min(study[1]-1,i));video.currentTime=(frame+.15)/60;show(frame)}
+function play(){video.play().catch(()=>{q('#toggle').textContent='播放'})}
+function toggle(){if(video.paused)play();else video.pause()}
+function speed(v){rate=v;video.defaultPlaybackRate=v;video.playbackRate=v;pressed('[data-rate]',b=>+b.dataset.rate===rate)}
+function mode(v){q('#player').dataset.view=v;pressed('[data-mode]',b=>b.dataset.mode===v)}
+function choose(i){
+ study=studies[i];document.body.dataset.skill=i
+ pressed('[data-id]',b=>+b.dataset.id===i)
+ range.max=study[1]-1;show(0)
+ q('#desc').textContent=study[2];q('#moments').replaceChildren()
+ for(const [label,frame] of study[3]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>seek(frame);q('#moments').appendChild(btn)}
+ video.src=study[0];video.muted=true;speed(rate);play()
+}
+for(const b of all('[data-rate]'))b.onclick=()=>speed(+b.dataset.rate)
+for(const b of all('[data-mode]'))b.onclick=()=>mode(b.dataset.mode)
+for(const b of all('[data-id]'))b.onclick=()=>choose(+b.dataset.id)
+range.oninput=()=>seek(+range.value)
+q('#toggle').onclick=q('.stage').onclick=toggle
+q('#back').onclick=()=>seek(+range.value-1)
+q('#next').onclick=()=>seek(+range.value+1)
+video.onpause=()=>q('#toggle').textContent='播放'
+video.onplay=()=>q('#toggle').textContent='暂停'
+video.onerror=()=>q('#desc').textContent='请将网页与 fire.mp4、thunder.mp4 放在同一目录。'
+document.onkeydown=e=>{if(e.key===' '||e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.key===' ')toggle();else seek(+range.value+(e.key==='ArrowRight'?1:-1))}}
+mode(matchMedia('(max-width:760px)').matches?'paint':'both');choose(0);tick()
+</script>
+</html>

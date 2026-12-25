@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "./ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
 import LayerManager from "../../manager/LayerManager";
@@ -30,6 +31,7 @@ export default class HandleLayer extends GameView {
     private autoTxt: cc.Label;
     private openTxt: cc.Label;
     private heroNode: cc.Node;
+    private autoBar: cc.Node;
     private autoNode: cc.Node;
     private autoList: Map<string, cc.Toggle> = new Map();
     private autoBtn: cc.Node;
@@ -82,6 +84,7 @@ export default class HandleLayer extends GameView {
         this.pauseIcon = this.getNode("pauseIcon")
         this.speedTxt = this.getCpByType("speedTxt", cc.Label)
         this.heroNode = this.getNode("heroNode")
+        this.autoBar = this.getNode("autoBar")
         this.autoNode = this.getNode("autoList")
         this.seasonNode = this.getNode("seasonNode")
         this.autoTxt = this.getCpByType("autoTxt", cc.Label)
@@ -111,10 +114,15 @@ export default class HandleLayer extends GameView {
         for (let i = 1; i <= 4; i++) {
             this["season_txt" + i].node.active = false
             this["season_lv_txt" + i].string = "lv.1"
-            this["season_kill_txt" + i].string = "击杀0"
+            this["season_kill_txt" + i].string = uiCopy.HandleLayer.onLoad
         }
         
         this.fm = GameManager.getFM()
+        if (this.fm.pveType === SCENETYPE.pveDefend) {
+            // The shield inventory occupies the bottom 80 units in this mode.
+            this.autoBar.y = -224
+            this.getNode("ruleBtn").x = 233
+        }
 
         this.addEventListener_(Events.fight_resumeGame_event, this.goFight.bind(this))
         this.addEventListener_(Events.open_fight_season, this.showSeasonOpen.bind(this))
@@ -128,6 +136,7 @@ export default class HandleLayer extends GameView {
     }
 
     showCancel (show: boolean) {
+        this.autoBar.active = !show
         this.cancelBg.opacity = 180
         this.cancelBg.active = show
         this.skillDesBg.active = show
@@ -138,6 +147,7 @@ export default class HandleLayer extends GameView {
     }
 
     showSeasonOpen () {
+        this.autoBar.y = -224
         this.seasonNode.active = true
     }
 
@@ -156,7 +166,7 @@ export default class HandleLayer extends GameView {
     
     // 继续战斗
     goFight () {
-        this.pauseTxt.string = "暂停"
+        this.pauseTxt.string = uiCopy.HandleLayer.goFight
         this.pauseIcon.color = cc.Color.WHITE
         this.pauseTxt.node.color = cc.Color.WHITE
         this.fm.resumeGame()
@@ -224,7 +234,7 @@ export default class HandleLayer extends GameView {
                 if (this.fm.isPause) {
                     this.goFight()
                 } else {
-                    this.pauseTxt.string = "继续"
+                    this.pauseTxt.string = uiCopy.HandleLayer.onTouchEnd
                     this.pauseIcon.color = cc.color(102, 195, 252, 255)
                     this.pauseTxt.node.color = cc.color(102, 195, 252, 255)
                     this.fm.pauseGame()
@@ -233,12 +243,12 @@ export default class HandleLayer extends GameView {
             case "autoBtn":
                 // 自动施法处理
                 if (this.auto) {
-                    this.autoTxt.string = "全自动"
+                    this.autoTxt.string = uiCopy.HandleLayer.onTouchEnd2
                     this.autoList.forEach((value, key) => {
                         value.uncheck()
                     });
                 } else {
-                    this.autoTxt.string = "全手动"
+                    this.autoTxt.string = uiCopy.HandleLayer.onTouchEnd3
                     this.autoList.forEach((value, key) => {
                         value.check()
                     });
@@ -248,9 +258,9 @@ export default class HandleLayer extends GameView {
                 break;
             case "openBtn":
                 if (this.open) {
-                    this.openTxt.string = "展开"
+                    this.openTxt.string = uiCopy.HandleLayer.onTouchEnd4
                 } else {
-                    this.openTxt.string = "收缩"
+                    this.openTxt.string = uiCopy.HandleLayer.onTouchEnd5
                 }
                 this.open = !this.open
                 this.autoNode.active = this.open
@@ -260,15 +270,15 @@ export default class HandleLayer extends GameView {
                 // 游戏加速
                 if (DS(this.fm.speed) == 1) {
                     this.fm.speed = ES(2)
-                    this.speedTxt.string = "x2"
+                    this.speedTxt.string = uiCopy.HandleLayer.onTouchEnd6
                     this.fm.setTimeScale(2);
                 }else if (DS(this.fm.speed) == 2) {
                     this.fm.speed = ES(3)
-                    this.speedTxt.string = "x3"
+                    this.speedTxt.string = uiCopy.HandleLayer.onTouchEnd7
                     this.fm.setTimeScale(3);
                 } else {
                     this.fm.speed = ES(1)
-                    this.speedTxt.string = "x1"
+                    this.speedTxt.string = uiCopy.HandleLayer.onTouchEnd8
                     this.fm.setTimeScale(1);
                 }
                 break;
@@ -306,7 +316,7 @@ export default class HandleLayer extends GameView {
         // 达上限
         let data = StaticManager.getElementStage(DS(this.seasonLv), type) as SEASONDATA
         if (!data) {
-            GameUtils.messageHint("元素怪被你打完了，求求你别打了")
+            GameUtils.messageHint(uiCopy.HandleLayer.checkSeason)
             return false
         }
 
@@ -379,7 +389,7 @@ export default class HandleLayer extends GameView {
         this.seasonState = 1;
         this.seasonNum = ES(maxNum)
         
-        this["season_lv_txt" + this.seasonIndex].string = "进行中"
+        this["season_lv_txt" + this.seasonIndex].string = uiCopy.HandleLayer.openSeason
         for (let i = 1; i <= 4; i++) {
             if (i != this.seasonIndex) {
                 DisUtils.gray(this["season_sp" + i])
@@ -447,7 +457,7 @@ export default class HandleLayer extends GameView {
             num = num ? num : 0
             num = num + 1
             this.seasonMap.set(type, num)
-            this["season_kill_txt" + type].string = "击杀" + num
+            this["season_kill_txt" + type].string = formatCopy(uiCopy.HandleLayer.updateSeason, num)
         }
     }
 }

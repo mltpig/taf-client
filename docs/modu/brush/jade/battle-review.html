@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>墨渡　战斗演出手册</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f30;--soft:#526563;--red:#a63625;--line:#d7d5c9;--paper:#f9f6ed;--teal:#125653;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:#eeede4;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-family:var(--serif);letter-spacing:.025em}h2{font-size:24px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.2em}
+button,select,.file{cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;font:inherit;padding:5px 10px}
+button:hover,select:hover,.file:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,a:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid #e8a344;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button,select,input{accent-color:var(--teal)}
+[hidden]{display:none!important}
+header{background:var(--ink);color:#f7f1e4;position:sticky;top:0;z-index:5}
+header>div{display:flex;gap:25px;align-items:center;min-height:68px;max-width:1476px;margin:auto;padding:0 26px}
+.logo{font:700 24px var(--serif);display:flex;align-items:center;gap:14px;letter-spacing:.07em}
+.seal{display:inline-grid;background:#a93725;box-shadow:0 0 0 1px #cf6d4c,inset 0 0 0 2px #aa3b27,inset 0 0 0 3px #f7d0a7;place-items:center;transform:rotate(-4deg);color:#ffead0;font:bold 16px/1.03 var(--serif);padding:5px 6px;letter-spacing:0}
+header a,header .file{color:#e7e3d4;text-decoration:none;font-size:14px}
+header .file{border-color:#697f7a}
+header .file:hover{color:white;border-color:#dbae6a}
+nav{display:flex;gap:24px;align-self:stretch}
+nav a{display:flex;align-items:center;position:relative}
+nav .active{color:#f2ca88}
+nav .active:after{content:"";position:absolute;bottom:0;height:3px;left:0;right:0;background:#e5b472}
+header .tools{display:flex;gap:22px;margin-left:auto;align-items:center}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+main{max-width:1476px;margin:auto;padding:22px 26px 50px;display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,28vw,420px);gap:22px;align-items:start}
+.card{background:var(--paper);border:1px solid #d3d4c9;box-shadow:0 5px 12px #23373307;border-radius:6px;min-width:0}
+.shelf{position:sticky;top:90px;max-height:calc(100vh - 112px);display:flex;flex-direction:column;overflow:hidden}
+.shelf-top{padding:13px 16px;border-bottom:1px solid var(--line)}
+.line,.modes{display:flex;align-items:center;gap:10px}
+.line{justify-content:space-between}
+.line h2{font-size:20px}
+small,.soft{font-size:13px;color:var(--soft)}
+#clear{border:0;padding:2px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.filters{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin:10px 0}
+select{width:100%;min-width:0;background:var(--paper);font-size:14px;padding:6px}
+.modes{font-size:13px;gap:16px}
+.modes label,.ctrl label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.modes input,.ctrl input{margin:0}
+#count{margin-left:auto;white-space:nowrap}
+#shots{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3cdbd transparent;overscroll-behavior:contain}
+#shots button{display:grid;width:100%;grid-template-columns:38px 1fr;align-items:baseline;gap:2px 7px;text-align:left;border:0;border-radius:0;border-bottom:1px solid #e1ded3;padding:11px 14px 11px 16px;position:relative}
+#shots button:hover{background:#f2eddf}
+#shots .selected{background:#e4ece5;box-shadow:inset 4px 0 var(--teal)}
+#shots b{font:600 13px var(--mono);color:var(--soft)}
+#shots .selected b{color:var(--red)}
+#shots strong{font-weight:600;font-size:15px;line-height:1.4}
+#shots small{grid-column:2;font-size:12.5px}
+#shots .nothing{padding:24px}
+.legend{padding:11px 17px 13px;border-top:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--soft)}
+.legend b{color:var(--ink)}
+.primary{overflow:hidden}
+.heading{padding:14px 20px 13px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.tag{font:600 13px var(--mono);color:var(--red);letter-spacing:.04em}
+.heading time{font:13px var(--mono);color:var(--soft);white-space:nowrap}
+#screen{position:relative;background:#050b0e;display:grid;place-items:center;overflow:hidden}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;cursor:pointer;object-fit:contain}
+#hint{position:absolute;color:#f9f3e4;max-width:80%;text-align:center;padding:20px;font-size:14px;background:#0e2427e0;border-radius:4px}
+#hint .file{display:inline-block;margin-top:14px;color:#f9f3e4}
+.transport{background:#193436;padding:8px 18px 13px;color:#f7f1dd}
+#seek{width:100%;display:block;margin:0 0 7px;cursor:pointer;accent-color:#f1c985}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:13px}
+.ctrl button,.ctrl select{color:inherit;background:transparent;border:1px solid #6e8381;padding:5px 10px;white-space:nowrap}
+.ctrl select{width:auto}
+.ctrl button:hover,.ctrl select:hover{background:#355152;border-color:#dfc691}
+.ctrl #play{background:#f2d19a;color:#193436;border-color:#f2d19a;font-weight:600;min-width:68px}
+.ctrl label{margin-left:4px;white-space:nowrap}
+.ctrl input{accent-color:#e4bb7e}
+#reading{margin-left:auto;font:13px var(--mono);font-variant-numeric:tabular-nums;color:#f4dfb7}
+.detail{padding:18px 21px 20px}
+#who{font-weight:600;font-size:16px}
+#marks{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 15px}
+#marks button{font-size:13px;padding:5px 9px;color:var(--ink)}
+#marks span{font:12px var(--mono);color:var(--soft);margin-right:6px}
+#marks .current{background:var(--teal);color:white;border-color:var(--teal)}
+#marks .current span{color:#dbe7de}
+.detail p{line-height:1.75;margin:0 0 8px}
+.detail p b{color:var(--red);font-weight:600;margin-right:12px}
+.detail p:last-child b{color:var(--teal)}
+.tips{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft);padding:14px 1px}
+.tips a{white-space:nowrap}
+#manual{display:block;max-width:1190px;margin:20px auto;padding:36px 52px 80px;line-height:1.86}
+#manual h1{font-size:32px}
+#manual h2{font-size:26px;border-top:2px solid var(--ink);padding-top:13px;margin-top:35px}
+#manual h3{font-size:22px;color:var(--red);margin:24px 0 10px}
+#manual h4{font-size:18px;margin:20px 0 10px}
+#manual p{margin:12px 0}
+#manual ol,#manual ul{padding-left:22px}
+#manual li{margin-bottom:7px}
+#manual strong{color:var(--ink)}
+#manual code{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+#manual table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.72}
+#manual th,#manual td{text-align:left;vertical-align:top;padding:10px 12px;border:1px solid var(--line)}
+#manual th{color:#f6f0de;background:#213e3f;font-weight:500}
+#manual tr:nth-child(even){background:#efeee5}
+#manual td:first-child{min-width:122px}
+#manual .table{overflow:auto;margin:18px 0}
+#manual img{width:100%;display:block}
+#manual .frames td{padding:0;border:0;width:33.333%}
+#manual .frames th{text-align:center;background:#365254}
+#manual .frames img{cursor:zoom-in}
+#manual .log td:nth-child(2){width:25%}
+#manual .log td:last-child{color:var(--soft)}
+#manual .log td:first-child a{font:600 15px var(--mono);color:var(--red)}
+#manual [id]{scroll-margin-top:136px}
+#chapters{position:sticky;top:68px;z-index:3;background:#f9f6edf7;display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px;font-size:14px;flex-wrap:wrap}
+@media(max-width:960px){
+  main{padding:14px 12px;gap:12px;grid-template-columns:minmax(0,1fr) 295px}
+  .ctrl{flex-wrap:wrap;gap:6px}.ctrl button,.ctrl select{padding:5px 7px}
+  .heading time{display:none}.heading h2{font-size:21px}
+  .tips{display:block}.tips a{display:inline-block;margin-right:10px}
+  #manual{padding:20px}
+}
+@media(max-width:780px){
+  header>div{min-height:56px;padding:0 12px;gap:13px}.logo{font-size:17px;gap:9px}.seal{font-size:12px}nav{gap:12px}
+  header a,header .file{font-size:13px}header .tools>a{display:none}
+  header .file{padding:4px 6px}
+  main{display:flex;flex-direction:column;padding:12px 9px;gap:4px}
+  .work,.shelf{width:100%}.shelf{max-height:70vh;position:static}
+  .heading{padding:9px 12px}.heading h2{font-size:19px}
+  video{max-height:none}
+  .transport{padding:7px 10px 11px}.ctrl{font-size:12px}.ctrl #play{min-width:56px}
+  #reading{font-size:12px}.detail{padding:13px}.detail p{font-size:14px}
+  #who{font-size:14px}#marks button{font-size:12px}
+  #manual{margin:10px 6px;padding:14px;font-size:14px}#manual table{min-width:650px}
+  #manual h1{font-size:22px}#manual h2{font-size:20px}#manual h3{font-size:18px}
+  #chapters{top:56px;gap:6px 16px;font-size:13px}
+}
+@media(max-width:400px){.logo{font-size:0;gap:0}.seal{font-size:13px}nav{gap:19px}}
+@media print{
+  body{background:#fff}header,#chapters,#workspace{display:none!important}#manual{display:block!important;box-shadow:none;margin:0;padding:0;border:0;background:white}#manual tr{break-inside:avoid}#manual h2,#manual h3{break-after:avoid}#manual table{font-size:11px}#manual th{color:black}#manual .table{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header><div>
+<div class="logo"><span class="seal">墨<br>渡</span>演出手册</div>
+<nav><a href="#s08" id="tabWatch">逐帧复核</a><a href="#guide" id="tabManual">制作说明</a></nav>
+<div class="tools"><a href="battle-cues.csv" download>下载时间表</a><label class="file">选择原片<input type="file" accept="video/mp4,video/*" id="pick"></label></div>
+</div></header>
+<main id="workspace">
+<div class="work">
+<section class="card primary">
+<div class="heading">
+<div><div class="tag" id="tag"></div><h2 id="title"></h2></div><time id="range"></time>
+</div>
+<div id="screen">
+<video id="film" playsinline muted preload="auto" aria-label="原片复核，点击播放或暂停"></video>
+<div id="hint" hidden><span id="message"></span><br><label class="file" for="pick">选择本机的下载.mp4</label></div>
+</div>
+<div class="transport">
+<input id="seek" type="range" aria-label="当前片段帧" step="1" min="0" max="1" value="0">
+<div class="ctrl">
+<button id="play">播放</button><button id="again">重播</button>
+<button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">＋1 帧</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5" selected>0.5 ×</option><option value="1">1 ×</option><option value="1.5">1.5 ×</option></select>
+<label><input type="checkbox" id="loop">循环</label>
+<output id="reading"></output>
+<button id="full">全屏</button>
+</div>
+</div>
+<div class="detail">
+<div id="who"></div>
+<div id="marks"></div>
+<p><b>原片</b><span id="seen"></span></p>
+<p><b>墨渡</b><span id="plan"></span></p>
+</div>
+</section>
+<div class="tips">
+<span>点击帧签定位。空格播放，← → 跨段逐帧。原片 30 fps，无音轨。</span>
+<a href="ink-solo.mp4" target="_blank" rel="noopener">墨渡现版黑场</a>
+<a href="ink-duel.mp4" target="_blank" rel="noopener">原地出招</a>
+</div>
+</div>
+<aside class="card shelf">
+<div class="shelf-top">
+<div class="line"><h2>分镜索引</h2><button id="clear">清除筛选</button></div>
+<div class="filters"><select id="roles" aria-label="角色"><option value="">全部角色</option></select><select id="types" aria-label="镜头类型"><option value="">所有镜头</option></select></div>
+<div class="modes">
+<label><input type="radio" name="mode" value="all" checked>全部</label>
+<label><input type="radio" name="mode" value="act">出手</label>
+<label><input type="radio" name="mode" value="hit">受击</label>
+<span id="count" class="soft"></span>
+</div>
+</div>
+<div id="shots"></div>
+<div class="legend" id="legend"></div>
+</aside>
+</main>
+<article id="manual" hidden class="card"><div id="chapters"></div><h1>墨渡 · 深渊回合战演出制作说明</h1>
+<p><strong>把插画最后一笔，接到场内角色的第一下发力。等这一笔打到人，才让受击、扣血和飘字依次发生。</strong></p>
+<p><a href="#s08">按角色看片与逐帧定位</a> · <a href="battle-cues.csv">制作时间表 CSV</a> · <a href="battle-direction.pdf">图解手册 PDF</a> · <a href="ink-solo.mp4">现版黑场实录</a> · <a href="ink-duel.mp4">现版原地实录</a> · <a href="README.md">工程说明</a></p>
+<p>本文依据所提供的《奥奇传说》录屏《下载.mp4》分析。前半给动画、特效与开发具体做法，后半给每个角色的动作索引和完整逐段记录。适用范围是《墨渡》深渊回合战。主线和试炼有同时行动的单位，不能直接套用整场停表。本文是制作方案，没有改动战斗逻辑。</p>
+<h2>先看这四次交手</h2>
+<table>
+<thead>
+<tr>
+<th>要解决的问题</th>
+<th>直达录像</th>
+<th>盯住哪个地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>插画放完，为什么还能感到是角色自己打的？</td>
+<td><a href="#s08">S08 · 00:18.300</a></td>
+<td>看左边剑的方向。插画收掉时战场仍然是黑的。小人继续挥剑，右边才被扫亮。</td>
+</tr>
+<tr>
+<td>短招怎么有力量？</td>
+<td><a href="#s52">S52 · 02:18.433</a></td>
+<td>只看右下轮廓。金星盖住身体一瞬，人向外偏，再自己站回来。</td>
+</tr>
+<tr>
+<td>单体和群体哪里不同？</td>
+<td><a href="#s18">S18 · 四人</a> / <a href="#s20">S20 · 单人</a></td>
+<td>同一个挥刀动作，四个目标各自亮、各自结算。单人版看得清破盾和受力方向。</td>
+</tr>
+<tr>
+<td>追击怎么做到快又不乱？</td>
+<td><a href="#s22">S22 · 水珠</a> / <a href="#s23">S23 · 地火</a></td>
+<td>逐帧跨过 F1716–1719。左侧白裙人物不挪位，右边一换人，下一击已从脚下冒出。</td>
+</tr>
+</tbody></table>
+<p><strong>看片方法</strong>　用浏览器打开本地复核页。默认读取本机桌面原片，移动文件后可点「选择原片」。点镜头名定位起点，点帧签看证据，左右方向键可跨段逐帧，空格播放或暂停。选择角色后可以只看其出手或受击。CSV 每行对应同一个 S 编号。</p>
+<h2>一、画面怎样把因果交给观众</h2>
+<h3>1. 长演出的交接点</h3>
+<table>
+<thead>
+<tr>
+<th>F570 · 题字与拖刃</th>
+<th>F585 · 插画交回角色</th>
+<th>F588 · 场内接挥</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="battle-frames/F570.jpg" alt="F570 题字与拖刃"></td>
+<td><img src="battle-frames/F585.jpg" alt="F585 插画交回角色"></td>
+<td><img src="battle-frames/F588.jpg" alt="F588 场内接挥"></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>F593 · 各自受击</th>
+<th>F596 · 右侧亮峰</th>
+<th>F599 · 红边与数字</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="battle-frames/F593.jpg" alt="F593 各自受击"></td>
+<td><img src="battle-frames/F596.jpg" alt="F596 右侧亮峰"></td>
+<td><img src="battle-frames/F599.jpg" alt="F599 红边与数字"></td>
+</tr>
+</tbody></table>
+<p><a href="#s08">巨剑段 S08</a> 从 F553 压黑，到 F585 把画面交回角色，只用了约 1.07 秒。<strong>F585 交回演员，F588 横扫，F593 目标身上出现星芒，F599 伤害字已经可见</strong>。交回演员到可见伤害相隔 14 帧，约 467 毫秒。星芒到这批数字相隔 6 帧，约 200 毫秒。这是两组取样画面的差值，无法据此读取服务器扣血帧。</p>
+<table>
+<thead>
+<tr>
+<th>录像帧段</th>
+<th>出手者在做什么</th>
+<th>受击者与环境</th>
+<th>《墨渡》制作指令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F549–556</td>
+<td>左侧亮起，背后巨影仍在</td>
+<td>无关者退场，留下右侧七个轮廓</td>
+<td>先让玩家看清哪一人出手。保留目标原有的上下关系。</td>
+</tr>
+<tr>
+<td>F557–584</td>
+<td>白环引出题字，剑锋擦地向右</td>
+<td>插画占画面，暂时看不到战场</td>
+<td>眼、手、兵器分别承担认人、蓄力、指向。最后一条飞白留在接镜点。</td>
+</tr>
+<tr>
+<td>F585–592</td>
+<td>左侧小人沿同方向补完挥砍</td>
+<td>黑幕未退，横刃翻成右侧竖幕</td>
+<td>保持手腕的运动方向。插画退时直接接发力姿势，禁止回待机再蓄一次。</td>
+</tr>
+<tr>
+<td>F593–598</td>
+<td>挥砍已经送出</td>
+<td>亮点分开，强光集中在受击半场</td>
+<td>每个真实目标先给一个小白芯，墨屑随后越过轮廓。给对面留一块干净黑色。</td>
+</tr>
+<tr>
+<td>F599–627</td>
+<td>出手人进入收势</td>
+<td>红边、盾、暴击与数字陆续出现，地平线仍在</td>
+<td>角色受力领先于数字。保留一个累计字层，别把多段数字铺在脸上。</td>
+</tr>
+<tr>
+<td>F628–642</td>
+<td>回原阵位</td>
+<td>先见天空，再见全队</td>
+<td>等观众看明白结果再撤幕。最后一个敌人退场还要另留确认时间。</td>
+</tr>
+</tbody></table>
+<p><strong>对照</strong>　<a href="#s05">S05</a> 用睁眼、十字和高速突入接三连。<a href="#s32">S32</a> 在 F2555 已经出首字，F2559 才用黑白斩切强调第二击。<a href="#s44">S44</a> 在六连后仍让双方在异景对视，到 F3447 才还原战场。插画里的蓄势要先于攻击，交战中的反白、墨迹和异景可以延续到出字之后。</p>
+<h3>2. 两个人都要演</h3>
+<table>
+<thead>
+<tr>
+<th>F4169 · 贴身金星</th>
+<th>F4173 · 身体外偏</th>
+<th>F4182 · 恢复站姿</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="battle-frames/F4169.jpg" alt="F4169 贴身金星"></td>
+<td><img src="battle-frames/F4173.jpg" alt="F4173 身体外偏"></td>
+<td><img src="battle-frames/F4182.jpg" alt="F4182 恢复站姿"></td>
+</tr>
+</tbody></table>
+<p><a href="#s52">S52</a> 从 F4169 金星到 F4173 身体外偏约 133 毫秒，再到 F4182 站稳约 300 毫秒。即使去掉大场景，仍能通过动作看出谁打了谁。这里是明场样本，原录像中的特效开关处于开启状态。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>攻方动作</th>
+<th>守方动作</th>
+<th>特效挂点与读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>认人</td>
+<td>脚不动，微沉肩或抬眼，兵器略回拉</td>
+<td>看向威胁，保持可辨轮廓</td>
+<td>只提亮主角和目标。不能提前冒伤害、摇血条。</td>
+</tr>
+<tr>
+<td>发力</td>
+<td>肩先转，肘腕跟上，衣带晚一拍</td>
+<td>保持站姿直至接触</td>
+<td>近战笔锋跟兵器尖端。箭、针在离手时记住发射点，飞出后不跟着手回缩。</td>
+</tr>
+<tr>
+<td>碰撞</td>
+<td>在最大伸展帧短停</td>
+<td>先压身或折肩，再沿来力方向后偏</td>
+<td>斩与箭落胸肩，砸地落脚，法印落躯干。命中帧提交真实生命值。</td>
+</tr>
+<tr>
+<td>连段</td>
+<td>主拍换姿势，小拍延续同一笔</td>
+<td>小幅颤动，重拍才后仰</td>
+<td>命中逐条入账，身体只强调可读的主拍。累计数在同一锚点更新。</td>
+</tr>
+<tr>
+<td>收势</td>
+<td>手先回，衣摆最后归位</td>
+<td>存活者回正，退场者折下、散墨</td>
+<td>飞白先断，尘与余字后走。目标已退场就不再演回正。</td>
+</tr>
+</tbody></table>
+<p><strong>单人和群体</strong>　S20 的 F1584 还在左侧聚力，F1585 弧线接上右侧，F1587 白芯与红边出现，F1588 已可读盾损，F1596 可以分别看见灰色与橙色汇总。S18 在 F1479 附近出现四处亮点，随后各有两击。S24 对五人、S47 对一人复用同一种举杖落地。可复用的是出手动作与公用轨迹，受击姿势、落点和数字跟各自的目标走。当前深渊每次锁定一人，这组对照供镜头设计与旧战报兼容检查，不增加群攻判定。</p>
+<h3>3. 谁留在画面里，取决于本次动作</h3>
+<table>
+<thead>
+<tr>
+<th>观察类型</th>
+<th align="right">正式打击段数</th>
+<th>取样</th>
+<th>画面保留内容</th>
+<th>墨渡采用方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>明场</td>
+<td align="right">10</td>
+<td>S09、S19、S22、S52</td>
+<td>阵盘和原背景清楚，交手双方突出</td>
+<td>普攻、原地模式以此为主。轻收环境色，袖口、兵器和目标承担动作。</td>
+</tr>
+<tr>
+<td>黑场</td>
+<td align="right">15</td>
+<td>S18、S20、S53</td>
+<td>极暗底、攻击者和实际目标，部分界面仍在</td>
+<td>完整绝技回到场内的交战阶段。用墨幕遮住旁人和地景。</td>
+</tr>
+<tr>
+<td>短场</td>
+<td align="right">2</td>
+<td>S11、S12</td>
+<td>绿黑异景，连续折返</td>
+<td>同一招后半段沿用之前的墨色，缩短再蓄势。</td>
+</tr>
+<tr>
+<td>横幅</td>
+<td align="right">2</td>
+<td>S06、S15</td>
+<td>浮剑、斜带、落点</td>
+<td>已有明确追加事件时才考虑短幅，以兵器局部作识别。</td>
+</tr>
+<tr>
+<td>长镜</td>
+<td align="right">13</td>
+<td>S05、S08、S10、S17、S24、S32、S44 等</td>
+<td>脸、手、武器、题字或异景，随后切进受击</td>
+<td>完整绝技。每人一个识别动作和一个发力方向。</td>
+</tr>
+<tr>
+<td>余击</td>
+<td align="right">5</td>
+<td>S25、S26、S36、S48、S49</td>
+<td>四段棕底保留全队，一段只见中招者</td>
+<td>只在战报给出对应效果时演，镜头不重复整套插画。</td>
+</tr>
+</tbody></table>
+<p>这里按镜头外观分成 <strong>47 段</strong>。其中 42 段有可追踪的出手形象或技能归属线索，另外 5 段落火只确认方向和落点。其余 7 段为开头预演两段、载入、开局状态、巨影登场、换回合与胜利。录像底部日志把某些短镜也记为「超杀技」。镜头长短无法用来判断技能等级或行动次数。</p>
+<h3>4. 接力和结尾最容易露馅</h3>
+<table>
+<thead>
+<tr>
+<th>F1716 · 水珠收尾</th>
+<th>F1717 · 换出手者</th>
+<th>F1719 · 同位置地火</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="battle-frames/F1716.jpg" alt="F1716 水珠收尾"></td>
+<td><img src="battle-frames/F1717.jpg" alt="F1717 换出手者"></td>
+<td><img src="battle-frames/F1719.jpg" alt="F1719 同位置地火"></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>同一目标，换攻击者</strong>　S22 → S23。F1716 仍是环中少女，F1717 已经换成龙炎，F1719 地火翻起。相机和左方站位没有重新排布。保持上一次后仰的尾部，下一次命中再改变受力方向。</li>
+<li><strong>同一攻击者，换目标</strong>　S13 → S14。六个目标变四个。锁定集逐次生成，上一击的退场人、亮点和血条都不能留在新遮罩里。</li>
+<li><strong>同一双方，重新计数</strong>　S38 → S39。两段各有自己的二连。上一次余字短留，下一次从零开始。S28 开头还能看到旧数字压到新插画上，这种重叠在《墨渡》里要收掉。</li>
+<li><strong>最后一击</strong>　S53 → S54。F4244 二连汇总，F4253 恢复全阵，F4267 目标半透明，F4284 右阵为空，F4285 胜利徽章。由总数到徽章约 1.37 秒。应等退场完成再显结算，胜负仍以战报为准。</li>
+</ul>
+<h2>二、在《墨渡》里怎么做</h2>
+<h3>先做一条可以验收的镜头</h3>
+<p><strong>样板为沈照红「血雨万剑」对刑天。</strong> 先做正常四击存活版，再用提前击败、关闭特效和敌方反向出招验收。镜头结构参考 S05 的剑势和 S08 的交接，造型沿用红莲、黑发高束、细直剑、朱衣与盾斧。保留黑色剪影和纸面干笔，不移植录屏中的立绘、特效贴图、招名或界面。</p>
+<p>以下时间是建议的制作值。插画以自己的播放时间计，交战以真实战报驱动，表里的毫秒值不修改伤害时刻。</p>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th>构图与动作</th>
+<th>技术约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>战报起手至冻结</td>
+<td>沈照红压肩，刑天横盾。两名演员留场，背景收成浓墨。</td>
+<td>沿用起手至首击间隔的 40%，上限 80 ms。冻结后两人状态不再推进。</td>
+</tr>
+<tr>
+<td>插画 0–300 ms</td>
+<td>左侧近景，头低剑垂 → 抬眼 → 肘回收。红发带落在动作后面。</td>
+<td>使用本人的序列格，脸朝右，先让玩家认出角色。</td>
+</tr>
+<tr>
+<td>300–630 ms</td>
+<td>剑身掠过眼前，转肩，黑发与衣袖甩向反侧。</td>
+<td>留出向右的空间。题字不能横穿眼睛和剑尖。</td>
+</tr>
+<tr>
+<td>630–955 ms</td>
+<td>高清主画定势，四字题名出现在负空间，剑尖压向刑天所在侧。</td>
+<td>对应现版剑雨特写大致在进度 55%–83% 的区间。</td>
+</tr>
+<tr>
+<td>955–1150 ms</td>
+<td>最后一格刺出，朱色飞白从剑尖出画，墨幕沿剑势开口。</td>
+<td>插画内不生成真实弹道，禁止出现伤害。</td>
+</tr>
+<tr>
+<td>交回场内至首击</td>
+<td>黑底保留。小人承接剑势，由左向右补完真正的突刺。刑天仍保持原姿。</td>
+<td>以场内握点、剑尖和目标身体重算轨迹。交接时检查方向，不能先退回站姿。</td>
+</tr>
+<tr>
+<td>实际第 1–4 击</td>
+<td>第一击命中肩胸，二三击短促错切，第四击长线穿出。刑天第一下收肩，末下明显外偏。</td>
+<td>逐条读取命中。末段只有真实存在才播，不能补足被截断的连击。</td>
+</tr>
+<tr>
+<td>末击后</td>
+<td>余笔收细，刑天站回或散墨。确认轮廓和总数后，远景与旁人才显现。</td>
+<td>正常恢复时间来自战报，暂停、掉帧和切换模式均不能多算伤害。</td>
+</tr>
+</tbody></table>
+<p><strong>色彩与信息</strong>　每招以墨黑、纸白和一支人物主色为主。白芯只占接触点一小块，朱砂给方向，碎墨顺力飞出，纸纹留在静景。先把整招缩成黑白剪影检查，找不到施力方向就先改动作。数字缩小到能读清的程度，一人一组，后续主拍原位更新，末拍才轻抬。伤害、护盾与回复是不同语义，当前战报没有的状态不造字。保留关数字、关特效和原地模式，不新增音轨。</p>
+<h3>各角色如何从自己的插画落到对手身上</h3>
+<p>本表为制作提案。单位、招名与基础段数取自 <a href="../../../../assets/resources/json/modu_units.json">侠客表</a> 和 <a href="../../../../assets/resources/json/modu_enemies.json">敌方表</a>。方向与角色特征对照 <a href="portrait-prompts.json">现有插画动作稿</a> 和 <a href="../../../../assets/resources/json/modu_styles.json">招式表</a>。段数是配置基准，实际看战报。右列编号只借鉴镜头节奏。</p>
+<table>
+<thead>
+<tr>
+<th>单位 · 绝技</th>
+<th align="right">段数</th>
+<th>插画末势 → 场内接招</th>
+<th>目标动作与参考</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10001 沈照红 · 血雨万剑</td>
+<td align="right">4</td>
+<td>剑横眼前，转肩直刺 → 朱线越肩后分剑雨</td>
+<td>首击收肩，末击外偏。S05、08</td>
+</tr>
+<tr>
+<td>10002 陆横舟 · 八面佛</td>
+<td align="right">4</td>
+<td>方锤高举，额带绷直 → 锤面从上压到脚前</td>
+<td>先屈膝，再被余震顶起，金屑贴地。S24</td>
+</tr>
+<tr>
+<td>10003 秦听雨 · 十针落雨</td>
+<td align="right">10</td>
+<td>面纱下转眸，腕贴脸 → 掌开，细针由窄到宽</td>
+<td>小击点肩，主拍才折身。S09</td>
+</tr>
+<tr>
+<td>10004 迟星野 · 五更潮</td>
+<td align="right">5</td>
+<td>金月杖转腕，流苏拖尾 → 紫墨潮头横过下盘</td>
+<td>重心随潮偏，退潮才回正。S11</td>
+</tr>
+<tr>
+<td>10006 祝飞焰 · 三轮流火</td>
+<td align="right">3</td>
+<td>指间火种变日轮 → 顺掌势掷出</td>
+<td>每一轮接触处亮一次，第三轮翻起地灰。S19、24</td>
+</tr>
+<tr>
+<td>10007 顾雁行 · 风卷千重</td>
+<td align="right">5</td>
+<td>低枪收肩，红缨滞后 → 枪尖穿出，青风追到</td>
+<td>胸口先折，衣摆再被风推走。S32</td>
+</tr>
+<tr>
+<td>10009 巫青篆 · 百川同印</td>
+<td align="right">1</td>
+<td>三符遮眼，抬颌放符 → 三线在胸前合为一印</td>
+<td>一次整身短停，只报一击。S44</td>
+</tr>
+<tr>
+<td>10010 白凝霜 · 寒梅十落</td>
+<td align="right">10</td>
+<td>白笠抬起，银发、冰蓝眼、并指横扫 → 梅瓣追随霜线</td>
+<td>默认完整十击强调 1、4、7、10，末拍落梅。S09、44</td>
+</tr>
+<tr>
+<td>10011 晏无咎 · 朱砂破</td>
+<td align="right">1</td>
+<td>珠帘转，白毫过肩 → 左上到右下一笔朱砂</td>
+<td>肩斜折，笔锋过身才回弹。S08</td>
+</tr>
+<tr>
+<td>10017 燕北川 · 六雁齐飞</td>
+<td align="right">6</td>
+<td>弓弦贴颊，指松 → 金雁沿首箭方向散开</td>
+<td>箭到胸前才颤动，最后一雁过身抬衣角。S09</td>
+</tr>
+<tr>
+<td>10018 骆乘风 · 白驹过隙</td>
+<td align="right">4</td>
+<td>盔缨反甩，收枪 → 银枪带白驹残墨直穿</td>
+<td>贯穿点锚在躯干，残影过后站稳。S05</td>
+</tr>
+<tr>
+<td>10019 闻九章 · 金甲镇渡</td>
+<td align="right">15</td>
+<td>金肩甲转身，大刀抬起 → 铜金碎屑追随斜劈</td>
+<td>完整十五击突出 1、6、10、15，最后才压膝。S08、32</td>
+</tr>
+<tr>
+<td>10021 墨连丝 · 千丝照夜</td>
+<td align="right">3</td>
+<td>镜面朝外转腕 → 银紫丝从镜缘收紧</td>
+<td>三处轻折，第三击断丝，余线收走。S17</td>
+</tr>
+<tr>
+<td>10023 裴止戈 · 藏锋式</td>
+<td align="right">1</td>
+<td>青笠下抬眼，手扣肩后剑柄 → 横向一线出鞘</td>
+<td>线过身停一瞬，受击者侧偏一次。S52</td>
+</tr>
+<tr>
+<td>10024 温含烟 · 四叠瘴</td>
+<td align="right">4</td>
+<td>提链荡炉，眼神追随 → 绿烟四次卷近</td>
+<td>烟低于面部，四次只在接触点加深墨色。S11</td>
+</tr>
+<tr>
+<td>10025 唐小满 · 彼岸花海</td>
+<td align="right">6</td>
+<td>掌心花苞抬起 → 红花自脚下朝外层开</td>
+<td>脚下先顿，末拍花瓣让出轮廓。S44</td>
+</tr>
+<tr>
+<td>10027 桑寄舟 · 八影同行</td>
+<td align="right">8</td>
+<td>指节上挑，红偶被提起 → 金线牵出连续击点</td>
+<td>主拍牵肩，八击由同一目标累计。S11、12</td>
+</tr>
+<tr>
+<td>10029 棠惊蛰 · 惊蛰</td>
+<td align="right">1</td>
+<td>抱拳沉身，拧腰 → 拳面近大远小，金电贴胸</td>
+<td>先压缩后弹开，单拳不追加斩痕。S20</td>
+</tr>
+<tr>
+<td>10030 柳十音 · 十面回声</td>
+<td align="right">1</td>
+<td>俯身蓄指，扫弦仰首 → 一道声纹带花瓣横越</td>
+<td>第一道波触身才算一次，余波消散。S44</td>
+</tr>
+<tr>
+<td>−1 刑天 · 干戚裂岳</td>
+<td align="right">3</td>
+<td>踏山、逼盾、胸目睁开 → 日蚀全景，握柄举斧</td>
+<td>从右向左，盾击、落斧和地裂分开对时。</td>
+</tr>
+</tbody></table>
+<h3>工程改动边界</h3>
+<table>
+<thead>
+<tr>
+<th>现有入口</th>
+<th>已具备</th>
+<th>下一步制作与检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../../../../assets/scripts/app/module/pve/JadeService.ts">JadeService</a></td>
+<td>行动给出回合、起止、出手人、目标和普通或绝技。命中另带时间、对象、伤害、余血、怒气、类型与效果。</td>
+<td>战报唯一决定结果。录像中的追击、护盾、复现、召唤和连携不能靠颜色、相邻时间或招名推算。</td>
+</tr>
+<tr>
+<td><a href="../../../../assets/scripts/app/module/pve/HuntPlayback.ts">HuntPlayback</a></td>
+<td>完整模式绝技带 1150 ms 插画，暂停战报，黑幕中突出双方，普通与原地另走现有逻辑。</td>
+<td>逐招核对插画最后一帧与场内第一帧的朝向、手势和武器位置。先解决重复蓄势与空等。</td>
+</tr>
+<tr>
+<td><a href="../../../../assets/scripts/app/module/pve/HuntPortrait.ts">HuntPortrait</a></td>
+<td>每人已有一张高清特写与六格动作。刑天的日蚀远景接在双眼睁开之后。</td>
+<td>沿用图集。确需补画时优先补转肩、发力或松弦，避免一张立绘平移放大代替动作。</td>
+</tr>
+<tr>
+<td><a href="../../../../assets/scripts/app/module/pve/HuntMotion.ts">HuntMotion</a></td>
+<td>主拍最多四个。普通停顿 32 ms，绝技中拍 18 ms、末拍 58 ms。远程发射到命中最多借 190 ms。</td>
+<td>统一通过播放时钟对齐。换镜、停顿和缩放均不新增命中计时器。</td>
+</tr>
+<tr>
+<td><a href="../../../../assets/scripts/app/module/pve/HuntFighter.ts">HuntFighter</a></td>
+<td>每击更新生命与怒气，同一时刻分身可计入总伤，主拍后 30 ms 战报时间刷新累计字。</td>
+<td>以受击者分组。分身同帧不多抖一次，上一招的数字不压到下一张插画。</td>
+</tr>
+<tr>
+<td><a href="../../../../assets/resources/json/modu_stage.json">舞台参数</a></td>
+<td>当前受击 175 ms、退场 240 ms、后退参数 12、近景缩放 142%。</td>
+<td>先做固定横屏和窄屏各一轮，检查刀锋、头顶字和画外目标，录像时长不直接抄进配置。</td>
+</tr>
+</tbody></table>
+<p><strong>建议验收顺序</strong></p>
+<ol>
+<li>录下沈照红单次绝技。逐帧检查插画期间血量、怒气、计数和场内弹道都没有提前推进，插画退场后能看清实际挥剑与对方中招。</li>
+<li>白凝霜完整十击、闻九章完整十五击、裴止戈单击各测一次。战报事件逐个结算，主拍数与伤害次数分开。再测中途击败，余下动作不能打空气。</li>
+<li>刑天先推盾、再落斧，最后裂地。检查接触点、对方后仰方向、字的可读性与双方归位。分别试同目标接力、不同目标换人、同帧分身。</li>
+<li>关闭特效后应保留短出手、局部接触与身体反应。关闭数字只影响数字。暂停在插画、发射、命中、散墨四处，恢复后核对战报与画面一致。再模拟低帧率跨过多击。</li>
+<li>对比完整和原地模式。最终余血、怒气、目标、胜负与奖励一致。末次受击与退场读得清，结算不盖住最后一击。</li>
+<li>先用上述样板调镜头，再铺到全部 20 个出手形象。现有网页回归可用 <code>npm run test:jade:web</code> 与 <code>npm run test:jade:roster</code>，接入条件见 <a href="README.md#%E4%BF%AE%E6%94%B9%E4%B8%8E%E9%AA%8C%E8%AF%81">工程验证说明</a>。以上为下一轮客户端制作后的验收清单。</li>
+</ol>
+<h2>三、录像索引与证据</h2>
+<p><strong>原片</strong>　下载.mp4，1920 × 1080，30 fps，共 4324 帧，约 02:24.133，无音轨。录屏界面显示加速与特效开启，无法由此反推倍率或常速时长。时间是原视频位置。F 从 0 开始，每帧约 33.33 ms，共选出 353 个复核点。分段取相邻镜头的主导动作作为边界，数字、圆阵、旁人淡出允许跨界。下表列出首尾可播放帧，CSV 的结束时刻和结束帧为下一段起点。</p>
+<p>开头 F0–187 和 S07、S08 的巨影、拖刃、竖幕序列重复。F188–191 是载入画面。F192 首次见新对阵，F2618 已见顶栏中格为 2。底部文字可能早于画面，也会滞留到下一招。以下优先认同一站位、形态和运动方向，再以日志佐证。看不清的姓名采用外形，日志中难辨的招名只写能确认的部分。重新出现不直接判为复活，淡出不直接判为阵亡。片段编号用于看片，不等于服务器行动编号。</p>
+<h3>角色索引</h3>
+<p>L、R 是画面左右，编号是本文的跟踪标记，跨片段使用。左侧八个标记包含后续巨影形态，不能据此推算初始阵容人数。XL、XR 只标出画面来向。号码列均指 S 片段，略去预演、状态和胜利。可在<a href="#s08">复核页</a>按这些标记筛选。</p>
+<table>
+<thead>
+<tr>
+<th>标记与简称</th>
+<th>怎么认，发生过什么</th>
+<th>出手或登场</th>
+<th>受击</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1 秩序</td>
+<td>白发蓝金长刃，人物隐去时仍有浮剑与蓝色光点。万理神断、两次带「追击技」横幅的落剑</td>
+<td>05、06、15</td>
+<td>09、35</td>
+</tr>
+<tr>
+<td>L2 无敌</td>
+<td>蓝金持剑者，头顶有大圆阵，背后橙色巨影。巨影登场、裂界寂灭神斩、反复出现的短扫</td>
+<td>07、08、13、14、16、18、20、21、27、29、34、38、39、40、42、46、50、53</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L3 我自不动</td>
+<td>左下偏右的白发青袍，身侧青龙。逆天数命尽葬神，随后两次折返</td>
+<td>10、11、12</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L4 正理</td>
+<td>紫翼、暗色露台、狼影，部分起手只见头像与目标。永劫终曲</td>
+<td>17、28、41、45、51</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L5 次元龙</td>
+<td>左上白金长衣与日轮长杖。焱断天阳，随后两次落火另记</td>
+<td>24、47</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L6 我自不休</td>
+<td>左侧金青长衣，金色平衡构件。万命归天吾执衡，注意右方有相似轮廓</td>
+<td>31、52</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L7 末炎</td>
+<td>左下红发披甲，长枪。焰华莲舞，也两次承受对面的金线</td>
+<td>32</td>
+<td>30、36、43</td>
+</tr>
+<tr>
+<td>L8 希望神女</td>
+<td>白裙，黑金轮盘，常被前景遮挡。先承受地火与水珠，后施放璀曜圣域</td>
+<td>44</td>
+<td>19、22、23、37</td>
+</tr>
+<tr>
+<td>R1 冰白悬影</td>
+<td>右阵前上方，白蓝悬浮，冰翼外扩。日志可辨「意…万象」，蓝白弹飞向左侧</td>
+<td>09、35</td>
+<td>05、08、13、14、16、18、21、24、25、26、34、40、41、42、44</td>
+</tr>
+<tr>
+<td>R2 岩上坐者</td>
+<td>右上后方，黑发、坐于灰岩。可确认被集火和淡出，未辨出独立出手</td>
+<td>—</td>
+<td>05、06、08、13、14、16、18、21、24</td>
+</tr>
+<tr>
+<td>R3 龙炎</td>
+<td>右阵靠前，赤披风，背有横枝，坐姿。天倾熔渊，脚下爆火</td>
+<td>19、23、37</td>
+<td>05、06、08、13、15、16、20、21、24、27、29、31、34、38、39、40、41、42</td>
+</tr>
+<tr>
+<td>R4 环中少女</td>
+<td>右阵中部，浅发、橙色环带。向左发出水珠，行动很短</td>
+<td>22</td>
+<td>08、13、14、16、18、21、24、27、28</td>
+</tr>
+<tr>
+<td>R5 白衣跪坐者</td>
+<td>右阵前下方，浅发白裙，细长杖。多次被击、淡出和重新出现，未辨出独立出手</td>
+<td>—</td>
+<td>08、10、11、12、13、15、17、32、45</td>
+</tr>
+<tr>
+<td>R6 黑甲大剑</td>
+<td>右阵下排，深色甲与斜置大剑。承受追剑和紫钉，未辨出独立出手</td>
+<td>—</td>
+<td>06、08、15、17</td>
+</tr>
+<tr>
+<td>R7 金青长衣</td>
+<td>右下金青轮廓，末段独自留场。金线两次打向左下，后为最后受击者</td>
+<td>30、43</td>
+<td>08、13、14、18、24、27、28、29、34、40、42、45、46、47、48、49、50、51、52、53</td>
+</tr>
+<tr>
+<td>XL 左侧落火</td>
+<td>左上出现火焰，场上保留多人。紧接日杖演出的两组落火，归属待证</td>
+<td>25、26、48、49</td>
+<td>—</td>
+</tr>
+<tr>
+<td>XR 右侧落火</td>
+<td>顶部头像与日志可见，出手模型不清。日志「战神座·焚世不败」，不强配阵位</td>
+<td>36</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>全片记录</h3>
+<h4>预演、载入与入阵</h4>
+<table>
+<thead>
+<tr>
+<th>片段 · 起点</th>
+<th>谁对谁 · 镜头</th>
+<th>所见动作与反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#s01">S01</a><br>00:00.000<br>F0–100</td>
+<td><strong>君临万界神诀</strong><br>L2 无敌<br>预演 · 3.37 s</td>
+<td>巨影从上方入场，观众先看到形态变化，未见独立伤害。<br>F0 题字 → F15 上空圆盘 → F24 单人 → F48 横幅 → F60 巨影 → F77 旋涡 → F90 回阵</td>
+</tr>
+<tr>
+<td><a href="#s02">S02</a><br>00:03.367<br>F101–187</td>
+<td><strong>裂界寂灭神斩</strong><br>L2 无敌 → R1、R2、R3、R4、R5、R6、R7<br>预演 · 2.90 s</td>
+<td>右半区整片起亮，各自冒字。与稍后的巨刃段重合。<br>F101 黑场 → F106 扫入 → F120 题字 → F132 擦地 → F135 横扫 → F141 星芒 → F147 负数 → F153 格挡 → F176 回场</td>
+</tr>
+<tr>
+<td><a href="#s03">S03</a><br>00:06.267<br>F188–191</td>
+<td><strong>载入</strong><br>全场<br>转场 · 0.13 s</td>
+<td>短暂出现进度页，前后镜头不连续。<br>F188 载入 → F191 切出</td>
+</tr>
+<tr>
+<td><a href="#s04">S04</a><br>00:06.400<br>F192–219</td>
+<td><strong>第 1 回合入阵</strong><br>全场 → R1<br>状态 · 0.93 s</td>
+<td>先见双方阵型，右侧出现灵盾＋2000000，左侧亮起星点。<br>F192 两阵 → F195 站位 → F198 加盾 → F209 星点</td>
+</tr>
+</tbody></table>
+<h4>第一回合上半 · 长剑、巨影、冰片与青龙</h4>
+<table>
+<thead>
+<tr>
+<th>片段 · 起点</th>
+<th>谁对谁 · 镜头</th>
+<th>所见动作与反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#s05">S05</a><br>00:07.333<br>F220–370</td>
+<td><strong>万理神断</strong><br>L1 秩序 → R1、R2、R3<br>长镜 · 5.03 s</td>
+<td>从脸切到远景，再切眼睛。横射线变速度线，剑手由左向右穿入。三名目标各爆十字，格挡与数字并存。回阵后左侧另见负数。<br>F223 锁三人 → F224 合目 → F240 横刃 → F255 光轮 → F275 睁眼 → F284 反白 → F286 突入 → F288 十字 → F294 负数 → F300 二连 → F315 三连 → F330 回场 → F345 左侧余字</td>
+</tr>
+<tr>
+<td><a href="#s06">S06</a><br>00:12.367<br>F371–453</td>
+<td><strong>追击技 · 三剑落地</strong><br>L1 秩序 → R2、R3、R6<br>横幅 · 2.77 s</td>
+<td>只留右侧三人，换掉上次的冰白目标。斜带划过，三把剑各有落点、裂纹和光池。<br>F372 压暗 → F380 浮剑 → F388 蓝焰 → F394 横幅 → F401 剑锋 → F411 纹章 → F413 落剑 → F414 负数 → F423 三连 → F442 回场</td>
+</tr>
+<tr>
+<td><a href="#s07">S07</a><br>00:15.133<br>F454–548</td>
+<td><strong>圆阵唤出巨影</strong><br>L2 无敌<br>登场 · 3.17 s</td>
+<td>上方圆阵压低，单人吸入放射线，横幅扩成天际巨像，橙色旋涡收回背后。<br>F465 圆盘 → F475 单人 → F480 聚线 → F498 横幅 → F510 巨影 → F525 旋涡 → F540 回场</td>
+</tr>
+<tr>
+<td><a href="#s08">S08</a><br>00:18.300<br>F549–646</td>
+<td><strong>裂界寂灭神斩</strong><br>L2 无敌 → R1、R2、R3、R4、R5、R6、R7<br>长镜 · 3.27 s</td>
+<td>巨剑擦地的横线延伸到战场，右侧翻起竖幕，再分解成多个白芯。灵盾、格挡、暴击落在不同角色上。<br>F553 黑场 → F557 白环 → F570 题字 → F580 擦地 → F585 回到双方 → F588 横扫 → F589 竖幕 → F593 星芒 → F596 峰值 → F599 出字 → F603 暴击 → F627 残线 → F628 回景 → F642 全阵</td>
+</tr>
+<tr>
+<td><a href="#s09">S09</a><br>00:21.567<br>F647–707</td>
+<td><strong>蓝白弹列 · 首次</strong><br>R1 冰白悬影 → L1<br>明场 · 2.03 s</td>
+<td>场景、阵盘保留，一列冰片向左射。左方蓝盾与受击叠加，右方另见＋1989217，左方随后渐隐。<br>F651 起星 → F658 留双方 → F660 冰片 → F661 负数 → F665 三连 → F669 护盾 → F675 回场 → F693 淡出</td>
+</tr>
+<tr>
+<td><a href="#s10">S10</a><br>00:23.600<br>F708–848</td>
+<td><strong>逆天数命尽葬神 · 青龙首段</strong><br>L3 我自不动 → R5<br>长镜 · 4.70 s</td>
+<td>人物与龙交替，岩石过镜，深绿底仅见受击者和血条。先见−210978，随后合计1046421。<br>F711 胸光 → F721 闭目 → F744 龙影题字 → F756 眼部 → F780 背影 → F795 青纹过镜 → F810 碎岩 → F819 只留目标 → F823 负数 → F827 回景 → F840 五连</td>
+</tr>
+<tr>
+<td><a href="#s11">S11</a><br>00:28.300<br>F849–907</td>
+<td><strong>青龙 · 折返一</strong><br>L3 我自不动 → R5<br>短场 · 1.97 s</td>
+<td>双方在绿黑底短暂同框。斜线过身后折回下砸，环状余波收尾，五连合计878254。<br>F859 斜穿 → F864 折回 → F872 俯冲 → F880 震环 → F888 五连</td>
+</tr>
+<tr>
+<td><a href="#s12">S12</a><br>00:30.267<br>F908–954</td>
+<td><strong>青龙 · 折返二</strong><br>L3 我自不动 → R5<br>短场 · 1.57 s</td>
+<td>同一目标再次受击，更快落下，五连合计1396408。左侧另有−3475531和淡出。<br>F915 起线 → F917 穿身 → F930 直落 → F934 五连 → F941 左方淡出</td>
+</tr>
+<tr>
+<td><a href="#s13">S13</a><br>00:31.833<br>F955–1046</td>
+<td><strong>巨影横扫 · 六目标</strong><br>L2 无敌 → R1、R2、R3、R4、R5、R7<br>黑场 · 3.07 s</td>
+<td>黑底去掉无关人，粉色弧光之后，每个位置出现小爆点和负数，R6不在本次焦点中。<br>F960 圆阵 → F983 隔离 → F991 六目标 → F995 聚光 → F1000 分点 → F1020 二连 → F1034 回场</td>
+</tr>
+<tr>
+<td><a href="#s14">S14</a><br>00:34.900<br>F1047–1095</td>
+<td><strong>巨影横扫 · 连续换人</strong><br>L2 无敌 → R1、R2、R4、R7<br>黑场 · 1.63 s</td>
+<td>直接再扫，保留四人，省去前一段完整的圆阵铺垫。<br>F1054 四目标 → F1062 扫弧 → F1065 爆点 → F1084 回景 → F1091 全阵</td>
+</tr>
+<tr>
+<td><a href="#s15">S15</a><br>00:36.533<br>F1096–1192</td>
+<td><strong>追击技 · 再落剑</strong><br>L1 秩序 → R3、R5、R6<br>横幅 · 3.23 s</td>
+<td>白剑浮现，横幅遮住中段，落剑改锁中间与下排，三连后撤景。<br>F1104 浮剑 → F1114 三目标 → F1121 横幅 → F1147 收带 → F1150 落地 → F1155 出字 → F1170 三连 → F1178 回场</td>
+</tr>
+<tr>
+<td><a href="#s16">S16</a><br>00:39.767<br>F1193–1275</td>
+<td><strong>巨影横扫 · 上中四人</strong><br>L2 无敌 → R1、R2、R3、R4<br>黑场 · 2.77 s</td>
+<td>此时右下金青者退出焦点，带横枝的龙炎入镜。四处各记二连。<br>F1200 圆阵 → F1228 锁人 → F1235 起扫 → F1242 负数 → F1263 回景</td>
+</tr>
+</tbody></table>
+<h4>第一回合下半 · 双钉、接力、落火与长枪</h4>
+<table>
+<thead>
+<tr>
+<th>片段 · 起点</th>
+<th>谁对谁 · 镜头</th>
+<th>所见动作与反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#s17">S17</a><br>00:42.533<br>F1276–1444</td>
+<td><strong>永劫终曲 · 下排</strong><br>L4 正理 → R5、R6<br>长镜 · 5.63 s</td>
+<td>露台到狼影，紫斜带切回，红黑尖刺分别穿两人。3394184与5305693各自二连，回场后两人淡出。<br>F1286 锁两人 → F1287 露台 → F1305 紫珠 → F1320 面部 → F1335 门 → F1355 狼影 → F1365 题字 → F1373 斜带 → F1380 红芯 → F1390 二连 → F1394 回景 → F1418 淡出</td>
+</tr>
+<tr>
+<td><a href="#s18">S18</a><br>00:48.167<br>F1445–1513</td>
+<td><strong>巨影横扫 · 四人样板</strong><br>L2 无敌 → R1、R2、R4、R7<br>黑场 · 2.30 s</td>
+<td>四处发亮，红边短闪，弱效与格挡并列。多个目标共享扫弧，各有总数。<br>F1464 留双方 → F1469 转黑 → F1479 起星 → F1482 首批字 → F1487 第二批 → F1495 二连 → F1507 盾光</td>
+</tr>
+<tr>
+<td><a href="#s19">S19</a><br>00:50.467<br>F1514–1567</td>
+<td><strong>天倾熔渊 · 起火</strong><br>R3 龙炎 → L8<br>明场 · 1.80 s</td>
+<td>右侧出现灵盾＋1571868，目标脚底爆开火坑，−1147624与蓝色格挡，回阵后左边另见−982471。<br>F1516 加盾 → F1527 单对单 → F1530 地火 → F1535 格挡 → F1543 全阵 → F1557 余字</td>
+</tr>
+<tr>
+<td><a href="#s20">S20</a><br>00:52.267<br>F1568–1625</td>
+<td><strong>巨影横扫 · 单人样板</strong><br>L2 无敌 → R3<br>黑场 · 1.93 s</td>
+<td>由明转黑，一人吃两道弧，灵盾−796812，灰色1571868与橙色2772976分列，红闪后侧偏。<br>F1568 留双方 → F1571 聚球 → F1575 全黑 → F1582 蓄满 → F1585 双弧 → F1587 白芯 → F1588 盾损 → F1596 二连侧偏 → F1605 回景 → F1613 全阵</td>
+</tr>
+<tr>
+<td><a href="#s21">S21</a><br>00:54.200<br>F1626–1698</td>
+<td><strong>巨影横扫 · 四人再现</strong><br>L2 无敌 → R1、R2、R3、R4<br>黑场 · 2.43 s</td>
+<td>同样横扫，右方上中四人亮点分布不同，尾字尚在时下一位已准备。<br>F1633 圆阵 → F1653 四目标 → F1662 扫过 → F1664 爆点 → F1682 二连 → F1691 回景</td>
+</tr>
+<tr>
+<td><a href="#s22">S22</a><br>00:56.633<br>F1699–1716</td>
+<td><strong>水珠短击</strong><br>R4 环中少女 → L8<br>明场 · 0.60 s</td>
+<td>橙环角色从右向左送出串珠，−1050736贴着左方。上一段右侧二连仍在。<br>F1705 水珠命中 → F1713 星芒 → F1716 水珠收尾</td>
+</tr>
+<tr>
+<td><a href="#s23">S23</a><br>00:57.233<br>F1717–1742</td>
+<td><strong>天倾熔渊 · 接力</strong><br>R3 龙炎 → L8<br>明场 · 0.87 s</td>
+<td>同一位受击者，右侧换回龙炎，地火翻起，出现−5880559。两击间没有完整回阵。<br>F1717 换人 → F1719 地火 → F1724 焦痕 → F1731 全阵 → F1742 淡出中</td>
+</tr>
+<tr>
+<td><a href="#s24">S24</a><br>00:58.100<br>F1743–1946</td>
+<td><strong>焱断天阳 · 五人</strong><br>L5 次元龙 → R1、R2、R3、R4、R7<br>长镜 · 6.80 s</td>
+<td>掌心到眼、举杖到坠落，裂地遮幅，烟尘底留各自的五连。回阵后右上坐者淡出。<br>F1743 起星 → F1754 五目标 → F1756 火山 → F1785 手掌 → F1800 闭眼 → F1815 睁眼 → F1830 举杖 → F1845 题字 → F1875 地裂 → F1885 闪白 → F1890 分点 → F1905 五连 → F1924 烟尘 → F1935 回阵</td>
+</tr>
+<tr>
+<td><a href="#s25">S25</a><br>01:04.900<br>F1947–1996</td>
+<td><strong>落火 · 第一束</strong><br>XL 左侧落火 → R1<br>余击 · 1.67 s</td>
+<td>棕色罩下仍能看到其余队员，左上火团斜落右上。格挡，四连合计881723。<br>F1969 飞落 → F1972 撞击 → F1986 四连 → F1994 回景</td>
+</tr>
+<tr>
+<td><a href="#s26">S26</a><br>01:06.567<br>F1997–2053</td>
+<td><strong>落火 · 第二束</strong><br>XL 左侧落火 → R1<br>余击 · 1.90 s</td>
+<td>再来一束，仍锁同一人，四连合计1040382。<br>F2019 斜落 → F2021 击中 → F2035 四连 → F2049 褪色</td>
+</tr>
+<tr>
+<td><a href="#s27">S27</a><br>01:08.467<br>F2054–2132</td>
+<td><strong>巨影横扫 · 三人</strong><br>L2 无敌 → R3、R4、R7<br>黑场 · 2.63 s</td>
+<td>三名对象位于中部与右下，黑场中每个受击点都能复算。<br>F2062 圆阵 → F2088 三目标 → F2100 分点 → F2119 二连 → F2122 回阵</td>
+</tr>
+<tr>
+<td><a href="#s28">S28</a><br>01:11.100<br>F2133–2279</td>
+<td><strong>永劫终曲 · 中下</strong><br>L4 正理 → R4、R7<br>长镜 · 4.90 s</td>
+<td>插画开始时还能看见前一段残字。两处尖刺分别结算1309098和1723740，环中少女淡出。<br>F2143 两目标 → F2145 露台 → F2220 狼影 → F2226 斜带 → F2232 穿刺 → F2250 二连 → F2251 回阵</td>
+</tr>
+<tr>
+<td><a href="#s29">S29</a><br>01:16.000<br>F2280–2353</td>
+<td><strong>巨影横扫 · 斜向双人</strong><br>L2 无敌 → R3、R7<br>黑场 · 2.47 s</td>
+<td>两人距离拉开，各自二连，2033152与1942783分开显示。<br>F2292 圆阵 → F2314 两目标 → F2326 打点 → F2342 二连 → F2352 回景</td>
+</tr>
+<tr>
+<td><a href="#s30">S30</a><br>01:18.467<br>F2354–2401</td>
+<td><strong>金线 · 右攻左</strong><br>R7 金青长衣 → L7<br>明场 · 1.60 s</td>
+<td>金线从右入左，三角光落在左下，−6240284、格挡、神强效、天启触发。右下白衣再现并见＋1192679。<br>F2363 斜线 → F2366 三角 → F2370 格挡 → F2388 再现</td>
+</tr>
+<tr>
+<td><a href="#s31">S31</a><br>01:20.067<br>F2402–2452</td>
+<td><strong>万命归天吾执衡 · 左攻右</strong><br>L6 我自不休 → R3<br>明场 · 1.70 s</td>
+<td>同类金色构图反向，目标改到右侧龙炎。−3890881与暴击，随后左侧＋1059270。<br>F2402 起星 → F2413 留双方 → F2418 竖落 → F2423 暴击 → F2438 绿字</td>
+</tr>
+<tr>
+<td><a href="#s32">S32</a><br>01:21.767<br>F2453–2610</td>
+<td><strong>焰华莲舞</strong><br>L7 末炎 → R5<br>长镜 · 5.27 s</td>
+<td>日轮衬枪，岩屑带出第一击−136185和弱效。第二击才变黑白，五连合计944355，回阵后出现气势−30。<br>F2456 聚焦 → F2475 山景 → F2490 枪对日 → F2508 题字 → F2532 脸部 → F2550 飞石 → F2555 首字 → F2559 反白二连 → F2570 四连 → F2589 五连 → F2595 回阵</td>
+</tr>
+</tbody></table>
+<h4>换回合与第二回合 · 三人到两人</h4>
+<table>
+<thead>
+<tr>
+<th>片段 · 起点</th>
+<th>谁对谁 · 镜头</th>
+<th>所见动作与反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#s33">S33</a><br>01:27.033<br>F2611–2678</td>
+<td><strong>回合切换与再现</strong><br>全场 → L1、L3、R1<br>状态 · 2.27 s</td>
+<td>顶栏中格切到2，部分消失的单位再次可见，伴随恢复与护盾字。<br>F2618 第2回合 → F2628 红盘 → F2655 状态字</td>
+</tr>
+<tr>
+<td><a href="#s34">S34</a><br>01:29.300<br>F2679–2763</td>
+<td><strong>裂界寂灭神斩 · 再放</strong><br>L2 无敌 → R1、R3、R7<br>长镜 · 2.83 s</td>
+<td>再次播放题字和横扫，右方只保留三位。盾减200万，另有两处受击，左侧可见＋10095340。<br>F2682 三目标 → F2685 扫入 → F2700 题字 → F2708 拖刃 → F2714 竖幕 → F2720 出字 → F2743 回场 → F2753 绿字</td>
+</tr>
+<tr>
+<td><a href="#s35">S35</a><br>01:32.133<br>F2764–2811</td>
+<td><strong>蓝白弹列 · 再放</strong><br>R1 冰白悬影 → L1<br>明场 · 1.60 s</td>
+<td>短促左射，三连合计4580141，右侧盾值＋1989217。左侧另有单位淡出。<br>F2777 冰片 → F2790 三连 → F2795 加盾</td>
+</tr>
+<tr>
+<td><a href="#s36">S36</a><br>01:33.733<br>F2812–2848</td>
+<td><strong>战神座·焚世不败</strong><br>XR 右侧落火 → L7<br>余击 · 1.23 s</td>
+<td>日志有技能名。镜头只留左下红发者，火团从画外来，−13181921，余烬留在原位。<br>F2816 锁左下 → F2817 火团 → F2820 负数 → F2828 余烬 → F2841 回阵</td>
+</tr>
+<tr>
+<td><a href="#s37">S37</a><br>01:34.967<br>F2849–2883</td>
+<td><strong>天倾熔渊 · 再放</strong><br>R3 龙炎 → L8<br>明场 · 1.17 s</td>
+<td>相同的右攻左，受击者在左侧原位，−2200560，黑烟后接下一段。<br>F2849 加盾 → F2858 对位 → F2863 火坑 → F2875 黑烟</td>
+</tr>
+<tr>
+<td><a href="#s38">S38</a><br>01:36.133<br>F2884–2937</td>
+<td><strong>巨影横扫 · 连携一</strong><br>L2 无敌 → R3<br>黑场 · 1.80 s</td>
+<td>右侧单人吃两击，二连4998550与灰色1571868并列。<br>F2884 连携字 → F2896 蓄力 → F2907 击中 → F2916 二连 → F2931 回景</td>
+</tr>
+<tr>
+<td><a href="#s39">S39</a><br>01:37.933<br>F2938–2979</td>
+<td><strong>巨影横扫 · 连携二</strong><br>L2 无敌 → R3<br>黑场 · 1.40 s</td>
+<td>同一个目标再次中招，上一段总数仍在上方，新的二连合计3159474。<br>F2943 再锁 → F2945 起星 → F2954 二连 → F2974 回景</td>
+</tr>
+<tr>
+<td><a href="#s40">S40</a><br>01:39.333<br>F2980–3056</td>
+<td><strong>巨影横扫 · 扩至三人</strong><br>L2 无敌 → R1、R3、R7<br>黑场 · 2.57 s</td>
+<td>绿字还在，圆阵已起。由单一龙炎改成三个分散目标。<br>F2980 圆阵绿字 → F3006 三目标 → F3014 打点 → F3030 二连 → F3038 回景</td>
+</tr>
+<tr>
+<td><a href="#s41">S41</a><br>01:41.900<br>F3057–3212</td>
+<td><strong>永劫终曲 · 上中</strong><br>L4 正理 → R1、R3<br>长镜 · 5.20 s</td>
+<td>标题、紫带、狼影次序稳定，落点转向右阵上中两人。<br>F3060 露台 → F3090 面部 → F3150 狼影 → F3156 尖刺 → F3162 红芯 → F3176 二连 → F3185 回阵</td>
+</tr>
+<tr>
+<td><a href="#s42">S42</a><br>01:47.100<br>F3213–3294</td>
+<td><strong>巨影横扫 · 龙炎淡出</strong><br>L2 无敌 → R1、R3、R7<br>黑场 · 2.73 s</td>
+<td>三点短扫，右阵中部龙炎随后不再可见。<br>F3225 圆阵 → F3245 三目标 → F3252 扫弧 → F3260 打点 → F3274 回阵</td>
+</tr>
+<tr>
+<td><a href="#s43">S43</a><br>01:49.833<br>F3295–3335</td>
+<td><strong>金线 · 再袭左下</strong><br>R7 金青长衣 → L7<br>明场 · 1.37 s</td>
+<td>极短金线指向红发者，出现−20008304、暴击、神强效和天启触发。白衣再次可见，伴＋1192679，左侧另见−1033996。<br>F3299 金星 → F3300 负数 → F3319 再现</td>
+</tr>
+<tr>
+<td><a href="#s44">S44</a><br>01:51.200<br>F3336–3488</td>
+<td><strong>璀曜圣域</strong><br>L8 希望神女 → R1<br>长镜 · 5.10 s</td>
+<td>眼神到手势，光核和螺旋代替兵器。六连后两人还在异景中对视，回到阵盘后冰白者淡出。<br>F3347 转黑 → F3352 闭目 → F3360 开眼 → F3366 手指 → F3374 双影 → F3381 题字 → F3393 光核 → F3405 螺旋 → F3414 爆开 → F3417 首字 → F3422 三连 → F3432 六连 → F3440 星空同框 → F3447 回阵 → F3461 淡出</td>
+</tr>
+<tr>
+<td><a href="#s45">S45</a><br>01:56.300<br>F3489–3634</td>
+<td><strong>永劫终曲 · 下排再现</strong><br>L4 正理 → R5、R7<br>长镜 · 4.87 s</td>
+<td>两点红钉独立结算2475099、2468283，回阵后白衣半透明再消失，圆阵已开始显现。<br>F3489 两目标 → F3490 入画 → F3570 题字 → F3584 穿刺 → F3599 二连 → F3603 回景 → F3612 淡出</td>
+</tr>
+</tbody></table>
+<h4>末位围攻和胜利</h4>
+<table>
+<thead>
+<tr>
+<th>片段 · 起点</th>
+<th>谁对谁 · 镜头</th>
+<th>所见动作与反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#s46">S46</a><br>02:01.167<br>F3635–3687</td>
+<td><strong>巨影横扫 · 末位</strong><br>L2 无敌 → R7<br>黑场 · 1.77 s</td>
+<td>只余右下长衣，闪点收在其身上，二连2682477。<br>F3648 蓄力 → F3653 弧光 → F3657 爆点 → F3661 二连 → F3667 回场</td>
+</tr>
+<tr>
+<td><a href="#s47">S47</a><br>02:02.933<br>F3688–3847</td>
+<td><strong>焱断天阳 · 单人</strong><br>L5 次元龙 → R7<br>长镜 · 5.33 s</td>
+<td>和前一轮相同的掌、眼、抬手和砸地，这次只有右下一处五连，总计3552741。<br>F3688 两人 → F3691 火山 → F3713 手心 → F3733 眼 → F3750 举杖 → F3762 题字 → F3795 坠落 → F3810 负数 → F3820 五连 → F3830 回阵</td>
+</tr>
+<tr>
+<td><a href="#s48">S48</a><br>02:08.267<br>F3848–3895</td>
+<td><strong>落火 · 第三束</strong><br>XL 左侧落火 → R7<br>余击 · 1.60 s</td>
+<td>其余队友在棕底仍可见，右下蓝盾四连344188。<br>F3858 起火 → F3868 撞击 → F3881 四连 → F3886 回场</td>
+</tr>
+<tr>
+<td><a href="#s49">S49</a><br>02:09.867<br>F3896–3953</td>
+<td><strong>落火 · 第四束</strong><br>XL 左侧落火 → R7<br>余击 · 1.93 s</td>
+<td>再落一束，四连524873，余字与下一段绿色数字交叠。<br>F3906 起火 → F3918 落地 → F3930 四连 → F3934 回景</td>
+</tr>
+<tr>
+<td><a href="#s50">S50</a><br>02:11.800<br>F3954–4026</td>
+<td><strong>巨影横扫 · 再锁末位</strong><br>L2 无敌 → R7<br>黑场 · 2.43 s</td>
+<td>右下原位受击，二连2634626。<br>F3954 圆盘 → F3990 单人 → F3994 发力 → F3999 二连 → F4006 回场</td>
+</tr>
+<tr>
+<td><a href="#s51">S51</a><br>02:14.233<br>F4027–4152</td>
+<td><strong>永劫终曲 · 单人</strong><br>L4 正理 → R7<br>长镜 · 4.20 s</td>
+<td>同一套紫带和尖刺，这次只有一处命中，收尾仍回阵。<br>F4027 单人 → F4030 露台 → F4114 斜带 → F4118 穿刺 → F4126 二连 → F4131 回阵</td>
+</tr>
+<tr>
+<td><a href="#s52">S52</a><br>02:18.433<br>F4153–4201</td>
+<td><strong>万命归天吾执衡 · 对位</strong><br>L6 我自不休 → R7<br>明场 · 1.63 s</td>
+<td>左右相似的金青角色对位。细线与金星后，右侧轮廓外偏，恢复站稳才显出其他人。<br>F4164 明场双人 → F4167 竖线 → F4169 金星 → F4173 外偏 → F4182 站稳 → F4189 回阵</td>
+</tr>
+<tr>
+<td><a href="#s53">S53</a><br>02:20.067<br>F4202–4284</td>
+<td><strong>巨影横扫 · 收官</strong><br>L2 无敌 → R7<br>黑场 · 2.77 s</td>
+<td>最后一次弧光，二连3177224。先恢复全阵，再让右下角色淡去，确认空阵。<br>F4202 圆阵 → F4227 黑场 → F4234 聚核 → F4236 首星 → F4244 二连 → F4253 回场 → F4267 淡出 → F4284 空阵</td>
+</tr>
+<tr>
+<td><a href="#s54">S54</a><br>02:22.833<br>F4285–4323</td>
+<td><strong>胜利</strong><br>全场<br>转场 · 1.30 s</td>
+<td>徽章推近，战斗胜利，录像到此为止。<br>F4285 徽章 → F4302 胜利字 → F4323 片尾</td>
+</tr>
+</tbody></table>
+<hr>
+<p>录像核验标识 SHA-256 <code>7bd12c0fb8fdff0acdb5c1ac2a800b69b0d9c167cbee80e7fde1aa8a312304b3</code>。页内示例图为用户提供的原片取样，仅供本项目内部对帧。客户端美术沿用《墨渡》自己的素材。</p>
+</article>
+<script>
+'use strict';
+const rows=[{"id":"01","start":0,"type":"预演","a":"L2","targets":[],"name":"君临万界神诀","marks":[[0,"题字"],[15,"上空圆盘"],[24,"单人"],[48,"横幅"],[60,"巨影"],[77,"旋涡"],[90,"回阵"]],"seen":"巨影从上方入场，观众先看到形态变化，未见独立伤害。","plan":"登场与进攻分拍，登场不扣血。","end":101,"at":"00:00.000","cast":"无敌","vs":"—","key":"F0 题字 → F15 上空圆盘 → F24 单人 → F48 横幅 → F60 巨影 → F77 旋涡 → F90 回阵"},{"id":"02","start":101,"type":"预演","a":"L2","targets":["R1","R2","R3","R4","R5","R6","R7"],"name":"裂界寂灭神斩","marks":[[101,"黑场"],[106,"扫入"],[120,"题字"],[132,"擦地"],[135,"横扫"],[141,"星芒"],[147,"负数"],[153,"格挡"],[176,"回场"]],"seen":"右半区整片起亮，各自冒字。与稍后的巨刃段重合。","plan":"只当预演，不累计一次出手。","end":188,"at":"00:03.367","cast":"无敌","vs":"R1、R2、R3、R4、R5、R6、R7","key":"F101 黑场 → F106 扫入 → F120 题字 → F132 擦地 → F135 横扫 → F141 星芒 → F147 负数 → F153 格挡 → F176 回场"},{"id":"03","start":188,"type":"转场","a":"-","targets":[],"name":"载入","marks":[[188,"载入"],[191,"切出"]],"seen":"短暂出现进度页，前后镜头不连续。","plan":"以重新出现的两阵为统计起点。","end":192,"at":"00:06.267","cast":"全场","vs":"—","key":"F188 载入 → F191 切出"},{"id":"04","start":192,"type":"状态","a":"-","targets":["R1"],"name":"第 1 回合入阵","marks":[[192,"两阵"],[195,"站位"],[198,"加盾"],[209,"星点"]],"seen":"先见双方阵型，右侧出现灵盾＋2000000，左侧亮起星点。","plan":"先给一次完整站位，再选中主角。","end":220,"at":"00:06.400","cast":"全场","vs":"R1","key":"F192 两阵 → F195 站位 → F198 加盾 → F209 星点"},{"id":"05","start":220,"type":"长镜","a":"L1","targets":["R1","R2","R3"],"name":"万理神断","marks":[[223,"锁三人"],[224,"合目"],[240,"横刃"],[255,"光轮"],[275,"睁眼"],[284,"反白"],[286,"突入"],[288,"十字"],[294,"负数"],[300,"二连"],[315,"三连"],[330,"回场"],[345,"左侧余字"]],"seen":"从脸切到远景，再切眼睛。横射线变速度线，剑手由左向右穿入。三名目标各爆十字，格挡与数字并存。回阵后左侧另见负数。","plan":"沈照红用剑锋接回纸偶，首个十字贴身，左侧余字不推为反伤。","end":371,"at":"00:07.333","cast":"秩序","vs":"R1、R2、R3","key":"F223 锁三人 → F224 合目 → F240 横刃 → F255 光轮 → F275 睁眼 → F284 反白 → F286 突入 → F288 十字 → F294 负数 → F300 二连 → F315 三连 → F330 回场 → F345 左侧余字"},{"id":"06","start":371,"type":"横幅","a":"L1","targets":["R2","R3","R6"],"name":"追击技 · 三剑落地","marks":[[372,"压暗"],[380,"浮剑"],[388,"蓝焰"],[394,"横幅"],[401,"剑锋"],[411,"纹章"],[413,"落剑"],[414,"负数"],[423,"三连"],[442,"回场"]],"seen":"只留右侧三人，换掉上次的冰白目标。斜带划过，三把剑各有落点、裂纹和光池。","plan":"横幅是短提示，目标必须重选，不能复用上一批落点。","end":454,"at":"00:12.367","cast":"秩序","vs":"R2、R3、R6","key":"F372 压暗 → F380 浮剑 → F388 蓝焰 → F394 横幅 → F401 剑锋 → F411 纹章 → F413 落剑 → F414 负数 → F423 三连 → F442 回场"},{"id":"07","start":454,"type":"登场","a":"L2","targets":[],"name":"圆阵唤出巨影","marks":[[465,"圆盘"],[475,"单人"],[480,"聚线"],[498,"横幅"],[510,"巨影"],[525,"旋涡"],[540,"回场"]],"seen":"上方圆阵压低，单人吸入放射线，横幅扩成天际巨像，橙色旋涡收回背后。","plan":"若有形态事件才播，和下一段打击分开。","end":549,"at":"00:15.133","cast":"无敌","vs":"—","key":"F465 圆盘 → F475 单人 → F480 聚线 → F498 横幅 → F510 巨影 → F525 旋涡 → F540 回场"},{"id":"08","start":549,"type":"长镜","a":"L2","targets":["R1","R2","R3","R4","R5","R6","R7"],"name":"裂界寂灭神斩","marks":[[553,"黑场"],[557,"白环"],[570,"题字"],[580,"擦地"],[585,"回到双方"],[588,"横扫"],[589,"竖幕"],[593,"星芒"],[596,"峰值"],[599,"出字"],[603,"暴击"],[627,"残线"],[628,"回景"],[642,"全阵"]],"seen":"巨剑擦地的横线延伸到战场，右侧翻起竖幕，再分解成多个白芯。灵盾、格挡、暴击落在不同角色上。","plan":"用刃向和横线接镜。共用一条主笔，每名受击者单独反馈。","end":647,"at":"00:18.300","cast":"无敌","vs":"R1、R2、R3、R4、R5、R6、R7","key":"F553 黑场 → F557 白环 → F570 题字 → F580 擦地 → F585 回到双方 → F588 横扫 → F589 竖幕 → F593 星芒 → F596 峰值 → F599 出字 → F603 暴击 → F627 残线 → F628 回景 → F642 全阵"},{"id":"09","start":647,"type":"明场","a":"R1","targets":["L1"],"name":"蓝白弹列 · 首次","marks":[[651,"起星"],[658,"留双方"],[660,"冰片"],[661,"负数"],[665,"三连"],[669,"护盾"],[675,"回场"],[693,"淡出"]],"seen":"场景、阵盘保留，一列冰片向左射。左方蓝盾与受击叠加，右方另见＋1989217，左方随后渐隐。","plan":"短镜也可表现绝技。蓝弹从右往左，治疗字跟受益者。","end":708,"at":"00:21.567","cast":"冰白悬影","vs":"L1","key":"F651 起星 → F658 留双方 → F660 冰片 → F661 负数 → F665 三连 → F669 护盾 → F675 回场 → F693 淡出"},{"id":"10","start":708,"type":"长镜","a":"L3","targets":["R5"],"name":"逆天数命尽葬神 · 青龙首段","marks":[[711,"胸光"],[721,"闭目"],[744,"龙影题字"],[756,"眼部"],[780,"背影"],[795,"青纹过镜"],[810,"碎岩"],[819,"只留目标"],[823,"负数"],[827,"回景"],[840,"五连"]],"seen":"人物与龙交替，岩石过镜，深绿底仅见受击者和血条。先见−210978，随后合计1046421。","plan":"大范围笔墨先遮后让，最后只露受击人，身份和位置要连续。","end":849,"at":"00:23.600","cast":"我自不动","vs":"R5","key":"F711 胸光 → F721 闭目 → F744 龙影题字 → F756 眼部 → F780 背影 → F795 青纹过镜 → F810 碎岩 → F819 只留目标 → F823 负数 → F827 回景 → F840 五连"},{"id":"11","start":849,"type":"短场","a":"L3","targets":["R5"],"name":"青龙 · 折返一","marks":[[859,"斜穿"],[864,"折回"],[872,"俯冲"],[880,"震环"],[888,"五连"]],"seen":"双方在绿黑底短暂同框。斜线过身后折回下砸，环状余波收尾，五连合计878254。","plan":"保留方向变化，连续段不用重复脸部特写。","end":908,"at":"00:28.300","cast":"我自不动","vs":"R5","key":"F859 斜穿 → F864 折回 → F872 俯冲 → F880 震环 → F888 五连"},{"id":"12","start":908,"type":"短场","a":"L3","targets":["R5"],"name":"青龙 · 折返二","marks":[[915,"起线"],[917,"穿身"],[930,"直落"],[934,"五连"],[941,"左方淡出"]],"seen":"同一目标再次受击，更快落下，五连合计1396408。左侧另有−3475531和淡出。","plan":"沿用主色，末次缩短蓄势。左侧数字另核对事件。","end":955,"at":"00:30.267","cast":"我自不动","vs":"R5","key":"F915 起线 → F917 穿身 → F930 直落 → F934 五连 → F941 左方淡出"},{"id":"13","start":955,"type":"黑场","a":"L2","targets":["R1","R2","R3","R4","R5","R7"],"name":"巨影横扫 · 六目标","marks":[[960,"圆阵"],[983,"隔离"],[991,"六目标"],[995,"聚光"],[1000,"分点"],[1020,"二连"],[1034,"回场"]],"seen":"黑底去掉无关人，粉色弧光之后，每个位置出现小爆点和负数，R6不在本次焦点中。","plan":"人数变化只改变落点，挥刀仍为一次。","end":1047,"at":"00:31.833","cast":"无敌","vs":"R1、R2、R3、R4、R5、R7","key":"F960 圆阵 → F983 隔离 → F991 六目标 → F995 聚光 → F1000 分点 → F1020 二连 → F1034 回场"},{"id":"14","start":1047,"type":"黑场","a":"L2","targets":["R1","R2","R4","R7"],"name":"巨影横扫 · 连续换人","marks":[[1054,"四目标"],[1062,"扫弧"],[1065,"爆点"],[1084,"回景"],[1091,"全阵"]],"seen":"直接再扫，保留四人，省去前一段完整的圆阵铺垫。","plan":"重入同招可压短开头，目标仍逐个刷新。","end":1096,"at":"00:34.900","cast":"无敌","vs":"R1、R2、R4、R7","key":"F1054 四目标 → F1062 扫弧 → F1065 爆点 → F1084 回景 → F1091 全阵"},{"id":"15","start":1096,"type":"横幅","a":"L1","targets":["R3","R5","R6"],"name":"追击技 · 再落剑","marks":[[1104,"浮剑"],[1114,"三目标"],[1121,"横幅"],[1147,"收带"],[1150,"落地"],[1155,"出字"],[1170,"三连"],[1178,"回场"]],"seen":"白剑浮现，横幅遮住中段，落剑改锁中间与下排，三连后撤景。","plan":"追击共用动作素材，不绑定第一次的站位。","end":1193,"at":"00:36.533","cast":"秩序","vs":"R3、R5、R6","key":"F1104 浮剑 → F1114 三目标 → F1121 横幅 → F1147 收带 → F1150 落地 → F1155 出字 → F1170 三连 → F1178 回场"},{"id":"16","start":1193,"type":"黑场","a":"L2","targets":["R1","R2","R3","R4"],"name":"巨影横扫 · 上中四人","marks":[[1200,"圆阵"],[1228,"锁人"],[1235,"起扫"],[1242,"负数"],[1263,"回景"]],"seen":"此时右下金青者退出焦点，带横枝的龙炎入镜。四处各记二连。","plan":"看目标名单控制遮罩，整行和整阵都不等于实际选人。","end":1276,"at":"00:39.767","cast":"无敌","vs":"R1、R2、R3、R4","key":"F1200 圆阵 → F1228 锁人 → F1235 起扫 → F1242 负数 → F1263 回景"},{"id":"17","start":1276,"type":"长镜","a":"L4","targets":["R5","R6"],"name":"永劫终曲 · 下排","marks":[[1286,"锁两人"],[1287,"露台"],[1305,"紫珠"],[1320,"面部"],[1335,"门"],[1355,"狼影"],[1365,"题字"],[1373,"斜带"],[1380,"红芯"],[1390,"二连"],[1394,"回景"],[1418,"淡出"]],"seen":"露台到狼影，紫斜带切回，红黑尖刺分别穿两人。3394184与5305693各自二连，回场后两人淡出。","plan":"让斜带成为转场边缘，钉在目标身体坐标上。","end":1445,"at":"00:42.533","cast":"正理","vs":"R5、R6","key":"F1286 锁两人 → F1287 露台 → F1305 紫珠 → F1320 面部 → F1335 门 → F1355 狼影 → F1365 题字 → F1373 斜带 → F1380 红芯 → F1390 二连 → F1394 回景 → F1418 淡出"},{"id":"18","start":1445,"type":"黑场","a":"L2","targets":["R1","R2","R4","R7"],"name":"巨影横扫 · 四人样板","marks":[[1464,"留双方"],[1469,"转黑"],[1479,"起星"],[1482,"首批字"],[1487,"第二批"],[1495,"二连"],[1507,"盾光"]],"seen":"四处发亮，红边短闪，弱效与格挡并列。多个目标共享扫弧，各有总数。","plan":"与单人样板对照，公共弧只画一遍，分开处理盾和血。","end":1514,"at":"00:48.167","cast":"无敌","vs":"R1、R2、R4、R7","key":"F1464 留双方 → F1469 转黑 → F1479 起星 → F1482 首批字 → F1487 第二批 → F1495 二连 → F1507 盾光"},{"id":"19","start":1514,"type":"明场","a":"R3","targets":["L8"],"name":"天倾熔渊 · 起火","marks":[[1516,"加盾"],[1527,"单对单"],[1530,"地火"],[1535,"格挡"],[1543,"全阵"],[1557,"余字"]],"seen":"右侧出现灵盾＋1571868，目标脚底爆开火坑，−1147624与蓝色格挡，回阵后左边另见−982471。","plan":"地火从脚底起，格挡者只短促收肩。余字归属单列。","end":1568,"at":"00:50.467","cast":"龙炎","vs":"L8","key":"F1516 加盾 → F1527 单对单 → F1530 地火 → F1535 格挡 → F1543 全阵 → F1557 余字"},{"id":"20","start":1568,"type":"黑场","a":"L2","targets":["R3"],"name":"巨影横扫 · 单人样板","marks":[[1568,"留双方"],[1571,"聚球"],[1575,"全黑"],[1582,"蓄满"],[1585,"双弧"],[1587,"白芯"],[1588,"盾损"],[1596,"二连侧偏"],[1605,"回景"],[1613,"全阵"]],"seen":"由明转黑，一人吃两道弧，灵盾−796812，灰色1571868与橙色2772976分列，红闪后侧偏。","plan":"盾损与血量分开写，不能把灰字累加到伤害。","end":1626,"at":"00:52.267","cast":"无敌","vs":"R3","key":"F1568 留双方 → F1571 聚球 → F1575 全黑 → F1582 蓄满 → F1585 双弧 → F1587 白芯 → F1588 盾损 → F1596 二连侧偏 → F1605 回景 → F1613 全阵"},{"id":"21","start":1626,"type":"黑场","a":"L2","targets":["R1","R2","R3","R4"],"name":"巨影横扫 · 四人再现","marks":[[1633,"圆阵"],[1653,"四目标"],[1662,"扫过"],[1664,"爆点"],[1682,"二连"],[1691,"回景"]],"seen":"同样横扫，右方上中四人亮点分布不同，尾字尚在时下一位已准备。","plan":"允许上一笔淡出，不让旧数字跟随新角色移动。","end":1699,"at":"00:54.200","cast":"无敌","vs":"R1、R2、R3、R4","key":"F1633 圆阵 → F1653 四目标 → F1662 扫过 → F1664 爆点 → F1682 二连 → F1691 回景"},{"id":"22","start":1699,"type":"明场","a":"R4","targets":["L8"],"name":"水珠短击","marks":[[1705,"水珠命中"],[1713,"星芒"],[1716,"水珠收尾"]],"seen":"橙环角色从右向左送出串珠，−1050736贴着左方。上一段右侧二连仍在。","plan":"只动躯干和手，目标挂点不变，清掉上一段无关强调。","end":1717,"at":"00:56.633","cast":"环中少女","vs":"L8","key":"F1705 水珠命中 → F1713 星芒 → F1716 水珠收尾"},{"id":"23","start":1717,"type":"明场","a":"R3","targets":["L8"],"name":"天倾熔渊 · 接力","marks":[[1717,"换人"],[1719,"地火"],[1724,"焦痕"],[1731,"全阵"],[1742,"淡出中"]],"seen":"同一位受击者，右侧换回龙炎，地火翻起，出现−5880559。两击间没有完整回阵。","plan":"锁住受击者和机位，仅换出手人。不能把蓝球和火坑做成同一种技能。","end":1743,"at":"00:57.233","cast":"龙炎","vs":"L8","key":"F1717 换人 → F1719 地火 → F1724 焦痕 → F1731 全阵 → F1742 淡出中"},{"id":"24","start":1743,"type":"长镜","a":"L5","targets":["R1","R2","R3","R4","R7"],"name":"焱断天阳 · 五人","marks":[[1743,"起星"],[1754,"五目标"],[1756,"火山"],[1785,"手掌"],[1800,"闭眼"],[1815,"睁眼"],[1830,"举杖"],[1845,"题字"],[1875,"地裂"],[1885,"闪白"],[1890,"分点"],[1905,"五连"],[1924,"烟尘"],[1935,"回阵"]],"seen":"掌心到眼、举杖到坠落，裂地遮幅，烟尘底留各自的五连。回阵后右上坐者淡出。","plan":"用上举和下坠制造重量，回景时先露血条再露远景。","end":1947,"at":"00:58.100","cast":"次元龙","vs":"R1、R2、R3、R4、R7","key":"F1743 起星 → F1754 五目标 → F1756 火山 → F1785 手掌 → F1800 闭眼 → F1815 睁眼 → F1830 举杖 → F1845 题字 → F1875 地裂 → F1885 闪白 → F1890 分点 → F1905 五连 → F1924 烟尘 → F1935 回阵"},{"id":"25","start":1947,"type":"余击","a":"XL","targets":["R1"],"name":"落火 · 第一束","marks":[[1969,"飞落"],[1972,"撞击"],[1986,"四连"],[1994,"回景"]],"seen":"棕色罩下仍能看到其余队员，左上火团斜落右上。格挡，四连合计881723。","plan":"附加段保留全队，只强化受击点。触发来源待证。","end":1997,"at":"01:04.900","cast":"左侧落火","vs":"R1","key":"F1969 飞落 → F1972 撞击 → F1986 四连 → F1994 回景"},{"id":"26","start":1997,"type":"余击","a":"XL","targets":["R1"],"name":"落火 · 第二束","marks":[[2019,"斜落"],[2021,"击中"],[2035,"四连"],[2049,"褪色"]],"seen":"再来一束，仍锁同一人，四连合计1040382。","plan":"保留飞行轨迹，更换这一束的总数。","end":2054,"at":"01:06.567","cast":"左侧落火","vs":"R1","key":"F2019 斜落 → F2021 击中 → F2035 四连 → F2049 褪色"},{"id":"27","start":2054,"type":"黑场","a":"L2","targets":["R3","R4","R7"],"name":"巨影横扫 · 三人","marks":[[2062,"圆阵"],[2088,"三目标"],[2100,"分点"],[2119,"二连"],[2122,"回阵"]],"seen":"三名对象位于中部与右下，黑场中每个受击点都能复算。","plan":"稀疏阵型仍按真实位置落笔，不自动排成一行。","end":2133,"at":"01:08.467","cast":"无敌","vs":"R3、R4、R7","key":"F2062 圆阵 → F2088 三目标 → F2100 分点 → F2119 二连 → F2122 回阵"},{"id":"28","start":2133,"type":"长镜","a":"L4","targets":["R4","R7"],"name":"永劫终曲 · 中下","marks":[[2143,"两目标"],[2145,"露台"],[2220,"狼影"],[2226,"斜带"],[2232,"穿刺"],[2250,"二连"],[2251,"回阵"]],"seen":"插画开始时还能看见前一段残字。两处尖刺分别结算1309098和1723740，环中少女淡出。","plan":"保留快接节奏，前一段数字在大插画前淡出。","end":2280,"at":"01:11.100","cast":"正理","vs":"R4、R7","key":"F2143 两目标 → F2145 露台 → F2220 狼影 → F2226 斜带 → F2232 穿刺 → F2250 二连 → F2251 回阵"},{"id":"29","start":2280,"type":"黑场","a":"L2","targets":["R3","R7"],"name":"巨影横扫 · 斜向双人","marks":[[2292,"圆阵"],[2314,"两目标"],[2326,"打点"],[2342,"二连"],[2352,"回景"]],"seen":"两人距离拉开，各自二连，2033152与1942783分开显示。","plan":"扫弧经过两人后消散，空位没有命中。","end":2354,"at":"01:16.000","cast":"无敌","vs":"R3、R7","key":"F2292 圆阵 → F2314 两目标 → F2326 打点 → F2342 二连 → F2352 回景"},{"id":"30","start":2354,"type":"明场","a":"R7","targets":["L7"],"name":"金线 · 右攻左","marks":[[2363,"斜线"],[2366,"三角"],[2370,"格挡"],[2388,"再现"]],"seen":"金线从右入左，三角光落在左下，−6240284、格挡、神强效、天启触发。右下白衣再现并见＋1192679。","plan":"受击与第三者再现是两个事件，不能从时间接近推断复活机制。","end":2402,"at":"01:18.467","cast":"金青长衣","vs":"L7","key":"F2363 斜线 → F2366 三角 → F2370 格挡 → F2388 再现"},{"id":"31","start":2402,"type":"明场","a":"L6","targets":["R3"],"name":"万命归天吾执衡 · 左攻右","marks":[[2402,"起星"],[2413,"留双方"],[2418,"竖落"],[2423,"暴击"],[2438,"绿字"]],"seen":"同类金色构图反向，目标改到右侧龙炎。−3890881与暴击，随后左侧＋1059270。","plan":"发射方向随阵营镜像，文字始终正读。","end":2453,"at":"01:20.067","cast":"我自不休","vs":"R3","key":"F2402 起星 → F2413 留双方 → F2418 竖落 → F2423 暴击 → F2438 绿字"},{"id":"32","start":2453,"type":"长镜","a":"L7","targets":["R5"],"name":"焰华莲舞","marks":[[2456,"聚焦"],[2475,"山景"],[2490,"枪对日"],[2508,"题字"],[2532,"脸部"],[2550,"飞石"],[2555,"首字"],[2559,"反白二连"],[2570,"四连"],[2589,"五连"],[2595,"回阵"]],"seen":"日轮衬枪，岩屑带出第一击−136185和弱效。第二击才变黑白，五连合计944355，回阵后出现气势−30。","plan":"反白可放在连段中间，前一击的累计字须保留位置。","end":2611,"at":"01:21.767","cast":"末炎","vs":"R5","key":"F2456 聚焦 → F2475 山景 → F2490 枪对日 → F2508 题字 → F2532 脸部 → F2550 飞石 → F2555 首字 → F2559 反白二连 → F2570 四连 → F2589 五连 → F2595 回阵"},{"id":"33","start":2611,"type":"状态","a":"-","targets":["L1","L3","R1"],"name":"回合切换与再现","marks":[[2618,"第2回合"],[2628,"红盘"],[2655,"状态字"]],"seen":"顶栏中格切到2，部分消失的单位再次可见，伴随恢复与护盾字。","plan":"回合标记独立于技能，恢复走真实状态数据。","end":2679,"at":"01:27.033","cast":"全场","vs":"L1、L3、R1","key":"F2618 第2回合 → F2628 红盘 → F2655 状态字"},{"id":"34","start":2679,"type":"长镜","a":"L2","targets":["R1","R3","R7"],"name":"裂界寂灭神斩 · 再放","marks":[[2682,"三目标"],[2685,"扫入"],[2700,"题字"],[2708,"拖刃"],[2714,"竖幕"],[2720,"出字"],[2743,"回场"],[2753,"绿字"]],"seen":"再次播放题字和横扫，右方只保留三位。盾减200万，另有两处受击，左侧可见＋10095340。","plan":"复用第一轮的演出骨架，按剩余目标缩小可见区。","end":2764,"at":"01:29.300","cast":"无敌","vs":"R1、R3、R7","key":"F2682 三目标 → F2685 扫入 → F2700 题字 → F2708 拖刃 → F2714 竖幕 → F2720 出字 → F2743 回场 → F2753 绿字"},{"id":"35","start":2764,"type":"明场","a":"R1","targets":["L1"],"name":"蓝白弹列 · 再放","marks":[[2777,"冰片"],[2790,"三连"],[2795,"加盾"]],"seen":"短促左射，三连合计4580141，右侧盾值＋1989217。左侧另有单位淡出。","plan":"命中、护盾、旁人淡出分别跟自己的数据走。","end":2812,"at":"01:32.133","cast":"冰白悬影","vs":"L1","key":"F2777 冰片 → F2790 三连 → F2795 加盾"},{"id":"36","start":2812,"type":"余击","a":"XR","targets":["L7"],"name":"战神座·焚世不败","marks":[[2816,"锁左下"],[2817,"火团"],[2820,"负数"],[2828,"余烬"],[2841,"回阵"]],"seen":"日志有技能名。镜头只留左下红发者，火团从画外来，−13181921，余烬留在原位。","plan":"出手者不可见时，用入画方向交代威胁来源。","end":2849,"at":"01:33.733","cast":"右侧落火","vs":"L7","key":"F2816 锁左下 → F2817 火团 → F2820 负数 → F2828 余烬 → F2841 回阵"},{"id":"37","start":2849,"type":"明场","a":"R3","targets":["L8"],"name":"天倾熔渊 · 再放","marks":[[2849,"加盾"],[2858,"对位"],[2863,"火坑"],[2875,"黑烟"]],"seen":"相同的右攻左，受击者在左侧原位，−2200560，黑烟后接下一段。","plan":"地火余烟贴地收束，不让烟挡住接力者。","end":2884,"at":"01:34.967","cast":"龙炎","vs":"L8","key":"F2849 加盾 → F2858 对位 → F2863 火坑 → F2875 黑烟"},{"id":"38","start":2884,"type":"黑场","a":"L2","targets":["R3"],"name":"巨影横扫 · 连携一","marks":[[2884,"连携字"],[2896,"蓄力"],[2907,"击中"],[2916,"二连"],[2931,"回景"]],"seen":"右侧单人吃两击，二连4998550与灰色1571868并列。","plan":"盾和生命独立结算，保存上一段收势。","end":2938,"at":"01:36.133","cast":"无敌","vs":"R3","key":"F2884 连携字 → F2896 蓄力 → F2907 击中 → F2916 二连 → F2931 回景"},{"id":"39","start":2938,"type":"黑场","a":"L2","targets":["R3"],"name":"巨影横扫 · 连携二","marks":[[2943,"再锁"],[2945,"起星"],[2954,"二连"],[2974,"回景"]],"seen":"同一个目标再次中招，上一段总数仍在上方，新的二连合计3159474。","plan":"同人连发也要换结算容器，避免接成四连。","end":2980,"at":"01:37.933","cast":"无敌","vs":"R3","key":"F2943 再锁 → F2945 起星 → F2954 二连 → F2974 回景"},{"id":"40","start":2980,"type":"黑场","a":"L2","targets":["R1","R3","R7"],"name":"巨影横扫 · 扩至三人","marks":[[2980,"圆阵绿字"],[3006,"三目标"],[3014,"打点"],[3030,"二连"],[3038,"回景"]],"seen":"绿字还在，圆阵已起。由单一龙炎改成三个分散目标。","plan":"同一出手者允许改变受击集合，镜头重新取景。","end":3057,"at":"01:39.333","cast":"无敌","vs":"R1、R3、R7","key":"F2980 圆阵绿字 → F3006 三目标 → F3014 打点 → F3030 二连 → F3038 回景"},{"id":"41","start":3057,"type":"长镜","a":"L4","targets":["R1","R3"],"name":"永劫终曲 · 上中","marks":[[3060,"露台"],[3090,"面部"],[3150,"狼影"],[3156,"尖刺"],[3162,"红芯"],[3176,"二连"],[3185,"回阵"]],"seen":"标题、紫带、狼影次序稳定，落点转向右阵上中两人。","plan":"转场轨迹不随对象变形，末端命中点重新投射。","end":3213,"at":"01:41.900","cast":"正理","vs":"R1、R3","key":"F3060 露台 → F3090 面部 → F3150 狼影 → F3156 尖刺 → F3162 红芯 → F3176 二连 → F3185 回阵"},{"id":"42","start":3213,"type":"黑场","a":"L2","targets":["R1","R3","R7"],"name":"巨影横扫 · 龙炎淡出","marks":[[3225,"圆阵"],[3245,"三目标"],[3252,"扫弧"],[3260,"打点"],[3274,"回阵"]],"seen":"三点短扫，右阵中部龙炎随后不再可见。","plan":"末次受击后才移去目标，余字在原坐标收完。","end":3295,"at":"01:47.100","cast":"无敌","vs":"R1、R3、R7","key":"F3225 圆阵 → F3245 三目标 → F3252 扫弧 → F3260 打点 → F3274 回阵"},{"id":"43","start":3295,"type":"明场","a":"R7","targets":["L7"],"name":"金线 · 再袭左下","marks":[[3299,"金星"],[3300,"负数"],[3319,"再现"]],"seen":"极短金线指向红发者，出现−20008304、暴击、神强效和天启触发。白衣再次可见，伴＋1192679，左侧另见−1033996。","plan":"短招也有发力和受力两端，不因数值大就插长镜。","end":3336,"at":"01:49.833","cast":"金青长衣","vs":"L7","key":"F3299 金星 → F3300 负数 → F3319 再现"},{"id":"44","start":3336,"type":"长镜","a":"L8","targets":["R1"],"name":"璀曜圣域","marks":[[3347,"转黑"],[3352,"闭目"],[3360,"开眼"],[3366,"手指"],[3374,"双影"],[3381,"题字"],[3393,"光核"],[3405,"螺旋"],[3414,"爆开"],[3417,"首字"],[3422,"三连"],[3432,"六连"],[3440,"星空同框"],[3447,"回阵"],[3461,"淡出"]],"seen":"眼神到手势，光核和螺旋代替兵器。六连后两人还在异景中对视，回到阵盘后冰白者淡出。","plan":"最后一拍给双人剪影，背景后撤。画卷异景必须能看清双方。","end":3489,"at":"01:51.200","cast":"希望神女","vs":"R1","key":"F3347 转黑 → F3352 闭目 → F3360 开眼 → F3366 手指 → F3374 双影 → F3381 题字 → F3393 光核 → F3405 螺旋 → F3414 爆开 → F3417 首字 → F3422 三连 → F3432 六连 → F3440 星空同框 → F3447 回阵 → F3461 淡出"},{"id":"45","start":3489,"type":"长镜","a":"L4","targets":["R5","R7"],"name":"永劫终曲 · 下排再现","marks":[[3489,"两目标"],[3490,"入画"],[3570,"题字"],[3584,"穿刺"],[3599,"二连"],[3603,"回景"],[3612,"淡出"]],"seen":"两点红钉独立结算2475099、2468283，回阵后白衣半透明再消失，圆阵已开始显现。","plan":"收势与下一段起势可交接，角色不可提前消失。","end":3635,"at":"01:56.300","cast":"正理","vs":"R5、R7","key":"F3489 两目标 → F3490 入画 → F3570 题字 → F3584 穿刺 → F3599 二连 → F3603 回景 → F3612 淡出"},{"id":"46","start":3635,"type":"黑场","a":"L2","targets":["R7"],"name":"巨影横扫 · 末位","marks":[[3648,"蓄力"],[3653,"弧光"],[3657,"爆点"],[3661,"二连"],[3667,"回场"]],"seen":"只余右下长衣，闪点收在其身上，二连2682477。","plan":"目标越少，命中笔触越集中，取消空场装饰。","end":3688,"at":"02:01.167","cast":"无敌","vs":"R7","key":"F3648 蓄力 → F3653 弧光 → F3657 爆点 → F3661 二连 → F3667 回场"},{"id":"47","start":3688,"type":"长镜","a":"L5","targets":["R7"],"name":"焱断天阳 · 单人","marks":[[3688,"两人"],[3691,"火山"],[3713,"手心"],[3733,"眼"],[3750,"举杖"],[3762,"题字"],[3795,"坠落"],[3810,"负数"],[3820,"五连"],[3830,"回阵"]],"seen":"和前一轮相同的掌、眼、抬手和砸地，这次只有右下一处五连，总计3552741。","plan":"地裂共享，受击仅一次定位。对照五人版本检查空格误伤。","end":3848,"at":"02:02.933","cast":"次元龙","vs":"R7","key":"F3688 两人 → F3691 火山 → F3713 手心 → F3733 眼 → F3750 举杖 → F3762 题字 → F3795 坠落 → F3810 负数 → F3820 五连 → F3830 回阵"},{"id":"48","start":3848,"type":"余击","a":"XL","targets":["R7"],"name":"落火 · 第三束","marks":[[3858,"起火"],[3868,"撞击"],[3881,"四连"],[3886,"回场"]],"seen":"其余队友在棕底仍可见，右下蓝盾四连344188。","plan":"短尾复用落点，压低环境对比。","end":3896,"at":"02:08.267","cast":"左侧落火","vs":"R7","key":"F3858 起火 → F3868 撞击 → F3881 四连 → F3886 回场"},{"id":"49","start":3896,"type":"余击","a":"XL","targets":["R7"],"name":"落火 · 第四束","marks":[[3906,"起火"],[3918,"落地"],[3930,"四连"],[3934,"回景"]],"seen":"再落一束，四连524873，余字与下一段绿色数字交叠。","plan":"结算文字分组，回复另排。","end":3954,"at":"02:09.867","cast":"左侧落火","vs":"R7","key":"F3906 起火 → F3918 落地 → F3930 四连 → F3934 回景"},{"id":"50","start":3954,"type":"黑场","a":"L2","targets":["R7"],"name":"巨影横扫 · 再锁末位","marks":[[3954,"圆盘"],[3990,"单人"],[3994,"发力"],[3999,"二连"],[4006,"回场"]],"seen":"右下原位受击，二连2634626。","plan":"圆阵只用于识别蓄势，输出仍来自剑弧。","end":4027,"at":"02:11.800","cast":"无敌","vs":"R7","key":"F3954 圆盘 → F3990 单人 → F3994 发力 → F3999 二连 → F4006 回场"},{"id":"51","start":4027,"type":"长镜","a":"L4","targets":["R7"],"name":"永劫终曲 · 单人","marks":[[4027,"单人"],[4030,"露台"],[4114,"斜带"],[4118,"穿刺"],[4126,"二连"],[4131,"回阵"]],"seen":"同一套紫带和尖刺，这次只有一处命中，收尾仍回阵。","plan":"同招独立演出和命中层，单人版不残留第二根刺。","end":4153,"at":"02:14.233","cast":"正理","vs":"R7","key":"F4027 单人 → F4030 露台 → F4114 斜带 → F4118 穿刺 → F4126 二连 → F4131 回阵"},{"id":"52","start":4153,"type":"明场","a":"L6","targets":["R7"],"name":"万命归天吾执衡 · 对位","marks":[[4164,"明场双人"],[4167,"竖线"],[4169,"金星"],[4173,"外偏"],[4182,"站稳"],[4189,"回阵"]],"seen":"左右相似的金青角色对位。细线与金星后，右侧轮廓外偏，恢复站稳才显出其他人。","plan":"用作关大特效时的受击样板，短挪、回弹、站稳。","end":4202,"at":"02:18.433","cast":"我自不休","vs":"R7","key":"F4164 明场双人 → F4167 竖线 → F4169 金星 → F4173 外偏 → F4182 站稳 → F4189 回阵"},{"id":"53","start":4202,"type":"黑场","a":"L2","targets":["R7"],"name":"巨影横扫 · 收官","marks":[[4202,"圆阵"],[4227,"黑场"],[4234,"聚核"],[4236,"首星"],[4244,"二连"],[4253,"回场"],[4267,"淡出"],[4284,"空阵"]],"seen":"最后一次弧光，二连3177224。先恢复全阵，再让右下角色淡去，确认空阵。","plan":"这一击必须播完受击、数字和退场，结算页在后。","end":4285,"at":"02:20.067","cast":"无敌","vs":"R7","key":"F4202 圆阵 → F4227 黑场 → F4234 聚核 → F4236 首星 → F4244 二连 → F4253 回场 → F4267 淡出 → F4284 空阵"},{"id":"54","start":4285,"type":"转场","a":"-","targets":[],"name":"胜利","marks":[[4285,"徽章"],[4302,"胜利字"],[4323,"片尾"]],"seen":"徽章推近，战斗胜利，录像到此为止。","plan":"只按战报胜负展示结算。","end":4324,"at":"02:22.833","cast":"全场","vs":"—","key":"F4285 徽章 → F4302 胜利字 → F4323 片尾"}];
+const roles={"L1":{"name":"秩序","body":"白发蓝金长刃，人物隐去时仍有浮剑与蓝色光点","use":"万理神断、两次带「追击技」横幅的落剑"},"L2":{"name":"无敌","body":"蓝金持剑者，头顶有大圆阵，背后橙色巨影","use":"巨影登场、裂界寂灭神斩、反复出现的短扫"},"L3":{"name":"我自不动","body":"左下偏右的白发青袍，身侧青龙","use":"逆天数命尽葬神，随后两次折返"},"L4":{"name":"正理","body":"紫翼、暗色露台、狼影，部分起手只见头像与目标","use":"永劫终曲"},"L5":{"name":"次元龙","body":"左上白金长衣与日轮长杖","use":"焱断天阳，随后两次落火另记"},"L6":{"name":"我自不休","body":"左侧金青长衣，金色平衡构件","use":"万命归天吾执衡，注意右方有相似轮廓"},"L7":{"name":"末炎","body":"左下红发披甲，长枪","use":"焰华莲舞，也两次承受对面的金线"},"L8":{"name":"希望神女","body":"白裙，黑金轮盘，常被前景遮挡","use":"先承受地火与水珠，后施放璀曜圣域"},"R1":{"name":"冰白悬影","body":"右阵前上方，白蓝悬浮，冰翼外扩","use":"日志可辨「意…万象」，蓝白弹飞向左侧"},"R2":{"name":"岩上坐者","body":"右上后方，黑发、坐于灰岩","use":"可确认被集火和淡出，未辨出独立出手"},"R3":{"name":"龙炎","body":"右阵靠前，赤披风，背有横枝，坐姿","use":"天倾熔渊，脚下爆火"},"R4":{"name":"环中少女","body":"右阵中部，浅发、橙色环带","use":"向左发出水珠，行动很短"},"R5":{"name":"白衣跪坐者","body":"右阵前下方，浅发白裙，细长杖","use":"多次被击、淡出和重新出现，未辨出独立出手"},"R6":{"name":"黑甲大剑","body":"右阵下排，深色甲与斜置大剑","use":"承受追剑和紫钉，未辨出独立出手"},"R7":{"name":"金青长衣","body":"右下金青轮廓，末段独自留场","use":"金线两次打向左下，后为最后受击者"},"XL":{"name":"左侧落火","body":"左上出现火焰，场上保留多人","use":"紧接日杖演出的两组落火，归属待证"},"XR":{"name":"右侧落火","body":"顶部头像与日志可见，出手模型不清","use":"日志「战神座·焚世不败」，不强配阵位"}};
+const $=id=>document.getElementById(id);
+const v=$('film'),seek=$('seek'),shots=$('shots'),end=4324;
+let row=null,f=0,url='',ready=false,raf=0;
+const clamp=k=>Math.max(0,Math.min(end-1,k));
+const time=k=>new Date(Math.round(1000*k/30)).toISOString().slice(14,23);
+const name=id=>id+' '+roles[id].name;
+const now=()=>clamp(Math.floor(v.currentTime*30+0.00001));
+function hint(text=''){
+  $('message').textContent=text;
+  $('hint').hidden=!text;
+}
+function ticker(k){
+  f=k;
+  $('reading').textContent=time(k)+'  F'+k;
+  seek.value=k;
+  $('prev').disabled=k<=0;
+  $('next').disabled=k>=end-1;
+  const here=row.marks.filter(([n])=>n<=k).pop();
+  for(const b of $('marks').children)b.classList.toggle('current',!!here && Number(b.dataset.f)===here[0]);
+}
+function stop(){
+  v.pause();cancelAnimationFrame(raf);
+  $('play').textContent='播放';
+}
+function jump(k){
+  stop();
+  k=clamp(k);
+  if(k<row.start||k>=row.end){
+    const next=rows.find(r=>k>=r.start&&k<r.end);
+    openRow(next,k);
+    return;
+  }
+  ticker(k);
+  if(ready)v.currentTime=(k+.25)/30;
+}
+function sync(){
+  if(v.paused)return;
+  const k=now();
+  if(k>=row.end){
+    if($('loop').checked)start(true);
+    else jump(row.end-1);
+    return;
+  }
+  if(!v.seeking&&k>=row.start&&f!==k)ticker(k);
+  raf=requestAnimationFrame(sync);
+}
+function start(replay=false){
+  if(!ready)return;
+  if(replay||f>=row.end-1)jump(row.start);
+  cancelAnimationFrame(raf);
+  v.playbackRate=Number($('speed').value);
+  v.play().catch(e=>{if(e.name!=='AbortError')hint('无法播放此文件，请确认原片可在浏览器中打开。')});
+  $('play').textContent='暂停';
+  raf=requestAnimationFrame(sync);
+}
+function toggle(){
+  if(!v.paused){stop();if(!v.seeking)ticker(Math.max(row.start,Math.min(row.end-1,now())))}
+  else start();
+}
+function filtered(){
+  const role=$('roles').value,type=$('types').value,mode=document.querySelector('input[name=mode]:checked').value;
+  return rows.filter(r=>{
+    if(type&&r.type!==type)return false;
+    const act=r.a!=='-'&&(!role||r.a===role);
+    const hit=r.targets.length&&(!role||r.targets.includes(role));
+    if(mode==='hit')return !['状态','转场','预演'].includes(r.type)&&hit;
+    if(mode==='act')return r.type!=='预演'&&act;
+    return !role||act||hit;
+  });
+}
+function list(scroll=false){
+  const arr=filtered();
+  shots.replaceChildren();
+  $('count').textContent=arr.length+' / 54';
+  for(const r of arr){
+    const b=document.createElement('button');
+    b.dataset.id=r.id;
+    b.innerHTML='<b>S'+r.id+'</b><strong>'+r.name+'</strong><small>'+r.at.slice(0,5)+' · '+r.type+' · '+r.cast+(r.targets.length?' → '+r.vs:'')+'</small>';
+    b.onclick=()=>{openRow(r);if(matchMedia('(max-width:780px)').matches)window.scrollTo(0,0)};
+    shots.append(b);
+  }
+  if(!arr.length)shots.innerHTML='<div class="nothing">这组条件下没有已确认的片段。可切换为「全部」或清除筛选。</div>';
+  const id=$('roles').value,one=roles[id];
+  $('legend').innerHTML=one?'<b>'+name(id)+'</b>　'+one.body+'。'+one.use+'。':'L 为画面左侧，R 为右侧。XL 与 XR 是尚未确认施法人的落火。出手和受击筛选均略去预演。';
+  if(scroll)highlight();
+}
+function highlight(){
+  for(const b of shots.querySelectorAll('button')){
+    b.classList.toggle('selected',b.dataset.id===row.id);
+    if(b.classList.contains('selected')){
+      b.setAttribute('aria-current','true');
+      const h=b.getBoundingClientRect(),p=shots.getBoundingClientRect();
+      if(h.top<p.top||h.bottom>p.bottom)shots.scrollTop+=h.top-p.top-(p.height-h.height)/2;
+    }else b.removeAttribute('aria-current');
+  }
+}
+function openRow(r,k=r.start){
+  row=r;
+  $('title').textContent=r.name;
+  $('tag').textContent='S'+r.id+'　'+r.type+'　'+(r.end-r.start)+' 帧';
+  $('range').textContent=r.at+' – '+time(r.end);
+  const a=r.a==='-'?'全场':name(r.a);
+  $('who').textContent=a+(r.targets.length?'　→　'+r.targets.map(name).join('、'):'');
+  $('seen').textContent=r.seen;
+  $('plan').textContent=r.plan;
+  $('marks').replaceChildren();
+  for(const [num,label] of r.marks){
+    const b=document.createElement('button');
+    b.dataset.f=num;
+    b.title=time(num);
+    b.innerHTML='<span>F'+num+'</span>'+label;
+    b.onclick=()=>jump(num);
+    $('marks').append(b);
+  }
+  seek.min=r.start;seek.max=r.end-1;
+  $('tabWatch').href='#s'+r.id;
+  if(!$('workspace').hidden&&location.hash!=='#s'+r.id)history.replaceState(null,'','#s'+r.id);
+  highlight();
+  jump(k);
+}
+function filterChange(){
+  list();
+  const arr=filtered();
+  if(arr.length&&!arr.includes(row))openRow(arr[0]);else highlight();
+}
+function clearFilter(){
+  $('roles').value='';$('types').value='';
+  document.querySelector('input[value=all]').checked=true;
+  list(true);
+}
+function loadSource(src){
+  stop();ready=false;hint();
+  v.src=src;v.load();
+}
+v.addEventListener('loadedmetadata',()=>{
+  if(!Number.isFinite(v.duration)||Math.abs(v.duration-end/30)>.06){
+    hint('视频时长不符。请选用 02:24.133 的原始录像，才能按标记对帧。');return;
+  }
+  ready=true;hint();jump(f);
+});
+v.addEventListener('error',()=>{ready=false;stop();hint('未能自动读取原片。可选择本机的 MP4，文件只在本页播放。')});
+v.addEventListener('ended',()=>{if($('loop').checked)start(true);else jump(row.end-1)});
+$('pick').onchange=e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(file);
+  loadSource(url);e.target.value='';
+  if($('workspace').hidden)location.hash='s'+row.id;
+};
+$('play').onclick=toggle;v.onclick=toggle;
+$('again').onclick=()=>start(true);
+$('prev').onclick=()=>jump(f-1);
+$('next').onclick=()=>jump(f+1);
+$('speed').onchange=()=>v.playbackRate=Number($('speed').value);
+$('full').onclick=()=>{if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+seek.oninput=()=>jump(Number(seek.value));
+$('clear').onclick=clearFilter;
+for(const [id,role] of Object.entries(roles))$('roles').add(new Option(name(id),id));
+for(const t of new Set(rows.map(r=>r.type)))$('types').add(new Option(t,t));
+for(const e of document.querySelectorAll('#roles,#types,[name=mode]'))e.onchange=filterChange;
+document.addEventListener('keydown',e=>{
+  if($('workspace').hidden||e.ctrlKey||e.metaKey||e.altKey||['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(f+(e.key==='ArrowRight'?1:-1))}
+});
+const article=$('manual');
+for(const el of article.querySelectorAll('table')){
+  const box=document.createElement('div');box.className='table';
+  if(el.querySelector('img'))el.className='frames';
+  if(el.querySelector('td a[href^="#s"]')&&el.querySelector('th').textContent.includes('片段'))el.className='log';
+  el.before(box);box.append(el);
+}
+for(const [i,el] of [...article.querySelectorAll('h2,h3')].entries()){
+  if(el.tagName==='H2'||el.textContent==='全片记录'){
+    const a=document.createElement('a');
+    el.id='guide'+i;a.href='#'+el.id;
+    a.textContent=el.tagName==='H2'?['四组样板','镜头拆解','墨渡制作','角色索引'][$('chapters').children.length]:el.textContent;
+    $('chapters').append(a);
+  }
+}
+for(const img of article.querySelectorAll('img')){
+  const k=Number(img.alt.match(/F(\d+)/)[1]);
+  img.onclick=()=>{location.hash='f'+k};
+  img.title='定位到原片 F'+k;
+}
+function route(){
+  const h=location.hash.slice(1),guide=h.startsWith('guide');
+  $('workspace').hidden=guide;article.hidden=!guide;
+  $('tabManual').classList.toggle('active',guide);
+  $('tabWatch').classList.toggle('active',!guide);
+  if(guide){
+    stop();
+    if(!row)openRow(rows[7]);
+    if($(h))$(h).scrollIntoView();else window.scrollTo(0,0);
+  }else{
+    const mark=/^f\d+$/.test(h)?clamp(+h.slice(1)):null;
+    const r=rows.find(x=>mark==null?'s'+x.id===h:x.start<=mark&&x.end>mark)||rows[7];
+    if(!filtered().includes(r))clearFilter();
+    openRow(r,mark??r.start);window.scrollTo(0,0);
+  }
+}
+window.addEventListener('hashchange',route);
+list();route();
+loadSource('../../../../../../下载.mp4');
+</script>
+</body>
+</html>

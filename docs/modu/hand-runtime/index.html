@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>墨渡 · 侠客大招配色对照</title>
+<style>
+:root{color-scheme:dark;--paper:#f5ead5;--muted:#b4c7bf;--faint:#92aaa2;--ink:#101d1e;--line:#354947;--gold:#f4cb88;--red:#f8a38e;--song:'Songti SC','Noto Serif CJK SC',STSong,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.5 'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:1712px;margin:auto;padding:20px clamp(14px,2.5vw,36px) 24px}
+header,section,footer,.group,#current,#marks{display:flex;align-items:center;gap:12px}
+header,section,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+h1,h2,h3{margin:0;font:600 23px/1.3 var(--song);letter-spacing:2px}
+h1{display:flex;align-items:center;gap:14px}
+h1 b{font-size:19px;letter-spacing:0;background:#ad4232;padding:2px 4px;border:1px solid #e68b72;box-shadow:0 0 0 3px #ad4232;transform:rotate(-3deg);margin-left:3px}
+button,a{font:inherit;color:var(--muted);text-decoration:none;border:0;background:transparent;padding:6px 10px;cursor:pointer;border-radius:3px;white-space:nowrap}
+button:hover,a:hover{color:var(--paper);background:#233636}
+button[aria-pressed=true]{color:var(--gold);background:#2b3e3c}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.group{flex-wrap:wrap;gap:4px}
+.note,footer,output,#count,.stamp{color:var(--muted);font-size:14px}
+#current{gap:10px;flex-wrap:wrap}
+#count,output,.num,.stamp{font-variant-numeric:tabular-nums}
+#count{color:var(--red)}
+h2{font-size:26px}
+#hero{color:var(--gold);font:600 19px var(--song)}
+#palette{display:inline-flex;align-items:center;font-size:14px;gap:8px}
+#palette i{display:inline-block;border-radius:3px;box-shadow:0 0 0 1px #ffffff33;width:98px;height:14px}
+#toolbar{margin:14px 0 12px}
+#stage{position:relative;background:#263639;cursor:pointer;overflow:hidden;margin:auto}
+video,#detail{width:100%;display:block;pointer-events:none}
+video{aspect-ratio:1640/422}
+#stage:not([data-detail]) #detail{display:none}
+#stage[data-detail] video{position:absolute;visibility:hidden}
+#stage:not([data-view=both]) #detail{width:200%}
+[data-view=new] #detail{transform:translateX(-50%)}
+#stage:not([data-view=both]){max-width:min(100%,1100px,105vh)}
+#stage:not([data-view=both]) video{width:200%}
+[data-view=new] video{transform:translateX(-50%)}
+#stage[data-view=both]:after{position:absolute;content:"";inset-block:0;background:var(--ink);width:4px;left:calc(50% - 2px)}
+.tag{position:absolute;top:10px;left:12px;font-size:13px;background:#152322e8;padding:2px 9px;color:var(--paper);letter-spacing:1px;pointer-events:none}
+.tag.new{color:#ffda9c}
+[data-view=both] .new{left:calc(50% + 12px)}
+[data-view=old] .new,[data-view=new] .old{display:none}
+#error{position:absolute;inset:35% 10% auto;text-align:center;background:var(--ink);padding:10px}
+#scrub{display:block;width:100%;margin:8px 0 5px;height:21px;cursor:pointer;accent-color:var(--gold);appearance:none;background:linear-gradient(to right,var(--gold) var(--progress),#425753 var(--progress)) 0 50% / 100% 3px no-repeat}
+#scrub::-webkit-slider-thumb{appearance:none;background:var(--gold);width:11px;height:11px;transform:rotate(45deg);border-radius:1px}
+#scrub::-moz-range-thumb{background:var(--gold);width:11px;height:11px;transform:rotate(45deg);border-radius:1px;border:none}
+#play{min-width:72px;color:var(--ink);background:var(--gold);font-weight:600}
+#series[aria-pressed=true]{color:var(--red)}
+output{margin-left:8px}
+#marks{margin:12px 0 16px;gap:6px;flex-wrap:wrap}
+#marks button{padding:4px 10px;border:1px solid var(--line);font-size:14px}
+#marks button[aria-pressed=true]{border-color:var(--gold)}
+.stamp{font-size:12px;margin-left:8px;color:var(--faint)}
+#proof{margin-left:auto;color:var(--muted);font-size:13px}
+#catalog{border-top:1px solid var(--line);padding:12px 0 7px;flex-wrap:wrap}
+h3{font-size:19px}
+#filters{font-size:14px}
+#roster{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 14px}
+#roster button{display:grid;grid-template-columns:22px 58px 84px;justify-content:center;align-items:center;gap:8px;text-align:left;padding:8px 10px;border-radius:0}
+.num{font-size:12px;color:var(--faint)}
+#roster b{font:600 17px var(--song);letter-spacing:1px;color:var(--paper)}
+#roster button[aria-pressed=true]{box-shadow:inset 3px 0 var(--red)}
+#roster [aria-pressed=true] .num{color:var(--red)}
+#roster [aria-pressed=true] b{color:var(--gold)}
+[hidden]{display:none!important}
+footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap;gap:6px}
+@media(max-width:1150px){#roster{grid-template-columns:repeat(4,1fr)}#proof{margin-left:0}}
+@media(max-width:925px){#roster{grid-template-columns:repeat(3,1fr)}#toolbar,#controls{flex-wrap:wrap;gap:8px}.wide{display:none}h2{font-size:22px}}
+@media(max-width:720px){
+ main{padding-top:14px}body{font-size:14px}h1{font-size:18px;gap:9px}h1 b{font-size:16px}header{padding-bottom:12px}header .note{display:none}
+ #roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px}
+ #roster button{grid-template-columns:52px 68px;padding:9px 5px;gap:5px;font-size:13px}#roster b{font-size:15px;letter-spacing:0}.num{display:none}
+ #current{gap:8px}#hero{font-size:17px}#toolbar{margin:10px 0 8px}
+ button,a{padding:6px 8px}#modes,#controls>div{flex-grow:1;justify-content:space-between}#modes{gap:1px}#modes button,#modes a{font-size:13px;padding-inline:5px}#marks{margin:9px 0 12px;gap:5px}#marks button{font-size:13px;padding:4px 7px}
+ .stamp{margin-left:4px}#scrub{margin:4px 0}#proof{width:100%;padding-top:4px}
+ .tag{font-size:11px;padding:0 4px;left:4px;top:4px}[data-view=both] .new{left:calc(50% + 5px)}
+ output{font-size:13px;margin:0}#catalog{padding:10px 0;gap:6px}h3{font-size:17px}#filters{gap:2px;font-size:13px}
+}
+@media(max-width:360px){#roster b{font-size:14px}#roster button{font-size:12px;padding-inline:5px}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><b>墨渡</b>侠客大招配色对照</h1>
+<div class="group"><span class="note" id="status">实战静音录制　·　60 帧 / 秒</span><a href="replay.json" target="_blank" rel="noopener">校验记录 ↗</a></div></header>
+<section id="toolbar">
+<div id="current"><span id="count"></span><h2 id="title"></h2><span id="hero"></span><span id="palette"></span><span class="note wide" id="style"></span></div>
+<div class="group" id="modes" role="group" aria-label="显示版本">
+<button data-mode="old">原配色</button><button data-mode="both">并排对照</button><button data-mode="new">侠客配色</button>
+<button id="focus" aria-pressed="false">放大交锋区</button>
+<a id="source" target="_blank" rel="noopener">打开短片 ↗</a></div>
+</section>
+<div id="stage" data-view="both">
+<video id="film" muted loop playsinline preload="auto" aria-label="实际战场左右同帧录制"></video>
+<canvas id="detail" width="1180" height="422" aria-label="交锋区局部放大"></canvas>
+<span class="tag old">原配色</span><span class="tag new">侠客配色</span>
+<div id="error" role="alert" hidden>未能播放，请保留网页旁的 movies 文件夹并用支持 H.264 的浏览器打开。</div>
+</div>
+<input id="scrub" type="range" min="0" step="1" value="0" aria-label="定位到录制帧">
+<section id="controls">
+<div class="group"><button id="play">播放</button><button id="back">上一帧</button><button id="next">下一帧</button><output for="scrub"></output></div>
+<div class="group"><button data-rate="0.25">0.25 ×</button><button data-rate="0.5">0.5 ×</button><button data-rate="1">原速</button>
+<button id="series" aria-pressed="false" title="开启后依次播放当前筛选的招式">连续播放</button></div>
+</section>
+<div id="marks" role="group" aria-label="跳到关键动作"></div>
+<section id="catalog">
+<h3>侠客招式</h3>
+<div id="filters" class="group" role="group" aria-label="按普攻筛选"></div>
+</section>
+<nav id="roster" aria-label="选择侠客和技能"></nav>
+<footer><span id="comparison"></span><span>空格播放或暂停　← → 逐帧查看　<span class="wide">帧号从 1 开始</span></span></footer>
+</main>
+<script id="recordings" type="application/json">{"rehearsal": false, "fps": 60, "frames": 184, "hiddenNumbers": true, "cases": [{"id": 10001, "hero": "沈照红", "name": "血雨万剑", "normalId": 100011, "family": "空间次元斩击", "movie": "movies/10001.mp4", "hits": 35, "oldHits": 35, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["第一轮", 66], ["第二轮", 81], ["第三轮", 93], ["第四轮", 108], ["收势", 129], ["对照帧", 174]], "tone": "胭脂红", "shades": ["#33061d", "#74092b", "#b01038", "#e71747", "#ff577a", "#ffb8ad", "#fffcee"]}, {"id": 10002, "hero": "金砺", "name": "八面佛", "normalId": 100021, "family": "飞白干刷斩", "movie": "movies/10002.mp4", "hits": 9, "oldHits": 9, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 114], ["收势", 151]], "tone": "琥珀金", "shades": ["#3b1506", "#7c3206", "#bc570b", "#f4910c", "#ffbe31", "#ffe895", "#fffcec"]}, {"id": 10003, "hero": "秦听雨", "name": "十针落雨", "normalId": 100031, "family": "飞白干刷斩", "movie": "movies/10003.mp4", "hits": 68, "oldHits": 68, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 52], ["连击", 73], ["收势", 81], ["末次接触", 92]], "tone": "钴蓝", "shades": ["#081336", "#162580", "#1e42b4", "#315ff0", "#719afa", "#b3d6ff", "#fffefa"]}, {"id": 10004, "hero": "迟星野", "name": "五更潮", "normalId": 100041, "family": "空间次元斩击", "movie": "movies/10004.mp4", "hits": 53, "oldHits": 53, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 60], ["连击", 72], ["末次接触", 84], ["收势", 130]], "tone": "藤紫", "shades": ["#161337", "#3c2566", "#633591", "#8552cb", "#b588fe", "#e0cbff", "#ffffff"]}, {"id": 10006, "hero": "祝飞焰", "name": "三轮流火", "normalId": 100061, "family": "飞白干刷斩", "movie": "movies/10006.mp4", "hits": 94, "oldHits": 94, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 66], ["连击", 105], ["对照帧", 124], ["末次接触", 144], ["收势", 162]], "tone": "朱橙", "shades": ["#400e09", "#8e1f06", "#c63003", "#f34a0c", "#ff7920", "#ffb45d", "#fffadd"]}, {"id": 10007, "hero": "顾雁行", "name": "风卷千重", "normalId": 100071, "family": "飞白干刷斩", "movie": "movies/10007.mp4", "hits": 43, "oldHits": 43, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["第一斩", 44], ["第二斩", 56], ["第三斩", 68], ["第四斩", 79], ["第五斩", 91], ["收势", 123]], "tone": "翠绿", "shades": ["#052623", "#08523d", "#057555", "#0cae71", "#43d993", "#a5ffbe", "#f3ffeb"]}, {"id": 10009, "hero": "巫青篆", "name": "百川同印", "normalId": 100091, "family": "空间次元斩击", "movie": "movies/10009.mp4", "hits": 13, "oldHits": 13, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 60], ["收势", 107]], "tone": "湖蓝", "shades": ["#031b2b", "#073d4d", "#065c76", "#008fa8", "#25c3db", "#7af7ff", "#f5ffff"]}, {"id": 10010, "hero": "白凝霜", "name": "寒梅十落", "normalId": 100101, "family": "空间次元斩击", "movie": "movies/10010.mp4", "hits": 37, "oldHits": 37, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 72], ["对照帧", 93], ["连击", 117], ["末次接触", 153], ["收势", 170]], "tone": "冰蓝", "shades": ["#122640", "#255484", "#428dba", "#72bee8", "#a8e9ff", "#e5feff", "#ffffff"]}, {"id": 10011, "hero": "晏无咎", "name": "朱砂破", "normalId": 100111, "family": "飞白干刷斩", "movie": "movies/10011.mp4", "hits": 18, "oldHits": 18, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 84], ["收势", 119]], "tone": "绛红", "shades": ["#29051d", "#560525", "#830631", "#ad1441", "#d83764", "#f78086", "#ffe6c9"]}, {"id": 10017, "hero": "燕北川", "name": "六雁齐飞", "normalId": 100171, "family": "飞白干刷斩", "movie": "movies/10017.mp4", "hits": 41, "oldHits": 41, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 45], ["连击", 58], ["对照帧", 64], ["末次接触", 74], ["收势", 92]], "tone": "明黄", "shades": ["#36220a", "#725214", "#af8108", "#e6b709", "#ffdc39", "#fbf9a4", "#fffff1"]}, {"id": 10018, "hero": "骆乘风", "name": "白驹过隙", "normalId": 100181, "family": "空间次元斩击", "movie": "movies/10018.mp4", "hits": 28, "oldHits": 28, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 48], ["连击", 57], ["末次接触", 66], ["收势", 96]], "tone": "宝蓝", "shades": ["#071732", "#0a356c", "#145498", "#1376db", "#41b6ff", "#a1deff", "#f4ffff"]}, {"id": 10019, "hero": "闻九章", "name": "金甲镇渡", "normalId": 100191, "family": "飞白干刷斩", "movie": "movies/10019.mp4", "hits": 50, "oldHits": 50, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 51], ["连击", 102], ["对照帧", 117], ["末次接触", 156], ["收势", 161]], "tone": "赤金", "shades": ["#321408", "#642710", "#9c4019", "#c77128", "#e7a14a", "#ffdc83", "#fff4da"]}, {"id": 10021, "hero": "墨连丝", "name": "千丝照夜", "normalId": 100212, "family": "空间次元斩击", "movie": "movies/10021.mp4", "hits": 39, "oldHits": 39, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 55], ["连击", 68], ["末次接触", 81], ["收势", 112]], "tone": "梅紫", "shades": ["#290b2c", "#5f1754", "#8e246e", "#ba3c98", "#e567b1", "#ffbae3", "#fff5fe"]}, {"id": 10023, "hero": "裴止戈", "name": "藏锋式", "normalId": 100231, "family": "空间次元斩击", "movie": "movies/10023.mp4", "hits": 12, "oldHits": 12, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 54], ["收势", 82]], "tone": "钢青", "shades": ["#0a1722", "#21354b", "#375271", "#607d9a", "#96b4c9", "#c7dfeb", "#fffff4"]}, {"id": 10024, "hero": "温含烟", "name": "四叠瘴", "normalId": 100241, "family": "飞白干刷斩", "movie": "movies/10024.mp4", "hits": 45, "oldHits": 45, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 72], ["连击", 108], ["末次接触", 126], ["片尾", 183]], "tone": "竹青", "shades": ["#06241a", "#0b4828", "#266c35", "#4f9834", "#8ecf42", "#c6ef7b", "#f5ffdf"]}, {"id": 10025, "hero": "唐小满", "name": "彼岸花海", "normalId": 100253, "family": "飞白干刷斩", "movie": "movies/10025.mp4", "hits": 27, "oldHits": 27, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 57], ["连击", 129], ["末次接触", 168], ["对照帧", 174], ["片尾", 183]], "tone": "柿红", "shades": ["#3a0914", "#75141c", "#b52025", "#ea3431", "#ff6857", "#ffa88f", "#fff2cc"]}, {"id": 10027, "hero": "桑寄舟", "name": "八影同行", "normalId": 100271, "family": "空间次元斩击", "movie": "movies/10027.mp4", "hits": 27, "oldHits": 27, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 50], ["连击", 74], ["末次接触", 102], ["对照帧", 116], ["收势", 178]], "tone": "藏青", "shades": ["#070f1c", "#111e34", "#153756", "#215887", "#478fbe", "#94d9ed", "#fff5d8"]}, {"id": 10029, "hero": "棠惊蛰", "name": "惊蛰", "normalId": 100291, "family": "飞白干刷斩", "movie": "movies/10029.mp4", "hits": 17, "oldHits": 17, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["首次接触", 60], ["收势", 122]], "tone": "绯金", "shades": ["#36051a", "#720c22", "#b21022", "#df261e", "#ff8122", "#ffd260", "#ffffdb"]}, {"id": 10030, "hero": "柳十音", "name": "十面回声", "normalId": 100301, "family": "空间次元斩击", "movie": "movies/10030.mp4", "hits": 15, "oldHits": 15, "marks": [["抬手前", 7], ["抬手命中", 8], ["斩痕展开", 12], ["施放", 43], ["对照帧", 67], ["首次接触", 79], ["连击", 105], ["末次接触", 144], ["收势", 167]], "tone": "桃粉", "shades": ["#3c0b2a", "#791540", "#b72660", "#ef4083", "#ff80ac", "#ffbdd4", "#fff7f3"]}]}</script>
+<script>
+'use strict'
+const q = s => document.querySelector(s)
+const all = s => [...document.querySelectorAll(s)]
+const {cases, fps, frames, rehearsal, hiddenNumbers} = JSON.parse(q('#recordings').textContent)
+const film = q('#film'), scrub = q('#scrub')
+const pad = (n,k=2) => String(n).padStart(k,'0')
+const clamp = n => Math.max(0,Math.min(frames-1,n))
+const stage = q('#stage'), detail = q('#detail'), brush = detail.getContext('2d')
+function drawDetail(){
+  if (!stage.hasAttribute('data-detail') || film.readyState<2) return
+  for(let i=0;i<2;i++) brush.drawImage(film,820*i+230,0,590,422,590*i,0,590,422)
+}
+let current, rate = 1, family = '全部'
+function pressed(selector, key, choice) {
+  for (const b of all(selector)) b.setAttribute('aria-pressed', String(b.dataset[key] === String(choice)))
+}
+function show(n) {
+  n = clamp(n)
+  scrub.value = n
+  scrub.style.setProperty('--progress', (n/(frames-1)*100)+'%')
+  q('output').textContent = pad(n+1,3) + ' / ' + frames + ' 帧'
+  scrub.setAttribute('aria-valuetext', '第' + (n+1) + '帧')
+  pressed('[data-frame]', 'frame', n)
+}
+function tick() {
+  if (!film.paused && !film.seeking) {
+    const frame = clamp(Math.floor(film.currentTime*fps))
+    if (+scrub.value !== frame) {show(frame);drawDetail()}
+  }
+  requestAnimationFrame(tick)
+}
+function seek(frame) {
+  film.pause()
+  frame = clamp(frame)
+  film.currentTime = (frame + .25)/fps
+  show(frame)
+}
+function play() {
+  film.play().catch(() => {if(film.paused) q('#play').textContent='播放'})
+}
+function toggle() {
+  if (film.paused) play()
+  else film.pause()
+}
+function mode(view) {
+  q('#stage').dataset.view = view
+  pressed('[data-mode]', 'mode', view)
+}
+function speed(n) {
+  rate = n
+  film.defaultPlaybackRate = n
+  film.playbackRate = n
+  pressed('[data-rate]', 'rate', rate)
+}
+function choose(row) {
+  current = row
+  q('#error').hidden = true
+  q('#count').textContent = pad(cases.indexOf(row)+1) + ' / ' + cases.length
+  q('#title').textContent = row.name
+  q('#hero').textContent = row.hero
+  const legend = q('#palette')
+  legend.textContent = row.tone || ''
+  if (row.shades) {
+    const ramp = document.createElement('i')
+    ramp.style.background = 'linear-gradient(90deg,' + row.shades.map((c,i) =>
+      c+' '+(100*i/7)+'% '+(100*(i+1)/7)+'%').join(',') + ')'
+    ramp.title = row.shades.join('  ')
+    legend.style.color = row.shades[5]
+    legend.append(ramp)
+  }
+  q('#style').textContent = row.normalId ? (row.family ? '普攻 · ' + row.family : '') : '无普通攻击'
+  q('#source').href = row.movie
+  q('#marks').replaceChildren()
+  for (const [title, frame] of row.marks) {
+    const b = document.createElement('button'), time = document.createElement('span')
+    b.dataset.frame = frame
+    b.textContent = title
+    time.className = 'stamp'
+    time.textContent = pad(frame+1,3)
+    b.append(time)
+    b.onclick = () => seek(frame)
+    q('#marks').append(b)
+  }
+  const proof = document.createElement('span')
+  proof.id = 'proof'
+  proof.textContent = (row.id === 10001 && row.oldHits !== undefined && row.oldHits !== row.hits
+    ? '一剑穿云 ' + row.oldHits + ' 次 · 血雨万剑 ' + row.hits + ' 次'
+    : '本段受击 ' + row.hits + ' 次') + (row.normalId ? '（含普攻）' : '')
+  q('#marks').append(proof)
+  pressed('[data-hero]','hero',row.id)
+  show(0)
+  brush.clearRect(0,0,detail.width,detail.height)
+  film.src = row.movie
+  film.muted = true
+  speed(rate)
+  play()
+}
+const matches = row => family === '全部' || family === (row.family || '无普攻')
+function filter(style) {
+  family = style
+  pressed('[data-filter]','filter',style)
+  all('[data-hero]').forEach((b,i) => b.hidden = !matches(cases[i]))
+  if (!matches(current)) choose(cases.find(matches))
+}
+function setup() {
+  scrub.max = frames - 1
+  film.onseeked = film.onloadeddata = drawDetail
+  q('#focus').onclick = () => {
+    const enlarged = stage.toggleAttribute('data-detail')
+    q('#focus').setAttribute('aria-pressed', String(enlarged))
+    q('#focus').textContent = enlarged ? '恢复全场' : '放大交锋区'
+    drawDetail()
+  }
+  scrub.oninput = () => seek(+scrub.value)
+  q('#stage').onclick = q('#play').onclick = toggle
+  q('#back').onclick = () => seek(+scrub.value-1)
+  q('#next').onclick = () => seek(+scrub.value+1)
+  q('#series').onclick = () => {
+    film.loop = !film.loop
+    q('#series').setAttribute('aria-pressed',String(!film.loop))
+    if (film.paused) play()
+  }
+  film.onended = () => {
+    const list = cases.filter(matches)
+    choose(list[(list.indexOf(current)+1) % list.length])
+  }
+  film.onpause = () => q('#play').textContent = '播放'
+  film.onplay = () => q('#play').textContent = '暂停'
+  film.onerror = () => q('#error').hidden = false
+  for (const b of all('[data-mode]')) b.onclick = () => mode(b.dataset.mode)
+  for (const b of all('[data-rate]')) b.onclick = () => speed(+b.dataset.rate)
+  document.onkeydown = e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || ![' ','ArrowLeft','ArrowRight'].includes(e.key)) return
+    e.preventDefault()
+    if (e.key === ' ') toggle()
+    else seek(+scrub.value+(e.key==='ArrowRight'?1:-1))
+  }
+  cases.forEach((row,i) => {
+    const b = document.createElement('button'), num = document.createElement('span'), title = document.createElement('b')
+    num.className = 'num'
+    num.textContent = pad(i+1)
+    title.textContent = row.name
+    b.dataset.hero = row.id
+    b.append(num,row.hero,title)
+    b.onclick = () => {
+      choose(row)
+      if (q('#stage').getBoundingClientRect().top < 0) q('#toolbar').scrollIntoView()
+    }
+    q('#roster').append(b)
+  })
+  if (!rehearsal) {
+    const hint = document.createElement('span')
+    hint.className = 'note'
+    hint.textContent = '按普攻筛选'
+    q('#filters').append(hint)
+    for (const style of ['全部', ...new Set(cases.map(r => r.family || '无普攻'))]) {
+      const b = document.createElement('button')
+      b.dataset.filter = style
+      b.textContent = style
+      b.onclick = () => filter(style)
+      q('#filters').append(b)
+    }
+    q('#comparison').textContent = '两侧均用单体普攻，抬手、连线、斩痕与扣血同帧。' + (hiddenNumbers ? '录像已隐藏跳字。' : '')
+  } else {
+    q('#status').textContent = '仅调整前排练'
+    q('.tag.new').textContent = '调整前副本'
+  }
+  const single = new URLSearchParams(location.search).get('view') !== 'both'
+  mode(single || matchMedia('(max-width:720px)').matches ? 'new' : 'both')
+  choose(cases.find(row => '#'+row.id === location.hash) || cases.find(row => row.id===10006) || cases[0])
+  filter('全部')
+  tick()
+}
+if (cases?.length) setup()
+else {
+  q('#error').textContent='请用 src/replay.py 导入两版实战录帧。'
+  q('#error').hidden=false
+}
+</script>
+</body>
+</html>

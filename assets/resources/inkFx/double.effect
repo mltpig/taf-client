@@ -1,0 +1,60 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: shadowVS
+      frag: shadowFS
+      blendState:
+        targets:
+        - blend: true
+      rasterizerState:
+        cullMode: none
+      properties:
+        texture: { value: white }
+}%
+
+CCProgram shadowVS %{
+  precision highp float;
+  #include <cc-global>
+  #include <cc-local>
+  in vec3 a_position;
+  in vec2 a_uv0;
+  in vec4 a_color;
+  out vec2 uv;
+  out vec2 paper;
+  out vec4 shade;
+  void main () {
+    vec4 world = vec4(a_position,1.0);
+    #if CC_USE_MODEL
+      world = cc_matWorld * world;
+    #endif
+    gl_Position = cc_matViewProj * world;
+    uv = a_uv0;
+    paper = a_position.xy;
+    shade = a_color;
+  }
+}%
+
+CCProgram shadowFS %{
+  precision highp float;
+  #include <texture>
+  in vec2 uv;
+  in vec2 paper;
+  in vec4 shade;
+  uniform sampler2D texture;
+  void main () {
+    vec4 cloth = vec4(1.0);
+    #if USE_TEXTURE
+      CCTexture(texture, uv, cloth);
+    #endif
+    cloth *= shade;
+    float tone = dot(cloth.rgb, vec3(.32,.56,.12));
+    vec3 brush = mix(vec3(.032,.074,.098), vec3(.07,.32,.33), smoothstep(.05,.58,tone));
+    brush = mix(brush, vec3(.52,.77,.71), smoothstep(.57,.99,tone));
+    // The paper space is local to the entire rig, continuous across all
+    // moving pieces. Keep the face solid and break up the trailing hem.
+    float lower = 1.0 - smoothstep(-146.0,-18.0,paper.y);
+    float grain = paper.y + .23*paper.x + 5.0*sin(.033*paper.x);
+    float dry = smoothstep(.56,1.21,sin(.51*grain)+.45*sin(.21*grain));
+    gl_FragColor = vec4(brush,cloth.a*(1.0-lower*(.12+.68*dry)));
+  }
+}%

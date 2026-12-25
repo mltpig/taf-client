@@ -1,0 +1,52 @@
+[
+  {
+    "hero": 10023,
+    "label": "逐敌裂隙斩",
+    "start": 0.0,
+    "frames": 153,
+    "screen": {},
+    "shots": {
+      "100231/strike": 12,
+      "100232/release": 11,
+      "100232/assist": 1
+    }
+  },
+  {
+    "hero": 10009,
+    "label": "太极八卦印",
+    "start": 3.825,
+    "frames": 153,
+    "screen": {},
+    "shots": {
+      "100091/swift": 2,
+      "100091/strike": 5,
+      "100092/field": 1,
+      "0/strike": 13
+    }
+  },
+  {
+    "hero": 10018,
+    "label": "三道旋风挑斩",
+    "start": 7.65,
+    "frames": 153,
+    "screen": {},
+    "shots": {
+      "100181/swift": 4,
+      "100181/strike": 8,
+      "100182/release": 3,
+      "0/strike": 2
+    }
+  },
+  {
+    "hero": 10027,
+    "label": "延迟次元斩",
+    "start": 11.475,
+    "frames": 153,
+    "screen": {},
+    "shots": {
+      "100271/swift": 3,
+      "100271/strike": 10,
+      "100272/strike": 8
+    }
+  }
+]

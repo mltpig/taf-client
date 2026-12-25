@@ -1,9 +1,6 @@
 import { UI_ZORDER } from "../../framework/utils/Enumer"
 import GameManager from "../manager/GameManager"
-import Contants from "../other/Contants"
 import { BULLETTYPE, LAUNCHTYPE, NODEPOOLTYPE } from "../other/FightEnum"
-import { TSCENE } from "../other/Tool"
-import ActorBase from "./ActorBase"
 import BulletActor from "./bullet/BulletActor"
 import BulletBase from "./bullet/BulletBase"
 import BulletCellActor from "./bullet/BulletCellActor"
@@ -25,7 +22,6 @@ import LaunchLineActor from "./launcher/LaunchLineActor"
 import LaunchMultipleActor from "./launcher/LaunchMultipleActor"
 import LaunchRandActor from "./launcher/LaunchRandActor"
 import LordActor from "./lord/LordActor"
-import CloneMonsterActor from "./monster/CloneMonsterActor"
 import DefendMonsterActor from "./monster/DefendMonsterActor"
 import MonsterActor from "./monster/MonsterActor"
 
@@ -33,51 +29,29 @@ import MonsterActor from "./monster/MonsterActor"
  * 角色创建逻辑处理
  */
 class UnitManager {
-    private static instance_: UnitManager
-    static getInstance (): UnitManager {
-        if (!this.instance_) {
-            this.instance_ = new UnitManager()
-        }
-        return UnitManager.instance_
-    }
-    
     /*************************************** monster ***************************************/
 
-    createMonster (node: cc.Prefab, id: string): MonsterActor {
-        let actor = GameManager.getFM().getPool(NODEPOOLTYPE.monster, node)
-        TSCENE().addChild(actor, UI_ZORDER.actorZoder)
-        
-        let script = actor.addComponent(MonsterActor)
-        script.setId(id)
-        
-        return script
+    private monster<T extends MonsterActor>(prefab: cc.Prefab, id: string, type: new () => T) {
+        const node = GameManager.getFM().getPool(NODEPOOLTYPE.monster, prefab)
+        GameManager.getFM().pveScene.canvas.addChild(node, UI_ZORDER.actorZoder)
+        const actor = node.addComponent(type)
+        actor.setId(id)
+        return actor
     }
 
-    createDefendMonster (node: cc.Prefab, id: string): DefendMonsterActor {
-        let actor = GameManager.getFM().getPool(NODEPOOLTYPE.monster, node)
-        TSCENE().addChild(actor, UI_ZORDER.actorZoder)
-        
-        let script = actor.addComponent(DefendMonsterActor)
-        script.setId(id)
-        
-        return script
+    createMonster (node: cc.Prefab, id: string) {
+        return this.monster(node, id, MonsterActor)
     }
-    
-    createCloneMonster (node: cc.Prefab, id: string): CloneMonsterActor {
-        let actor = GameManager.getFM().getPool(NODEPOOLTYPE.monster, node)
-        TSCENE().addChild(actor, UI_ZORDER.actorZoder)
-        
-        let script = actor.addComponent(CloneMonsterActor)
-        script.setId(id)
-        
-        return script
+
+    createDefendMonster (node: cc.Prefab, id: string) {
+        return this.monster(node, id, DefendMonsterActor)
     }
-    
+
     /*************************************** lord ***************************************/
 
     createLord (node: cc.Prefab, data:LORDINFO): LordActor {
         let actor = cc.instantiate(node)
-        TSCENE().addChild(actor, UI_ZORDER.actorZoder)
+        GameManager.getFM().pveScene.canvas.addChild(actor, UI_ZORDER.actorZoder)
 
         let script = actor.addComponent(LordActor)
         script.setData(data)
@@ -87,110 +61,62 @@ class UnitManager {
 
     /*************************************** hero ***************************************/
 
-    createHero (node: cc.Prefab, data: HEROINFO, pos: cc.Vec2) {
-        let actor = cc.instantiate(node)
-        actor.setPosition(pos)
-        TSCENE().addChild(actor, UI_ZORDER.heroZoder + pos.y)
-
-        let script = actor.addComponent(HeroActor)
+    private hero<T extends HeroActor>(prefab: cc.Prefab, data: HEROINFO, pos: cc.Vec2, type: new () => T) {
+        const node = cc.instantiate(prefab)
+        node.setPosition(pos)
+        GameManager.getFM().pveScene.canvas.addChild(node, UI_ZORDER.heroZoder + pos.y)
+        const script = node.addComponent(type)
         script.setData(data)
-
-        return {
-            script: script,
-            node: actor,
-        } 
+        return {script, node}
     }
-    
+
+    createHero (node: cc.Prefab, data: HEROINFO, pos: cc.Vec2) {
+        return this.hero(node, data, pos, HeroActor)
+    }
+
     createPossessHero (node: cc.Prefab, data: HEROINFO, pos: cc.Vec2) {
-        let actor = cc.instantiate(node)
-        actor.setPosition(pos)
-        TSCENE().addChild(actor, UI_ZORDER.heroZoder + pos.y)
-
-        let script = actor.addComponent(PossessHeroActor)
-        script.setData(data)
-
-        return {
-            script: script,
-            node: actor,
-        } 
+        return this.hero(node, data, pos, PossessHeroActor)
     }
 
     /*************************************** bullet ***************************************/
 
+    private bullets: {[key: number]: typeof BulletBase} = {
+        [BULLETTYPE.one]: BulletActor,
+        [BULLETTYPE.cell]: BulletCellActor,
+        [BULLETTYPE.shoot]: BulletShootActor,
+        [BULLETTYPE.gun]: BulletGunActor,
+        [BULLETTYPE.full]: BulletFullActor,
+        [BULLETTYPE.range]: BulletRangeActor,
+        [BULLETTYPE.core]: BulletCoreActor,
+        [BULLETTYPE.hcircle]: BulletHcircle,
+        [BULLETTYPE.laser]: BulletLaser,
+        [BULLETTYPE.halo]: BulletHalo,
+    }
+
     createBullet (node: cc.Prefab, data: BULLETDATA) {
-        let bullet = GameManager.getFM().getPool(NODEPOOLTYPE.bullet, node)
-        TSCENE().addChild(bullet, UI_ZORDER.bulletZoder)
-
-        let script: BulletBase;
-        switch (data.type) {
-            case BULLETTYPE.one:
-                script = bullet.addComponent(BulletActor)
-                break;
-            case BULLETTYPE.cell:
-                script = bullet.addComponent(BulletCellActor)
-                break;
-            case BULLETTYPE.shoot:
-                script = bullet.addComponent(BulletShootActor)
-                break;
-            case BULLETTYPE.gun:
-                script = bullet.addComponent(BulletGunActor)
-                break;
-            case BULLETTYPE.full:
-                script = bullet.addComponent(BulletFullActor)
-                break;
-            case BULLETTYPE.range:
-                script = bullet.addComponent(BulletRangeActor)
-                break;
-            case BULLETTYPE.core:
-                script = bullet.addComponent(BulletCoreActor)
-                break;
-            case BULLETTYPE.hcircle:
-                script = bullet.addComponent(BulletHcircle)
-                break;
-            case BULLETTYPE.laser:
-                script = bullet.addComponent(BulletLaser)
-                break;
-            case BULLETTYPE.halo:
-                script = bullet.addComponent(BulletHalo)
-                break;
-            default:
-                break;
-        }
+        const fm = GameManager.getFM()
+        const bullet = fm.getPool(NODEPOOLTYPE.bullet, node)
+        fm.ink.layer(UI_ZORDER.bulletZoder).addChild(bullet)
+        const script = bullet.addComponent(this.bullets[data.type])
         script.setData(data)
-
         return script
     }
 
-    /*************************************** launch ***************************************/
+    private launchers: {[key: number]: typeof LaunchActor} = {
+        [LAUNCHTYPE.one]: LaunchActor,
+        [LAUNCHTYPE.line]: LaunchLineActor,
+        [LAUNCHTYPE.circle]: LaunchCircleActor,
+        [LAUNCHTYPE.rand]: LaunchRandActor,
+        [LAUNCHTYPE.multiple]: LaunchMultipleActor,
+    }
 
     createLaunch (data: launchData) {
-        let node = new cc.Node()
-        TSCENE().addChild(node)
-
-        let launch = JSON.parse(data.bAttr.launch) 
-        let script: LaunchActor
-        switch (launch[0]) {
-            case LAUNCHTYPE.one:
-                script = node.addComponent(LaunchActor)
-                break;
-            case LAUNCHTYPE.line:
-                script = node.addComponent(LaunchLineActor)
-                break;
-            case LAUNCHTYPE.circle:
-                script = node.addComponent(LaunchCircleActor)
-                break;
-            case LAUNCHTYPE.rand:
-                script = node.addComponent(LaunchRandActor)
-                break;
-            case LAUNCHTYPE.multiple:
-                script = node.addComponent(LaunchMultipleActor)
-                break;
-            default:
-                break;
-        }
+        const node = new cc.Node()
+        GameManager.getFM().ink.layer(0).addChild(node)
+        const type = JSON.parse(data.bAttr.launch)[0]
+        const script = node.addComponent(this.launchers[type])
         script.setData(data)
         script.launch()
-
         return script
     }
 
@@ -199,7 +125,7 @@ class UnitManager {
     createHurtRects (item: cc.Prefab, data: HURTRECTDATA) {
         let node = cc.instantiate(item)
         node.setPosition(data.pos)
-        TSCENE().addChild(node)
+        GameManager.getFM().ink.layer(0).addChild(node)
 
         let script: HurtRect = node.addComponent(HurtRect)
         script.setData(data)
@@ -212,7 +138,7 @@ class UnitManager {
     createShield (node: cc.Prefab, data: SHIELDDATA, pos: cc.Vec2): ShieldActor {
         let actor = cc.instantiate(node)
         actor.setPosition(pos)
-        TSCENE().addChild(actor, UI_ZORDER.actorZoder)
+        GameManager.getFM().pveScene.canvas.addChild(actor, UI_ZORDER.actorZoder)
 
         let script = actor.addComponent(ShieldActor)
         script.setData(data)
@@ -222,4 +148,4 @@ class UnitManager {
 
 }
 
-export default UnitManager.getInstance()
+export default new UnitManager()

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>墨渡 · 芦灯渡棋盘对比</title>
+<style>
+:root{color-scheme:dark;--paper:#f1dfbd;--ink:#1b201f;--quiet:#a9b8ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 25%,#263b35,#111a19 62%,#101514);color:var(--paper);font:15px "Songti SC",STSong,"Noto Serif SC",serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(96vw,1700px,calc((100svh - 162px) * 1.905));margin:16px auto}
+header,nav,footer,.keys{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between;min-height:50px}
+h1{font-size:21px;font-weight:500;letter-spacing:.1em;margin:0}.seal{font-size:17px;display:inline-block;padding:.25em .4em;margin-right:.65em;background:#9d352c;border:1px solid #db856b;border-radius:5px;box-shadow:inset 0 0 0 2px #942b22;color:#fbe7cb;transform:rotate(-3deg)}
+button{border:1px solid #596862;padding:9px 15px;font:inherit;background:#182322;color:#d5d8c7;cursor:pointer;white-space:nowrap;border-radius:5px}
+button:hover{background:#344640}button[aria-pressed=true]{color:#212623;background:#f0dfbb;border-color:#e8c486;box-shadow:0 1px 8px #07150f66}
+button b{font:600 .94em Georgia;margin-right:.4em;color:#94b7aa}button[aria-pressed=true] b{color:#943c2e}button:focus-visible{outline:2px solid #efb162;outline-offset:3px}
+figure{position:relative;aspect-ratio:40/21;margin:10px 0;border-radius:4px;overflow:hidden;box-shadow:0 16px 60px #050c0a55,0 0 0 1px #988e70;background:#111b19;cursor:pointer}
+video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;opacity:0}video.chosen{opacity:1}figure:fullscreen{margin:auto;width:100vw;height:100vh;background:#101413}
+footer{color:#c5cbbf;line-height:1.65}footer b{color:#e5cf9c;font-weight:600}footer button{padding:6px 13px;font-size:14px}
+@media(max-width:780px),(max-height:540px){main{width:min(96vw,calc((100svh - 104px) * 1.905));margin:5px auto}header,footer{min-height:34px;gap:4px}nav,.keys{gap:4px}h1{font-size:14px;letter-spacing:0}.seal{font-size:14px;margin-right:.3em}button,footer button{font-size:12px;padding:6px 9px}figure{margin:6px 0}footer{font-size:12px}footer b{display:none}}
+@media(max-width:600px) and (orientation:portrait){main{width:96vw}header,footer{flex-direction:column;gap:12px}header{margin-bottom:14px}footer{margin-top:14px;text-align:center}h1{font-size:20px}button,footer button{font-size:14px}}
+</style>
+<main>
+<header><h1><span class="seal">墨渡</span>芦灯渡 · 棋盘对比</h1>
+<nav aria-label="选择棋盘">
+<button data-id="a"><b>A</b>水镜玉阶</button><button data-id="b"><b>B</b>青石渡台</button><button data-id="c"><b>C</b>临江栈桥</button></nav></header>
+<figure title="点击暂停或继续">
+<video id="a" muted playsinline preload="auto" loop poster="a.png" data-film="a.mp4"></video>
+<video id="b" muted playsinline preload="auto" loop poster="b.png" data-film="b.mp4"></video>
+<video id="c" muted playsinline preload="auto" loop poster="c.png" data-film="c.mp4"></video>
+</figure>
+<footer><span><b>同一段走位　</b><span id="desc" aria-live="polite"></span></span><div class="keys"><button id="toggle">暂停</button><button id="full">全屏</button></div></footer>
+</main>
+<script>
+const all=[...document.querySelectorAll("video")],tabs=[...document.querySelectorAll('nav button')],screenNode=document.querySelector('figure'),toggle=document.querySelector('#toggle')
+const words={a:"玉砖贴着水面，金线勾出格子，人物最醒目。",b:"青石露出侧面，阵位高出半阶，脚下投影最清楚。",c:"木桥架在江面上，桥桩、缆绳和水影拉开远近。"}
+let current=null,playing=true
+function select(id){
+ const next=document.getElementById(id)
+ if(current===next)return
+ if(current)next.currentTime=current.currentTime
+ current=next
+ for(const v of all)v.classList.toggle('chosen',v===next)
+ for(const t of tabs)t.setAttribute('aria-pressed',String(t.dataset.id===id))
+ document.querySelector('#desc').textContent=words[id]
+}
+function motion(want){
+ playing=want
+ for(const v of all){
+  if(want)v.play().catch(()=>{if(v===current&&v.paused){playing=false;toggle.textContent='播放'}})
+  else v.pause()
+ }
+ toggle.textContent=want?'暂停':'播放'
+}
+tabs.forEach(t=>t.onclick=()=>select(t.dataset.id))
+screenNode.onclick=toggle.onclick=()=>motion(!playing)
+document.querySelector('#full').onclick=()=>screenNode.requestFullscreen?.()
+document.onkeydown=e=>{
+ if(e.key===' '){e.preventDefault();motion(!playing);return}
+ const n='abc123'.indexOf(e.key.toLowerCase())
+ if(n>=0&&n<=5)select('abc'[n%3])
+ if(['ArrowLeft','ArrowRight'].includes(e.key))select('abc'[(3+all.indexOf(current)+(e.key==='ArrowLeft'?-1:1))%3])
+}
+select(/^#[abc]$/.test(location.hash)?location.hash[1]:"b")
+// Use local blobs on a basic static server without media range requests.
+// This lets the viewer freeze exactly the same frame across all three takes.
+async function prepare(v){
+ const src=v.dataset.film
+ const data=location.protocol==="file:"?src:URL.createObjectURL(await (await fetch(src)).blob())
+ return new Promise((ok,fail)=>{
+  v.onloadeddata=ok
+  v.onerror=fail
+  v.src=data
+ })
+}
+Promise.all(all.map(prepare)).then(()=>motion(!matchMedia('(prefers-reduced-motion: reduce)').matches)).catch(()=>{
+ toggle.disabled=true;toggle.textContent='静帧'
+})
+</script></html>

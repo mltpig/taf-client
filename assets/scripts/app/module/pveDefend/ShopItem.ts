@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
 import { DEFENDSHOPTYPE } from "../../other/FightEnum";
@@ -66,7 +67,7 @@ export default class ShopItem extends GameView {
                 // 商店
                 let cost = this.type == DEFENDSHOPTYPE.shield ? DS(this.shieldData.cost) : DS(this.runeData.defendCost)
                 if (!this.fm.checkSoul(cost)) {
-                    GameUtils.messageHint("灵魂点不足!")
+                    GameUtils.messageHint(uiCopy.ShopItem.onTouchEnd)
                     return 
                 }
                 switch (this.type) {

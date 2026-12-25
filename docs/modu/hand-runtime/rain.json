@@ -1,0 +1,813 @@
+{
+  "skill": "血雨万剑",
+  "runs": [
+    {
+      "speed": 1,
+      "hidden": false,
+      "id": 100012,
+      "name": "血雨万剑",
+      "type": 6,
+      "dragType": 2,
+      "from": [
+        -368,
+        68
+      ],
+      "clamp": [
+        32,
+        -232
+      ],
+      "aim": [
+        -128,
+        -112
+      ],
+      "radius": 136,
+      "times": [
+        0.3,
+        0.55,
+        0.8,
+        1.05
+      ],
+      "step": 0.05,
+      "attack": 40,
+      "rage": 10,
+      "coefficient": 2,
+      "totalCoefficient": 8,
+      "guardPercent": 25,
+      "names": [
+        "center",
+        "edge",
+        "guard",
+        "outside",
+        "corner",
+        "leaving",
+        "entering"
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          175.5,
+          0
+        ],
+        [
+          -78,
+          49
+        ],
+        [
+          177.5,
+          0
+        ],
+        [
+          -140.5,
+          -132.5
+        ],
+        [
+          0,
+          -94
+        ],
+        [
+          0,
+          196.5
+        ]
+      ],
+      "bodySize": [
+        81,
+        65
+      ],
+      "before": [
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59
+      ],
+      "pulses": [
+        {
+          "frame": 21,
+          "timer": 0.35,
+          "last": false,
+          "wallSeconds": 0.35,
+          "delay": 0.04999999999999999,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 36,
+          "timer": 0.6,
+          "last": false,
+          "wallSeconds": 0.6,
+          "delay": 0.04999999999999993,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 48,
+          "timer": 0.8000000000000002,
+          "last": false,
+          "wallSeconds": 0.8,
+          "delay": 1.1102230246251565e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "frame": 63,
+          "timer": 1.0500000000000003,
+          "last": true,
+          "wallSeconds": 1.05,
+          "delay": 2.220446049250313e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        }
+      ],
+      "total": [
+        320,
+        320,
+        240,
+        0,
+        0,
+        160,
+        160
+      ],
+      "hits": 16,
+      "signals": 16,
+      "paused": true,
+      "peak": 25,
+      "visibleFrames": 87,
+      "effects": {
+        "bloodRain": 1,
+        "bloodPoint": 16
+      },
+      "uniqueFrames": {
+        "bloodRain": 41,
+        "bloodPoint": 8
+      },
+      "expired": true,
+      "flushed": true,
+      "closed": true
+    },
+    {
+      "speed": 1,
+      "hidden": true,
+      "id": 100012,
+      "name": "血雨万剑",
+      "type": 6,
+      "dragType": 2,
+      "from": [
+        -368,
+        68
+      ],
+      "clamp": [
+        32,
+        -232
+      ],
+      "aim": [
+        -128,
+        -112
+      ],
+      "radius": 136,
+      "times": [
+        0.3,
+        0.55,
+        0.8,
+        1.05
+      ],
+      "step": 0.05,
+      "attack": 40,
+      "rage": 10,
+      "coefficient": 2,
+      "totalCoefficient": 8,
+      "guardPercent": 25,
+      "names": [
+        "center",
+        "edge",
+        "guard",
+        "outside",
+        "corner",
+        "leaving",
+        "entering"
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          175.5,
+          0
+        ],
+        [
+          -78,
+          49
+        ],
+        [
+          177.5,
+          0
+        ],
+        [
+          -140.5,
+          -132.5
+        ],
+        [
+          0,
+          -94
+        ],
+        [
+          0,
+          196.5
+        ]
+      ],
+      "bodySize": [
+        81,
+        65
+      ],
+      "before": [
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59
+      ],
+      "pulses": [
+        {
+          "frame": 21,
+          "timer": 0.35,
+          "last": false,
+          "wallSeconds": 0.35,
+          "delay": 0.04999999999999999,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 36,
+          "timer": 0.6,
+          "last": false,
+          "wallSeconds": 0.6,
+          "delay": 0.04999999999999993,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 48,
+          "timer": 0.8000000000000002,
+          "last": false,
+          "wallSeconds": 0.8,
+          "delay": 1.1102230246251565e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "frame": 63,
+          "timer": 1.0500000000000003,
+          "last": true,
+          "wallSeconds": 1.05,
+          "delay": 2.220446049250313e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        }
+      ],
+      "total": [
+        320,
+        320,
+        240,
+        0,
+        0,
+        160,
+        160
+      ],
+      "hits": 16,
+      "signals": 16,
+      "paused": true,
+      "peak": 0,
+      "visibleFrames": 0,
+      "effects": {
+        "bloodRain": 0,
+        "bloodPoint": 0
+      },
+      "uniqueFrames": {
+        "bloodRain": 0,
+        "bloodPoint": 0
+      },
+      "expired": true,
+      "flushed": true,
+      "closed": true
+    },
+    {
+      "speed": 2,
+      "hidden": false,
+      "id": 100012,
+      "name": "血雨万剑",
+      "type": 6,
+      "dragType": 2,
+      "from": [
+        -368,
+        68
+      ],
+      "clamp": [
+        32,
+        -232
+      ],
+      "aim": [
+        -128,
+        -112
+      ],
+      "radius": 136,
+      "times": [
+        0.3,
+        0.55,
+        0.8,
+        1.05
+      ],
+      "step": 0.05,
+      "attack": 40,
+      "rage": 10,
+      "coefficient": 2,
+      "totalCoefficient": 8,
+      "guardPercent": 25,
+      "names": [
+        "center",
+        "edge",
+        "guard",
+        "outside",
+        "corner",
+        "leaving",
+        "entering"
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          175.5,
+          0
+        ],
+        [
+          -78,
+          49
+        ],
+        [
+          177.5,
+          0
+        ],
+        [
+          -140.5,
+          -132.5
+        ],
+        [
+          0,
+          -94
+        ],
+        [
+          0,
+          196.5
+        ]
+      ],
+      "bodySize": [
+        81,
+        65
+      ],
+      "before": [
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59
+      ],
+      "pulses": [
+        {
+          "frame": 11,
+          "timer": 0.35,
+          "last": false,
+          "wallSeconds": 0.18333333333333332,
+          "delay": 0.04999999999999999,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 18,
+          "timer": 0.6,
+          "last": false,
+          "wallSeconds": 0.3,
+          "delay": 0.04999999999999993,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 24,
+          "timer": 0.8000000000000002,
+          "last": false,
+          "wallSeconds": 0.4,
+          "delay": 1.1102230246251565e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "frame": 32,
+          "timer": 1.0500000000000003,
+          "last": true,
+          "wallSeconds": 0.5333333333333333,
+          "delay": 2.220446049250313e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        }
+      ],
+      "total": [
+        320,
+        320,
+        240,
+        0,
+        0,
+        160,
+        160
+      ],
+      "hits": 16,
+      "signals": 16,
+      "paused": true,
+      "peak": 21,
+      "visibleFrames": 43,
+      "effects": {
+        "bloodRain": 1,
+        "bloodPoint": 16
+      },
+      "uniqueFrames": {
+        "bloodRain": 41,
+        "bloodPoint": 6
+      },
+      "expired": true,
+      "flushed": true,
+      "closed": true
+    },
+    {
+      "speed": 2,
+      "hidden": true,
+      "id": 100012,
+      "name": "血雨万剑",
+      "type": 6,
+      "dragType": 2,
+      "from": [
+        -368,
+        68
+      ],
+      "clamp": [
+        32,
+        -232
+      ],
+      "aim": [
+        -128,
+        -112
+      ],
+      "radius": 136,
+      "times": [
+        0.3,
+        0.55,
+        0.8,
+        1.05
+      ],
+      "step": 0.05,
+      "attack": 40,
+      "rage": 10,
+      "coefficient": 2,
+      "totalCoefficient": 8,
+      "guardPercent": 25,
+      "names": [
+        "center",
+        "edge",
+        "guard",
+        "outside",
+        "corner",
+        "leaving",
+        "entering"
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          175.5,
+          0
+        ],
+        [
+          -78,
+          49
+        ],
+        [
+          177.5,
+          0
+        ],
+        [
+          -140.5,
+          -132.5
+        ],
+        [
+          0,
+          -94
+        ],
+        [
+          0,
+          196.5
+        ]
+      ],
+      "bodySize": [
+        81,
+        65
+      ],
+      "before": [
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59,
+        2721.59
+      ],
+      "pulses": [
+        {
+          "frame": 11,
+          "timer": 0.35,
+          "last": false,
+          "wallSeconds": 0.18333333333333332,
+          "delay": 0.04999999999999999,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 18,
+          "timer": 0.6,
+          "last": false,
+          "wallSeconds": 0.3,
+          "delay": 0.04999999999999993,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            80,
+            0
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "frame": 24,
+          "timer": 0.8000000000000002,
+          "last": false,
+          "wallSeconds": 0.4,
+          "delay": 1.1102230246251565e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "frame": 32,
+          "timer": 1.0500000000000003,
+          "last": true,
+          "wallSeconds": 0.5333333333333333,
+          "delay": 2.220446049250313e-16,
+          "loss": [
+            80,
+            80,
+            60,
+            0,
+            0,
+            0,
+            80
+          ],
+          "targets": [
+            0,
+            1,
+            2,
+            6
+          ]
+        }
+      ],
+      "total": [
+        320,
+        320,
+        240,
+        0,
+        0,
+        160,
+        160
+      ],
+      "hits": 16,
+      "signals": 16,
+      "paused": true,
+      "peak": 0,
+      "visibleFrames": 0,
+      "effects": {
+        "bloodRain": 0,
+        "bloodPoint": 0
+      },
+      "uniqueFrames": {
+        "bloodRain": 0,
+        "bloodPoint": 0
+      },
+      "expired": true,
+      "flushed": true,
+      "closed": true
+    }
+  ],
+  "interrupted": {
+    "afterPulse": 1,
+    "released": 5,
+    "hits": 4,
+    "closed": true,
+    "sceneDestroyed": true
+  },
+  "errors": []
+}

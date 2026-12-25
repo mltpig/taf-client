@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import SelectButton from "../../../framework/creator/SelectButton";
 import PlayerManager from "../../manager/PlayerManager";
 import { REDDOTTYPE, SELECTBTNTYPE } from "../../other/Enum";
@@ -41,7 +42,7 @@ export default class AwardLayer extends GameView {
         this.achieveBtn.selectCallback = this.showView.bind(this)
 
         this.addTitleLayer_({
-            name: "任务成就",
+            name: uiCopy.AwardLayer.onLoad,
             cb: this.close_.bind(this)
         })
 

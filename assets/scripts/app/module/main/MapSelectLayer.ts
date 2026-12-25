@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "../pve/ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import PlayerManager from "../../manager/PlayerManager";
 import StaticManager from "../../manager/StaticManager";
@@ -120,12 +121,12 @@ export default class MapSelectLayer extends GameView {
         let d: WAVEDETIAL = this.waveList.get(waveId)
         if (!d.lock) {
             if (d.infinite) {
-                this.mapWave.string = "历史最高积分: " + DS(this.mapData.endlessScore).toString()
+                this.mapWave.string = formatCopy(uiCopy.MapSelectLayer.showWaveData, DS(this.mapData.endlessScore).toString())
             } else {
                 if (parseInt(waveId) == parseInt(this.waveId)) {
-                    this.mapWave.string = "历史最高波次: " + DS(this.mapData.wave).toString()
+                    this.mapWave.string = formatCopy(uiCopy.MapSelectLayer.showWaveData2, DS(this.mapData.wave).toString())
                 } else {
-                    this.mapWave.string = "已通关" 
+                    this.mapWave.string = uiCopy.MapSelectLayer.showWaveData3
                 }
             }
         } else {
@@ -145,7 +146,7 @@ export default class MapSelectLayer extends GameView {
             case "challengeBtn":
                 if (PlayerManager.isOutLine) {
                     if (this.waveData.pveType == SCENETYPE.clone || this.waveData.pveType == SCENETYPE.super) {
-                        GameUtils.messageHint("离线模式无法使用该玩法")
+                        GameUtils.messageHint(uiCopy.MapSelectLayer.onTouchEnd)
                         return 
                     }
                 }
@@ -154,7 +155,7 @@ export default class MapSelectLayer extends GameView {
                 let id = this.waveData.id.toString()
                 let d: WAVEDETIAL = this.waveList.get(id)
                 if (d.lock) {
-                    GameUtils.messageHint("暂未解锁关卡")   
+                    GameUtils.messageHint(this.waveData.unlock_des || uiCopy.MapSelectLayer.onTouchEnd2)
                 } else {
                     GameUtils.loadScene({
                         type: this.waveData.pveType,

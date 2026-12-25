@@ -1,5 +1,5 @@
+import {uiCopy,formatCopy} from "../pve/ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
-import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -27,9 +27,10 @@ export default class MapPoint extends GameView {
     setData (data: MAPDATA) {
         this.data = data
         this.mapName.string = data.name
-        this.mapDes.string = data.des
+        const intro = data.des.split("。")[0]
+        this.mapDes.string = formatCopy(uiCopy.MapPoint.setData, intro)
 
-        DisUtils.replaceSprite(PATHS.monster + "/" + data.img, this.bossImage)
+        DisUtils.replaceSprite("inkStage/crossing" + data.index, this.bossImage)
     }
 
     onTouchEnd (name: string) {

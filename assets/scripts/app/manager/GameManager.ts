@@ -1,16 +1,6 @@
 import { UI_ZORDER } from "../../framework/utils/Enumer";
 import ResUtils from "../../framework/utils/ResUtils";
-import CampFightManager from "../model/CampFightManager";
-import CloneFightManager from "../model/CloneFightManager";
-import DefendFightManager from "../model/DefendFightManager";
 import FightManager from "../model/FightManager";
-import LordFightManager from "../model/LordFightManager";
-import MoreFightManager from "../model/MoreFightManager";
-import PossessFightManager from "../model/PossessFightManager";
-import RepeatFightManager from "../model/RepeatFightManager";
-import SelectFightManager from "../model/SelectFightManager";
-import SuperFightManager from "../model/SuperFightManager";
-import { SCENETYPE } from "../other/FightEnum";
 import { PATHS } from "../other/Paths";
 import { TSCENE } from "../other/Tool";
 import GameSchedulerScript from "./scheduler/GameSchedulerScript";
@@ -19,14 +9,6 @@ import GameSchedulerScript from "./scheduler/GameSchedulerScript";
  * 游戏主体管理类
  */
 class GameManager {
-    private static instance_: GameManager
-    static getInstance (): GameManager {
-        if (!this.instance_) {
-            this.instance_ = new GameManager()
-        }
-        return GameManager.instance_
-    }
-    
     /************** 玩家账号 **************/
 
     private accountKey: string = "_ACCOUNT_KEY_"
@@ -110,67 +92,14 @@ class GameManager {
     // 符文类型 2种
     public runeType: number = 1;
 
-    private fm: FightManager | 
-        DefendFightManager | 
-        CloneFightManager | 
-        CampFightManager | 
-        MoreFightManager | 
-        PossessFightManager |
-        LordFightManager |
-        SuperFightManager |
-        RepeatFightManager |
-        SelectFightManager;
-        
-    setFM (type: SCENETYPE) {
-        switch (type) {
-            case SCENETYPE.pveDefend:
-                this.fm = DefendFightManager.getInstance()
-                break;
-            case SCENETYPE.common:
-                this.fm = FightManager.getInstance()
-                break;
-            case SCENETYPE.clone:
-                this.fm = CloneFightManager.getInstance()
-                break;
-            case SCENETYPE.select:
-                this.fm = SelectFightManager.getInstance()
-                break;
-            case SCENETYPE.camp:
-                this.fm = CampFightManager.getInstance()
-                break;
-            case SCENETYPE.more:
-                this.fm = MoreFightManager.getInstance()
-                break;
-            case SCENETYPE.possess:
-                this.fm = PossessFightManager.getInstance()
-                break;
-            case SCENETYPE.lord:
-                this.fm = LordFightManager.getInstance()
-                break;
-            case SCENETYPE.super:
-                this.fm = SuperFightManager.getInstance()
-                break;
-            case SCENETYPE.repeat:
-                this.fm = RepeatFightManager.getInstance()
-                break;
-            default:
-                this.fm = FightManager.getInstance()
-                break;
-        }
+    private fm: FightManager
+
+    setFM (fm: FightManager) {
+        this.fm = fm
     }
-    getFM (): FightManager | 
-        DefendFightManager | 
-        CloneFightManager | 
-        CampFightManager | 
-        MoreFightManager | 
-        PossessFightManager |
-        LordFightManager |
-        SuperFightManager |
-        RepeatFightManager |
-        SelectFightManager 
-        {
-            return this.fm;
-    }
+
+    getFM () { return this.fm }
+
     clearFM () {
         this.fm.clear()
         this.fm = undefined
@@ -178,4 +107,4 @@ class GameManager {
 
 }
 
-export default GameManager.getInstance()
+export default new GameManager()

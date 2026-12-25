@@ -60,7 +60,8 @@ export default class BulletGunActor extends BulletBase {
         let unit: ActorBase = other.node.getComponent(ActorBase)
 
          if (GameUtils.checkTargetAttack(this.data, unit)) {
-            unit._hurtDeal.addHurt(this.data, this.realFight)
+            unit._hurtDeal.addHurt(this.data, this.realFight,
+                getMoveAngle(this.node.x,this.node.y,this.targetPos.x,this.targetPos.y), this.node)
         }
     }
 }

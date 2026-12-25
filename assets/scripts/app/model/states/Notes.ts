@@ -21,7 +21,6 @@ export default class Notes {
     }
 
     addTimeNotes (uid: string, type: CONDITIONTYPE, condi: Array<any>) {
-        let bid = uid.toString()
         this.timeNotes.push({
             uid: uid.toString(),
             type: type,
@@ -31,12 +30,12 @@ export default class Notes {
     }
 
     updateTimeNotes (dt : number) {
-        for (const key in this.timeNotes) {
-            switch (this.timeNotes[key].type) {
+        for (const note of this.timeNotes) {
+            switch (note.type) {
                 case CONDITIONTYPE.cd:
                 case CONDITIONTYPE.atkSpeed:
                 case CONDITIONTYPE.timer:
-                    this.timeNotes[key].num = this.timeNotes[key].num + dt
+                    note.num += dt
                     break;
                 default:
                     break;

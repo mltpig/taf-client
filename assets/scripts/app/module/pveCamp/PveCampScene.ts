@@ -1,11 +1,8 @@
-import { UIACT } from "../../../framework/utils/Enumer";
-import LayerManager from "../../manager/LayerManager";
 import CampFightManager from "../../model/CampFightManager";
 import { DS } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
 import PveScene from "../pve/PveScene";
 
-const {ccclass, property} = cc._decorator;
+const {ccclass} = cc._decorator;
 
 /**
  * 特殊关卡：旅行者营地
@@ -36,51 +33,22 @@ export default class PveCampScene extends PveScene {
 
         // 下一波
         if (this.outMonsters.length == 0) {
-            // 结束
-            if (this.isStageEnd) { return }
-
+            if (this.isStageEnd || DS(this.fm.countTime) > 0) return
             this.refreshStageData()
         }
-        
-        let item = this.outMonsters.shift();
+        // Keep the camp's 20-unit admission cap, but respect the same planned
+        // deadlines as every other stage (including the two lantern groups).
+        const now = DS(this.fm.timer)
+        const due = this.outMonsters.findIndex(item => item.delayStep <= now)
+        if (due < 0) return
+        const item = this.outMonsters.splice(due,1)[0]
         // 出怪物
         this.createMonster(item)
         
         this.isOutEnd = this.outMonsters.length == 0
     }
     
-    checkFightEnd (): boolean {
-        // 达到时间
-        if (DS(this.fm.timer) > DS(this.fm.campTimeLimit)) {
-            this.fm.isWin = this.fm.pveLose
-            this.showFightEnd()
-            return true
-        }   
-        
-        // 强制结束
-        if (this.fm.forceEnd) {
-            this.fm.isWin = this.fm.pveLose
-            this.showFightEnd()
-            return true
-        }
-
-        // 胜利 最后一波 所有怪物出完 清场
-        if (this.isStageEnd && this.isOutEnd && this.monsters.length == 0) {
-            this.fm.isWin = this.fm.pveWin
-            this.showFightEnd()
-            return true
-        }
-        
-        return false
+    protected lostObjective() {
+        return DS(this.fm.timer) > DS(this.fm.campTimeLimit)
     }
-        
-    showEndView (isWin: boolean) {
-        LayerManager.pop({
-            script: "PveCommonResult",
-            prefab: PATHS.fight + "/pveCommonResult",
-            data: isWin,
-            type: UIACT.drop_down,
-        })   
-    }
-
 }

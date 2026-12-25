@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨渡 · 实录打击试听</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#a93727;--ink:#112622;--paper:#f7ead0;--muted:#abc0b4;--gold:#f0c280;--line:#3c5247;--serif:"Songti SC","Noto Serif CJK SC",serif}
+body{margin:0;background:#0b1917;color:var(--paper);font:15px/1.6 system-ui,sans-serif}
+button,a{touch-action:manipulation}
+main{max-width:1220px;width:93%;margin:auto}
+h1,h2,p{margin:0}
+header,.controls,footer,.title,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.title{justify-content:space-between}
+header{padding:28px 0 22px}
+h1,h2,.brand{font-family:var(--serif)}
+h1{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:.07em;line-height:1.2}
+h2{font-size:23px;letter-spacing:.08em}
+.seal{display:inline-grid;place-items:center;width:45px;height:45px;border:1px solid #a95039;outline:1px solid #db8f66;outline-offset:-4px;background:var(--red);font:bold 28px Georgia;color:#fff0ca}
+.brand .seal{font:700 19px/1.05 var(--serif);height:59px;width:40px;writing-mode:vertical-rl;letter-spacing:.14em}
+.kicker{color:var(--muted);font-size:13px;letter-spacing:.1em}
+button{border:1px solid #557063;color:var(--paper);border-radius:4px;cursor:pointer;padding:8px 16px;background:#1b332d;font:inherit}
+button:hover,button:focus-visible{border-color:var(--gold);color:var(--gold)}
+button[aria-pressed=true],.go{background:var(--gold);border-color:var(--gold);color:#172621}
+.go:hover,.go:focus-visible{background:#f5dbaf;color:#14211b}
+section{display:grid;grid-template-columns:1.32fr 1fr;align-items:start;gap:25px;border-top:1px solid var(--line);padding:22px 0}
+video{display:block;aspect-ratio:auto 1120/738;width:100%;background:#0c1916;object-fit:contain}
+aside{display:flex;flex-direction:column;gap:12px}
+article{position:relative;background:#132622;border:1px solid var(--line);padding:14px 17px 15px}
+article.active{border-color:#c29c67;background:#1b3029}
+article .seal{position:absolute;top:14px;left:14px;width:35px;height:35px;font-size:19px;outline-offset:-3px}
+.title{margin-left:44px}
+.title small{font-size:14px;color:var(--muted);letter-spacing:.04em}
+article .controls{display:grid;grid-template-columns:1.03fr .78fr .78fr .98fr 1.28fr;gap:6px;margin-top:11px}
+article button{padding:6px 2px;font-size:14px}
+article button:first-child{color:var(--gold);border-color:#947d58}
+article button[aria-pressed=true]{color:var(--ink)}
+#status{color:var(--gold);font-size:14px}
+.meta{margin-top:13px;color:var(--muted);font-size:14px}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);gap:20px}
+a{color:var(--gold);text-underline-offset:4px;text-decoration-color:#947d58}
+footer span{margin-left:auto;font-size:13px;color:var(--muted)}
+@media(max-width:980px){section{grid-template-columns:1.15fr 1fr;gap:14px}article{padding:11px 9px}article .seal{left:8px;top:10px}.title small{font-size:13px}}
+@media(max-width:840px){header{padding:17px 0}section{display:block;padding-top:12px}aside{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.brand .seal{height:48px;width:33px;font-size:15px}footer span{margin:0}footer{gap:10px 18px}#status{display:none}}
+@media(max-width:650px){aside{grid-template-columns:1fr}header{gap:9px}header button{padding:6px 10px;font-size:14px}h1{font-size:25px}h2{font-size:20px}.title{margin-left:42px}article .seal{width:30px;height:30px;top:9px}.kicker{display:none}.controls{gap:6px}.meta{font-size:13px}.brand{gap:8px}.title small{font-size:14px}article button{padding:8px 1px}}
+article button{font-size:clamp(12px,1.19vw,15px);min-height:38px}
+article .seal{font-family:Georgia,serif}
+.meta b{color:var(--paper);font-weight:500}
+@media(max-width:840px){article button{font-size:13px}article .title small{font-size:13px}.title{gap:5px}}
+@media(max-width:380px){article button{font-size:12px}.controls{gap:3px}}
+</style>
+<main>
+<header>
+<div class="brand"><span class="seal">墨渡</span><div><span class="kicker">沉江夜戏　/　原始试听</span><h1>实录打击试听</h1></div></div>
+<div class="controls"><span id="status" role="status">四款候选 · 每款 4 秒</span><button class="go" id="full">▶ 连听 16 秒</button><button id="stop">停止</button></div>
+</header>
+<section>
+<div><video src="foley/listen.mp4" poster="foley/cover.jpg" controls playsinline preload="metadata" id="video"></video>
+<p class="meta"><b>实物录音混剪，四款响度相近。</b> 先听「朱砂破」群攻，再听「一剑穿云」四连击。<br>点「连打 10 秒」试听密集出招。按 1 – 4 切换画面，Esc 停止。</p></div>
+<aside id="panel" aria-label="分别试听四个声音"></aside>
+</section>
+<footer><a href="fist-live.mp4">正式版开局原声</a><a href="foley/listen.mp3" download>连听音频</a><a href="foley/listen.mp4" download>实战配声</a><a href="foley/foley-wav.zip" download>下载 WAV</a><a href="foley/CREDITS.md">录音来源</a><span>正式游戏已选用 4 号「拳脚」</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),film=$('video'),solo=new Audio()
+const names=["衣甲", "箭靶", "斜斩", "拳脚"],desc=["皮衣一紧，带出一声闷响", "箭扎进软靶，干脆收住", "衣摆掠过，带一点湿响", "隔衣吃劲，落点厚实"]
+const labels=['▶ 看两招','轻击','重击','四连击','连打 10 秒']
+let stopAt=Infinity,raf=0,generation=0,playing=null,shown=''
+function mark(i,j){
+ const state=i+'-'+j
+ if(state===shown)return
+ shown=state
+ for(const [k,row] of [...$('panel').children].entries()){
+  row.classList.toggle('active',i===k)
+  for(const [h,b] of [...row.querySelectorAll('button')].entries())b.setAttribute('aria-pressed',String(i===k&&h===j))
+ }
+ $('status').textContent=i<0?'已停':(i+1)+' · '+names[i]+(j?'　'+labels[j]:'')
+}
+function stop(reset){
+ generation++
+ cancelAnimationFrame(raf)
+ playing=null
+ film.pause()
+ solo.pause()
+ stopAt=Infinity
+ if(reset)film.currentTime=0
+ mark(-1,-1)
+}
+function monitor(){
+ if(playing!==film || film.paused)return
+ if(!film.seeking&&film.currentTime>=stopAt-.012){stop(false);return}
+ mark(Math.min(3,Math.floor(film.currentTime/4)),0)
+ raf=requestAnimationFrame(monitor)
+}
+function play(i,j){
+ stop(false)
+ const token=generation
+ if(!j){
+  playing=film
+  film.currentTime=Math.max(0,i)*4
+  stopAt=i<0?Infinity:4*i+4
+ }else{
+  playing=solo
+  solo.src=j===4?'foley/long-'+(i+1)+'.mp3':'foley/clips/'+(i+1)+'-'+['','light','heavy','four'][j]+'.wav'
+  mark(i,j)
+ }
+ playing.play().catch(e=>{if(generation===token&&e.name!=='AbortError')$('status').textContent='请再点一次播放'})
+}
+for(const [i,name] of names.entries()){
+ const row=document.createElement('article')
+ row.innerHTML='<span class="seal">'+(i+1)+'</span><div class="title"><h2>'+name+'</h2><small>'+desc[i]+'</small></div><div class="controls"></div>'
+ for(const [j,label] of labels.entries()){
+  const btn=document.createElement('button')
+  btn.textContent=label
+  btn.setAttribute('aria-label',name+' '+label)
+  btn.onclick=()=>play(i,j)
+  row.lastChild.appendChild(btn)
+ }
+ $('panel').appendChild(row)
+}
+film.onplay=()=>{
+ if(film.paused)return
+ if(playing!==film){generation++;solo.pause();playing=film;stopAt=Infinity}
+ cancelAnimationFrame(raf)
+ monitor()
+}
+film.onseeking=()=>{if(playing===film&&Math.abs(film.currentTime-(stopAt-4))>.08)stopAt=Infinity}
+film.onpause=()=>{if(playing===film&&film.paused&&!film.ended){shown='';$('status').textContent='已暂停'}}
+for(const el of [film,solo])el.onended=()=>{if(playing===el)stop(false)}
+$('stop').onclick=()=>stop(true)
+$('full').onclick=()=>play(-1,0)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stop(true);else if(/^[1-4]$/.test(e.key)&&!e.repeat)play(+e.key-1,0)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(false)})
+</script>
+</html>

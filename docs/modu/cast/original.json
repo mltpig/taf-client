@@ -1,0 +1,1398 @@
+{
+  "assets/resources/icon/hero/hero10001.png": {
+    "frame": "9af07927-32d1-4e44-a988-342c7c9ba994",
+    "raw": "710feef3-009e-4064-9632-6765deba489f",
+    "refs": [
+      "assets/resources/prefab/fight/heroItem.prefab",
+      "assets/resources/prefab/fight/crewItem.prefab",
+      "assets/resources/prefab/fight/heroIcon.prefab",
+      "assets/resources/prefab/fight/shopItem.prefab",
+      "assets/resources/prefab/fight/hurtLayer.prefab",
+      "assets/resources/prefab/fight/shieldIcon.prefab",
+      "assets/resources/prefab/common/newHero.prefab",
+      "assets/res/scene/main.fire"
+    ],
+    "size": [
+      111,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10002.png": {
+    "frame": "a6b134c6-a34b-4704-9aae-4c7e39339dc9",
+    "raw": "b357fb3d-7c77-4ecb-bd1b-1fcf81a9c323",
+    "refs": [
+      "assets/resources/prefab/fight/pveSet.prefab"
+    ],
+    "size": [
+      97,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10003.png": {
+    "frame": "d43cfa41-9842-4c32-af4d-3bcb6a93c9ae",
+    "raw": "59eadc59-47b4-450f-abbc-74d810cb7ad3",
+    "refs": [
+      "assets/resources/prefab/main/awardLayer.prefab"
+    ],
+    "size": [
+      108,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero100030.png": {
+    "frame": "ed15bce6-cbd1-480a-a413-31df5ecc53a2",
+    "raw": "04aa944a-7380-4d4c-8ad1-4181caa9ba66",
+    "refs": [
+      "assets/resources/prefab/fight/jobLayer.prefab",
+      "assets/resources/prefab/set/playLayer.prefab",
+      "assets/res/scene/login.fire"
+    ],
+    "size": [
+      92,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero100031.png": {
+    "frame": "3b77a23e-f8b9-445a-92f3-245c6c4800d4",
+    "raw": "22021491-e58b-40fe-84a2-6a92c343cc92",
+    "refs": [
+      "assets/resources/prefab/common/dialogLayer.prefab",
+      "assets/resources/prefab/set/playLayer.prefab",
+      "assets/resources/prefab/main/mapSelectLayer.prefab",
+      "assets/res/scene/login.fire"
+    ],
+    "size": [
+      116,
+      100
+    ]
+  },
+  "assets/resources/icon/hero/hero100032.png": {
+    "frame": "455f2f3e-6d80-4111-80a1-fb80ff84af99",
+    "raw": "a50ac3ca-d62c-4ced-9a6e-d979c1224ef5",
+    "refs": [
+      "assets/resources/prefab/set/playLayer.prefab",
+      "assets/res/scene/login.fire"
+    ],
+    "size": [
+      116,
+      100
+    ]
+  },
+  "assets/resources/icon/hero/hero10004.png": {
+    "frame": "06e096f4-a5fa-409e-8003-e86137ab0bfe",
+    "raw": "94fd5c5b-4375-4053-8410-e07d38db9d29",
+    "refs": [
+      "assets/resources/prefab/main/rankLayer.prefab"
+    ],
+    "size": [
+      84,
+      100
+    ]
+  },
+  "assets/resources/icon/hero/hero10005.png": {
+    "frame": "9bb28314-28e8-401c-b0d2-8946c69d6a26",
+    "raw": "1f1a7d49-acf7-4b40-80ea-c871e99bcd95",
+    "refs": [],
+    "size": [
+      100,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10006.png": {
+    "frame": "d225cbd3-2f3c-45aa-90c4-3f8f67c2e080",
+    "raw": "1c91cca4-1e45-4ff3-bc30-2081d05deba5",
+    "refs": [],
+    "size": [
+      68,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10007.png": {
+    "frame": "70df964e-a4b6-4792-b3aa-df5bef578858",
+    "raw": "50cf1263-d0c1-40ca-8ec4-6382bbff0b77",
+    "refs": [
+      "assets/res/scene/main.fire"
+    ],
+    "size": [
+      78,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10008.png": {
+    "frame": "cb75c56c-dc9b-43fe-8b90-4735d1439530",
+    "raw": "93969853-d23b-4d02-8618-e39df6689e4d",
+    "refs": [
+      "assets/resources/prefab/main/awardLayer.prefab"
+    ],
+    "size": [
+      60,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10009.png": {
+    "frame": "9cea1f10-f7f1-4958-880d-130120239751",
+    "raw": "70b80dab-f0b0-4da5-84a0-3280b8735f8b",
+    "refs": [
+      "assets/resources/prefab/main/bookLayer.prefab"
+    ],
+    "size": [
+      122,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10010.png": {
+    "frame": "7729529b-8be1-40c1-85f4-e3f642d12fc5",
+    "raw": "6e629204-94dc-478f-bc5c-698633732a80",
+    "refs": [],
+    "size": [
+      66,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10011.png": {
+    "frame": "7cc43a08-3065-45f7-b714-a3352248b796",
+    "raw": "2a9cba10-3b55-4ba4-b6b0-9a97877ec1d0",
+    "refs": [
+      "assets/resources/prefab/fight/hurtLayer.prefab",
+      "assets/resources/prefab/main/rankLayer.prefab",
+      "assets/res/scene/main.fire"
+    ],
+    "size": [
+      95,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10012.png": {
+    "frame": "d1a982be-a3d1-40df-8e47-8c87757a4bfd",
+    "raw": "400897b0-3b93-479a-aa34-40d31e24a1f5",
+    "refs": [],
+    "size": [
+      50,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10013.png": {
+    "frame": "514c7cdd-25ca-41c5-9b1a-b669c640ddcd",
+    "raw": "6919eb08-7f4b-4aac-996a-61d237f0039f",
+    "refs": [
+      "assets/resources/prefab/main/awardLayer.prefab"
+    ],
+    "size": [
+      86,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10015.png": {
+    "frame": "284487a9-9d14-4f92-8edb-7c6cbf9fab10",
+    "raw": "dc161f4c-0332-4185-ae60-7e75aec59605",
+    "refs": [
+      "assets/resources/prefab/main/rankLayer.prefab",
+      "assets/resources/prefab/main/bookLayer.prefab",
+      "assets/res/scene/main.fire"
+    ],
+    "size": [
+      105,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10016.png": {
+    "frame": "74776366-1b10-4403-8d8d-03eb038d4680",
+    "raw": "ff11f15b-d05b-4195-82bc-965a977025f3",
+    "refs": [
+      "assets/resources/prefab/main/bookLayer.prefab"
+    ],
+    "size": [
+      91,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10017.png": {
+    "frame": "c1c62fe5-a03a-43b9-aedc-280c605cb50d",
+    "raw": "d57faaf0-06cd-491b-a6bd-db02c74c0c7d",
+    "refs": [
+      "assets/resources/prefab/main/rankLayer.prefab",
+      "assets/resources/prefab/main/bookLayer.prefab"
+    ],
+    "size": [
+      97,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10018.png": {
+    "frame": "9f3d8c31-a2ce-45b3-b243-4f4431add837",
+    "raw": "cfa94e55-d235-4ebd-aed8-ad350a57f21f",
+    "refs": [],
+    "size": [
+      101,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10019.png": {
+    "frame": "0bfc252f-d9cd-4f3b-b1e7-d5827efb3c31",
+    "raw": "686957a4-b221-499e-b6f5-c4a0dca32019",
+    "refs": [],
+    "size": [
+      63,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10020.png": {
+    "frame": "5be097f5-847a-4c87-87cd-396021d43a96",
+    "raw": "6dd1adf7-aec7-48be-9307-c2936036e1b6",
+    "refs": [],
+    "size": [
+      70,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10021.png": {
+    "frame": "3ac8dfa8-d59d-4d70-b568-4515b6eb8383",
+    "raw": "9f72832e-23db-4a53-9ca1-103718110d46",
+    "refs": [],
+    "size": [
+      89,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10022.png": {
+    "frame": "b79912a6-0c7c-4f80-a733-1963c6fbcfa4",
+    "raw": "3aa834b0-05a8-483b-a3f1-733892bf9933",
+    "refs": [],
+    "size": [
+      89,
+      89
+    ]
+  },
+  "assets/resources/icon/hero/hero10023.png": {
+    "frame": "95d0912b-1e5b-4edf-a71b-2560fc181bdf",
+    "raw": "8e0cfb65-b1e2-4865-bd43-50ae78f2eb9e",
+    "refs": [
+      "assets/res/scene/main.fire"
+    ],
+    "size": [
+      110,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10024.png": {
+    "frame": "33a0ccb3-89a8-4f89-8c4a-6d8ac12f0004",
+    "raw": "ae9a2672-7021-47df-9663-7c552317805e",
+    "refs": [],
+    "size": [
+      89,
+      89
+    ]
+  },
+  "assets/resources/icon/hero/hero10025.png": {
+    "frame": "4feaa933-aaf4-4930-8aac-b8d90f57120d",
+    "raw": "2d48c212-a122-46af-9857-4692ad627c81",
+    "refs": [],
+    "size": [
+      85,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10026.png": {
+    "frame": "ba75c447-2bed-4648-9d0e-05e29e9234bd",
+    "raw": "5f06b86b-fa7a-434b-9c28-14ff0dc3b836",
+    "refs": [],
+    "size": [
+      95,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10027.png": {
+    "frame": "22d6c7d4-8bf8-44a5-bf1a-1ccce05dbb9c",
+    "raw": "cefa1c7d-6a39-4b57-baaa-362c66107285",
+    "refs": [],
+    "size": [
+      95,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10028.png": {
+    "frame": "71ca46fb-29c7-4d74-9e53-45af089e2cbf",
+    "raw": "9763ffaa-3d70-49c7-a2af-b92240aadb06",
+    "refs": [],
+    "size": [
+      96,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10029.png": {
+    "frame": "9ad87e8e-7f85-4e9f-9066-8341087a229e",
+    "raw": "75a6d2fe-d83b-4d87-b82a-f37faa7fa933",
+    "refs": [],
+    "size": [
+      96,
+      80
+    ]
+  },
+  "assets/resources/icon/hero/hero10030.png": {
+    "frame": "d5a2948e-3d84-492a-af1f-4056a791de75",
+    "raw": "7b8e0f12-b47d-46cb-9fc5-3744ad5116f0",
+    "refs": [],
+    "size": [
+      82,
+      85
+    ]
+  },
+  "assets/resources/icon/hero/hero10031.png": {
+    "frame": "5c20aff9-2ca0-40b0-b850-fc312f11c92b",
+    "raw": "00ad019b-ad95-49f6-a1d4-fe5b77488a1e",
+    "refs": [],
+    "size": [
+      96,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10032.png": {
+    "frame": "e74ac6ed-dbf5-4240-ad3f-540ca49b0118",
+    "raw": "55b43d81-c444-484f-9242-efe550b46e7d",
+    "refs": [],
+    "size": [
+      84,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10033.png": {
+    "frame": "bf2e33ca-68a6-4671-855d-ffe8b6fc371a",
+    "raw": "124add46-1453-4929-9b32-39ab21067e1d",
+    "refs": [],
+    "size": [
+      95,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10040.png": {
+    "frame": "6749b4fa-16ee-48db-82d0-d2cb8f62eef2",
+    "raw": "cbd81573-a7ab-4ca9-8f20-5dd4dc34bd09",
+    "refs": [],
+    "size": [
+      157,
+      84
+    ]
+  },
+  "assets/resources/icon/hero/hero10060.png": {
+    "frame": "e4d75dd0-6f8f-4cc6-a854-902105b7c82a",
+    "raw": "78e38a8d-de1c-4f18-a8b3-1447e7100bad",
+    "refs": [
+      "assets/resources/prefab/set/playLayer.prefab"
+    ],
+    "size": [
+      100,
+      84
+    ]
+  },
+  "assets/resources/icon/lord/lord.png": {
+    "frame": "140d9302-bb69-4b4f-a783-6dfd1210e958",
+    "raw": "d2e68d35-d27c-4d70-91fe-a292679fb318",
+    "refs": [
+      "assets/resources/prefab/fight/lordItem.prefab"
+    ],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/monster/monster100001.png": {
+    "frame": "4ebe45aa-efe2-4ffa-987f-b08e6260ebca",
+    "raw": "4163e8c0-2eec-4e52-841a-72cd421b510b",
+    "refs": [],
+    "size": [
+      60,
+      100
+    ]
+  },
+  "assets/resources/icon/monster/monster100002.png": {
+    "frame": "8eccddd4-a76d-4e1d-b7e9-79202bb1ea1c",
+    "raw": "485dfbe8-f060-412f-b0bc-f2ee47edddcd",
+    "refs": [],
+    "size": [
+      60,
+      100
+    ]
+  },
+  "assets/resources/icon/monster/monster100003.png": {
+    "frame": "db1bd861-9f25-434f-b207-3c2e1decce21",
+    "raw": "3489f072-ccc3-4b71-9a09-d2284f909ddc",
+    "refs": [],
+    "size": [
+      60,
+      100
+    ]
+  },
+  "assets/resources/icon/monster/monster100004.png": {
+    "frame": "9f9b459e-dbae-42df-8b8a-2585cf1089b4",
+    "raw": "d2b09847-5b20-425e-b0d2-4f6e686e223a",
+    "refs": [],
+    "size": [
+      60,
+      100
+    ]
+  },
+  "assets/resources/icon/monster/monster10001.png": {
+    "frame": "4fa92065-7536-4106-963a-1e28461e735d",
+    "raw": "95dbcfc2-0e62-4d17-bd9e-1532dcae5c4c",
+    "refs": [
+      "assets/resources/prefab/fight/monsterItem.prefab"
+    ],
+    "size": [
+      84,
+      84
+    ]
+  },
+  "assets/resources/icon/monster/monster10002.png": {
+    "frame": "a244cdaa-7c35-4c3b-b760-8dc9c11e7627",
+    "raw": "da4d3d7f-e6b5-4172-85d2-11f508b794b9",
+    "refs": [],
+    "size": [
+      72,
+      96
+    ]
+  },
+  "assets/resources/icon/monster/monster10003.png": {
+    "frame": "9d53d144-fa26-4b14-813c-a13026509170",
+    "raw": "d12242e7-09ff-40b1-95d7-c2250886277e",
+    "refs": [],
+    "size": [
+      126,
+      102
+    ]
+  },
+  "assets/resources/icon/monster/monster10004.png": {
+    "frame": "f6690d93-7adc-4542-8ef4-81dcb3b172b3",
+    "raw": "cb2c1e2b-cd2e-4b97-9dd5-c634b9aa197e",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10005.png": {
+    "frame": "de95d02e-7e47-4f1d-b793-315efbe12932",
+    "raw": "ab2500b8-a9cf-4542-90c6-6703e5b75273",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10006.png": {
+    "frame": "b29a3a37-c297-4d46-a7f7-883fb5d3986c",
+    "raw": "ce22184c-7099-4628-8c5d-ec4a9f7fd27e",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10007.png": {
+    "frame": "545113a4-1524-484a-8d78-f89c2209d73b",
+    "raw": "a219071b-c198-41f7-96c5-221d1db54101",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10008.png": {
+    "frame": "b743d635-5206-4482-b0b4-91b3e27bad2c",
+    "raw": "0a3e5595-bf32-4b60-ba4b-ed95d30de3b8",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10009.png": {
+    "frame": "82843542-0bd0-485d-8fc9-e4838d771eef",
+    "raw": "9c235450-f9da-4b40-a85a-90946e55ae35",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10010.png": {
+    "frame": "ad617b63-4dd5-4287-a58e-f7b551254346",
+    "raw": "9b5e3fe5-388b-4b57-8eff-2b7a8e22676c",
+    "refs": [],
+    "size": [
+      80,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10011.png": {
+    "frame": "0c5d69ab-3398-4e59-b820-b0f719c50e1d",
+    "raw": "a6839b0e-b14d-477e-9a6a-dcaff99da832",
+    "refs": [],
+    "size": [
+      180,
+      135
+    ]
+  },
+  "assets/resources/icon/monster/monster10012.png": {
+    "frame": "6bcf2b2c-6332-49ab-84d7-6b8aa5408e53",
+    "raw": "45f8eeb5-97bc-48be-8592-f435574f233b",
+    "refs": [],
+    "size": [
+      242,
+      118
+    ]
+  },
+  "assets/resources/icon/monster/monster10013.png": {
+    "frame": "4047aba2-4299-4ab0-b5df-eee0f08e6fdc",
+    "raw": "a9c0afee-cc5d-4b20-87f7-e720f55fb21a",
+    "refs": [],
+    "size": [
+      243,
+      138
+    ]
+  },
+  "assets/resources/icon/monster/monster10021.png": {
+    "frame": "5643607e-e740-4673-a799-69d02dfc813f",
+    "raw": "21db650a-fcd1-4992-824c-9fbe4fa6068e",
+    "refs": [],
+    "size": [
+      159,
+      102
+    ]
+  },
+  "assets/resources/icon/monster/monster10022.png": {
+    "frame": "db2ecff7-2849-4d00-af8b-5b5dccc3df54",
+    "raw": "511899a6-fbce-444b-8e88-f917458a3ac6",
+    "refs": [],
+    "size": [
+      81,
+      108
+    ]
+  },
+  "assets/resources/icon/monster/monster10023.png": {
+    "frame": "36cd2309-9613-494c-9473-5507d5019a91",
+    "raw": "f19b3325-cb7a-4d1b-8d98-3543700ea238",
+    "refs": [
+      "assets/resources/prefab/common/tipsLayer.prefab"
+    ],
+    "size": [
+      84,
+      93
+    ]
+  },
+  "assets/resources/icon/monster/monster10031.png": {
+    "frame": "98cdc80c-04bc-4114-a6ee-77e5c95f5199",
+    "raw": "e8ad425b-d2b0-4e9c-807e-4de210b424b6",
+    "refs": [],
+    "size": [
+      65,
+      45
+    ]
+  },
+  "assets/resources/icon/monster/monster10032.png": {
+    "frame": "2c2f3474-3391-4da4-8e2a-e61dcbd22bf0",
+    "raw": "9858dffd-6558-4a5e-854d-7f4447c0da10",
+    "refs": [],
+    "size": [
+      40,
+      55
+    ]
+  },
+  "assets/resources/icon/monster/monster10033.png": {
+    "frame": "50946d96-7d25-46d3-be14-7c0cfdf567ef",
+    "raw": "d0269134-a013-4cca-aa4a-8b49d748af51",
+    "refs": [],
+    "size": [
+      47,
+      70
+    ]
+  },
+  "assets/resources/icon/monster/monster10041.png": {
+    "frame": "7afd8bb9-1158-461e-81b4-580448448b18",
+    "raw": "540d297b-d500-4a9e-a54c-9a7ba9f5cdf9",
+    "refs": [],
+    "size": [
+      45,
+      65
+    ]
+  },
+  "assets/resources/icon/monster/monster10042.png": {
+    "frame": "e091b360-dd91-4fa2-b98b-5bff3321406d",
+    "raw": "2bdf8126-2283-4f4f-801e-ac774812d8d8",
+    "refs": [],
+    "size": [
+      41,
+      60
+    ]
+  },
+  "assets/resources/icon/monster/monster10043.png": {
+    "frame": "c1ae7a76-e95b-412d-885d-bc47813f9db0",
+    "raw": "d6e9c99e-7594-47ff-82e3-bbd8c6bde7a2",
+    "refs": [],
+    "size": [
+      55,
+      80
+    ]
+  },
+  "assets/resources/icon/monster/monster10051.png": {
+    "frame": "13310b36-0ef3-42f7-9e2f-5d1ffe381bd1",
+    "raw": "5ad0dd2d-594b-45b2-9a84-40447ab117fe",
+    "refs": [],
+    "size": [
+      43,
+      55
+    ]
+  },
+  "assets/resources/icon/monster/monster10052.png": {
+    "frame": "51f5e244-c00d-435d-9878-521f682176ba",
+    "raw": "f567b271-907f-48fa-a376-ac58294602fa",
+    "refs": [],
+    "size": [
+      59,
+      55
+    ]
+  },
+  "assets/resources/icon/monster/monster10053.png": {
+    "frame": "47013949-b963-4e7d-a6b1-cb810f575da8",
+    "raw": "19ff3aeb-4d4e-4f39-a357-bdeb36dcf54a",
+    "refs": [],
+    "size": [
+      75,
+      70
+    ]
+  },
+  "assets/resources/icon/monster/monster90001.png": {
+    "frame": "c2b516d5-5b5a-4eb5-9032-c21b87d928f5",
+    "raw": "6c76c1f8-3bbf-44c5-b332-bb2b51589741",
+    "refs": [],
+    "size": [
+      60,
+      65
+    ]
+  },
+  "assets/resources/icon/monster/monster90002.png": {
+    "frame": "d39bc97f-5425-4892-8c5a-4e70266daad2",
+    "raw": "4a7ed91e-c128-401d-9f6d-4fa103946d5e",
+    "refs": [],
+    "size": [
+      213,
+      200
+    ]
+  },
+  "assets/resources/icon/monster/monster90011.png": {
+    "frame": "80ff9e90-4a6c-4d4c-8343-3f01b633ddaf",
+    "raw": "aecc84bc-da05-45f6-89c0-778a9dd7266f",
+    "refs": [],
+    "size": [
+      43,
+      55
+    ]
+  },
+  "assets/resources/icon/monster/monster90012.png": {
+    "frame": "a615432a-9817-490b-8aa7-1640566a0bc9",
+    "raw": "113a1966-364c-437b-9631-0ebbee90eb71",
+    "refs": [],
+    "size": [
+      31,
+      40
+    ]
+  },
+  "assets/resources/icon/monster/monster90013.png": {
+    "frame": "2af031a2-9f22-4063-aad9-203707812f0d",
+    "raw": "8f60147e-bac8-4974-bb76-1d4800ee3d9f",
+    "refs": [],
+    "size": [
+      23,
+      30
+    ]
+  },
+  "assets/resources/icon/monster/monster90031.png": {
+    "frame": "034b3800-1200-41f3-ba13-559f4ee00142",
+    "raw": "f5a70dd3-b1fd-446a-9213-fdc9654b3b8d",
+    "refs": [],
+    "size": [
+      60,
+      62
+    ]
+  },
+  "assets/resources/icon/monster/monster90032.png": {
+    "frame": "8d21dfdd-39cb-4e7f-941c-0ee571b314ce",
+    "raw": "c45504e1-d2c0-4e05-831b-39f0d11ad657",
+    "refs": [],
+    "size": [
+      60,
+      62
+    ]
+  },
+  "assets/resources/icon/monster/monster90041.png": {
+    "frame": "f91447f1-cb4b-4408-8b8c-6bc479d0c611",
+    "raw": "1b5a7f15-76ff-4d92-a8f0-232c2b656774",
+    "refs": [],
+    "size": [
+      118,
+      40
+    ]
+  },
+  "assets/resources/icon/monster/monster90042.png": {
+    "frame": "99267911-9403-45f9-b3cb-6972b1eff9cc",
+    "raw": "5a0a8536-6211-40ff-85bd-cd561922cb1f",
+    "refs": [],
+    "size": [
+      177,
+      60
+    ]
+  },
+  "assets/resources/icon/monster/monster90051.png": {
+    "frame": "503840c4-3420-4d88-b584-11647fd4985a",
+    "raw": "cf1e2912-5777-4767-b430-55dcd15c0269",
+    "refs": [],
+    "size": [
+      50,
+      50
+    ]
+  },
+  "assets/resources/icon/monster/monster90052.png": {
+    "frame": "649b34bc-babb-44cc-b6bc-9927d3ffa638",
+    "raw": "2ded4293-c15c-4706-979f-6a1ec92e671f",
+    "refs": [],
+    "size": [
+      96,
+      95
+    ]
+  },
+  "assets/resources/icon/monster/monster90071.png": {
+    "frame": "b9a077ee-1881-419b-832c-12e58bf1dd76",
+    "raw": "ad20bd34-3185-4640-87e6-3afe58c56c6d",
+    "refs": [],
+    "size": [
+      73,
+      50
+    ]
+  },
+  "assets/resources/icon/monster/monster90072.png": {
+    "frame": "3d0a2485-9924-4ed0-b19c-4a55bdd38621",
+    "raw": "a121afed-5727-4ca6-9310-2f93bedddd07",
+    "refs": [],
+    "size": [
+      145,
+      100
+    ]
+  },
+  "assets/resources/icon/monster/monster99998.png": {
+    "frame": "f7a68e0f-b5ba-4b59-8aa9-b8fb8df464c4",
+    "raw": "b0fbbb32-6bed-4be2-8068-f15b15f9fcbc",
+    "refs": [
+      "assets/resources/prefab/fight/fightLayer.prefab",
+      "assets/resources/prefab/fight/machineLayer.prefab"
+    ],
+    "size": [
+      83,
+      103
+    ]
+  },
+  "assets/resources/icon/monster/monster99999.png": {
+    "frame": "d49cc62e-ab03-454c-a386-78640f369e7b",
+    "raw": "eda19b0d-5d74-41a1-9f0a-e525721b4965",
+    "refs": [
+      "assets/resources/prefab/fight/randomLayer.prefab",
+      "assets/resources/prefab/fight/fightLayer.prefab"
+    ],
+    "size": [
+      83,
+      103
+    ]
+  },
+  "assets/resources/icon/monster/s1.png": {
+    "frame": "9e4c77e6-2b81-40d0-bcf8-7e88fb0f8e82",
+    "raw": "72de4d78-c416-4488-b91c-83cc2d797cf1",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/s10.png": {
+    "frame": "ee3e33c6-665f-4de7-8adb-95a6c5cdf2ab",
+    "raw": "15e88aec-5025-4279-a6c6-d77248f8de1e",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/s2.png": {
+    "frame": "a93206ad-f5d9-4e7e-99e6-7bf9a7bc2682",
+    "raw": "2607d9fd-f3f2-4119-9a1a-a72b4e47e558",
+    "refs": [
+      "assets/resources/prefab/main/mapPoint.prefab",
+      "assets/resources/prefab/main/mapPoint2.prefab",
+      "assets/resources/prefab/main/mapSelectLayer.prefab"
+    ],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/s3.png": {
+    "frame": "c737cac8-b58c-4d3f-b87e-92413a1bd9a5",
+    "raw": "d333d1b5-9eb1-4f2c-acf1-832811ed8e74",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/s4.png": {
+    "frame": "8e584dd4-b7fb-4a19-bab2-4cfdeda9091d",
+    "raw": "ae519c90-772e-4d85-b427-0cbcea49d448",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/s5.png": {
+    "frame": "692a0255-71dd-4796-91ce-f5145e706461",
+    "raw": "4e9459c7-cc7c-443c-885a-6554137b5dae",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/s6.png": {
+    "frame": "a20cca40-303a-4126-936c-f63e7fb9356a",
+    "raw": "38c12872-05f3-4959-a419-105177680447",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/ss10.png": {
+    "frame": "7073b606-f1b1-4c83-9bd9-583a8b2cdbf3",
+    "raw": "cc106014-7642-4996-98b2-5a7093ca96b2",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/ss2.png": {
+    "frame": "3b731275-cb9d-4af7-9b11-f7e4aece2e3d",
+    "raw": "ea19aba0-3860-4f8d-a1ff-a1c3d4ab2a19",
+    "refs": [],
+    "size": [
+      300,
+      300
+    ]
+  },
+  "assets/resources/icon/monster/ss3.png": {
+    "frame": "7b92d962-f2c7-4491-947c-979e1f051d6f",
+    "raw": "e1adbba8-a0b1-4746-b9a3-e57edf5026a5",
+    "refs": [],
+    "size": [
+      300,
+      300
+    ]
+  },
+  "assets/resources/icon/monster/ss4.png": {
+    "frame": "4a7f932b-42df-4e89-b865-b8614329ac3f",
+    "raw": "cac1fce0-a7a2-4511-85c9-1d6dba25124a",
+    "refs": [],
+    "size": [
+      300,
+      300
+    ]
+  },
+  "assets/resources/icon/monster/ss5.png": {
+    "frame": "64f33159-91be-4d22-bcce-c76f93581aa1",
+    "raw": "1fc07cd9-4e15-45cf-91d7-b5e20aa0e93b",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/ss6.png": {
+    "frame": "a373f835-332d-4869-aeb9-13b16eb2799b",
+    "raw": "46e51655-2055-4159-8d89-282a57413444",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/ss7.png": {
+    "frame": "a1ff3d9d-66e3-4352-9fcf-d67a89a95c1f",
+    "raw": "7c2bb8c8-f169-4e42-8b79-9e9f961ccd5b",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/monster/ss8.png": {
+    "frame": "ce328eac-c419-4a25-9156-8db2b8cb9a2b",
+    "raw": "97555891-e2bb-44fd-baf9-684f490f0f8a",
+    "refs": [],
+    "size": [
+      200,
+      200
+    ]
+  },
+  "assets/resources/icon/monster/ss9.png": {
+    "frame": "1e9b472d-9a18-4f28-ad48-5c1a87062da3",
+    "raw": "cbf63d70-3e71-44da-aef0-9d69d84aac16",
+    "refs": [],
+    "size": [
+      250,
+      250
+    ]
+  },
+  "assets/resources/icon/prop/14001.png": {
+    "frame": "99dd96b8-5375-459b-ac8a-b95bc46435fb",
+    "raw": "910e9654-1354-4dc2-8328-174009ec8f36",
+    "refs": [
+      "assets/resources/prefab/fight/crewItem.prefab",
+      "assets/resources/prefab/fight/hurtLayer.prefab",
+      "assets/resources/prefab/common/awardItem.prefab",
+      "assets/resources/prefab/common/propItem.prefab"
+    ],
+    "size": [
+      86,
+      86
+    ]
+  },
+  "assets/resources/icon/prop/15002.png": {
+    "frame": "09aba7f3-2108-4e17-958b-235d6a3fb442",
+    "raw": "57a5e23c-28e5-4021-9cb1-7cf20233ecac",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15003.png": {
+    "frame": "362515c0-82cb-4096-9388-a8f8707e8105",
+    "raw": "21e0f235-6028-4d61-aed1-d872dbda6736",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15004.png": {
+    "frame": "8c3125dc-28d9-4c4b-a59a-b7622e65132e",
+    "raw": "f8fd7065-c843-4443-b5b7-ea9a2e1c03cc",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15005.png": {
+    "frame": "2d800030-4673-47e4-a80b-b324b9da52eb",
+    "raw": "8abc3894-1a58-4726-8b7f-284ee158a297",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15006.png": {
+    "frame": "a46808ec-caab-4e13-a9f9-57f10b6c9ffe",
+    "raw": "0f96f6a6-f8f1-4bd7-8a0f-28e2b2a4c5f8",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15007.png": {
+    "frame": "72d66fa8-9170-44a9-b8ce-85de456c05ac",
+    "raw": "92d846fa-cf7f-4d77-853b-c30bcf19143d",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15008.png": {
+    "frame": "c590c76f-1c59-4948-aab6-448cb332dde0",
+    "raw": "361cd2af-d0bf-4a72-ad9d-1208eced5cd9",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15009.png": {
+    "frame": "83a69640-cd56-4cb9-985b-daa8cfc4294c",
+    "raw": "8c50445c-ef74-4b99-9d00-a227c29966d9",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15010.png": {
+    "frame": "cb45d591-3357-498f-813e-14728549004a",
+    "raw": "0c25fbc7-d6fd-48b7-b5a3-ed69f0f244bb",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15011.png": {
+    "frame": "d815bc1f-52dc-417e-b75f-2bb3467f7545",
+    "raw": "db9ed12a-4e55-42c7-b8ed-6917f6472001",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15012.png": {
+    "frame": "d4c228da-7d20-48e9-80d4-8aa199b514b1",
+    "raw": "d7cb8c85-dd30-4f38-a57e-0e1b26bedc55",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15013.png": {
+    "frame": "93e0ef32-0d7e-4d20-a7c4-152bf5a64e8d",
+    "raw": "5d8eba6b-cabc-4343-af85-f75c415e5cd1",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15014.png": {
+    "frame": "2c237b68-3380-486c-a3b6-5b3db6916597",
+    "raw": "c97b229d-6fc2-46a8-b48c-f7ffed8edb06",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15016.png": {
+    "frame": "e3e70c8d-04c6-41c2-a33a-d795e2c61447",
+    "raw": "1433c681-ab19-4078-acbe-66d0edfac080",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15017.png": {
+    "frame": "f65cff08-18b1-42a8-a8b0-3b85e73347b1",
+    "raw": "fba9306a-feda-455b-b5ca-04c408669c6c",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15018.png": {
+    "frame": "cdffd5ab-153b-420a-8227-6e648102ec90",
+    "raw": "9ff62d93-b422-470a-b9b5-f33d27ce61ae",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15019.png": {
+    "frame": "294d2fba-e0e8-484a-8e6d-87c1a5d51f0e",
+    "raw": "3d3c337c-5cf9-47e5-82bd-2a026eba85f1",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15020.png": {
+    "frame": "239be5e3-bae8-49ff-9251-bae4d7c78494",
+    "raw": "6c549259-2c98-4f6e-99d8-2dbb03d1e89b",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15021.png": {
+    "frame": "71a5e6f3-7bd3-4aad-94d1-4f5c7b7cee7f",
+    "raw": "30e5f133-feb1-48ee-a01f-8728866eb8e7",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15022.png": {
+    "frame": "4e48eb50-d6ab-4cc7-82ac-57f03430f8d6",
+    "raw": "6d9b1c2f-c460-48f9-bbd0-30909e44f5f2",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15023.png": {
+    "frame": "28e802d7-9811-4f38-a751-0831253de8c7",
+    "raw": "0f7639b7-3a21-4fde-8bae-c945638c52b0",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15024.png": {
+    "frame": "589959dc-ed73-4b02-8d25-53c43ec3fc0c",
+    "raw": "cf70e342-c614-4709-80bd-7ea8d0825850",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15025.png": {
+    "frame": "5f235249-bb03-4ce9-9045-0a7abb77dbbc",
+    "raw": "86b9a1b6-d339-44aa-a014-aaae6f9e5123",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15026.png": {
+    "frame": "60535711-e967-47a4-9d65-866889b9396c",
+    "raw": "6c147dbd-c2ec-4afe-9fbd-f01a415f5a35",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15027.png": {
+    "frame": "f9ac8889-9125-4c41-91f7-65d06e7b6a58",
+    "raw": "4148d7a3-9fac-4d3b-b77b-32610a0816fd",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15028.png": {
+    "frame": "ffc5d992-e302-4037-8a38-a283bae83d16",
+    "raw": "1d9fce37-5c7e-4117-9107-f9ed00ea81ac",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15029.png": {
+    "frame": "b324afcd-e526-4cec-aa3d-d85d39faf779",
+    "raw": "ec67ef01-daf4-4f3b-8236-6f86a8c44caa",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15030.png": {
+    "frame": "fcbc83e6-f229-456a-81e1-321ea438c6b6",
+    "raw": "6df1660e-95d1-4600-b2d4-defa31c387b4",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15031.png": {
+    "frame": "c8a0f587-a4ab-4fab-8b97-72361935389d",
+    "raw": "e0e97e7c-40c6-42b4-91f0-05d28250d1ee",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15032.png": {
+    "frame": "a478dac8-7e1a-45ed-be8f-00f4056326ec",
+    "raw": "8849bdf1-7d48-4f71-ae07-4237bb720183",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15033.png": {
+    "frame": "80d34510-7028-4504-a20c-c4d70a121f68",
+    "raw": "38ea3e08-bbb9-4c79-9fea-db536c276e85",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/15034.png": {
+    "frame": "8840d55a-153b-4128-bd34-b1b3c705e5bf",
+    "raw": "933fe0ac-e622-49e8-84df-fcdbbb4b8bef",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/16001.png": {
+    "frame": "bb7cb564-dadd-4923-80cd-789204157033",
+    "raw": "1e10e92b-fbd3-4f91-8ab8-3b1bb4b17b30",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/16002.png": {
+    "frame": "bec588cd-f160-4de2-a614-b5cb0254eeb2",
+    "raw": "929e5b35-891b-4810-806f-9d4116d60d6f",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/16003.png": {
+    "frame": "65cb0bee-72dd-4144-b602-628a2f372a89",
+    "raw": "976e7842-ac97-454d-b333-edd24b261dd0",
+    "refs": [],
+    "size": [
+      120,
+      120
+    ]
+  },
+  "assets/resources/icon/prop/16004.png": {
+    "frame": "2a6dcd8c-8d61-4253-9d01-ee0b7c98d0fd",
+    "raw": "dc11dd57-9ac5-40b0-b158-33d78b2dddb2",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/16005.png": {
+    "frame": "668c688e-d92d-426b-a0ad-b1ba3a7fad13",
+    "raw": "c5a482ec-0d20-4f4f-bc57-7bfe09c93a16",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/16006.png": {
+    "frame": "ce8e3137-5ba2-4389-9c67-d4114c31313d",
+    "raw": "4eb657b7-fc29-42e9-a422-95ce7c8a45cc",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/16007.png": {
+    "frame": "2abde2b1-e0af-4978-88b7-04c7290c0946",
+    "raw": "d73356b1-9554-44be-b9ce-4754ee198f9e",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/16008.png": {
+    "frame": "61a3f7f8-9046-43cb-a0b5-6a2af45b3fde",
+    "raw": "dea8b269-bfb5-455c-8677-b416b108a43e",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/16009.png": {
+    "frame": "e020f20a-925d-4a9f-a80f-c6c90d926acc",
+    "raw": "e927d794-5acb-44ac-a1ac-60d1c54bfaaf",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/16010.png": {
+    "frame": "53ada371-5ac1-479b-8183-b1b0231246f1",
+    "raw": "7f61626e-b35f-4abe-955d-40fea6a6d9d4",
+    "refs": [],
+    "size": [
+      105,
+      105
+    ]
+  },
+  "assets/resources/icon/prop/ad1.png": {
+    "frame": "11732df3-46ed-49c6-900f-28444cfed783",
+    "raw": "3a5c77e6-d31f-4652-a3dc-85eff99423bd",
+    "refs": [],
+    "size": [
+      88,
+      88
+    ]
+  },
+  "assets/resources/icon/prop/ad2.png": {
+    "frame": "59b6060e-9187-4610-b621-1ff2a4f53e0c",
+    "raw": "c6325147-37f4-4bda-a358-b10238bc630f",
+    "refs": [],
+    "size": [
+      80,
+      88
+    ]
+  },
+  "assets/resources/icon/prop/ad3.png": {
+    "frame": "893d22b0-bf58-467a-847f-1aeefbdcdfb4",
+    "raw": "76b537b9-a851-4655-814d-e927b73f7f50",
+    "refs": [],
+    "size": [
+      88,
+      88
+    ]
+  },
+  "assets/resources/icon/prop/ad4.png": {
+    "frame": "1530f61c-d3fe-48c5-9367-29be87abfe7b",
+    "raw": "8ad363da-6161-430a-83ea-3e23129e101d",
+    "refs": [],
+    "size": [
+      88,
+      88
+    ]
+  },
+  "assets/resources/icon/prop/ad5.png": {
+    "frame": "f90b259b-3cf9-485f-ba8f-27ec3868805c",
+    "raw": "783c5d4d-7191-44ec-adf5-d3dc69bda7f4",
+    "refs": [],
+    "size": [
+      88,
+      88
+    ]
+  },
+  "assets/resources/icon/prop/prop.png": {
+    "frame": "46886952-bd64-4aca-a194-cc58bed6dc91",
+    "raw": "ce7c5aed-f85a-4f4a-9596-ab8158647fde",
+    "refs": [],
+    "size": [
+      256,
+      256
+    ]
+  }
+}

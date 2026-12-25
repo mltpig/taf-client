@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import List from "../../../framework/creator/List";
 import DisUtils from "../../../framework/utils/DisUtils";
 import AdManager from "../../../sdk/AdManager";
@@ -29,12 +30,12 @@ export default class AdLayer extends GameView {
         this.adItem = this.getNode("adItem")
         this.heroList = this.getCpByType("heroList", List)
         this.lookBtn = this.getCpByType("lookBtn", cc.Button)
-        this.getCpByType("lookTxt", cc.Label).string = "直接领取"
+        this.getCpByType("lookTxt", cc.Label).string = uiCopy.AdLayer.onLoad
         this.getNode("tips4Txt").active = false
         this.lookBtn.interactable = true
 
         this.addTitleLayer_({
-            name: "瓜摊",
+            name: uiCopy.AdLayer.onLoad2,
             cb: this.close_.bind(this)
         })
 
@@ -46,7 +47,7 @@ export default class AdLayer extends GameView {
     }
 
     initView () {
-        // 瓜摊
+        // 灯市
         for (let i = 0; i < this.adData.length; i++) {
             let v = this.adData[i]
             let node: cc.Node

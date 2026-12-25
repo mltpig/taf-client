@@ -1,3 +1,5 @@
+import {uiCopy} from "../pve/ModuTables"
+import HeroManager from "../../manager/HeroManager"
 import List from "../../../framework/creator/List";
 import SelectButton from "../../../framework/creator/SelectButton";
 import LayerManager from "../../manager/LayerManager";
@@ -57,7 +59,7 @@ export default class BookLayer extends GameView {
         this.exchangeBtn.active = false
 
         this.addTitleLayer_({
-            name: "养成图鉴",
+            name: uiCopy.BookLayer.onLoad,
             cb: this.close_.bind(this)
         })
 
@@ -69,7 +71,11 @@ export default class BookLayer extends GameView {
         this.dealRuneData()
         this.dealRuneData2()
         this.dealMonsterData()
-        this.showView(SELECTBTNTYPE.book_hero)
+        const tab = this.popData_.data
+        if (tab === SELECTBTNTYPE.book_rune) this.runeBtn.clickFunc()
+        else if (tab === SELECTBTNTYPE.book_rune2) this.rune2Btn.clickFunc()
+        else if (tab === SELECTBTNTYPE.book_monster) this.monsterBtn.clickFunc()
+        else this.showView(SELECTBTNTYPE.book_hero)
     }
 
     // 处理数据
@@ -95,7 +101,7 @@ export default class BookLayer extends GameView {
     }
 
     dealHeroData () {
-        let heroData = StaticManager.getStaticValues("static_hero") as Array<HEROINFO>
+        let heroData = HeroManager.heroData
         let d = PlayerManager.bookData
         let heroLists: Array<BOOKOPENDATA> = [];
 

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>绝技图鉴 · 墨渡</title>
+<style>
+:root{
+ --ink:#111311;--panel:#1a1c18;--paper:#f0e8d6;--gold:#ebc88c;--red:#e87351;
+ --edge:#3b3b30;--quiet:#abae9f;
+ --song:"Songti SC",STSong,"Noto Serif CJK SC",serif;
+ --sans:"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse farthest-side at 25% 0,#29281e77,transparent),var(--ink);color:var(--paper);font:14px/1.5 var(--sans);min-height:100vh}
+main{margin:auto;width:min(95%,1580px);padding:clamp(12px,2.5vh,32px) 0}
+button,select,a,input{color:inherit;touch-action:manipulation;cursor:pointer}
+button,select{border:0;background:none;padding:0;font:inherit;min-height:34px}
+a{text-decoration:none}
+button:hover,select:hover,a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}
+header,.intro,.switch,.tools,.cue,footer,h3,.motion{display:flex;align-items:center;gap:12px}
+header{padding-bottom:15px;border-bottom:1px solid #6a573b}
+.seal{background:#a23521;color:#fff0d7;box-shadow:inset 0 0 0 2px #a23521,inset 0 0 0 3px #ecc59999;padding:6px 5px;writing-mode:vertical-rl;letter-spacing:.06em;transform:rotate(-3deg);font:700 16px/1 var(--song)}
+h1{font:700 clamp(23px,2.2vw,32px)/1.3 var(--song);letter-spacing:.12em}
+header a{margin-left:auto;font-size:15px;letter-spacing:.08em;font-weight:600;color:var(--gold);padding:7px 14px;border:1px solid #9c7d51}
+header a:hover{background:var(--gold);color:var(--ink)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(316px,28%,440px);gap:clamp(18px,2.5vw,40px)}
+.intro{min-height:clamp(66px,6vw,90px);flex-wrap:wrap;gap:8px}
+h2{font:700 clamp(26px,2.5vw,42px)/1.2 var(--song);letter-spacing:.09em;color:var(--gold)}
+#name{font:600 clamp(18px,1.5vw,24px) var(--song);letter-spacing:.06em;display:flex;align-items:center;gap:14px}
+#name:before,h3:after{content:"";display:block}
+#name:before{width:6px;height:6px;background:var(--red);transform:rotate(45deg);margin-left:3px}
+.switch{margin-left:auto;gap:0;border:1px solid #494438;background:#0b0e0c}
+.switch button{color:var(--quiet);padding:0 16px;font-weight:500;min-height:36px}
+.switch button:hover{color:var(--paper)}
+.switch button[aria-pressed=true]{background:#5a3124;color:#ffdea1;box-shadow:inset 0 -2px var(--red)}
+figure{background:var(--panel);border:1px solid var(--edge)}
+.screen{position:relative;background:black}
+.viewport{max-width:120vh;margin:auto;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;cursor:pointer}
+/* Allow room for the lower petals, seals and tassels below a planted foot. */
+video.close{transform-origin:left top;transform:translateX(7%) scale(1.43)}
+video.close.moon{transform:scale(1.5)}
+video.close.foe{transform-origin:right 54%;transform:scale(1.33)}
+.screen:after,.screen:before{content:"";position:absolute;pointer-events:none;width:28px;height:28px;border:2px solid #cdaa72;z-index:1}
+.screen:before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.screen:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+#missing{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--ink)}
+#missing button{color:var(--gold);text-decoration:underline}
+figcaption{position:relative;padding:5px 16px 13px}
+.ruler{height:32px;position:relative}
+#marks{position:absolute;inset:0 6px;pointer-events:none;background:linear-gradient(90deg,var(--gold) var(--at),#525348 0) center/100% 2px no-repeat}
+#marks i{position:absolute;width:2px;height:6px;top:7px;transform:translateX(-50%);background:var(--gold)}
+#marks i.hit{top:12px;width:8px;height:8px;background:var(--red);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 2px var(--panel)}
+#line{-webkit-appearance:none;appearance:none;margin:0;width:100%;height:32px;position:relative;background:none}
+#line::-webkit-slider-thumb{appearance:none;width:12px;height:20px;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);background:var(--paper)}
+#line::-moz-range-thumb{width:10px;height:18px;background:var(--paper);border:0;border-radius:0}
+.tools{gap:8px}
+.tools button,.tools select{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;white-space:nowrap;padding:0 12px;background:#2a2d27;border-radius:2px}
+.tools button:hover,.tools select:hover{background:#3d3e34}
+#play{color:var(--ink);background:var(--gold);font-weight:600;gap:8px}
+#play:before{content:"";border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor}
+#play[data-on]:before{border:solid currentColor;border-width:0 3px;width:4px;height:11px}
+#first{color:#ffc7a3;background:#48291f}
+#near{gap:5px;color:var(--paper);box-shadow:inset 0 0 0 1px #605743}
+#near[aria-pressed=true]{color:#191811;background:var(--gold);box-shadow:none}
+#near[aria-pressed=true] path{display:none}
+output{margin-left:auto;font:14px var(--mono);color:var(--gold)}
+output small{color:var(--quiet);font-size:13px}
+#full{padding:0}
+figure:fullscreen{display:flex;flex-direction:column;justify-content:center;background:black}
+figure:fullscreen .viewport{max-width:calc(200vh - 176px)}
+figure:fullscreen figcaption{background:var(--panel)}
+.motion{padding:16px 0 12px;gap:9px}
+.motion i{width:16px;height:2px;background:var(--red);flex:none}
+#note{font:600 17px/1.55 var(--song);letter-spacing:.04em}
+#rate{font:12px var(--mono);white-space:nowrap;color:var(--quiet);margin-left:auto}
+.cue{gap:6px;flex-wrap:wrap;padding:4px 0}
+.cue span{color:var(--quiet);font-size:13px;min-width:48px}
+.cue button{background:#20231f;color:#dedccb;padding:0 10px;font:13px/1 var(--mono);min-width:48px}
+.cue button:hover{background:#393932;color:var(--gold)}
+.cue button[aria-pressed=true]{background:#604227;color:#ffe4ae}
+#hits button[aria-pressed=true]{background:#7f3725;color:#ffe9d5}
+#hits span{color:var(--red)}
+#opening{display:grid;grid-template-columns:48px repeat(7,minmax(0,1fr));padding-bottom:8px}
+#opening button{padding:0;aspect-ratio:2/1;min-height:0;min-width:0;background-image:url('cast/opening.jpg?v=mountain');background-size:700% 2000%;opacity:.79}
+#opening button:hover,#opening button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 2px var(--gold)}
+#keys button.halo{font:600 14px var(--song);color:var(--gold);border:1px solid #806744;background:#312820}
+#keys button.halo:hover,#keys button.halo[aria-pressed=true]{background:#5a412c}
+@media(max-width:600px){
+ #opening{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+ #opening span{display:none}
+ #opening button{aspect-ratio:2/1}
+}
+aside{min-width:0}
+h3{font:600 20px var(--song);color:var(--gold);letter-spacing:.1em;margin:20px 0 12px}
+h3:after{height:1px;background:var(--edge);flex:1}
+h3 small{font:13px var(--mono);letter-spacing:.05em;color:var(--quiet)}
+h3.enemy{color:#ffab83}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.7vw,10px)}
+.grid button{position:relative;display:flex;flex-direction:column;height:100%;background:#22241e}
+.portrait{aspect-ratio:1;display:block;width:100%;overflow:hidden;position:relative;background:#080908}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait img.sheet{position:absolute;left:-50%;top:0;width:200%;height:auto}
+.grid b{color:var(--paper);font:600 clamp(13px,1vw,16px)/1.8 var(--song);white-space:nowrap;width:100%;letter-spacing:.02em}
+.grid button:after{content:"";position:absolute;inset:0;border:1px solid #99865f4d}
+.grid button:hover:after{border-color:var(--gold)}
+.grid button[aria-pressed=true]:after{border:2px solid var(--gold)}
+.grid button[aria-pressed=true] b{color:#ffe1ac;background:#793925}
+.grid button[aria-pressed=true]:before{content:"";position:absolute;z-index:1;inset:0 auto auto 0;border:8px solid transparent;border-top-color:var(--gold);border-left-color:var(--gold)}
+#foes button{grid-column:1/-1;display:flex;align-items:center;flex-direction:row;overflow:hidden;background:linear-gradient(105deg,#231d19,#3d201b)}
+#foes .portrait{width:45%;max-width:180px;aspect-ratio:2/1}
+#foes b{flex:1;letter-spacing:.08em}
+#foes button:after{border-color:#98533f}
+#foes button:hover:after,#foes button[aria-pressed=true]:after{border-color:#f08a6d}
+#foes b{font-size:clamp(12px,1vw,15px)}
+#cycle{color:var(--gold);align-items:center;justify-content:center;gap:6px;background:transparent;font-size:13px}
+#cycle[aria-pressed=true]{background:#6c3327;color:#ffe1ac}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--edge);justify-content:space-between;color:var(--quiet);font-size:13px}
+#notice{margin-top:32px;color:var(--gold)}
+@media(min-width:920px) and (max-height:840px){
+ main{padding-top:12px}
+ header{padding-bottom:9px}
+ .intro{min-height:64px}
+ .motion{padding:10px 0 5px}
+ .cue{padding:2px 0}
+ h3{margin:14px 0 9px}
+}
+@media(max-width:1110px){
+ .tools{gap:6px}
+ .tools button,.tools select{padding:0 9px}
+ .switch button{padding:0 11px}
+ #near{position:absolute;top:5px;right:16px;min-height:30px;font-size:13px}
+ .ruler{margin-right:108px}
+}
+@media(max-width:919px){
+ .workspace{grid-template-columns:minmax(0,1fr);gap:0}
+ .grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .motion{padding:11px 0 6px}
+ footer .hint{display:none}
+}
+@media(max-width:680px){
+ main{width:94%;padding-top:12px}
+ header{padding-bottom:10px;gap:8px}
+ .seal{font-size:14px}
+ header a{font-size:13px;padding:6px 9px}
+ .intro{min-height:57px;gap:5px}
+ h2{font-size:clamp(18px,5.6vw,25px);letter-spacing:.03em}
+ #name{font-size:16px;gap:7px;letter-spacing:.03em}
+ #name:before{width:5px;height:5px}
+ .switch button{padding:0 9px;font-size:13px;min-height:32px}
+ figcaption{padding:2px 8px 9px}
+ .tools{gap:5px}
+ .tools button,.tools select{padding:0 7px;font-size:13px;min-width:30px}
+ #near{top:3px;right:8px}
+ .ruler{margin-right:96px}
+ #play:before,output small,#rate{display:none}
+ output{font-size:12px}
+ .cue{gap:5px;padding:2px 0}
+ .cue span{min-width:43px}
+ .cue button{min-width:43px;padding:0 6px;font-size:12px}
+ #note{font-size:15px}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+ .grid b{font-size:14px}
+ h3{margin:12px 0 9px;font-size:17px}
+}
+@media(max-width:385px){
+ .tools button,.tools select,.switch button{padding:0 5px;font-size:12px}
+ .grid b,#foes b{font-size:12px}
+ #name{font-size:14px}
+ .tools{gap:4px}
+ .tools button{padding:0 4px}
+ .tools select{padding:0 2px}
+ #next span,#prev span{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <span class="seal">墨渡</span>
+ <h1>绝技图鉴</h1>
+ <a href="http://127.0.0.1:18480/">进入试玩 ↗</a>
+</header>
+<p id="notice">正在读取演出目录…</p>
+<div class="workspace" hidden>
+ <section id="stage">
+  <div class="intro">
+   <h2 id="title"></h2><span id="name"></span>
+   <nav class="switch" aria-label="同帧对照">
+    <button id="final">成片</button><button id="clean">无特效动作</button>
+   </nav>
+  </div>
+  <figure>
+   <div class="screen">
+    <div class="viewport"><video id="film" muted playsinline loop preload="auto"></video></div>
+    <div id="missing" hidden>这段录像暂时无法播放<button id="retry">重新加载</button></div>
+   </div>
+   <figcaption>
+    <div class="ruler">
+     <div id="marks"></div>
+     <input id="line" type="range" step="1" value="0" min="0" aria-label="逐帧定位">
+    </div>
+    <div class="tools">
+     <button id="play">播放</button>
+     <button id="prev" aria-label="上一帧">−1<span>&nbsp;帧</span></button>
+     <button id="next" aria-label="下一帧">+1<span>&nbsp;帧</span></button>
+     <select id="speed" aria-label="播放速度">
+      <option value="1">原速</option><option value="0.5">半速</option><option value="0.25">¼ 速</option>
+     </select>
+     <button id="first">首击</button>
+     <button id="near" aria-controls="film" aria-pressed="false" title="施法时放大纸偶，开场保持全幅"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.6"/><line x1="12" y1="12" x2="16.5" y2="16.5"/><line x1="5" y1="7.5" x2="10" y2="7.5"/><path d="M7.5 5v5"/></svg>纸偶近看</button>
+     <output aria-live="off"><span id="frame"></span><small id="length"></small></output>
+     <button id="full" aria-label="全屏" title="全屏"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button>
+    </div>
+   </figcaption>
+  </figure>
+  <div class="motion"><i></i><p id="note"></p><span id="rate">60 fps</span></div>
+  <nav class="cue" id="opening" aria-label="七幅开场插画"></nav>
+  <nav class="cue" id="keys" aria-label="出招与光环"></nav>
+  <nav class="cue" id="hits" aria-label="逐击定位"></nav>
+ </section>
+ <aside aria-label="选择角色">
+  <h3>侠客 <small id="heroCount"></small></h3>
+  <div class="grid" id="heroes">
+   <button id="cycle" title="按图鉴顺序播放所有角色" aria-pressed="false">
+    <svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9V7A3 3 0 0 1 5 4H21M17 1L21 4L17 7M22 11V13A3 3 0 0 1 19 16H3M7 13L3 16L7 19"/></svg>
+    <span>连播</span>
+   </button>
+  </div>
+  <h3 class="enemy">深渊首领 <small id="foeCount"></small></h3>
+  <div class="grid" id="foes"></div>
+ </aside>
+</div>
+<footer>
+ <span>实机演出采自测试战报</span>
+ <span class="hint">空格 播放与暂停　← → 逐帧　切换特效可对照同一帧</span>
+</footer>
+</main>
+<script src="cast/takes.js?v=mountain"></script>
+<script>
+const $=id=>document.getElementById(id),film=$('film'),line=$('line'),speed=$('speed'),fps=60
+const takes=window.TAKES||[],params=new URLSearchParams(location.search)
+const pad=n=>String(n).padStart(3,'0')
+let take,clean=false,frame=0,buttons=[],cues=[],pending=null
+let near=params.get('focus')==='1',entry,exit
+
+function press(button,value){button.setAttribute('aria-pressed',String(value))}
+function address(still=film.paused){
+ const url=new URL(location.href)
+ url.search=''
+ url.searchParams.set('id',take.id)
+ if(clean)url.searchParams.set('view','clean')
+ if(near)url.searchParams.set('focus','1')
+ if(still)url.searchParams.set('frame',frame)
+ if(speed.value!=='1')url.searchParams.set('speed',speed.value)
+ if(!film.loop)url.searchParams.set('cycle','1')
+ if(url.href!==location.href)history.replaceState(null,'',url)
+}
+function portrait(t){
+ const button=document.createElement('button')
+ button.innerHTML='<span class="portrait"><img alt=""></span><b></b>'
+ const img=button.querySelector('img')
+ img.onload=()=>img.classList.toggle('sheet',img.naturalHeight>1.2*img.naturalWidth)
+ img.onerror=()=>{
+   img.onerror=()=>img.hidden=true
+   img.src='../../../../assets/resources/inkPortrait/'+t.id+'.jpg'
+ }
+ img.src='cast/'+t.id+'.jpg?v=mountain'
+ button.querySelector('b').textContent=t.id<0?t.name+' · '+t.title:t.name
+ button.title=t.name+' · '+t.title
+ button.onclick=()=>{
+   show(t,clean)
+   if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView()
+ }
+ if(t.id>0)$('cycle').before(button)
+ else $('foes').append(button)
+ return button
+}
+function drawCues(group,label){
+ const nav=$(group),points=take[group]||[],hit=group==='hits'
+ const heading=document.createElement('span')
+ heading.textContent=label
+ nav.replaceChildren(heading)
+ nav.hidden=!points.length
+ points.forEach((n,i)=>{
+   const tick=document.createElement('i')
+   tick.style.left=100*n/line.max+'%'
+   if(hit)tick.className='hit'
+   $('marks').append(tick)
+   const button=document.createElement('button')
+   if(group==='opening'){
+     button.style.backgroundPosition=(100*i/6)+'% '+(100*takes.indexOf(take)/(takes.length-1))+'%'
+     button.title=(take.id===-1?['踏山','盾面','合目','睁眼','日蚀','握柄','举斧'][i]:'开场第 '+(i+1)+' 幅')+' · F'+pad(n)
+   }else{
+     const halo=group==='keys'&&i===0&&!clean&&take.halo
+     const phase=group==='keys'&&(take.id===-1?['沉身','推盾','盾震','斧落','地裂']:['起势','蓄力','出手','回腕','收势'])[i]
+     button.textContent=halo||phase||(hit&&take.id===-1?['盾震','斧落','地裂'][i]+' · F'+pad(n):'F'+pad(n))
+     if(halo)button.className='halo'
+     button.title=hit?'第 '+(i+1)+' 击':(halo?'查看专属光环':phase||'出招')+' · F'+pad(n)
+   }
+   button.setAttribute('aria-label',button.title)
+   button.onclick=()=>seek(n)
+   nav.append(button)
+   cues.push({button,n})
+ })
+}
+function paint(n){
+ frame=n
+ film.classList.toggle('close',near&&n>=entry&&n<=exit)
+ line.value=n
+ $('marks').style.setProperty('--at',100*n/line.max+'%')
+ $('frame').textContent='F'+pad(n)
+ for(const cue of cues){
+   const on=cue.n===n
+   if(cue.on!==on){cue.on=on;press(cue.button,on)}
+ }
+}
+function seek(n,update=true){
+ film.pause()
+ n=Math.max(0,Math.min(+line.max,n))
+ paint(n)
+ if(film.readyState){
+   film.currentTime=(n+.2)/fps
+   pending=null
+ }else pending=n
+ if(update)address(true)
+}
+function playState(){
+ $('play').textContent=film.paused?'播放':'暂停'
+ $('play').toggleAttribute('data-on',!film.paused)
+}
+function play(){
+ pending=null
+ film.play().catch(playState)
+ address(false)
+}
+function toggle(){
+ if(film.paused)play()
+ else seek(frame)
+}
+function show(t,pass,at=null){
+ take=t
+ clean=pass
+ // Only crop the casting shot, leaving the painted opening and return wide.
+ ;[entry,exit]=t.focus
+ film.classList.toggle('foe',t.id<0)
+ film.classList.toggle('moon',t.id===10001)
+ film.pause()
+ pending=at
+ $('missing').hidden=true
+ $('name').textContent=t.name
+ $('title').textContent=t.title
+ document.title=t.name+' · '+t.title+' | 墨渡绝技图鉴'
+ film.setAttribute('aria-label',t.name+' · '+t.title+(pass?' · 无特效动作':' · 成片'))
+ $('note').textContent=t.note
+ buttons.forEach((b,i)=>press(b,takes[i]===t))
+ press($('clean'),pass)
+ press($('final'),!pass)
+ $('first').hidden=!t.hits?.length
+ line.max=t.frames-1
+ $('length').textContent=' / '+t.frames+' 帧'
+ $('marks').replaceChildren()
+ cues=[]
+ drawCues('opening','开场')
+ drawCues('keys','出招')
+ drawCues('hits','命中')
+ paint(Math.min(+line.max,at??0))
+ film.src='cast/'+t.id+(pass?'-clean':'')+'.mp4?v=mountain'
+ film.defaultPlaybackRate=film.playbackRate=Number(speed.value)
+ if(at===null)play()
+ else address(true)
+}
+function cycle(active){
+ film.loop=!active
+ press($('cycle'),active)
+ $('cycle').querySelector('span').textContent=active?'连播中':'连播'
+}
+film.onloadedmetadata=()=>{if(pending!==null)seek(pending)}
+film.onended=()=>{if(!film.loop)show(takes[(takes.indexOf(take)+1)%takes.length],clean)}
+film.onerror=()=>$('missing').hidden=false
+film.onpause=film.onplay=playState
+$('retry').onclick=()=>show(take,clean)
+$('cycle').onclick=()=>{
+ cycle(film.loop)
+ if(!film.loop)play()
+ else address()
+}
+$('final').onclick=()=>{if(clean)show(take,false,frame)}
+$('clean').onclick=()=>{if(!clean)show(take,true,frame)}
+$('prev').onclick=()=>seek(frame-1)
+$('next').onclick=()=>seek(frame+1)
+$('first').onclick=()=>seek(take.hits[0])
+$('near').onclick=()=>{
+ near=!near
+ press($('near'),near)
+ if(near&&film.paused&&(frame<entry||frame>exit))seek(take.keys[0])
+ else{paint(frame);address()}
+}
+$('play').onclick=film.onclick=toggle
+line.oninput=()=>seek(+line.value,false)
+line.onchange=()=>address(true)
+speed.onchange=()=>{
+ film.playbackRate=Number(speed.value)
+ address()
+}
+$('full').onclick=()=>{
+ const player=film.closest('figure')
+ if(document.fullscreenElement)document.exitFullscreen()
+ else if(document.fullscreenEnabled&&player.requestFullscreen)player.requestFullscreen()
+ else film.webkitEnterFullscreen?.()
+}
+document.onfullscreenchange=()=>{
+ const label=document.fullscreenElement?'退出全屏':'全屏'
+ $('full').title=label
+ $('full').setAttribute('aria-label',label)
+}
+document.onkeydown=e=>{
+ if(!take||['INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   seek(frame+(e.key==='ArrowLeft'?-1:1))
+ }
+ if(e.code==='Space'){e.preventDefault();toggle()}
+}
+// Read the frame actually presented by the decoder, including slow playback.
+function sync(_,info){
+ if(!film.paused&&film.readyState>=2&&!film.seeking){
+   const shown=info?Math.round(info.mediaTime*fps):Math.floor(film.currentTime*fps)
+   const n=Math.min(+line.max,shown)
+   if(n!==frame)paint(n)
+ }
+ if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(sync)
+ else requestAnimationFrame(sync)
+}
+if(takes.length){
+ $('notice').hidden=true
+ document.querySelector('.workspace').hidden=false
+ buttons=takes.map(portrait)
+ press($('near'),near)
+ $('heroCount').textContent=takes.filter(t=>t.id>0).length
+ $('foeCount').textContent=takes.filter(t=>t.id<0).length
+ const initial=takes.find(t=>String(t.id)===params.get('id'))||takes[0]
+ const at=params.get('frame'),hit=Number(params.get('hit'))
+ if(['1','0.5','0.25'].includes(params.get('speed')))speed.value=params.get('speed')
+ cycle(params.get('cycle')==='1')
+ show(initial,params.get('view')==='clean',/^\d+$/.test(at)?Number(at):params.has('halo')?initial.keys[0]:initial.hits?.[hit-1]??null)
+ sync()
+}else $('notice').textContent='未能读取演出目录，请确认 cast/takes.js 与本页一同保存。'
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@
       "uuid": "691380ef-0b00-4d3b-b1ec-a876e40614b8",
       "importer": "sprite-frame",
       "rawTextureUuid": "f59dff33-5f1d-422c-8566-28dd0a77c4b2",
-      "trimType": "auto",
+      "trimType": "none",
       "trimThreshold": 1,
       "rotated": false,
       "offsetX": 0,

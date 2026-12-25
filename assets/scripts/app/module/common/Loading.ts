@@ -1,20 +1,13 @@
-import CCAnimation from "../../../framework/creator/CCAnimation";
-import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
 
 @ccclass
 export default class Loading extends GameView {
-    private load: CCAnimation;
-
-    onLoad () {
-        super.onLoad()
-        this.load = this.getCpByType("load", CCAnimation)
-    }
-
     start () {
-        this.load.play("other/", "load", cc.WrapMode.Loop)
+        const light = this.getNode("load")
+        cc.tween(light).repeatForever(cc.tween()
+            .to(0.55, { opacity: 140 })
+            .to(0.55, { opacity: 255 })).start()
     }
-
 }

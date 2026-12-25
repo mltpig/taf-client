@@ -1,0 +1,229 @@
+[
+  {
+    "name": "三轮流火",
+    "who": "祝飞焰",
+    "skill": 100062,
+    "framesChecked": 168,
+    "framesShown": 150,
+    "drawnPoses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cast": [
+      [
+        30,
+        100062,
+        "release",
+        -218,
+        68,
+        0,
+        -12
+      ]
+    ],
+    "fields": [
+      [
+        46,
+        100062,
+        "field",
+        -138,
+        188,
+        null,
+        null
+      ],
+      [
+        66,
+        100062,
+        "field",
+        10,
+        -176,
+        null,
+        null
+      ],
+      [
+        82,
+        100062,
+        "field",
+        -129,
+        49,
+        null,
+        null
+      ]
+    ],
+    "pulses": [
+      51,
+      54,
+      60,
+      63,
+      69,
+      69,
+      72,
+      75,
+      78,
+      78,
+      81,
+      84,
+      87,
+      87,
+      87,
+      90,
+      93,
+      93,
+      96,
+      96,
+      99,
+      102,
+      105,
+      105,
+      111,
+      111,
+      114,
+      120,
+      123,
+      129
+    ],
+    "strokesOnFirstPulse": [
+      51,
+      69,
+      87
+    ],
+    "contacts": 63,
+    "contactsPerFrame": {
+      "51": 1,
+      "54": 1,
+      "60": 1,
+      "63": 1,
+      "69": 2,
+      "72": 1,
+      "75": 1,
+      "78": 2,
+      "81": 1,
+      "84": 1,
+      "87": 6,
+      "90": 4,
+      "93": 1,
+      "96": 5,
+      "99": 5,
+      "105": 5,
+      "111": 5,
+      "114": 5,
+      "120": 5,
+      "123": 5,
+      "129": 5
+    },
+    "identical": [
+      "casts",
+      "beats",
+      "hits",
+      "bullets",
+      "hp",
+      "supplement",
+      "path",
+      "contact",
+      "pulses"
+    ],
+    "equalDataSHA256": "578ea4e4b8e14d35e26b314df19235a8134207f07702c409bf6cd9effdfdd3ba",
+    "drawCallsMedianP95": [
+      [
+        74,
+        82
+      ],
+      [
+        75,
+        83.15
+      ]
+    ]
+  },
+  {
+    "name": "惊蛰",
+    "who": "棠惊蛰",
+    "skill": 100292,
+    "framesChecked": 132,
+    "framesShown": 93,
+    "drawnPoses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cast": [
+      [
+        30,
+        100292,
+        "release",
+        -218,
+        68,
+        0,
+        -12
+      ]
+    ],
+    "fields": [
+      [
+        35,
+        100292,
+        "field",
+        0,
+        -12,
+        null,
+        null
+      ]
+    ],
+    "pulses": [
+      45
+    ],
+    "strokesOnFirstPulse": [
+      45
+    ],
+    "contacts": 6,
+    "contactsPerFrame": {
+      "45": 6
+    },
+    "identical": [
+      "casts",
+      "beats",
+      "hits",
+      "bullets",
+      "hp",
+      "supplement",
+      "path",
+      "contact",
+      "pulses"
+    ],
+    "equalDataSHA256": "2495c57a0e07c4fd0e89090b516d5f69b15268d575e5792d424948c2a9dec7d1",
+    "drawCallsMedianP95": [
+      [
+        71,
+        85
+      ],
+      [
+        71,
+        87
+      ]
+    ]
+  }
+]

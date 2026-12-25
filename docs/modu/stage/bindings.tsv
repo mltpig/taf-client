@@ -1,0 +1,81 @@
+场景或预制体	Label 数	本组直接引用（不含动态）
+assets/res/scene/load.fire	1	inkStage/boat.png, inkStage/loadScene.jpg, inkStage/reflection.png, inkStage/soot.png
+assets/res/scene/login.fire	5	icon/common/biankuang.png, icon/common/smallTitle.png, inkStage/MoDuBrush.ttf, inkStage/cinnabar.png, inkStage/halo.png, inkStage/lamp.png, inkStage/login.jpg, inkStage/pendant.png, inkStage/sealRed.png, inkStage/soot.png, inkStage/stageFrame.png
+assets/res/scene/main.fire	23	icon/common/image1.png, icon/common/titleBg.png, inkStage/MoDuBrush.ttf, inkStage/ad.png, inkStage/award.png, inkStage/bell.png, inkStage/bestiary.png, inkStage/bill.png, inkStage/chat.png, inkStage/exchange.png, inkStage/fan.png, inkStage/gear.png, inkStage/homeFerry.png, inkStage/jade.png, inkStage/lamp.png, inkStage/paper.png, inkStage/parchment.png, inkStage/pay.png, inkStage/pendant.png, inkStage/rank.png, inkStage/reflection.png, inkStage/seal.png, inkStage/sealRed.png, inkStage/shore.jpg, inkStage/slate.png, inkStage/soot.png, inkStage/soul.png, inkStage/tome.png
+assets/res/scene/pve.fire	5	icon/common/titleBg.png, inkStage/jade.png, inkStage/plainXuan.jpg, inkStage/sealRed.png, map/heroPos.png
+assets/res/scene/tiledMap.fire	3	inkStage/jade.png, inkStage/shore.jpg
+assets/res/scene/update.fire	4	icon/big/healthy.png, inkStage/cinnabar.png, inkStage/jade.png, inkStage/loadScene.jpg, inkStage/soot.png
+assets/resources/prefab/common/awardItem.prefab	1	icon/common/biankuang.png
+assets/resources/prefab/common/awardPanel.prefab	0	
+assets/resources/prefab/common/clickPrefab.prefab	0	icon/common/biankuang.png
+assets/resources/prefab/common/detaileLayer.prefab	3	icon/common/titleBg.png
+assets/resources/prefab/common/dialogLayer.prefab	4	icon/common/biankuang.png, icon/common/titleBg2.png, inkStage/confirm.png, inkStage/jade.png, inkStage/lamp.png
+assets/resources/prefab/common/dialogueLayer.prefab	1	icon/common/biankuang.png, icon/fight/black.png
+assets/resources/prefab/common/fightHero.prefab	1	icon/common/biankuang.png, icon/common/titleBg.png
+assets/resources/prefab/common/flyAward.prefab	1	
+assets/resources/prefab/common/loading.prefab	0	inkStage/lamp.png
+assets/resources/prefab/common/messageHint.prefab	1	inkStage/soot.png
+assets/resources/prefab/common/newHero.prefab	3	icon/common/biankuang.png, icon/common/tips.png, icon/common/titleBg.png
+assets/resources/prefab/common/propItem.prefab	1	icon/common/biankuang.png
+assets/resources/prefab/common/propLayer.prefab	5	
+assets/resources/prefab/common/tipsLayer.prefab	1	icon/common/titleBg.png, inkStage/lamp.png
+assets/resources/prefab/common/titledLayer.prefab	2	icon/common/titleBg.png, inkStage/dragonDisc.png, inkStage/poster.png
+assets/resources/prefab/fight/bloodItem.prefab	0	icon/fight/black.png, icon/fight/progressbar.png
+assets/resources/prefab/fight/bulletItem.prefab	0	
+assets/resources/prefab/fight/crewItem.prefab	18	icon/common/add_image.png, icon/common/biankuang.png, icon/common/machineImage.png, icon/common/skillcanUse.png, icon/common/tips_button_image.png, icon/fight/atk_image.png, icon/fight/churt_image.png, icon/fight/crit_image.png, icon/fight/ga_image.png, icon/fight/ma_image.png, icon/fight/progressbar.png, icon/fight/rage_image.png, icon/fight/recovery_image.png, icon/fight/speed_image.png, inkStage/jade.png, inkStage/lacquer.png, inkStage/nocturne.png
+assets/resources/prefab/fight/defendLayer.prefab	16	icon/common/biankuang.png, icon/common/canUse.png, icon/common/info.png, icon/common/selectImage.png, icon/common/skill_bgimage.png, icon/common/special_coin_1.png, icon/common/titleBg.png, icon/fight/clock.png, inkStage/lacquer.png, inkStage/simple.png
+assets/resources/prefab/fight/dragBase.prefab	0	
+assets/resources/prefab/fight/equipItem.prefab	1	icon/common/selectImage.png
+assets/resources/prefab/fight/fightLayer.prefab	23	icon/common/biankuang.png, icon/common/hasagei.png, icon/common/selectImage.png, icon/common/skill_bgimage.png, icon/fight/black.png, icon/fight/clock.png, inkStage/lamp.png, inkStage/simple.png, inkStage/slate.png, inkStage/soot.png
+assets/resources/prefab/fight/flyAttr.prefab	1	font/mplus_hzk_12.ttf, icon/fight/black.png
+assets/resources/prefab/fight/flyItem.prefab	1	font/baojinumber_0.fnt, font/pugongnumber_0.fnt
+assets/resources/prefab/fight/handleLayer.prefab	23	icon/common/biankuang.png, icon/common/check_on.png, icon/common/check_on_bg.png, icon/common/tips_button_image.png, icon/fight/black.png, icon/fight/q1.png, icon/fight/q2.png, icon/fight/q3.png, icon/fight/q4.png, inkStage/simple.png
+assets/resources/prefab/fight/heroIcon.prefab	1	
+assets/resources/prefab/fight/heroItem.prefab	1	font/mplus_hzk_12.ttf
+assets/resources/prefab/fight/hurtLayer.prefab	17	icon/common/biankuang.png, icon/common/heroBg.png, icon/common/machineImage.png, icon/common/titleBg.png, icon/fight/atk_image.png, icon/fight/churt_image.png, icon/fight/crit_image.png, icon/fight/ga_image.png, icon/fight/ma_image.png, icon/fight/rage_image.png, icon/fight/recovery_image.png, icon/fight/speed_image.png
+assets/resources/prefab/fight/hurtRect.prefab	0	
+assets/resources/prefab/fight/jobLayer.prefab	18	icon/common/biankuang.png, icon/common/job1.png, icon/common/job2.png, icon/common/job3.png, icon/common/job4.png, icon/common/job5.png, icon/common/job6.png, icon/common/job7.png, icon/common/job8.png, icon/common/job9.png, icon/common/selectImage.png, icon/common/skill_bgimage.png
+assets/resources/prefab/fight/lordItem.prefab	0	
+assets/resources/prefab/fight/machineSelectLayer.prefab	4	icon/common/biankuang.png, icon/common/titleBg.png, inkStage/jade.png
+assets/resources/prefab/fight/monsterItem.prefab	0	
+assets/resources/prefab/fight/pveCommonResult.prefab	8	icon/common/biankuang.png, icon/common/titleBg2.png, inkStage/confirm.png
+assets/resources/prefab/fight/pveResult.prefab	8	icon/common/biankuang.png, icon/common/titleBg2.png, inkStage/confirm.png
+assets/resources/prefab/fight/pveSet.prefab	11	icon/common/biankuang.png, icon/common/check_on.png, icon/common/check_on_bg.png, icon/common/titleBg2.png, icon/fight/black.png, inkStage/confirm.png
+assets/resources/prefab/fight/runeSelectItem.prefab	1	icon/common/biankuang.png, icon/common/selectImage.png, icon/fight/black.png
+assets/resources/prefab/fight/runeSelectLayer.prefab	6	icon/common/biankuang.png, inkStage/cinnabar.png, inkStage/confirm.png, inkStage/dragon.png, inkStage/lacquer.png, inkStage/paper.png, inkStage/soot.png
+assets/resources/prefab/fight/shieldIcon.prefab	2	icon/common/biankuang.png
+assets/resources/prefab/fight/shieldItem.prefab	0	
+assets/resources/prefab/fight/shopItem.prefab	3	icon/common/biankuang_no.png, icon/fight/churt_image.png
+assets/resources/prefab/fight/skillLayer.prefab	3	icon/common/skill_bgimage.png
+assets/resources/prefab/main/achieveItem.prefab	4	icon/common/biankuang.png, icon/common/biankuang_no.png, icon/common/titleBg.png
+assets/resources/prefab/main/achieveLayer.prefab	0	icon/common/biankuang.png, icon/fight/black.png
+assets/resources/prefab/main/adHeroItem.prefab	0	icon/common/biankuang.png, icon/common/selectImage.png, icon/fight/black.png
+assets/resources/prefab/main/adLayer.prefab	8	icon/big/bg.jpg, icon/common/biankuang.png, icon/common/selectImage.png, icon/fight/black.png, inkStage/ad.png, inkStage/confirm.png, inkStage/onStage.png, inkStage/pendant.png
+assets/resources/prefab/main/attrItem.prefab	3	
+assets/resources/prefab/main/awardLayer.prefab	3	icon/big/bg.jpg, icon/common/info.png, icon/common/reddot.png, icon/common/smallTitle.png, inkStage/onStage.png, inkStage/pendant.png
+assets/resources/prefab/main/bookHeroDetail.prefab	11	icon/common/biankuang.png, icon/common/biankuang_no.png, icon/common/canUse.png, icon/common/selectImage.png, icon/common/tips_button_image.png, icon/common/titleBg.png, icon/common/titleBg2.png, inkStage/confirm.png, inkStage/simple.png
+assets/resources/prefab/main/bookHeroItem.prefab	3	inkStage/jade.png
+assets/resources/prefab/main/bookHeroNode.prefab	1	
+assets/resources/prefab/main/bookLayer.prefab	9	icon/big/bg.jpg, icon/common/biankuang.png, icon/common/smallTitle.png, icon/common/tips.png, icon/fight/black.png, inkStage/bestiary.png, inkStage/book.png, inkStage/fan.png, inkStage/onStage.png, inkStage/parchment.png, inkStage/pendant.png, inkStage/sealRed.png, inkStage/tome.png
+assets/resources/prefab/main/bookMonsterDetail.prefab	2	icon/common/titleBg2.png
+assets/resources/prefab/main/bookMonsterItem.prefab	1	inkStage/lacquer.png
+assets/resources/prefab/main/bookMonsterNode.prefab	1	
+assets/resources/prefab/main/bookRuneDetail.prefab	3	icon/common/titleBg2.png
+assets/resources/prefab/main/bookRuneItem.prefab	1	inkStage/lacquer.png
+assets/resources/prefab/main/bookRuneNode.prefab	1	
+assets/resources/prefab/main/dailyItem.prefab	4	icon/common/biankuang.png, icon/common/biankuang_no.png, icon/common/titleBg.png
+assets/resources/prefab/main/dailyLayer.prefab	0	icon/common/biankuang.png, icon/fight/black.png
+assets/resources/prefab/main/exchangeItem.prefab	1	icon/common/biankuang.png, icon/common/selectImage.png, icon/fight/black.png
+assets/resources/prefab/main/exchangeLayer.prefab	8	icon/common/biankuang.png, icon/common/check_on_bg.png, icon/common/skill_bgimage.png
+assets/resources/prefab/main/mapLayer.prefab	9	icon/big/bg.jpg, icon/common/biankuang.png, icon/common/selectImage.png, icon/common/tips_button_image.png, icon/common/titleBg.png, inkStage/onStage.png, inkStage/pendant.png
+assets/resources/prefab/main/mapPoint.prefab	2	inkStage/crossing1.jpg, inkStage/lacquer.png, inkStage/soot.png
+assets/resources/prefab/main/mapPoint2.prefab	2	inkStage/jade.png, inkStage/soot.png
+assets/resources/prefab/main/mapSelectLayer.prefab	9	icon/common/biankuang.png, icon/common/lockImage.png, icon/common/selectImage.png, icon/common/skill_bgimage.png, icon/common/titleBg.png, icon/common/titleBg2.png, icon/common/xiantiao.png, inkStage/confirm.png, inkStage/lamp.png
+assets/resources/prefab/main/rankItem.prefab	4	icon/common/biankuang.png, icon/fight/black.png
+assets/resources/prefab/main/rankLayer.prefab	14	icon/big/bg.jpg, icon/common/biankuang.png, icon/common/selectImage.png, icon/common/tips.png, icon/common/titleBg.png, icon/fight/black.png, inkStage/award.png, inkStage/book.png, inkStage/lamp.png, inkStage/onStage.png, inkStage/pendant.png, inkStage/rank.png
+assets/resources/prefab/main/rankTab.prefab	1	icon/common/smallTitle.png
+assets/resources/prefab/main/signLayer.prefab	21	icon/common/biankuang.png, icon/common/biankuang_no.png, icon/common/skill_bgimage.png, icon/fight/black.png
+assets/resources/prefab/set/nameLayer.prefab	5	icon/common/biankuang.png, icon/common/titleBg2.png, inkStage/confirm.png, inkStage/jade.png, inkStage/slate.png
+assets/resources/prefab/set/playLayer.prefab	21	icon/common/biankuang.png, icon/common/handle_image.png, icon/common/titleBg2.png, inkStage/award.png, inkStage/book.png, inkStage/chat.png, inkStage/confirm.png, inkStage/rank.png, inkStage/simple.png, inkStage/slate.png
+assets/resources/prefab/test1.prefab	0	
+assets/resources/prefab/test2.prefab	0

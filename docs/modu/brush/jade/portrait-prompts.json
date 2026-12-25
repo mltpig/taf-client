@@ -1,0 +1,90 @@
+{
+  "method": "内置 image_gen，纸偶取自 inkFilms 的首帧。每组两张原画由上到下对应两个编号。再逐人以分出的原画为参考，生成两列三行的动作图。",
+  "art": "Use case: illustration-story, original Chinese ink martial arts game ultimate move cut-in atlas. Generate one SQUARE sprite atlas with EXACTLY TWO completely separate ultra-wide horizontal paintings stacked vertically. Each occupies exactly 50% of the image height (a 2:1 panorama). The horizontal middle line at 50% must be plain pure pitch black for slicing, no drawn border. Image 1 is costume/identity ref for the TOP painting; Image 2 is costume/identity ref for BOTTOM painting. Each strip has a different single protagonist. Reinterpret the tiny references as spectacular richly hand-painted wuxia close-ups capturing the very instant of casting. Dramatic close low angle, powerful hand/weapon foreshortening, fierce eye detail, wind-blown hair, expressive diagonal momentum. Bust filling the height of each panel, face near horizontal center. Keep headwear. A masterwork of contemporary Chinese 写意重彩水墨, confident broken dry flying brush marks and mineral watercolors, bold flat shadow planes, pale rice-paper highlights and sparse exquisite antique gold hairlines, very strong graphic silhouette. Streaks of ink and pigment spray trail, hair and sleeves dissolve into wide black negative space. Pitch #000000 black background throughout, merging to black on ALL four edges of each cut-in, sharp face with ravishing detailed Chinese 2D animation ink linework. No text, seals, signatures, borders, UI, divider, scenery, tiled paper, neon, photorealism, 3D or chibi. Nothing crosses at 50%. Distinct identities and choreography, no shared accessories.\nUPPER painting: {first}\nLOWER painting: {second}",
+  "pairs": [
+    [
+      10001,
+      10010
+    ],
+    [
+      10002,
+      10003
+    ],
+    [
+      10004,
+      10006
+    ],
+    [
+      10007,
+      10009
+    ],
+    [
+      10011,
+      10017
+    ],
+    [
+      10018,
+      10019
+    ],
+    [
+      10021,
+      10023
+    ],
+    [
+      10024,
+      10025
+    ],
+    [
+      10027,
+      10029
+    ],
+    [
+      10030
+    ]
+  ],
+  "characters": {
+    "10001": "Fierce adult female swordmaster with jet black high ponytail, scarlet lotus ornament, scarlet and black robes with small gold lotus motif. Eyes narrowed, thrusting slim straight Chinese jian towards right foreground. Flying red ribbons and a downpour of blood-red sword-strokes.",
+    "10002": "Muscular broad-shouldered middle-aged black bearded warrior man with flowing ochre bandana, black sleeveless vest and golden yellow shoulder sash. Roaring as he delivers a huge square iron mallet overhead to the right; ochre and gold shards exploding.",
+    "10003": "Mysterious female assassin. Mouth and nose concealed behind cobalt blue fabric veil. High midnight hair bun with hanging golden hairpins and blue lotus embroidered sleeves. Flinging a fan of thin silver sewing needles with right hand, silver rain streaks.",
+    "10004": "Graceful male spellcaster with long black hair tied high by golden lotus and gold ribbons, flowing deep purple robes gold-embroidered. Swings a gold crescent moon scepter with lavender tidal breakers curving rightwards.",
+    "10006": "Female sun dancer with high long scarlet ponytail, gold daisy hair ornaments, vermillion-and-gold flowing costume, spins a sharp golden radiant sun wheel from her raised palm. Burning orange arcs and sparks.",
+    "10007": "Male spear master with long black windswept hair, emerald feather diadem, exposed tattooed right shoulder and peacock-green robe with gold feather motifs. Drives a long gold spear diagonally forward into great storm gusts of malachite and gold.",
+    "10009": "Regal woman in elaborate branching gold headdress with teal feathers, black hair whipping behind her. Embroidered turquoise and gold robes, flings rectangular vermilion paper talismans in a fan with a twist of her hand, turquoise river likened to a dragon in her wake.",
+    "10010": "White-haired elegant adult sorceress. Huge low tilted pale ivory flat disk bamboo hat trimmed with indigo, dangling teal tassel, flowing silver WHITE hair, very dark peacock blue and gold robes. Her two fingers cast pale ice plum blossoms with a curling frost wind rightwards, one cool pale blue eye glimpsed beneath the brim.",
+    "10011": "Stern young man in deep vermillion imperial robe, black horizontal rectangular board ceremonial mianguan crown hung with vertical gold bead curtains. Slashing with a massive Chinese calligraphy brush, scattering a ribbon of cinnabar ink.",
+    "10017": "Male marksman with golden long scarf, black hair held in topknot with yellow ribbons, black robes embroidered with ochre gold. Shown from bow side, drawn gold recurve bow and one arrow pointing right tight against cheek, intent eyes, flock of six gold ink wild geese streaks.",
+    "10018": "Young dark-haired male lancer with wild cobalt crest ponytail, winged silver helmet with blue plume, silver pauldrons and fluttering navy and ivory robes. Spear lunges with silver point in extreme perspective, swift ghostly white horse silhouette made of smoke behind.",
+    "10019": "Powerful red-haired male general with angular pointed golden crown, burgundy cloak, heavy antique gilded armor with lion mask clasp. Swings imposing bronze crescent guandao polearm as a brilliant golden tide shatters.",
+    "10021": "Woman with dark plum bun, lavender peony hair ornament, dangling gold pins, violet floral robes. Holds round engraved hand mirror toward viewer sending forth swirling gossamer threads of lavender silver silk, sly expression.",
+    "10023": "Reserved male swordsman long black hair under a broad indigo conical straw hat with gilt bamboo ribs. White scarf flying, midnight and ivory robes with golden bamboo. His right hand half-draws a straight sword back over his shoulder, single crack of silver across the darkness.",
+    "10024": "Woman with dark brown topknot and ornate gold ornaments, deep green and gold lotus robes. Mint cloth conceals her nose and mouth. Lifts a small round brass incense censer on a chain from raised fingers, unfurling thick translucent mint poison mist in curling layers.",
+    "10025": "Young adult woman with dark brown chignon and scarlet flower, singing expression. Red and ivory robes with gold embroidery, red streamers. Raises golden lotus lamp overhead and spreads vermilion spider lilies to the right by the hundreds.",
+    "10027": "Male puppeteer, long dark red hair, tall dark blue court hat with golden tassel, indigo and gold scholar robe. Crooked fingers pull gold silk marionette strings on a tiny red-robed shadow puppet dangling in foreground, his dispassionate eyes glint down.",
+    "10029": "Powerful athletic young adult woman with fiery auburn high ponytail and gold lotus headpiece, crimson sleeveless martial robes, gilt wrist bracers. One foreshortened clenched fist driving rightwards through yellow thunderstorm lightning.",
+    "10030": "Elegant female musician with pink peony in swept black hair bun and golden dangling hairpins, flowing rose pink robes embroidered with lotus. Vigorously strums four strings of pear shaped Chinese pipa, sending waves of peach petals and string ripples over black.",
+    "-1": "Xing Tian. Headless mountain-sized battle god with a tusked taotie belly, two blazing eyes on the chest, crescent axe, bronze sun shield and long red pennants. Black ink, vermilion and dry ochre gold."
+  },
+  "animation": "Use case: identity-preserve, game animation production sprite sheet. Turn the supplied original painting into SIX consecutive hand painted animation cels. EXACT GRID 2 COLUMNS x 3 ROWS, six equal wide panels, read left to right then down. Overall page 4:3 LANDSCAPE. Each panel exactly 2:1 widescreen, on black. No border or gutter or numbering. Split precisely at 50% width and 1/3 and 2/3 height. Each panel contains the same one character once, same bust close-up framing, eyes kept near center, same camera. Retain the reference's masterful fine brushwork Chinese ink and gold, exact character face, costume, hair, weapon, palette, solid pure black backdrop. NO text, no graphics, NO scenery, no opponent. Animate different actual body poses, not camera movements, no duplicates. Top row frames 1-2: still anticipation then eyes lift. Middle row 3-4: wind up and reach the exact reference pose. Bottom row 5-6: release, blast and follow-through, large expressive sweep of pigment to end. Progressively advance the gesture, flow of cloth and weapon trajectory, not disconnected poses. Movement: {action}",
+  "actions": {
+    "10001": "Her head is down and the sword is lowered in guard. Her gaze lifts, elbow retracts and the jian sweeps up in front of her eyes. Whip her shoulder across and thrust the blade rightward, flyaway red hair ribbons lag behind and then burst into a torrent of crimson sword streaks.",
+    "10002": "He clenches teeth and pulls his heavy mallet back. He roars and raises the mallet with both hands above his head then smashes it down to his right out of shot, headband streaming, the weight of the blow scattering angular bronze gold chips.",
+    "10003": "She turns from closed eyes to sharp gaze. Veil fluttering, she whips the hand up to her cheek, coils, then flicks wrist out rightwards and fans palm open, a volley of silver acupuncture needles flies off to the right in an indigo rain.",
+    "10004": "He slowly lifts golden crescent scepter in front of closed eyes then opens eyes, twists his wrist and sharply swings rightward, crescent tassel trailing as a breaking wave of lavender ink rushes across.",
+    "10006": "Her chin dips as a single golden spark forms in her curled fingers. Hand turns upward, fingers unfurl, she tosses her head back as the sun wheel spins and flares in her palm. She hurls it off-screen to the right in an explosive torrent of molten gold fire. Long hair lashes behind.",
+    "10007": "Lower the spear in guard, pull back the spear haft, coil shoulder then drive a powerful spear lunge to the right. Point passes the camera, the tassel and robe billow, an emerald and gold gale streaks across the screen.",
+    "10009": "She bows head, raises three vermilion talismans from below, fans them before her eyes, tilts chin up and releases them to the right in a burst of turquoise dragon wind, gold hairpins trailing.",
+    "10010": "Start with her face hidden beneath the white hat brim and her hand lowered. She tips her head up, revealing her pale ice-blue eye. Two fingers rise together by her lips in a sword mudra, then cast out in a sharp horizontal sweep towards the right, silver hair and hat tassel follow in wind. A white frost gale of ice plum blossoms bursts from her fingertips.",
+    "10011": "Imperial bead curtain swings as he turns, lifts a calligraphy brush over shoulder, then slashes once forcefully with the giant white brush from the top left towards lower right, a sweep of cinnabar ink sprays across.",
+    "10017": "Starts holding bow lowered, lifts the gold recurve bow, nocks, pulls the string until the arrow touches his cheek, sights, releases one arrow to the right. Scarf and long yellow ribbons billow behind, gold birds streak in its wake.",
+    "10018": "Turns, whips his blue helmet plume into motion and pulls spear back, elbow coiled. He lunges sharply and thrusts his silver spear into the right foreground. Ghostly white horse charge trails as a spear flash fills the panel.",
+    "10019": "He turns his red hair and golden shoulder plates, hauls the great crescent polearm up with both arms, and unleashes a sweeping guandao strike towards lower right, swath of glittering bronze ink shatters from the blade.",
+    "10021": "Mischievous woman turns her violet eyes, lifts her ornate round hand mirror to eye level with the reflective side OUT, rotates wrist and offers it towards the right, sending fine silver and violet threads flying.",
+    "10023": "Start with his face in the shadow of the blue conical hat and chin dipped. He lifts chin with a cold stare. Fingers close around hilt over shoulder, draws his sword and sweeps a single silver horizontal cut to the right. Scarf flutters.",
+    "10024": "She turns her veiled face, lifts the golden censer by its chain from below frame, swings it in rising arc above shoulder and sends curling waves of jade vapor towards right. Chain follows momentum, close on her green eyes.",
+    "10025": "Eyes closed as she cradles a small golden lotus bud, opens eyes, lifts both her head and the glowing lotus above as it blossoms, sending a tide of red spider lilies and flowing red streamers sweeping across.",
+    "10027": "The sly puppeteer leans in, raises his hand and curls, spreads, sharply pulls fingers upward, a small red marionette leaps on thin taut gold threads into the air. Red hair and gold tassels swing in counter-motion.",
+    "10029": "She dips her head, brings fists up into a tight guard. Twisting her torso she pulls one fist back near face, then releases a powerful foreshortened punch to right foreground. Hair flying wildly, golden lightning impact.",
+    "10030": "She closes her eyes and bows over her pipa, fingers hover about to play, flicks her wrist and strums across the strings in one sweeping flourish. Tosses her head back as golden sonic ripples and pink petals surge rightward.",
+    "-1": "Six individual detail shots in a two by three grid. Stomp on cliff, shield toward camera, dark closed lids, opened red eyes, hand gripping the shaft, axe overhead. Insert the panoramic eclipse above the mountain range between the fourth and fifth detail."
+  }
+}

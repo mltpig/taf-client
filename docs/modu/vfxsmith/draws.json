@@ -1,0 +1,132 @@
+[
+  {
+    "group": 1,
+    "before": {
+      "drawCallsMedianP95": [
+        153.0,
+        162.55
+      ],
+      "msMedianP95": [
+        16.6,
+        18.06
+      ],
+      "frames": 300
+    },
+    "after": {
+      "drawCallsMedianP95": [
+        153.0,
+        169.55
+      ],
+      "msMedianP95": [
+        16.6,
+        18.1
+      ],
+      "frames": 300,
+      "paintPeak": 36
+    }
+  },
+  {
+    "group": 2,
+    "before": {
+      "drawCallsMedianP95": [
+        150.5,
+        167.55
+      ],
+      "msMedianP95": [
+        16.5,
+        18.45
+      ],
+      "frames": 300
+    },
+    "after": {
+      "drawCallsMedianP95": [
+        152.0,
+        168.0
+      ],
+      "msMedianP95": [
+        16.7,
+        18.3
+      ],
+      "frames": 300,
+      "paintPeak": 21
+    }
+  },
+  {
+    "group": 3,
+    "before": {
+      "drawCallsMedianP95": [
+        149.0,
+        157.0
+      ],
+      "msMedianP95": [
+        16.7,
+        17.8
+      ],
+      "frames": 300
+    },
+    "after": {
+      "drawCallsMedianP95": [
+        150.0,
+        158.0
+      ],
+      "msMedianP95": [
+        16.6,
+        18.2
+      ],
+      "frames": 300,
+      "paintPeak": 23
+    }
+  },
+  {
+    "group": 4,
+    "before": {
+      "drawCallsMedianP95": [
+        152.0,
+        159.0
+      ],
+      "msMedianP95": [
+        16.7,
+        18.4
+      ],
+      "frames": 300
+    },
+    "after": {
+      "drawCallsMedianP95": [
+        153.0,
+        159.55
+      ],
+      "msMedianP95": [
+        16.65,
+        18.35
+      ],
+      "frames": 300,
+      "paintPeak": 26
+    }
+  },
+  {
+    "group": 5,
+    "before": {
+      "drawCallsMedianP95": [
+        153.5,
+        163.0
+      ],
+      "msMedianP95": [
+        16.6,
+        18.0
+      ],
+      "frames": 300
+    },
+    "after": {
+      "drawCallsMedianP95": [
+        154.0,
+        164.0
+      ],
+      "msMedianP95": [
+        16.7,
+        18.0
+      ],
+      "frames": 300,
+      "paintPeak": 46
+    }
+  }
+]

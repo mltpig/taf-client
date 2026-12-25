@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import ListItem from "../../../framework/creator/ListItem";
 import DisUtils from "../../../framework/utils/DisUtils";
 import PlayerManager from "../../manager/PlayerManager";
@@ -49,7 +50,7 @@ export default class ExchangeItem extends ListItem {
 
     onTouchEnd (name: string) { 
         if (this.isMax) {
-            GameUtils.messageHint("该英雄已满阶")  
+            GameUtils.messageHint(uiCopy.ExchangeItem.onTouchEnd)
             return
         }
 

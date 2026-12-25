@@ -1,73 +1,79 @@
-import GameManager from "../../manager/GameManager";
-import { FLYTYPE, NODEPOOLTYPE } from "../../other/FightEnum";
-import { random2 } from "../../other/Global";
-import GameView from "../GameView";
+import type ActorBase from "../../model/ActorBase"
 
-/**
- * 飘血
- */
- const {ccclass, property} = cc._decorator;
+const {ccclass, property} = cc._decorator
+const spacing = .112
+const life = .72
 
- @ccclass
-export default class FlyItem extends GameView {
-    private numTxt: cc.Label;
-    private animation: cc.Animation;
-
-    @property(cc.Font)
-    hurtFont = null
-    @property(cc.Font)
-    critFont = null
+// One independent ink trail per hit, driven by the combat clock.
+@ccclass
+export default class FlyItem extends cc.Component {
+    @property(cc.Font) hurtFont: cc.Font = null
+    @property(cc.Font) critFont: cc.Font = null
+    private label: cc.Label
+    private waiting: ActorBase
+    private lane: number
+    private drift: number
+    private startSpread: number
+    private row: number
+    private lift: number
+    private below: boolean
+    owner: string
+    age: number
+    crit: boolean
+    x: number
+    y: number
 
     onLoad () {
-        super.onLoad()
-        this.numTxt = this.getCpByType("numTxt", cc.Label)
-        this.animation = this.node.getComponent(cc.Animation)
+        this.label = this.node.getChildByName("numTxt").getComponent(cc.Label)
     }
 
-    showFly (str: string, type: FLYTYPE) {
-        this.numTxt.string = str
-        switch (type) {
-            case FLYTYPE.hurt:
-            default:
-                this.numTxt.font = this.hurtFont
-                this.showHurt()
-                break;
-            case FLYTYPE.treat:
-                this.showHurt()
-                break;
-            case FLYTYPE.crit:
-                this.numTxt.font = this.critFont
-                this.showHurt()
-                break;
+    show (word:string, crit:boolean, pos:{x:number,y:number,immediate?:boolean}, target:ActorBase, previous:FlyItem, ceiling:number) {
+        const size=crit ? 25 : 21
+        this.label.font = crit ? this.critFont : this.hurtFont
+        this.label.fontSize = this.label.lineHeight = size
+        this.label.string = word
+        this.label.node.scaleX=Math.min(1,44/(size*word.length*39/64))
+        this.owner = target?.uid
+        this.crit = crit
+        this.x = pos.x
+        const height = target?.nsize?.height || 0
+        this.y = pos.y-height/2
+        this.lane=previous ? (previous.lane+1)%3 : 0
+        this.drift=this.lane===0 ? 0 : (this.lane===1 ? -1 : 1)*50
+        this.below=previous ? previous.below : ceiling-this.y<height+95
+        this.lift=this.below ? 8 : height*.78
+        // Simultaneous basic hits open into three lanes at once. Keep the
+        // staggered paths for spell volleys and reset offsets on pool reuse.
+        const crowded=pos.immediate && previous && previous.age<spacing
+        this.startSpread=crowded ? .58 : 0
+        this.row=crowded ? (previous.row+Number(this.lane===0))%3 : 0
+        this.age = !pos.immediate && previous ? Math.min(0,previous.age-(previous.age<-.5 ? .06 : spacing)) : 0
+        this.waiting=this.age<0 ? target : null
+        this.advance(0)
+    }
+
+    advance (dt:number) {
+        this.age+=dt
+        const m=this.waiting
+        if (m) {
+            // Snapshot the feet on release so old hits never follow a recycled enemy.
+            if (cc.isValid(m,true) && m.uid===this.owner && !m.isDead && m.node?.activeInHierarchy) {
+                this.x=m.node.x
+                this.y=m.node.y-(m.nsize?.height || 0)/2
+                if (this.age>=0) this.waiting=null
+            } else this.waiting=null
         }
+        const t=Math.max(0,this.age/life)
+        if(t>=1)return true
+        const u=1-t
+        const spread=1-u**8
+        const rise=this.row*21+this.lift*spread+152*t
+        const lateral=this.startSpread+(1-this.startSpread)*spread
+        this.node.setPosition(this.x+this.drift*lateral,this.y+(this.below ? -rise : rise))
+        this.node.scale=.44+.68*(1-u*u)
+        this.node.opacity=this.age<0 ? 0 : Math.min(255,172+t*1200,u*720)
+        return false
     }
 
-    showHurt () {
-        // 随机位置
-        let p = cc.v2(this.node.x, this.node.y)
-        let num = 10
-        this.node.setPosition(cc.v2(p.x + random2(-num,num), p.y + random2(-num,num)))
-
-        let self = this
-        this.animation.play("flyItemAnimation", 0)
-
-        let callback = function () {
-            let fm = GameManager.getFM()
-            fm.flyNumber = fm.flyNumber - 1
-            fm.putPool(NODEPOOLTYPE.fly, self.node)
-        }
-        
-        // cc.tween(self.node)
-        //     .to(0, {opacity: 0})
-        //     .by(0.28, {y: 20, opacity: 255}, {easing: "backOut"})
-        //     .delay(0.3)
-        //     .by(0.02, {y: 20, opacity: 0}, {easing: "backIn"})
-        //     .call(callback)
-        //     .start()
-
-        cc.tween(self.node)
-            .delay(1)
-            .call(callback)
-            .start()
-    }
+    onDisable () { this.waiting=null }
 }

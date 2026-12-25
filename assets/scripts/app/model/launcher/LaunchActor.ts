@@ -1,6 +1,7 @@
 import { STATETYPE } from "../../other/FightEnum";
 import ActorBase from "../ActorBase";
 import UnitBase from "../UnitBase";
+import InkTheatre from "../InkTheatre";
 
 /**
  * 发射器
@@ -13,6 +14,10 @@ export default class LaunchActor extends UnitBase {
     setData (data: launchData) {
         this.data = data
         this.targetPos = this.data.targetPos
+        // Both a hero and a brush echo enter here. Each launcher has its
+        // own origin, even when it shares the caster and the same skill.
+        if (this.fm.ink.visible)
+            InkTheatre.cue(this.fm.ink,+data.bAttr.id,'release',data.startPos,data.targetPos)
     }
 
     createBullet () {

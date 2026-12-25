@@ -20,7 +20,7 @@ export default class BulletHalo extends BulletBase {
 
     bulletStart () {
         super.bulletStart()
-        this.targetPos = cc.v2(this.attacker.node.x, this.attacker.node.y)
+        this.targetPos = this.fm.brush ? this.node.getPosition() : this.attacker.node.getPosition()
     }
 
     // 进入

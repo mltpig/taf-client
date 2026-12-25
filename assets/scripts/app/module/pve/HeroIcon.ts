@@ -1,9 +1,10 @@
+import {uiCopy,formatCopy} from "./ModuTables"
 const {ccclass, property} = cc._decorator;
 
 import ListItem from "../../../framework/creator/ListItem"
 import DisUtils from "../../../framework/utils/DisUtils";
 import PlayerManager from "../../manager/PlayerManager";
-import StaticManager from "../../manager/StaticManager";
+import { setAttackRange } from "../../model/hero/AttackRange";
 import { DS } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
 
@@ -12,7 +13,6 @@ export default class HeroIcon extends ListItem {
     public data: HEROINFO;
     private headIcon: cc.Node;
     private txtName: cc.Label;
-    public rangeNode: cc.Node;
 
     onLoad () {
         super.onLoad()
@@ -26,18 +26,17 @@ export default class HeroIcon extends ListItem {
 
         // 几阶几级
         let heroLocalData = PlayerManager.getHeroData(this.data.id)
-        let str = DS(heroLocalData.level) + "阶" + DS(heroLocalData.exp) + "级"
+        let str = formatCopy(uiCopy.HeroIcon.setData, DS(heroLocalData.level), DS(heroLocalData.exp))
         this.txtName.string = str
     }
 
     // 普攻范围
     showRange (show: boolean) {
-        if (!this.rangeNode) {
-            this.rangeNode = DisUtils.newSprite2("icon/big/range")
-            this.rangeNode.scale = this.data.atkRange / 50
-            this.rangeNode.zIndex = -1
-            this.node.addChild(this.rangeNode)
+        setAttackRange(this.node, this.data, show)
+        this.headIcon.stopAllActions()
+        this.headIcon.scale = 1
+        if (show) {
+            cc.tween(this.headIcon).to(.09, {scale: 1.18}).to(.11, {scale: 1.08}).start()
         }
-        this.rangeNode.active = show
     }
 }

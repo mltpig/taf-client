@@ -1,0 +1,3528 @@
+{
+  "nativeArts": true,
+  "avatarAndVolley": true,
+  "localOverlap": true,
+  "oneAimedAltar": true,
+  "anchors": [
+    "rank",
+    "water",
+    "bloodRain",
+    "dharma",
+    "roar",
+    "altar",
+    "sickle",
+    "taiji",
+    "snow",
+    "grasp",
+    "fan",
+    "cyclone",
+    "rain",
+    "laser",
+    "rift",
+    "higan",
+    "storm",
+    "bloodPoint",
+    "windTip",
+    "windBreak",
+    "arc",
+    "sickle2",
+    "sickle3",
+    "sickle4",
+    "sickle5",
+    "pistil"
+  ],
+  "fieldPeaks": [
+    {
+      "id": 100012,
+      "graphic": "bloodRain",
+      "delay": 0.3,
+      "frame": 8
+    },
+    {
+      "id": 100092,
+      "graphic": "taiji",
+      "delay": 0.2,
+      "frame": 13
+    },
+    {
+      "id": 100102,
+      "graphic": "snow",
+      "delay": 0.3,
+      "frame": 9
+    },
+    {
+      "id": 100112,
+      "graphic": "grasp",
+      "delay": 0.6,
+      "frame": 13
+    },
+    {
+      "id": 100252,
+      "graphic": "higan",
+      "delay": 0.2,
+      "frame": 6
+    },
+    {
+      "id": 100292,
+      "graphic": "storm",
+      "delay": 0.1,
+      "frame": 12
+    }
+  ],
+  "atlases": [
+    [
+      4020,
+      4029
+    ],
+    [
+      4020,
+      4030
+    ]
+  ],
+  "fireSize": [
+    205.531914893617,
+    210
+  ],
+  "altarRatio": true,
+  "clips": 105,
+  "frames": 1514,
+  "pooledFrames": 64,
+  "strokeAtlas": true,
+  "paused": true,
+  "doubleSpeed": true,
+  "pauseAgain": true,
+  "disabled": true,
+  "reused": true,
+  "peak": 76,
+  "dense": true,
+  "expired": true,
+  "spriteFrames": true,
+  "crossContact": true,
+  "crossFaded": true,
+  "echoContact": true,
+  "echoFaded": true,
+  "shatterContact": true,
+  "shatterFaded": true,
+  "brushAspect": [
+    "wall",
+    "seal",
+    "boss",
+    "storm",
+    "wildfire",
+    "prison",
+    "river",
+    "summon",
+    "venom",
+    "chord"
+  ],
+  "skillCircles": 0,
+  "noPostHitRings": true,
+  "oneBossWarning": true,
+  "brushEffects": true,
+  "warningsOnly": true,
+  "brushExpired": true,
+  "realCrowd": true,
+  "screens": [],
+  "skills": [
+    100012,
+    100022,
+    100032,
+    100042,
+    100062,
+    100072,
+    100092,
+    100102,
+    100112,
+    100172,
+    100182,
+    100192,
+    100211,
+    100232,
+    100242,
+    100252,
+    100272,
+    100292,
+    100302
+  ],
+  "passives": [
+    0,
+    30006,
+    30020,
+    30047
+  ],
+  "visiblePoses": {
+    "rank": 27,
+    "water": 17,
+    "razor": 25,
+    "bloom": 20,
+    "bloodRain": 41,
+    "dharma": 12,
+    "brush": 16,
+    "roar": 28,
+    "altar": 44,
+    "sickle": 8,
+    "taiji": 26,
+    "snow": 19,
+    "grasp": 25,
+    "fan": 19,
+    "cyclone": 20,
+    "rain": 29,
+    "laser": 24,
+    "voidCut": 18,
+    "rift": 43,
+    "higan": 30,
+    "delayCut": 28,
+    "storm": 25,
+    "cross": 20
+  },
+  "spiritWaits": true,
+  "spiritVolleys": true,
+  "resolvedVolley": true,
+  "resolvedVolleyClears": true,
+  "fieldStart100182": true,
+  "fieldStart100232": true,
+  "localOnly": true,
+  "auxiliary": [
+    {
+      "id": 100012,
+      "beat": "strike",
+      "key": "bloodPoint",
+      "pose": 3
+    },
+    {
+      "id": 100022,
+      "beat": "field",
+      "key": "windTip",
+      "pose": 3
+    },
+    {
+      "id": 100022,
+      "beat": "pulse",
+      "key": "windBreak",
+      "pose": 6
+    },
+    {
+      "id": 100032,
+      "beat": "release",
+      "key": "arc",
+      "pose": 11
+    },
+    {
+      "id": 100032,
+      "beat": "strike",
+      "key": "strike_blue",
+      "pose": 1
+    },
+    {
+      "id": 100072,
+      "beat": "sweep",
+      "key": "sickle2",
+      "pose": 3
+    },
+    {
+      "id": 100072,
+      "beat": "sweep",
+      "key": "sickle3",
+      "pose": 3
+    },
+    {
+      "id": 100072,
+      "beat": "sweep",
+      "key": "sickle4",
+      "pose": 3
+    },
+    {
+      "id": 100072,
+      "beat": "sweep",
+      "key": "sickle5",
+      "pose": 7
+    },
+    {
+      "id": 100102,
+      "beat": "pulse",
+      "key": "hail",
+      "pose": 1
+    },
+    {
+      "id": 100112,
+      "beat": "pulse",
+      "key": "claw",
+      "pose": 17
+    },
+    {
+      "id": 100172,
+      "beat": "strike",
+      "key": "strike_amber",
+      "pose": 1
+    },
+    {
+      "id": 100232,
+      "beat": "field",
+      "key": "barrage",
+      "pose": 15
+    },
+    {
+      "id": 100192,
+      "beat": "strike",
+      "key": "smite",
+      "pose": 2
+    },
+    {
+      "id": 100211,
+      "beat": "strike",
+      "key": "flare",
+      "pose": 1
+    },
+    {
+      "id": 100252,
+      "beat": "strike",
+      "key": "pistil",
+      "pose": 4
+    },
+    {
+      "id": 100302,
+      "beat": "strike",
+      "key": "cross",
+      "pose": 9
+    }
+  ],
+  "allRegistered": true,
+  "waterCap": true,
+  "oneSeal": true,
+  "fieldRadius": {
+    "100182": 115,
+    "100232": 102
+  },
+  "noPrematureField100182": true,
+  "radialFilter100182": true,
+  "noPrematureField100232": true,
+  "radialFilter100232": true,
+  "barrageAtField": true,
+  "threeClosest": true,
+  "noDuplicateCyclone": true,
+  "earlyCycloneExpiry": true,
+  "cyclonesExpired": true,
+  "allRifts": true,
+  "noStack": true,
+  "riftPause": true,
+  "moving": true,
+  "noLateSpawn": true,
+  "retired": true,
+  "riftOff": true,
+  "empty": true,
+  "single": true,
+  "singleCyclone": true,
+  "twoCyclones": true,
+  "flush": true,
+  "reopen": true,
+  "exit": true,
+  "frameTableHash": "c3e34aeab4385dbe88df64a145d79a53f40ec2e3e3d7e40576d21f6dadaac730",
+  "drawOnPose": true,
+  "launches": [
+    {
+      "id": 100011,
+      "heroId": 10001,
+      "name": "\u6c88\u7167\u7ea2",
+      "rig": "h10001",
+      "style": "voidCut",
+      "flight": "wave_100011",
+      "contact": "seal_100011",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 33,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 33,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "rouge",
+      "palette": [
+        3343901,
+        7604523,
+        11538488,
+        15144775,
+        16734074,
+        16758957,
+        16776430
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "pausedVisibility": true,
+      "hpLoss": 80,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100011,
+      "heroId": 10001,
+      "name": "\u6c88\u7167\u7ea2",
+      "rig": "h10001",
+      "style": "voidCut",
+      "flight": "wave_100011",
+      "contact": "seal_100011",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 17,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          92
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 17,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "rouge",
+      "palette": [
+        3343901,
+        7604523,
+        11538488,
+        15144775,
+        16734074,
+        16758957,
+        16776430
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "pausedVisibility": true,
+      "hpLoss": 92,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100111,
+      "heroId": 10011,
+      "name": "\u664f\u65e0\u548e",
+      "rig": "h10011",
+      "style": "brush",
+      "flight": "wave_100111",
+      "contact": "seal_100111",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 13,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          46
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 13,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "wine",
+      "palette": [
+        2688285,
+        5637413,
+        8586801,
+        11342913,
+        14169956,
+        16220294,
+        16770761
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 8.038873388460929e-14,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 46,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100231,
+      "heroId": 10023,
+      "name": "\u88f4\u6b62\u6208",
+      "rig": "h10023",
+      "style": "voidCut",
+      "flight": "wave_100231",
+      "contact": "seal_100231",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 33,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          57
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 33,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "steel",
+      "palette": [
+        661282,
+        2176331,
+        3625585,
+        6323610,
+        9876681,
+        13098987,
+        16777204
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 1.1368683772161603e-13,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 57,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100061,
+      "heroId": 10006,
+      "name": "\u795d\u98de\u7130",
+      "rig": "h10006",
+      "style": "brush",
+      "flight": "wave_100061",
+      "contact": "seal_100061",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 20,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          46
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 20,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "vermilion",
+      "palette": [
+        4197897,
+        9314054,
+        12988419,
+        15944204,
+        16742688,
+        16757853,
+        16775901
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 8.038873388460929e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 46,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100231,
+      "heroId": 10023,
+      "name": "\u88f4\u6b62\u6208",
+      "rig": "h10023",
+      "style": "voidCut",
+      "flight": "wave_100231",
+      "contact": "seal_100231",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 17,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          67
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 17,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "steel",
+      "palette": [
+        661282,
+        2176331,
+        3625585,
+        6323610,
+        9876681,
+        13098987,
+        16777204
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "aimSeparated": true,
+        "reused": true,
+        "paused": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 67,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100111,
+      "heroId": 10011,
+      "name": "\u664f\u65e0\u548e",
+      "rig": "h10011",
+      "style": "brush",
+      "flight": "wave_100111",
+      "contact": "seal_100111",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": true,
+      "swift": true,
+      "beat": "strike",
+      "step": 1,
+      "events": [
+        [
+          0,
+          "hit"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          46
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 0,
+      "contactSamples": 0,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "wine",
+      "palette": [
+        2688285,
+        5637413,
+        8586801,
+        11342913,
+        14169956,
+        16220294,
+        16770761
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 0,
+        "visible": 0,
+        "starts": [],
+        "cuts": [],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": []
+      },
+      "direct": true,
+      "hpLoss": 46,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100031,
+      "heroId": 10003,
+      "name": "\u79e6\u542c\u96e8",
+      "rig": "h10003",
+      "style": "brush",
+      "flight": "wave_100031",
+      "contact": "seal_100031",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 10,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 10,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "cobalt",
+      "palette": [
+        529206,
+        1451392,
+        1983156,
+        3235824,
+        7445242,
+        11785983,
+        16776954
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 40,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100041,
+      "heroId": 10004,
+      "name": "\u8fdf\u661f\u91ce",
+      "rig": "h10004",
+      "style": "voidCut",
+      "flight": "wave_100041",
+      "contact": "seal_100041",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 33,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 33,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "iris",
+      "palette": [
+        1446711,
+        3941734,
+        6501777,
+        8737483,
+        11897086,
+        14732287,
+        16777215
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 40,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100091,
+      "heroId": 10009,
+      "name": "\u5deb\u9752\u7bc6",
+      "rig": "h10009",
+      "style": "voidCut",
+      "flight": "wave_100091",
+      "contact": "seal_100091",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 17,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 17,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "lagoon",
+      "palette": [
+        203563,
+        474445,
+        416886,
+        36776,
+        2474971,
+        8058879,
+        16121855
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 10,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100181,
+      "heroId": 10018,
+      "name": "\u9a86\u4e58\u98ce",
+      "rig": "h10018",
+      "style": "voidCut",
+      "flight": "wave_100181",
+      "contact": "seal_100181",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 33,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          69
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 33,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "lapisBlue",
+      "palette": [
+        464690,
+        669036,
+        1332376,
+        1275611,
+        4306687,
+        10608383,
+        16056319
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 8.038873388460929e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 69,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100021,
+      "heroId": 10002,
+      "name": "\u91d1\u783a",
+      "rig": "h10015",
+      "style": "brush",
+      "flight": "wave_100021",
+      "contact": "seal_100021",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 10,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          75
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 10,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "honey",
+      "palette": [
+        3872006,
+        8139270,
+        12343051,
+        16027916,
+        16760369,
+        16771221,
+        16776428
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 75,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100071,
+      "heroId": 10007,
+      "name": "\u987e\u96c1\u884c",
+      "rig": "h10007",
+      "style": "brush",
+      "flight": "wave_100071",
+      "contact": "seal_100071",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 20,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          70
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 20,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "kingfisher",
+      "palette": [
+        337443,
+        545341,
+        357717,
+        831089,
+        4446611,
+        10878910,
+        15990763
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 8.038873388460929e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 70,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100171,
+      "heroId": 10017,
+      "name": "\u71d5\u5317\u5ddd",
+      "rig": "h10017",
+      "style": "brush",
+      "flight": "wave_100171",
+      "contact": "seal_100171",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 10,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 10,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "marigold",
+      "palette": [
+        3547658,
+        7492116,
+        11501832,
+        15120137,
+        16768057,
+        16513444,
+        16777201
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 40,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100291,
+      "heroId": 10029,
+      "name": "\u68e0\u60ca\u86f0",
+      "rig": "h10029",
+      "style": "brush",
+      "flight": "wave_100291",
+      "contact": "seal_100291",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 20,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          130
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 20,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "redGold",
+      "palette": [
+        3540250,
+        7474210,
+        11669538,
+        14624286,
+        16744738,
+        16765536,
+        16777179
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 130,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100101,
+      "heroId": 10010,
+      "name": "\u767d\u51dd\u971c",
+      "rig": "h10010",
+      "style": "voidCut",
+      "flight": "wave_100101",
+      "contact": "seal_100101",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 13,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          37
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 13,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "glacier",
+      "palette": [
+        1189440,
+        2446468,
+        4361658,
+        7519976,
+        11069951,
+        15073023,
+        16777215
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 37,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100241,
+      "heroId": 10024,
+      "name": "\u6e29\u542b\u70df",
+      "rig": "h10024",
+      "style": "brush",
+      "flight": "wave_100241",
+      "contact": "seal_100241",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 20,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 20,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "malachite",
+      "palette": [
+        402458,
+        739368,
+        2518069,
+        5216308,
+        9359170,
+        13037435,
+        16121823
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 12,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100271,
+      "heroId": 10027,
+      "name": "\u6851\u5bc4\u821f",
+      "rig": "h10027",
+      "style": "voidCut",
+      "flight": "wave_100271",
+      "contact": "seal_100271",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 26,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 26,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "inkBlue",
+      "palette": [
+        462620,
+        1121844,
+        1390422,
+        2185351,
+        4689854,
+        9755117,
+        16774616
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 40,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100191,
+      "heroId": 10019,
+      "name": "\u95fb\u4e5d\u7ae0",
+      "rig": "h10019",
+      "style": "brush",
+      "flight": "wave_100191",
+      "contact": "seal_100191",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 20,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          70
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 20,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "bronze",
+      "palette": [
+        3281928,
+        6563600,
+        10240025,
+        13070632,
+        15180106,
+        16768131,
+        16774362
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 1.1368683772161603e-13,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 70,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100301,
+      "heroId": 10030,
+      "name": "\u67f3\u5341\u97f3",
+      "rig": "h10030",
+      "style": "voidCut",
+      "flight": "wave_100301",
+      "contact": "seal_100301",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 17,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          89
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 17,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "sakura",
+      "palette": [
+        3935018,
+        7935296,
+        12002912,
+        15679619,
+        16744620,
+        16760276,
+        16775155
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 1.1368683772161603e-13,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 89,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100212,
+      "heroId": 10021,
+      "name": "\u58a8\u8fde\u4e1d",
+      "rig": "h10021",
+      "style": "voidCut",
+      "flight": "wave_100212",
+      "contact": "seal_100212",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 33,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 33,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "plum",
+      "palette": [
+        2689836,
+        6231892,
+        9315438,
+        12205208,
+        15034289,
+        16759523,
+        16774654
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 60,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100253,
+      "heroId": 10025,
+      "name": "\u5510\u5c0f\u6ee1",
+      "rig": "h10025",
+      "style": "brush",
+      "flight": "wave_100253",
+      "contact": "seal_100253",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 10,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 10,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "persimmon",
+      "palette": [
+        3803412,
+        7672860,
+        11870245,
+        15348785,
+        16738391,
+        16754831,
+        16773836
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 5.684341886080802e-14,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 40,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "multiTarget": [
+    {
+      "id": 100021,
+      "heroId": 10002,
+      "name": "\u91d1\u783a",
+      "rig": "h10015",
+      "style": "brush",
+      "flight": "wave_100021",
+      "contact": "seal_100021",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 20,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          75
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 20,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "honey",
+      "palette": [
+        3872006,
+        8139270,
+        12343051,
+        16027916,
+        16760369,
+        16771221,
+        16776428
+      ],
+      "multi": {
+        "targets": [
+          0
+        ],
+        "cuts": [
+          0
+        ],
+        "hpLoss": [
+          75,
+          0,
+          0
+        ]
+      },
+      "thread": {
+        "onPose": true,
+        "samples": 7,
+        "visible": 7,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 75,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100231,
+      "heroId": 10023,
+      "name": "\u88f4\u6b62\u6208",
+      "rig": "h10023",
+      "style": "voidCut",
+      "flight": "wave_100231",
+      "contact": "seal_100231",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 17,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          50
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 17,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "steel",
+      "palette": [
+        661282,
+        2176331,
+        3625585,
+        6323610,
+        9876681,
+        13098987,
+        16777204
+      ],
+      "multi": {
+        "targets": [
+          0
+        ],
+        "cuts": [
+          0
+        ],
+        "hpLoss": [
+          50,
+          0,
+          0
+        ]
+      },
+      "thread": {
+        "onPose": true,
+        "samples": 4,
+        "visible": 4,
+        "starts": [
+          [
+            0,
+            0
+          ]
+        ],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "fromGrip": true,
+        "reused": true,
+        "paused": true,
+        "aimSeparated": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": [
+          0
+        ]
+      },
+      "direct": true,
+      "material": "river",
+      "hpLoss": 50,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "zeroAim": [
+    {
+      "id": 100011,
+      "heroId": 10001,
+      "name": "\u6c88\u7167\u7ea2",
+      "rig": "h10001",
+      "style": "voidCut",
+      "flight": "wave_100011",
+      "contact": "seal_100011",
+      "type": 1,
+      "speed": 1,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 33,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 33,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "rouge",
+      "palette": [
+        3343901,
+        7604523,
+        11538488,
+        15144775,
+        16734074,
+        16758957,
+        16776430
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 0,
+        "visible": 0,
+        "starts": [],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 9,
+        "target": "actor",
+        "pose": 0,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": []
+      },
+      "direct": true,
+      "pausedVisibility": true,
+      "hpLoss": 80,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": 100231,
+      "heroId": 10023,
+      "name": "\u88f4\u6b62\u6208",
+      "rig": "h10023",
+      "style": "voidCut",
+      "flight": "wave_100231",
+      "contact": "seal_100231",
+      "type": 1,
+      "speed": 2,
+      "miss": false,
+      "hidden": false,
+      "swift": true,
+      "beat": "strike",
+      "step": 17,
+      "events": [
+        [
+          0,
+          "hit"
+        ],
+        [
+          0,
+          "strike"
+        ]
+      ],
+      "damageSteps": [
+        [
+          0,
+          0,
+          57
+        ]
+      ],
+      "bullets": 0,
+      "fields": 0,
+      "samples": 0,
+      "poses": [],
+      "contactStarts": 1,
+      "contactSamples": 17,
+      "signals": 1,
+      "hits": 1,
+      "assists": 0,
+      "maxTipError": 0,
+      "maxFollowError": 0,
+      "tone": "steel",
+      "palette": [
+        661282,
+        2176331,
+        3625585,
+        6323610,
+        9876681,
+        13098987,
+        16777204
+      ],
+      "thread": {
+        "onPose": true,
+        "samples": 0,
+        "visible": 0,
+        "starts": [],
+        "cuts": [
+          {
+            "target": 0,
+            "hit": 0,
+            "visible": 0,
+            "poses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "age": 0
+          }
+        ],
+        "maxStartError": 0,
+        "maxEndError": 0,
+        "windup": 5,
+        "target": "actor",
+        "pose": 0,
+        "reused": true,
+        "hitSteps": [
+          0
+        ],
+        "leadSteps": []
+      },
+      "direct": true,
+      "hpLoss": 57,
+      "minForward": 1,
+      "routeSamples": 0,
+      "routeHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "drawPool": {
+    "emptyAim": true,
+    "noDuplicate": true,
+    "bothMoving": true,
+    "targetReused": true,
+    "pointReused": true,
+    "casterReused": true,
+    "disabled": true,
+    "slashes": 46,
+    "lines": 32,
+    "separateLimits": true,
+    "released": true,
+    "peak": 108,
+    "dense": true,
+    "retired": true,
+    "flush": true,
+    "reopen": true,
+    "exit": true
+  },
+  "swordForms": [
+    {
+      "id": 100072,
+      "speed": 1,
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "bullets": 1,
+      "pulses": [
+        2,
+        14,
+        26,
+        37,
+        49
+      ],
+      "events": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          37,
+          0
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          49,
+          1
+        ]
+      ],
+      "hpLoss": [
+        200,
+        200,
+        0,
+        0,
+        0
+      ],
+      "strokes": [
+        {
+          "step": 2,
+          "key": "sickle",
+          "poses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.3602724153246868
+        },
+        {
+          "step": 14,
+          "key": "sickle2",
+          "poses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.3602724153246868
+        },
+        {
+          "step": 26,
+          "key": "sickle3",
+          "poses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.3602724153246868
+        },
+        {
+          "step": 37,
+          "key": "sickle4",
+          "poses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.3602724153246868
+        },
+        {
+          "step": 49,
+          "key": "sickle5",
+          "poses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "pinError": 0.3602724153246868
+        }
+      ]
+    },
+    {
+      "id": 100072,
+      "speed": 2,
+      "times": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "bullets": 1,
+      "pulses": [
+        2,
+        8,
+        14,
+        20,
+        26
+      ],
+      "events": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          1
+        ]
+      ],
+      "hpLoss": [
+        200,
+        200,
+        0,
+        0,
+        0
+      ],
+      "strokes": [
+        {
+          "step": 2,
+          "key": "sickle",
+          "poses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.36027241532474363
+        },
+        {
+          "step": 8,
+          "key": "sickle2",
+          "poses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.36027241532474363
+        },
+        {
+          "step": 14,
+          "key": "sickle3",
+          "poses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.36027241532474363
+        },
+        {
+          "step": 20,
+          "key": "sickle4",
+          "poses": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "pinError": 0.36027241532474363
+        },
+        {
+          "step": 26,
+          "key": "sickle5",
+          "poses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "pinError": 0.36027241532474363
+        }
+      ]
+    }
+  ],
+  "slashStyles": {
+    "100011": [
+      "voidCut",
+      "rouge"
+    ],
+    "100111": [
+      "brush",
+      "wine"
+    ],
+    "100231": [
+      "voidCut",
+      "steel"
+    ],
+    "100061": [
+      "brush",
+      "vermilion"
+    ],
+    "100031": [
+      "brush",
+      "cobalt"
+    ],
+    "100041": [
+      "voidCut",
+      "iris"
+    ],
+    "100091": [
+      "voidCut",
+      "lagoon"
+    ],
+    "100181": [
+      "voidCut",
+      "lapisBlue"
+    ],
+    "100021": [
+      "brush",
+      "honey"
+    ],
+    "100071": [
+      "brush",
+      "kingfisher"
+    ],
+    "100171": [
+      "brush",
+      "marigold"
+    ],
+    "100291": [
+      "brush",
+      "redGold"
+    ],
+    "100101": [
+      "voidCut",
+      "glacier"
+    ],
+    "100241": [
+      "brush",
+      "malachite"
+    ],
+    "100271": [
+      "voidCut",
+      "inkBlue"
+    ],
+    "100191": [
+      "brush",
+      "bronze"
+    ],
+    "100301": [
+      "voidCut",
+      "sakura"
+    ],
+    "100212": [
+      "voidCut",
+      "plum"
+    ],
+    "100253": [
+      "brush",
+      "persimmon"
+    ]
+  },
+  "mode": "Creator Web Mobile, controlled queue stepping, real hero launches and Cocos collisions",
+  "browserErrors": [],
+  "summary": {
+    "bullets": 0,
+    "hits": 22,
+    "signals": 22,
+    "assists": 0,
+    "contactStarts": 21,
+    "contactSamples": 425,
+    "samples": 0,
+    "heroes": 19,
+    "maxTipError": 0,
+    "maxFollowError": 0,
+    "impactError": 0,
+    "fieldError": 0,
+    "threadSamples": 117,
+    "threadStarts": 21,
+    "maxThreadError": 1.1368683772161603e-13,
+    "fromGrip": 21,
+    "leadStepRange": [
+      0,
+      0
+    ],
+    "firstHitStepRange": [
+      0,
+      0
+    ],
+    "visibleOnPose": 21
+  },
+  "matchedAtlas": true,
+  "comparison": {
+    "matched": 22,
+    "fields": [
+      "id",
+      "style",
+      "type",
+      "speed",
+      "miss",
+      "hidden",
+      "beat",
+      "bullets",
+      "fields",
+      "hits",
+      "signals",
+      "assists",
+      "contactStarts",
+      "events",
+      "hpLoss",
+      "routeSamples",
+      "routeHash",
+      "damageSteps"
+    ],
+    "baselineFrameTable": "955af7bb337dd88a757533810bb90b559f86f956b4f506b8bb0f14fad80dc50d",
+    "trajectorySamples": 0,
+    "attackTiming": [
+      "windup",
+      "pose",
+      "target",
+      "hitSteps"
+    ],
+    "multiTarget": 2,
+    "swordForms": 2
+  }
+}

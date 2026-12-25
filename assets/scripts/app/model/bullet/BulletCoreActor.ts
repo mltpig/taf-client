@@ -12,7 +12,7 @@ const {ccclass, menu, property} = cc._decorator;
 export default class BulletCoreActor extends BulletBase {
     
     bulletStart () {
-        this.targetPos = cc.v2(this.attacker.node.x, this.attacker.node.y)
+        this.targetPos = this.fm.brush ? this.node.getPosition() : this.attacker.node.getPosition()
         this.bulletEnd()
     }
     

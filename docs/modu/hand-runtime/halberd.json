@@ -1,0 +1,381 @@
+{
+  "scene": "Classic 100001 / 60101, two level-one stationary 50003 targets, no ambient waves, auto-targeted basics only, hidden damage numbers, 0-based game frames.",
+  "sourceHz": 60,
+  "startFrame": 73,
+  "frameCount": 145,
+  "fps": 27,
+  "speed": 0.45,
+  "sha256": "81f96327c388b4a7f9d1da984b1a829c29fec9e385bbae7a789c3e1c79610590",
+  "matchedGameplay": true,
+  "combat": {
+    "hero": 10019,
+    "normal": 100191,
+    "range": 320,
+    "factor": 1.4,
+    "attack": 50,
+    "caster": [
+      -218,
+      68
+    ],
+    "targets": [
+      {
+        "index": 0,
+        "id": 50003,
+        "pos": [
+          -162,
+          68
+        ],
+        "startHp": 400,
+        "endHp": 260
+      },
+      {
+        "index": 1,
+        "id": 50003,
+        "pos": [
+          -101,
+          68
+        ],
+        "startHp": 400,
+        "endHp": 400
+      }
+    ],
+    "casts": [
+      [
+        93,
+        100191,
+        -218,
+        68
+      ],
+      [
+        174,
+        100191,
+        -218,
+        68
+      ]
+    ],
+    "launches": [
+      [
+        93,
+        100191,
+        0
+      ],
+      [
+        174,
+        100191,
+        0
+      ]
+    ],
+    "projectiles": [
+      [
+        93,
+        100191
+      ],
+      [
+        174,
+        100191
+      ]
+    ],
+    "hpChanges": [
+      [
+        94,
+        100191,
+        0,
+        70
+      ],
+      [
+        175,
+        100191,
+        0,
+        70
+      ]
+    ],
+    "signals": [
+      [
+        94,
+        0
+      ],
+      [
+        175,
+        0
+      ]
+    ],
+    "hits": [
+      [
+        94,
+        100191,
+        0,
+        -162,
+        68
+      ],
+      [
+        175,
+        100191,
+        0,
+        -162,
+        68
+      ]
+    ],
+    "areas": 0
+  },
+  "before": {
+    "style": "arc",
+    "events": [
+      [
+        84,
+        "wave_100191",
+        "arc",
+        "swift"
+      ],
+      [
+        94,
+        "contact_gold",
+        "centre",
+        "strike"
+      ],
+      [
+        165,
+        "wave_100191",
+        "arc",
+        "swift"
+      ],
+      [
+        175,
+        "contact_gold",
+        "centre",
+        "strike"
+      ]
+    ],
+    "layers": {
+      "wave_100191": {
+        "plane": "front",
+        "z": 19001,
+        "samples": 30,
+        "visible": 30,
+        "poses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "contact_gold": {
+        "plane": "front",
+        "z": 19001,
+        "samples": 16,
+        "visible": 16,
+        "poses": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "paired": [],
+    "maxCentreError": 0,
+    "camera": {
+      "canvas": [
+        4320,
+        2700
+      ],
+      "crop": [
+        1212,
+        900,
+        768,
+        432
+      ]
+    },
+    "frameTableHash": "b221afa421484c46918488fd107ed03e319c32ca75e777a78fc55c99c712e6e8"
+  },
+  "after": {
+    "style": "orbit",
+    "events": [
+      [
+        93,
+        "orbitFar",
+        "orbit",
+        "swift"
+      ],
+      [
+        93,
+        "wave_100191",
+        "orbit",
+        "swift"
+      ],
+      [
+        94,
+        "contact_gold",
+        "centre",
+        "strike"
+      ],
+      [
+        174,
+        "orbitFar",
+        "orbit",
+        "swift"
+      ],
+      [
+        174,
+        "wave_100191",
+        "orbit",
+        "swift"
+      ],
+      [
+        175,
+        "contact_gold",
+        "centre",
+        "strike"
+      ]
+    ],
+    "layers": {
+      "orbitFar": {
+        "plane": "back",
+        "z": 15999,
+        "samples": 64,
+        "visible": 64,
+        "poses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "wave_100191": {
+        "plane": "front",
+        "z": 19001,
+        "samples": 64,
+        "visible": 42,
+        "poses": [
+          0,
+          1,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "contact_gold": {
+        "plane": "front",
+        "z": 19001,
+        "samples": 24,
+        "visible": 24,
+        "poses": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "paired": [
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "maxCentreError": 0,
+    "camera": {
+      "canvas": [
+        4320,
+        2700
+      ],
+      "crop": [
+        1212,
+        900,
+        768,
+        432
+      ]
+    },
+    "casterZ": 18068,
+    "frameTableHash": "4b7dab79a911adab1f5a7d2b97aaac0c914fec2e76d777b23f26d73106d9151e"
+  }
+}

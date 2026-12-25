@@ -2,7 +2,6 @@ import DisUtils from "../../framework/utils/DisUtils"
 import { UIACT, UI_ZORDER } from "../../framework/utils/Enumer"
 import ResUtils from "../../framework/utils/ResUtils"
 import AssetManager from "../manager/AssetManager"
-import AudioManager from "../manager/AudioManager"
 import GameManager from "../manager/GameManager"
 import LayerManager from "../manager/LayerManager"
 import SceneManager from "../manager/SceneManager"
@@ -13,7 +12,6 @@ import DialogueLayer from "../module/common/DialogueLayer"
 import FlyAward from "../module/common/FlyAward"
 import MessageHint from "../module/common/MessageHint"
 import FlyAttr from "../module/pve/FlyAttr"
-import FlyItem from "../module/pve/FlyItem"
 import { MESSAGETYPE, TIPSTYPE } from "./Enum"
 import { FLYTYPE, NODEPOOLTYPE, SCENETYPE, STATETYPE } from "./FightEnum"
 import { checkArrayIn } from "./Global"
@@ -63,7 +61,8 @@ export default class GameUtils {
      * @param callback 回调
      * @param type 类型
      */
-    static addTips (word: string, callback: Function, type: TIPSTYPE, opacity: number = 180) {
+    static addTips (word: string, callback: Function, type: TIPSTYPE, opacity: number = 180,
+                    actions?: {title: string, accept: string, cancel?: string}) {
         LayerManager.pop({
             script: "DialogLayer",
             prefab: PATHS.common + "/dialogLayer",
@@ -71,6 +70,7 @@ export default class GameUtils {
             opacity: opacity,
             data: {
                 word: word,
+                actions,
                 callback: callback,
                 type: type,
             }
@@ -108,13 +108,7 @@ export default class GameUtils {
 
     // 飘血
     static fly (word: string, type: FLYTYPE = FLYTYPE.hurt, pos: cc.Vec2) {   
-        let prefab = GameManager.getFM().getPrefabByName("flyItem")
-        let node = GameManager.getFM().getPool(NODEPOOLTYPE.fly, prefab)
-        node.setPosition(pos)
-        TSCENE().addChild(node, UI_ZORDER.flyZoder);
-        
-        var script = node.getComponent(FlyItem);
-        script.showFly(word, type)
+        GameManager.getFM().flyNum(word,type,pos)
     }
 
     // 属性
@@ -195,10 +189,10 @@ export default class GameUtils {
         let self = this
         let back = function () {
             let callback = function () {
-                AudioManager.playMusic("battle")
                 TSCENE().on(cc.Node.EventType.TOUCH_START, self.onTouchStart, self, true)
                 if (backCb) { backCb() }
             }
+            LayerManager.clear()
             AssetManager.clearAll()
             cc.director.loadScene(data.name, callback)
         }
@@ -215,7 +209,6 @@ export default class GameUtils {
      * 经测试 可添加多个点击回调
      */
     static onTouchStart (event) {
-        AudioManager.playEffect("click")
         // this.addClickEffect(event.getLocation())
         this.clearDetaile()
     }

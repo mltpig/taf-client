@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><meta charset="utf-8"><title>墨渡 · 界面设定</title>
+<style>
+@font-face{font-family:wen;src:url('../../../../../assets/resources/inkStage/FerryKai.ttf')}
+@font-face{font-family:brush;src:url('../../../../../assets/resources/inkStage/MoDuBrush.ttf')}
+*{box-sizing:border-box}
+:root{--ink:#27201c;--red:#823c30;--pale:#fff1cf;--lit:#efd3aa;--soft:#f3dfbf}
+html,body{margin:0;background:#1d1b18;color:var(--ink)}
+body{font:27px/1.18 wen,'Kaiti SC',serif;-webkit-text-stroke:.42px;letter-spacing:.4px}
+main{width:1440px;height:720px;position:relative;overflow:hidden;isolation:isolate}
+.row,.col,.box,.label,.hero,.frame,.ink,.menu,.skill{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.row{gap:12px}
+.col,.hero,.skill{flex-direction:column;gap:5px}
+.box,.scene{position:absolute}
+.scene{inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.box{line-height:1.18}
+.label,.hero,.skill{position:relative;isolation:isolate}
+.art{display:block;flex:none;background-repeat:no-repeat}
+.fill{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.plate{filter:drop-shadow(1px 3px 1px #22181433)}
+.ink,.frame,.label{letter-spacing:1px}
+.pale{color:var(--pale)}
+.umber{color:#493429}
+.red{color:var(--red)}
+.dim{color:#d3ba98}
+small{font-size:.80em}
+strong{font-weight:400;-webkit-text-stroke:1px}
+.cap{font:normal 132px/1 brush,wen;letter-spacing:-7px;-webkit-text-stroke:0;transform:rotate(-4deg)}
+.seal{font:25px/1 wen;writing-mode:vertical-rl;color:var(--pale);padding:7px 4px;letter-spacing:2px;background:#7f392c;border-radius:5px 2px 7px 3px;transform:rotate(3deg);outline:1px solid #923c2f;outline-offset:2px}
+.line{display:flex;align-items:center;gap:13px}
+.line:before,.line:after{content:'';width:62px;height:2px;background:currentColor;opacity:.72;clip-path:polygon(0% 20%,27% 1%,100% 65%,64% 100%,12% 75%)}
+.slash{width:2px;height:26px;background:currentColor;transform:rotate(11deg);opacity:.53;margin:0 11px}
+.menu{gap:10px}
+.onDark{text-shadow:1px 2px 2px #201c18,0 0 9px #16131399;color:var(--pale)}
+.hero{gap:4px}
+.portrait{position:relative;isolation:isolate;border:3px solid var(--ink);border-radius:53% 45% 52% 46%/49% 50% 45% 49%;overflow:hidden;background:#ebd7b9;box-shadow:0 2px 1px #17120e33}
+.bench .portrait{filter:grayscale(.69) brightness(.8)}
+.bench .portrait:after{content:"";position:absolute;inset:0;background:#3b332c21}
+.bar{position:relative;height:10px;width:72px;background:#473027;border-radius:1px 4px 2px 3px;overflow:hidden;padding:2px;transform:rotate(-1deg)}
+.bar i{display:block;height:100%;background:#7b9b8e}
+.pause{font:900 .84em/1 Georgia;letter-spacing:2px;transform:scaleX(.92);-webkit-text-stroke:1px}
+.tip{font-size:23px}
+.sub{font-size:21px;color:#dabc99}
+.skill{gap:2px;font-size:24px}
+.skill em{font-style:normal;font-size:.93em;margin-left:5px;color:#843e30}
+.pale .skill em{color:var(--lit)}
+.skill .art,.menu .art{filter:drop-shadow(1px 1px .8px #1d171238)}
+.frame{position:relative;gap:9px}
+.shade{position:absolute;inset:0;background:rgba(21,17,14,.69);z-index:-2}
+</style>
+<main></main>
+<script>
+const [version='A',scene='home']=location.hash.slice(1).split('-')
+const main=document.querySelector('main'),theme='ABC'.indexOf(version),homeArt=['reed','moon','stage'][theme]
+const row=(body,gap=12,c='')=>`<div class="row ${c}" style="gap:${gap}px">${body}</div>`
+const col=(body,gap=5,c='')=>`<div class="col ${c}" style="gap:${gap}px">${body}</div>`
+const at=(x,y,w,h,body,size=27,c='',style='')=>`<div class="box ${c}" style="left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;font-size:${size}px;${style}">${body}</div>`
+const fill=(file)=>`<img src="${file}" class="scene" alt="">`
+const slash='<i class="slash"></i>'
+function art(key,i,w,h,cls=''){
+ const specs={
+  places:[1254,1254,[(i%3)*418+2,Math.floor(i/3)*418+2,414,414]],
+  kit:[1774,887,[[27,65,829,211],[918,65,824,211],[21,334,826,226],[916,336,824,247],[30,645,825,191],[917,645,821,191]][i]],
+  rails:[1448,1086,[i*362,40,362,995]],
+  marks:[1254,1254,[313.5*(i%4),313.5*Math.floor(i/4),313.5,313.5]],
+  cameos:[1774,887,[443.5*(i%4),i<4?0:445,443.5,441]]
+ }
+ const [sw,sh,[x,y,bw,bh]]=specs[key]
+ return `<i class="art ${cls}" style="width:${w}px;height:${h}px;background-image:url('../art/${key}.png');background-size:${sw*w/bw}px ${sh*h/bh}px;background-position:-${x*w/bw}px -${y*h/bh}px"></i>`
+}
+const mark=(i,w=48)=>art('marks',i,w,w)
+const cameo=(i,w=80)=>art('cameos',i,w,w)
+const plate=(kind,w,h,body,size=29,cls='')=>`<div class="label ${kind===2||kind===4?'umber':'pale'} ${cls}" style="font-size:${size}px;width:${w}px;height:${h}px">${art('kit',kind,w,h,'fill plate')}${body}</div>`
+const sign=(i,text,size=42,c='')=>row(mark(i,size)+`<span>${text}</span>`,8,'menu '+c)
+const logo=(size=119)=>row(`<div class="cap" style="font-size:${size}px">墨渡</div><div class="seal" style="font-size:${Math.max(16,size*.166)}px">沉江夜戏</div>`,18)
+const pocket=()=>row(sign(5,'金币 0',38)+slash+sign(14,'灵魂碎片 0',38),6)
+const secondary=()=>sign(8,'选关')+slash+sign(3,'执笔 · 固定阵位')
+const shortcuts=()=>[sign(9,'挑战'),sign(10,'侠客'),sign(12,'聊天'),sign(11,'更多')].join('')
+function home(){
+ const bg=fill('../art/'+homeArt+'.png')
+ if(version==='A')return bg+
+  at(340,154,470,130,logo(145))+
+  at(1220,49,395,69,plate(1,390,66,pocket(),23))+
+  at(337,298,397,48,'<span class="line">第一卷 · 芦灯渡</span>',34,'umber')+
+  at(337,397,370,106,plate(0,380,104,'<strong>开始守渡</strong>',43))+
+  at(337,501,470,60,row(secondary(),11),28)+
+  at(337,646,580,72,row(shortcuts(),33),25)
+ if(version==='B')return bg+
+  at(140,82,235,114,logo(86),28,'onDark')+
+  at(1234,45,363,59,plate(1,379,61,pocket(),22))+
+  at(720,539,500,41,'<span class="line">第一卷 · 芦灯渡</span>',29,'onDark')+
+  at(720,626,345,106,plate(2,343,103,'<strong>开始守渡</strong>',41))+
+  at(375,628,270,68,sign(8,'选择关卡',53),31,'pale')+
+  at(1065,628,257,76,sign(3,'执笔 · 固定阵位',53),28,'pale')+
+  at(88,632,115,128,col(mark(12,49)+'<span>聊天</span>'),25,'pale')+
+  at(1351,633,110,124,col(mark(11,49)+'<span>更多</span>'),25,'pale')+
+  at(93,341,120,266,col(col(mark(9,73)+'<span>挑战</span>')+col(mark(10,73)+'<span>侠客</span>'),26),28,'onDark','filter:drop-shadow(0 2px 3px #0e0f0d)')
+ return bg+
+  at(1142,63,388,67,pocket(),23,'pale')+
+  at(1140,193,415,169,logo(139),26,'pale')+
+  at(1140,315,389,50,'<span class="line">第一卷 · 芦灯渡</span>',32,'dim')+
+  at(1140,407,400,90,plate(4,390,89,'<strong>开始守渡</strong>',40))+
+  at(1140,514,420,75,row(secondary(),9),27,'pale')+
+  at(1140,631,480,84,row([9,10,12,11].map((id,i)=>col(mark(id,48)+['挑战','侠客','聊天','更多'][i])).join(''),52),25,'dim')
+}
+
+
+const gauge=(amt,w=74,h=10,color='#83bca9')=>`<div class="bar" style="height:${h}px;width:${w}px"><i style="width:${amt}%;background:${color}"></i></div>`
+const portrait=(i,w)=>`<div class="portrait" style="width:${w}px;height:${w}px">${cameo(i,w-4)}</div>`
+function hero(i,width){
+ const charge=i<2?gauge(i===0?72:58,width-7):'<small>80 两</small>'
+ return `<div class="hero ${i>1?'bench':''}" style="width:${width}px;height:${width+26}px">${portrait(i,width)}<div class="row" style="height:21px">${charge}</div></div>`
+}
+const party=(sz=77,gap=12)=>row([0,1,2,3].map(i=>hero(i,sz)).join(''),gap)
+const moves=['拦敌','定身','移动','拉线','格挡'],costs=['20','25','1次','20','']
+const skill=(i,w=63)=>col(mark(i,w)+`<div>${moves[i]}<em>${costs[i]}</em></div>`,0,'skill')
+const wave=()=>row('<strong>芦灯渡</strong>'+slash+'<span>第 1 / 18 波</span>',6)
+const tools=()=>row('1×'+slash+'<span class="pause">II</span>',9)
+const lights=()=>sign(6,'船灯 6 / 6',53)
+const silver=()=>sign(15,'40 两',40)
+const ink=(sz=46)=>sign(7,'笔力 50',sz)
+const rail=(i,w,h)=>art('rails',i,w,h,'fill plate')
+const auto=(k=1)=>plate(k,168,60,'自动放招',24)
+function battle(){
+ const bg=fill(version+'-raw.webp')
+ if(version==='A')return bg+'<div style="position:absolute;bottom:0;left:0;width:100%;height:153px;background:linear-gradient(transparent,#f5e0c563 57%,#f5e0c5b8 79%,transparent)"></div>'+
+  at(152,48,272,78,plate(1,262,66,lights(),26))+
+  at(723,45,430,77,wave(),31)+
+  at(1224,48,398,72,plate(1,381,67,row(silver()+slash+tools(),6),25))+
+  at(250,637,390,111,party(83,12),26)+
+  at(525,647,174,71,auto(),25)+
+  at(715,646,185,94,col(ink()+gauge(50,135,12,'#728672'),8),24)+
+  at(1021,633,455,124,row([0,1,2,3].map(i=>skill(i,63)).join(''),28),25,'','text-shadow:0 0 4px #ffeccc,0 0 7px #ffeedb')+
+  at(1287,632,146,133,col(mark(4,90)+'<strong>格挡</strong>',0),30,'red')
+ if(version==='B'){
+   const group=moves.slice(0,4).map((n,i)=>row(mark(i,55)+`<span style="width:66px">${n}</span><small>${costs[i]}</small>`,5)).join('')
+   return bg+
+    at(128,49,245,77,plate(1,230,66,lights(),24))+
+    at(606,48,364,68,plate(1,362,72,wave(),27))+
+    at(1062,49,246,69,plate(1,218,65,tools(),26))+
+    at(1313,359,243,706,rail(1,243,706),28,'pale','isolation:isolate')+
+    at(1313,85,183,68,col(ink(44)+gauge(50,154,12,'#abb393'),4),25,'pale')+
+    at(1312,306,194,344,col(group,31),27,'pale')+
+    at(1313,572,197,162,col(mark(4,97)+row('<strong>格挡</strong>')+gauge(100,106,11,'#c8ae73'),1),30,'pale')+
+    at(606,639,900,135,row(plate(1,182,59,silver(),24)+party(85,17)+auto(),39),28)
+ }
+ return bg+
+  at(300,60,240,70,plate(1,245,64,lights(),24))+
+  at(720,58,460,86,plate(5,452,78,wave(),27))+
+  at(1130,60,354,72,plate(1,354,64,row(silver()+slash+tools(),6),24))+
+  at(86,363,149,570,rail(2,149,570)+col([0,1,2,3].map(i=>hero(i,80)).join(''),7),24,'pale','isolation:isolate;padding-top:20px')+
+  at(1351,365,148,570,rail(2,148,570)+col([0,1,2,3].map(i=>skill(i,72)).join(''),17),24,'pale','isolation:isolate;padding-top:14px')+
+  at(720,658,775,84,row(plate(4,196,59,'自动放招',24)+plate(5,243,75,row(mark(4,66)+'<strong>格挡</strong>',10),31)+col(ink(40)+gauge(50,135,11,'#738f78'),3),64),25)
+}
+
+const heroNames=['沈照红','白凝霜','祝飞焰','顾雁行']
+const bodyArt=['flats','swamp','drama'][theme]
+const backButton=()=>at(theme===2?255:133,58,180,68,plate(theme===2?5:1,194,61,'回主页',25))
+const panel=(x,y,w,h,k=theme)=>at(x,y,w,h,rail(k,w,h),'26',k!==3?'pale':'','isolation:isolate')
+const planParty=(sz=104)=>row(heroNames.map((n,i)=>col(portrait(i,sz)+'<span>'+n+'</span>',9)).join(''),28)
+const skillSet=()=>row(sign(0,'画墙拦敌 <small>20</small>',54)+slash+sign(1,'范围定身 <small>25</small>',54),6)
+const subBtn=(t,w=161)=>plate([1,1,5][theme],w,57,t,25)
+const leadBtn=(t,w=312)=>plate([0,2,4][theme],w,84,'<strong>'+t+'</strong>',34)
+const title=(name,s=43)=>at(720,63,580,79,'<span class="line">'+name+'</span>',s,'','text-shadow:0 0 8px #f0e4c3,0 1px 4px #f0e4c3')
+function plan(){
+ const bg=fill('../art/'+bodyArt+'.png')+backButton()
+ const boat=`<div style="mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 51% 47%,#000 83%,transparent 100%)">${cameo(7,275)}</div>`
+ const desc=col('<strong>保护船灯，抵御 18 波</strong><small>6 盏灯全灭，守渡失败</small>',12)
+ const change=row(subBtn('换侠客')+subBtn('换技能')+subBtn('改规则'),23)
+ if(version==='B')return bg+
+  at(508,155,690,73,'<span class="line">芦灯渡 · 主线</span>',42)+
+  at(508,230,580,50,'抵御 18 波墨祟，别让 6 盏灯全灭',26)+
+  at(508,370,605,163,planParty(115),27)+
+  at(508,524,714,87,skillSet(),27)+
+  at(508,640,670,72,row(subBtn('选试炼')+subBtn('船票簿')+subBtn('拉线练习'),28))+
+  panel(1150,355,432,688,1)+
+  at(1150,174,300,52,'<span class="line">备战</span>',39,'pale')+
+  at(1150,345,302,272,col(sign(10,'更换侠客',46)+sign(3,'更换技能',46)+sign(11,'调整规则',46),42),30,'pale')+
+  at(1150,558,325,100,leadBtn('自由布阵'))
+ if(version==='C')return bg+title('第一卷 · 芦灯渡',38)+
+  at(720,176,650,82,'保护船灯，坚持 18 波',34,'red')+
+  at(720,320,640,194,planParty(122),27)+
+  at(720,476,758,82,skillSet(),28)+
+  at(256,296,221,227,col(subBtn('换侠客',185)+subBtn('换技能',185)+subBtn('改规则',185),27))+
+  at(1184,296,221,227,col(subBtn('选试炼',185)+subBtn('船票簿',185)+subBtn('拉线练习',185),27))+
+  at(720,610,450,95,leadBtn('自由布阵',362))
+ return bg+title('出战准备',39)+
+  at(359,172,412,70,'<span class="line">芦灯渡</span>',43,'red')+
+  at(359,334,373,258,boat,27,'','mix-blend-mode:multiply')+
+  at(359,513,395,80,desc,29)+
+  at(952,232,598,177,planParty(113),28)+
+  at(952,381,650,70,skillSet(),27)+
+  at(952,493,635,74,change)+
+  at(359,624,640,95,row(sign(9,'选试炼',44)+sign(10,'船票簿',44)+sign(3,'拉线练习',44),23),25)+
+  at(952,623,445,99,leadBtn('自由布阵',353))
+}
+const scrim='<div class="shade"></div>'
+const rewards=[
+ ['万剑归宗','每出十剑或斩十敌，<br>落下一阵剑雨。','选飞剑'],
+ ['百鬼金身','每斩十敌，召出巨傀<br>砸晕周围敌人。','选纸傀'],
+ ['侠客请缨','下位候选侠客免费上阵，<br>再得 20 两。','选招贤']
+]
+function gift(){
+ const bg=fill(version+'-raw.webp')+scrim
+ const heading=at(720,68,812,73,'<strong>河灯 · 选择一份奖励</strong>',40,'pale')+
+  at(179,58,240,61,plate(2,215,61,'查看武学',24))+
+  at(1249,58,275,80,plate(2,272,64,'换一批 · 25 两',24))+
+  at(720,658,950,49,row('余银 122 两'+slash+'第 4 波 · 上路骑兵突袭'+slash+'1 / 2   下一页 ›',27),26,'pale')
+ const card=(i,x,y,w,h)=>{
+   const [t,desc,verb]=rewards[i]
+   const content=`<div style="mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 101%)">${cameo(4+i,170)}</div>`
+   return panel(x,y,w,h,3)+
+    at(x,y-122,202,174,content,24,'','mix-blend-mode:multiply')+
+    at(x,y-3,w,45,'<strong>'+t+'</strong>',35,'red')+
+    at(x,y+78,w,86,'<div style="text-align:center;line-height:1.42">'+desc+'</div>',23)+
+    at(x,y+174,w,56,plate([1,0,5][theme],217,58,verb,25))
+ }
+ if(version==='B'){
+   return bg+heading+rewards.map(([t,desc,verb],i)=>{
+    const y=190+i*159
+    return at(720,y,1046,155,plate(2,1090,163,'',24))+
+     at(414,y,110,110,cameo(i+4,106),22,'','mix-blend-mode:multiply')+
+     at(562,y,182,53,'<strong>'+t+'</strong>',33,'red')+
+     at(827,y,320,95,'<div style="line-height:1.4">'+desc+'</div>',25)+
+     at(1093,y,190,57,plate(1,186,59,verb,26))
+   }).join('')
+ }
+ return bg+heading+[0,1,2].map((i)=>card(i,285+i*435,359,398,513)).join('')
+}
+
+const placeNames=['芦灯渡','走马堤','回声闸','寄书滩','双生埠','无名津','夜灯浦','青崖涧','孤灯城']
+const details=['击破信匣','拦截骑兵','守住冰面','追回书信','识破镜像','应对变招','击破夜灯','防备山洪','护送执灯人']
+const chapter=(i,sz)=>`<div class="portrait" style="width:${sz}px;height:${sz}px">${art('places',i,sz-4,sz-4)}</div>`
+function map(){
+ const bg=fill('../art/'+bodyArt+'.png')+backButton()+title('主线选关',39)
+ return bg+placeNames.map((n,i)=>{
+  const x=362+i%3*358,y=197+Math.floor(i/3)*161
+  return at(x,y,314,144,row(chapter(i,116)+col(`<strong style="font-size:33px">${n}</strong><span style="font-size:23px">${details[i]}</span>`,10,i===0?'red':''),16),26)
+ }).join('')+at(720,643,710,60,plate(theme===2?5:1,470,66,sign(10,'船票簿 · 已通关 0 / 9',41),25))
+}
+const detailsBtn=(name,w=249)=>plate(theme===2?4:2,w,63,name,24)
+function pause(){
+ const y=theme===2?15:0
+ return fill(version+'-raw.webp')+scrim+panel(720,360,749,685)+
+  at(720,133+y,545,65,'<span class="line">战斗暂停</span>',39,'pale')+
+  at(720,206+y,508,57,row('<span>芦灯渡 · 第 1 波</span>'+slash+lights(),14),26,'dim')+
+  at(720,302+y,528,67,row(detailsBtn('本局战况',234)+detailsBtn('战斗帮助',234),23))+
+  at(720,386+y,528,67,row(detailsBtn('自动收线 · 开',234)+detailsBtn('遇险减速 · 开',234),23))+
+  at(720,470+y,528,67,row(detailsBtn('换素宣背景',234)+detailsBtn('侠客换装',234),23))+
+  at(720,562+y,520,72,row(plate(1,220,65,'回主页',26)+plate(0,258,73,'继续战斗',30),23))
+}
+function prefs(){
+ const ty=theme===2?17:0
+ return fill('../art/'+homeArt+'.png')+scrim+panel(720,363,948,677)+
+  at(720,128+ty,494,75,'<span class="line">设置</span>',44,'pale')+
+  at(538,228+ty,476,73,row(sign(10,'玩家',49)+slash+'离线模式',19),29,'pale')+
+  at(797,228+ty,156,70,detailsBtn('改名',164))+at(978,228+ty,151,70,detailsBtn('复制 ID',164))+
+  at(473,328+ty,290,64,sign(13,'背景音乐',47),27,'pale')+
+  at(825,328+ty,539,60,row(gauge(84,352,19,'#c39868')+'<span>84%</span>',15),24,'pale')+
+  at(720,424+ty,680,76,row(sign(12,'玩家社区',49)+slash+sign(15,'兑换奖励',46)+slash+sign(8,'玩家群',46),13),27,'pale')+
+  at(720,551+ty,370,95,leadBtn('返回主页',289))
+}
+function heroes(){
+ const bg=fill('../art/'+bodyArt+'.png')+backButton()+title('我的侠客',38)
+ const type=['剑客','术士','术士','弓手']
+ return bg+heroNames.map((n,i)=>{
+  const x=292+i*285
+  return panel(x,361,266,432,3)+at(x,282,195,182,portrait(i,167))+
+   at(x,414,191,51,'<strong>'+n+'</strong>',33,'red')+
+   at(x,491,177,56,plate(theme===2?5:1,164,51,type[i],23))
+ }).join('')+at(720,642,640,73,row(sign(10,'已拥有 4 / 19',45)+slash+subBtn('查看图鉴',207),19))
+}
+const render={home,battle,plan,gift,map,heroes,pause,prefs}
+main.innerHTML=render[scene]()
+</script>
+</html>
+

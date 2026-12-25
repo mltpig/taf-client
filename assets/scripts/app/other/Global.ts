@@ -2,18 +2,6 @@ import Base64 from "../../framework/utils/Base64";
 import MD5 from "../../framework/utils/MD5";
 
 /**
- * json数据拷贝
- * @param data 
- * @returns 
- */
-// export function clone(data) {
-//     return JSON.parse(JSON.stringify(data));
-// }
-
-/**
- * !#zh 拷贝object。
- */
-/**
  * 深度拷贝
  * @param {any} sObj 拷贝的对象
  * @returns 
@@ -56,21 +44,6 @@ export function sortByKey(t, key, up: string = "up") {
 }
 
 /**
- * 分离字符串
- * @param str 
- * @param key 
- * @returns 
- */
-export function splitNumber(str: string, key: string) {
-    let list = str.split(key)
-    let nlist = []
-    for (const v of list) {
-        nlist.push(Number(v))
-    }
-    return nlist
-}
-
-/**
  * 根据函数删除指定元素
  * @param t 
  * @param f 
@@ -105,25 +78,7 @@ export function spliceByValue(t, value) {
  * @param t1 
  */
 export function mergeArray(t, t1) {
-    let nt = []
-    for (let i = 0; i < t.length; i++) {
-        nt.push(t[i])
-    }
-    for (let i = 0; i < t1.length; i++) {
-        nt.push(t1[i])
-    }
-    return nt
-}
-
-// 返回删除指定数据的数组
-export function spliceArray(t, i, index) {
-    if (t.length <= index) {
-        return []
-    }
-
-    let newt = clone(t)
-    newt.splice(i, index)
-    return newt
+    return t.concat(t1)
 }
 
 export function checkArrayIn(t, value) {
@@ -144,103 +99,31 @@ export function checkArrayInKey(t, key, value) {
     return false
 }
 
-// 数组类似于map的获取
-export function arrayGet(t, s, key) {
-    for (let i = 0; i < t.length; i++) {
-        if (t[i][s] == key) {
-            return t[i]
-        } 
-    }
-    return
+// The saved format reverses only the odd-indexed characters. Applying it twice
+// gives the original string, including a sign, decimal point or exponent.
+const valueScale = 21534
+function flipOdd (text: string) {
+    const end = text.length & ~1
+    let result = ""
+    for (let i = 0; i < text.length; i++) result += text[i & 1 ? end - i : i]
+    return result
 }
 
-// 数组类似于map的设置
-export function arraySet(t, s, key, value) {
-    for (let i = 0; i < t.length; i++) {
-        if (t[i][s] == key) {
-            t[i] = value
-        } 
-    }
-}
-
-let _index_ = "21534"     // 密钥
-/**
- * 加密
- * @param value 
- * @returns 
- */
 export function ES(value: number): string {
-    if (!value || value == 0) {
-        return ""
-    }
-
-    value = value * Number(_index_)
-    let str = value.toString()
-    let len = str.length
-    let arr = []
-    for (let i = 0; i < len; i++) {
-        let s = str.substr(i, 1)
-        arr.push(s)
-    }
-
-    let tmpArr = []
-    let endKey = arr.length
-    if (endKey % 2 == 0) {
-        endKey = endKey + 1
-    }
-
-    for (let i = 0; i < arr.length; i++) {
-        if (i % 2 == 0) {
-            tmpArr[i] = arr[i]
-        } else {
-            tmpArr[i] = arr[endKey - i - 1]
-        }
-    }
-
-    str = ""
-    for (let i = 0; i < tmpArr.length; i++) {
-        str = str + tmpArr[i]
-    }
-    return str
+    return !value || value == 0 ? "" : flipOdd(String(value * valueScale))
 }
 
-/**
- * 解密
- * @param value 
- * @returns 
- */
+// Many actors read the same HP, speed and cooldown every frame. Bound the cache
+// because continuously changing timers also use this format.
+const decoded = new Map<string, number>()
 export function DS(value: string): number {
-    if (!value || value == "") {
-        return 0
-    }
-
-    let arr = []
-    let len = value.length
-    for (let i = 0; i < len; i++) {
-        arr[i] = value.substr(i, 1)
-    }
-
-    let endKey = arr.length
-    if (endKey % 2 == 0) {
-        endKey = endKey + 1
-    }
-
-    let tmpArr = []
-    for (let i = 0; i < arr.length; i++) {
-        if (i % 2 == 0) {
-            tmpArr[i] = arr[i]
-        } else {
-            tmpArr[i] = arr[endKey - i - 1]
-        }
-    }
-
-    value = ""
-    for (let i = 0; i < tmpArr.length; i++) {
-        value = value + tmpArr[i]
-    }
-
-    let real = Number(value) / Number(_index_)
-    return real
+    if (!value || !value.length) return 0
+    const hit = decoded.get(value)
+    if (hit !== undefined) return hit
+    const number = Number(flipOdd(value)) / valueScale
+    if (decoded.size >= 1024) decoded.clear()
+    decoded.set(value, number)
+    return number
 }
 
 /**
@@ -262,21 +145,6 @@ export function DS(value: string): number {
  export function random2(lower, upper) {
 	return Math.floor(Math.random() * (upper - lower+1)) + lower;
 }  
-
-/**
- * 产生一个随机的rgb颜色
- * @return {String}  返回颜色rgb值字符串内容，如：rgb(201, 57, 96)
- */
- export function randomColor() {
-	// 随机生成 rgb 值，每个颜色值在 0 - 255 之间
-	var r = random2(0, 256),
-		g = random2(0, 256),
-		b = random2(0, 256);
-	// 连接字符串的结果
-	var result = "rgb("+ r +","+ g +","+ b +")";
-	// 返回结果
-	return result;
-} 
 
 /**
  * 解决运算结果出现多位小数的问题

@@ -1,0 +1,55 @@
+
+> test
+> npm run typecheck && node test/due-client.cjs && node test/world-chat.cjs && node test/modu.cjs && node test/ink-cast.cjs && node test/modu-stage.cjs
+
+
+> typecheck
+> tsc --noEmit
+
+due-client mock passed
+world-chat mock passed
+墨渡资料及导表合并检查通过
+Ink cast passed {
+  icons: 147,
+  units: {
+    riverPlayers: { count: 32, bones: 736, slots: 71, vertices: 10369, actions: 310 },
+    inkFoes: { count: 41, bones: 706, slots: 85, vertices: 6599, actions: 205 }
+  },
+  avatars: 109
+}
+墨渡界面、字体、地图与 UUID 检查通过
+
+[22138] Built to "/private/tmp/brocade/output/web-mobile" successfully
+DragonBones: 5.6.300
+{ loaded: 147 }
+{
+  deployed: [
+    [ 10001, 2048, 55, 24 ],
+    [ 10002, 2048, 55, 22 ],
+    [ 10010, 2048, 55, 34 ],
+    [ 10017, 2048, 55, 22 ]
+  ]
+}
+{ papers: 9 }
+{
+  stress: {
+    actions: { normal: 27, major: 32, rest: 32, echo: 32, recovery: 32 },
+    comparisons: 128,
+    reused: true,
+    angle: 4.546939797747593,
+    types: 41,
+    units: 66,
+    lord: 102,
+    shield: 80002,
+    fallen: 0
+  }
+}
+{ timeScales: [ 1.01, 2.01, 3.02 ] }
+{ major: [ 10001, 10002, 10010, 10017 ], pause: true }
+{
+  summary: { counts: { hit: 16, fall: 10, strike: 11 }, alive: 17, actors: 4 },
+  errors: []
+}
+Verified 32 heroes, 13 bosses, 28 other monsters and lamps, local joint movement, pause, speed, mirror, bones, echo, 390px layout.
+
+  43 contact (variant) : Failed to define [USE_TEXTURE], define not found.

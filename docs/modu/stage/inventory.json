@@ -1,0 +1,2830 @@
+{
+  "font/baojinumber_0.fnt": {
+    "source": "ink-digits.cjs · 手绘朱砂描金",
+    "uuid": [
+      "681b4e6b-3fda-4f5c-af1d-c4bb07ef9d0c"
+    ],
+    "referencedBy": [
+      "flyItem"
+    ]
+  },
+  "font/baojinumber_0.png": {
+    "source": "ink-digits.cjs · 手绘朱砂描金",
+    "uuid": [
+      "139630ad-d96b-4ae0-958b-87f4b631fc2a",
+      "43d141b4-6ca4-41ff-bad0-ddcbe02d00b3"
+    ],
+    "referencedBy": [
+      "baojinumber_0.fnt"
+    ]
+  },
+  "font/hurtAtlas.pac": {
+    "source": "保留 Creator 自动图集",
+    "uuid": [
+      "69b81438-841f-4027-a06e-e422a31b315a"
+    ],
+    "referencedBy": [
+      "Creator 构建"
+    ]
+  },
+  "font/mplus_hzk_12.ttf": {
+    "source": "attributes + digits",
+    "uuid": [
+      "471238ca-1a00-4a20-bff9-8e6f00c3ee15"
+    ],
+    "referencedBy": [
+      "flyAttr",
+      "heroItem"
+    ]
+  },
+  "font/pugongnumber_0.fnt": {
+    "source": "ink-digits.cjs · 手绘松烟墨字",
+    "uuid": [
+      "f984fc42-3752-4cc3-b5f9-b4e9cbaec8c1"
+    ],
+    "referencedBy": [
+      "flyItem"
+    ]
+  },
+  "font/pugongnumber_0.png": {
+    "source": "ink-digits.cjs · 手绘松烟墨字",
+    "uuid": [
+      "db589ecc-df24-4fb8-a9b6-c2536b916004",
+      "c1c3be7e-bd89-4c94-a4cb-4601cf978b34"
+    ],
+    "referencedBy": [
+      "pugongnumber_0.fnt"
+    ]
+  },
+  "icon/big/bg.jpg": {
+    "source": "../lantern/silk/curtain.png",
+    "uuid": [
+      "7d0fc304-08d0-4b5e-a222-81be497f1992",
+      "0b2848ef-76c3-4547-bdb6-522ff8c0d9e2"
+    ],
+    "referencedBy": [
+      "adLayer",
+      "awardLayer",
+      "bookLayer",
+      "mapLayer",
+      "rankLayer"
+    ]
+  },
+  "icon/big/healthy.png": {
+    "source": "../lantern/silk/curtain.png",
+    "uuid": [
+      "5da410a9-0b7b-44a1-be4d-952bd0b9c313",
+      "2114a66e-7655-48d1-8cf5-1374d922fa88"
+    ],
+    "referencedBy": [
+      "update"
+    ]
+  },
+  "icon/big/range.png": {
+    "source": "tiles8",
+    "uuid": [
+      "f59dff33-5f1d-422c-8566-28dd0a77c4b2",
+      "691380ef-0b00-4d3b-b1ec-a876e40614b8"
+    ],
+    "referencedBy": []
+  },
+  "icon/big/taptap.png": {
+    "source": "../lantern/icons.png#8",
+    "uuid": [
+      "13a3aa8a-f6fe-4941-855a-75093ecb944b",
+      "7ed6827d-0fb5-42e6-9938-69d06c6ed6f9"
+    ],
+    "referencedBy": []
+  },
+  "icon/big/taptapcn.png": {
+    "source": "../lantern/inkFerry.png",
+    "uuid": [
+      "bb19cf8b-066e-416f-98a0-544d7e43e497",
+      "a04f8c7e-ce9a-4c7d-b2a9-a0948224565d"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/add_image.png": {
+    "source": "../lantern/silk/../icons.png#9",
+    "uuid": [
+      "aeaf69e3-1652-41a5-baca-2558d9685252",
+      "16675251-2c79-463b-ae02-7c78c2b9d0f8"
+    ],
+    "referencedBy": [
+      "crewItem"
+    ]
+  },
+  "icon/common/biankuang.png": {
+    "source": "../lantern/silk/buttons.png#30,75,634,302",
+    "uuid": [
+      "6f7c21cb-3486-4dfb-876f-67c9148d6a80",
+      "325d4dee-c3a0-4964-9540-ab696ff4d958"
+    ],
+    "referencedBy": [
+      "login",
+      "awardItem",
+      "clickPrefab",
+      "dialogLayer",
+      "dialogueLayer",
+      "fightHero",
+      "newHero",
+      "propItem",
+      "crewItem",
+      "defendLayer",
+      "fightLayer",
+      "handleLayer",
+      "hurtLayer",
+      "jobLayer",
+      "machineSelectLayer",
+      "pveCommonResult",
+      "pveResult",
+      "pveSet",
+      "runeSelectItem",
+      "runeSelectLayer",
+      "shieldIcon",
+      "achieveItem",
+      "achieveLayer",
+      "adHeroItem",
+      "adLayer",
+      "bookHeroDetail",
+      "bookLayer",
+      "dailyItem",
+      "dailyLayer",
+      "exchangeItem",
+      "exchangeLayer",
+      "mapLayer",
+      "mapSelectLayer",
+      "rankItem",
+      "rankLayer",
+      "signLayer",
+      "nameLayer",
+      "playLayer"
+    ]
+  },
+  "icon/common/biankuang_no.png": {
+    "source": "../lantern/silk/../skins.png#9",
+    "uuid": [
+      "921c2599-70fc-42cb-88d9-893d8f59c20f",
+      "2bd52253-b0ac-4b73-8a05-cb6f9a565b3c"
+    ],
+    "referencedBy": [
+      "shopItem",
+      "achieveItem",
+      "bookHeroDetail",
+      "dailyItem",
+      "signLayer"
+    ]
+  },
+  "icon/common/canUse.png": {
+    "source": "../lantern/silk/../skins.png#8",
+    "uuid": [
+      "eb51a1f3-b1a5-435f-8a36-1b9c0e89c002",
+      "991c40dd-1cf3-46fb-b074-003ca8e6bdfe"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "bookHeroDetail"
+    ]
+  },
+  "icon/common/check_on.png": {
+    "source": "../lantern/silk/../icons.png#10",
+    "uuid": [
+      "8fbaa0be-7f63-4e25-a675-a8d5abd2c83d",
+      "b017cde0-8d63-43d3-b0d9-afd6661364f9"
+    ],
+    "referencedBy": [
+      "handleLayer",
+      "pveSet"
+    ]
+  },
+  "icon/common/check_on_bg.png": {
+    "source": "../lantern/silk/buttons.png#30,75,634,302",
+    "uuid": [
+      "cf384bb0-5fa4-4e79-b6c7-3867527be816",
+      "20b6abe8-ea2c-4874-a553-83ad8d0ec6d2"
+    ],
+    "referencedBy": [
+      "handleLayer",
+      "pveSet",
+      "exchangeLayer"
+    ]
+  },
+  "icon/common/coin.png": {
+    "source": "../lantern/silk/../icons.png#5",
+    "uuid": [
+      "0755d581-e2ca-4779-a067-62f79e9fe008",
+      "71580b9b-e020-4ceb-bb44-1961f2d90275"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/commonAtlas.pac": {
+    "source": "保留 Creator 自动图集",
+    "uuid": [
+      "05902922-d645-4e9d-81ef-830a389a36d8"
+    ],
+    "referencedBy": [
+      "Creator 构建"
+    ]
+  },
+  "icon/common/fight_btn_1.png": {
+    "source": "../lantern/skins.png#5",
+    "uuid": [
+      "f2b80ab3-dd76-4ec8-a894-5642ec2444e7",
+      "86af9acc-9d40-4a50-b6b4-a7a6176760ef"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/fight_btn_1_click.png": {
+    "source": "../lantern/skins.png#4",
+    "uuid": [
+      "36f6e9eb-4668-4369-a89b-002326374b95",
+      "f71064f7-40a4-4370-a90d-11ed3c307028"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/handle_image.png": {
+    "source": "../lantern/silk/../tools.png#11",
+    "uuid": [
+      "38e585e1-99ef-4bfc-ba9d-67bd4bacc223",
+      "9c6e9b96-e4dc-47f4-8fff-bdcae2b1cab0"
+    ],
+    "referencedBy": [
+      "playLayer"
+    ]
+  },
+  "icon/common/hasagei.png": {
+    "source": "../lantern/silk/../tools.png#10",
+    "uuid": [
+      "3a784b80-9887-4f12-92f0-f63817157977",
+      "c98c90c2-0483-4c78-970f-5b3c9554a039"
+    ],
+    "referencedBy": [
+      "fightLayer"
+    ]
+  },
+  "icon/common/heroBg.png": {
+    "source": "../lantern/silk/buttons.png#30,786,634,301",
+    "uuid": [
+      "7383ba26-f6a9-4616-b4b9-ba0522aa6333",
+      "53bbfa8d-e8c3-43f6-8ea7-c692079feac4"
+    ],
+    "referencedBy": [
+      "hurtLayer"
+    ]
+  },
+  "icon/common/image1.png": {
+    "source": "../lantern/silk/../skins.png#7",
+    "uuid": [
+      "76fc3b9a-7836-4a6b-967f-6f5e4e1bd15f",
+      "00ebd0ad-1a14-408c-948c-2407b2ef6ad2"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "icon/common/image2.png": {
+    "source": "../lantern/paints.png#1",
+    "uuid": [
+      "b16231fb-3b10-4b31-8721-7c9eb1d75ca5",
+      "3e067d25-831c-4114-ac03-d8ad7a0af924"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/image3.png": {
+    "source": "../lantern/river.png",
+    "uuid": [
+      "17294712-1b62-4237-962f-b1bcdf4c7ebc",
+      "c9b60b64-d799-4646-afce-739e327bf291"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/info.png": {
+    "source": "../lantern/silk/buttons.png#30,75,634,302",
+    "uuid": [
+      "07b2024f-698c-446a-aa1a-a83d41081907",
+      "f6aabb11-c076-4c0b-864d-093ad4a8ce01"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "awardLayer"
+    ]
+  },
+  "icon/common/job1.png": {
+    "source": "../lantern/silk/../tools.png#1",
+    "uuid": [
+      "c629835c-9500-46cb-a418-0b00a6b9ac90",
+      "11fd5f5e-f4c7-499d-8f41-ceb35a2f6bce"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job2.png": {
+    "source": "../lantern/silk/../tools.png#2",
+    "uuid": [
+      "7dfa4b3d-2a78-483a-9c43-e1c345a10e16",
+      "6d6319ab-a364-476f-8329-b4642d42b379"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job3.png": {
+    "source": "../lantern/silk/../tools.png#3",
+    "uuid": [
+      "be000f14-e0dd-4639-a6b3-36d45b551d97",
+      "5648f7ac-d8b6-4552-9d75-0b7cd67483ea"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job4.png": {
+    "source": "../lantern/silk/../tools.png#4",
+    "uuid": [
+      "efa7bdc5-f360-4a2b-9566-4dbe5f2c4c72",
+      "74b0b1a3-aee4-4afd-b95e-0bd712c52f8b"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job5.png": {
+    "source": "../lantern/silk/../tools.png#5",
+    "uuid": [
+      "e34719e1-aaf6-4bf3-9c31-7da5f173a45a",
+      "4b7a48b1-f816-4c07-ad61-3d368ed371d1"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job6.png": {
+    "source": "../lantern/silk/../tools.png#6",
+    "uuid": [
+      "359a1b50-65fb-4776-8c04-b3f05ac2c556",
+      "6203f945-f410-4728-a2f3-15b0d5205679"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job7.png": {
+    "source": "../lantern/silk/../tools.png#7",
+    "uuid": [
+      "d8be7af7-c555-4f32-b724-aaf42faf1337",
+      "233c116c-d291-4d29-8369-2caa707595e7"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job8.png": {
+    "source": "../lantern/silk/../tools.png#8",
+    "uuid": [
+      "86e23bab-a6a5-421e-a0be-3801f46759fc",
+      "578322e5-c021-497b-bffe-66f19eb0c42f"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/job9.png": {
+    "source": "../lantern/silk/../tools.png#9",
+    "uuid": [
+      "94033520-cf60-42cb-9702-3b80d5f0024c",
+      "0bfd28ea-74c5-4d0d-a937-1abe839d1d20"
+    ],
+    "referencedBy": [
+      "jobLayer",
+      "static_job.res"
+    ]
+  },
+  "icon/common/lockImage.png": {
+    "source": "../lantern/silk/../icons.png#11",
+    "uuid": [
+      "eb7c1b06-1557-48a5-b466-14b28e7a4e39",
+      "7dd682c0-cc14-48ea-a66a-deaa3e7171e6"
+    ],
+    "referencedBy": [
+      "mapSelectLayer"
+    ]
+  },
+  "icon/common/machineImage.png": {
+    "source": "../lantern/silk/../icons.png#15",
+    "uuid": [
+      "c7a3af9f-9cc5-4a57-bd38-05425985d476",
+      "6a52e904-35c0-44eb-8998-55d6884f490c"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/common/no_image.png": {
+    "source": "../lantern/paints.png#3",
+    "uuid": [
+      "4215d24f-2b9d-4db4-820c-421b2fa41eca",
+      "ef35e302-17cb-4037-9a5a-dc413c03edbd"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/reddot.png": {
+    "source": "../lantern/silk/../icons.png#12",
+    "uuid": [
+      "4c704d6d-a454-4e48-a17f-e89bc0f6f3ef",
+      "ac8ca7c4-b3ba-46ec-b158-71989d8b25ca"
+    ],
+    "referencedBy": [
+      "awardLayer"
+    ]
+  },
+  "icon/common/selectImage.png": {
+    "source": "../lantern/silk/../skins.png#7",
+    "uuid": [
+      "24bdb330-cfcf-41f9-8ddd-5c8da6ec3eb5",
+      "308ca588-17d9-4331-85d2-e9adb1cfdb62"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "equipItem",
+      "fightLayer",
+      "jobLayer",
+      "runeSelectItem",
+      "adHeroItem",
+      "adLayer",
+      "bookHeroDetail",
+      "exchangeItem",
+      "mapLayer",
+      "mapSelectLayer",
+      "rankLayer"
+    ]
+  },
+  "icon/common/skill_bgimage.png": {
+    "source": "../lantern/silk/buttons.png#30,786,634,301",
+    "uuid": [
+      "ed5ff6b8-c218-433f-b295-644c4c1dbb26",
+      "5e18448f-aec9-44c4-8e10-ddb3e30538c0"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "fightLayer",
+      "jobLayer",
+      "skillLayer",
+      "exchangeLayer",
+      "mapSelectLayer",
+      "signLayer"
+    ]
+  },
+  "icon/common/skillcanUse.png": {
+    "source": "../lantern/silk/../skins.png#7",
+    "uuid": [
+      "5e8ffb07-9056-4ed1-b195-7b81921e9362",
+      "fe427bcc-f216-4664-b295-6a1ec7471755"
+    ],
+    "referencedBy": [
+      "crewItem"
+    ]
+  },
+  "icon/common/smallTitle.png": {
+    "source": "../lantern/silk/buttons.png#30,786,634,301",
+    "uuid": [
+      "e2ff13ad-7d42-4590-9809-b5a60a13bdd2",
+      "58aa9158-4a76-4dfb-b19f-7c9bb1d0374a"
+    ],
+    "referencedBy": [
+      "login",
+      "awardLayer",
+      "bookLayer",
+      "rankTab"
+    ]
+  },
+  "icon/common/special_coin_1.png": {
+    "source": "../lantern/silk/../icons.png#16",
+    "uuid": [
+      "37d67799-e76e-4cf2-9af6-131ca7f2ded0",
+      "4ec03da5-dde4-482d-9406-965aa3b4d4d7"
+    ],
+    "referencedBy": [
+      "defendLayer"
+    ]
+  },
+  "icon/common/tips.png": {
+    "source": "../lantern/silk/../icons.png#13",
+    "uuid": [
+      "9a0b29ad-46dc-48ec-99e7-27ba7218e2d6",
+      "1c0816da-7850-4d68-a2c4-2290a7a4039a"
+    ],
+    "referencedBy": [
+      "newHero",
+      "bookLayer",
+      "rankLayer"
+    ]
+  },
+  "icon/common/tips_button_image.png": {
+    "source": "../lantern/silk/../icons.png#14",
+    "uuid": [
+      "e82069df-f275-44be-8aa4-ea2b81b8c53d",
+      "87fe36ca-7d62-44e0-ab0e-52b763bf4ddb"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "handleLayer",
+      "bookHeroDetail",
+      "mapLayer"
+    ]
+  },
+  "icon/common/titleBg.png": {
+    "source": "../lantern/silk/buttons.png#30,75,634,302",
+    "uuid": [
+      "0a24f5f8-dd13-447e-b1d1-3f01cbdb6ebc",
+      "9582a665-b942-4532-84c2-cf7f399f65ec"
+    ],
+    "referencedBy": [
+      "main",
+      "pve",
+      "detaileLayer",
+      "fightHero",
+      "newHero",
+      "tipsLayer",
+      "titledLayer",
+      "defendLayer",
+      "hurtLayer",
+      "machineSelectLayer",
+      "achieveItem",
+      "bookHeroDetail",
+      "dailyItem",
+      "mapLayer",
+      "mapSelectLayer",
+      "rankLayer"
+    ]
+  },
+  "icon/common/titleBg2.png": {
+    "source": "../lantern/silk/buttons.png#30,786,634,301",
+    "uuid": [
+      "cde0feee-fdf6-4bb1-8d5d-0cef94836b59",
+      "6b194feb-ec12-4c5c-93ba-4e3a45ddcda3"
+    ],
+    "referencedBy": [
+      "dialogLayer",
+      "pveCommonResult",
+      "pveResult",
+      "pveSet",
+      "bookHeroDetail",
+      "bookMonsterDetail",
+      "bookRuneDetail",
+      "mapSelectLayer",
+      "nameLayer",
+      "playLayer"
+    ]
+  },
+  "icon/common/titleBgX.png": {
+    "source": "../lantern/skins.png#4",
+    "uuid": [
+      "649b246e-474e-4399-b41a-ea5120d0e191",
+      "3ac21b7c-5835-4f97-9a43-e8ad20ba457b"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/titleDi.png": {
+    "source": "../lantern/skins.png#5",
+    "uuid": [
+      "542af268-fe1f-4f98-9a4e-0efe7af9aad0",
+      "bfe32592-a770-419f-b636-a5efe054f4b9"
+    ],
+    "referencedBy": []
+  },
+  "icon/common/xiantiao.png": {
+    "source": "../lantern/paints.png#3",
+    "uuid": [
+      "3f51314d-f896-40ac-9c9e-735658f41d7d",
+      "efad3277-964a-4240-9fe2-5043cdc8578a"
+    ],
+    "referencedBy": [
+      "mapSelectLayer"
+    ]
+  },
+  "icon/fight/atk_image.png": {
+    "source": "../lantern/silk/../crests.png#1",
+    "uuid": [
+      "e2aad8c8-e450-4952-b2a5-81f36faed8d0",
+      "09aa28d4-a413-4222-a8a2-29c720ef0c0f"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/fight/black.png": {
+    "source": "../lantern/skins.png#1",
+    "uuid": [
+      "7d91f9bc-217c-48a1-ac5f-2794991d9e88",
+      "3d0c07cb-8c39-4385-90b9-f29b7acd9287"
+    ],
+    "referencedBy": [
+      "dialogueLayer",
+      "bloodItem",
+      "fightLayer",
+      "flyAttr",
+      "handleLayer",
+      "pveSet",
+      "runeSelectItem",
+      "achieveLayer",
+      "adHeroItem",
+      "adLayer",
+      "bookLayer",
+      "dailyLayer",
+      "exchangeItem",
+      "rankItem",
+      "rankLayer",
+      "signLayer"
+    ]
+  },
+  "icon/fight/churt_image.png": {
+    "source": "../lantern/silk/../crests.png#2",
+    "uuid": [
+      "ca2a1562-eea9-4ac5-850f-09c3bfe5c109",
+      "f46ee719-257a-4243-854a-7533ad40de34"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer",
+      "shopItem"
+    ]
+  },
+  "icon/fight/clock.png": {
+    "source": "../lantern/silk/../tools.png#12",
+    "uuid": [
+      "7111934b-a1db-42c9-9215-fd5cafea02a1",
+      "03aa17b7-01b6-4f84-a29e-14b5ca084d3d"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "fightLayer"
+    ]
+  },
+  "icon/fight/crit_image.png": {
+    "source": "../lantern/silk/../crests.png#3",
+    "uuid": [
+      "e6bebf73-d0ea-48a7-9b7d-043a76865b40",
+      "9399baf6-a362-4179-a514-7f93380f8688"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/fight/dialog_bg.png": {
+    "source": "../lantern/skins.png#6",
+    "uuid": [
+      "8fa6035e-60a1-47f2-bcd7-766374bdf794",
+      "f691a61e-9628-4390-9ff9-ef508337f449"
+    ],
+    "referencedBy": []
+  },
+  "icon/fight/fightAtlas.pac": {
+    "source": "保留 Creator 自动图集",
+    "uuid": [
+      "ef6dc7f0-f536-4c9f-a983-e783762ab693"
+    ],
+    "referencedBy": [
+      "Creator 构建"
+    ]
+  },
+  "icon/fight/ga_image.png": {
+    "source": "../lantern/silk/../crests.png#4",
+    "uuid": [
+      "c2f50e98-26b5-4240-bc65-8c5a2950efc9",
+      "37ef39a4-1bd7-4f4a-a500-762e910ed633"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/fight/ma_image.png": {
+    "source": "../lantern/silk/../crests.png#5",
+    "uuid": [
+      "e93141fd-1e29-43c3-ab9b-d7f150a0c36c",
+      "3734b26d-3eac-48b1-88c0-597271e97af8"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/fight/progressbar.png": {
+    "source": "../lantern/paints.png#3",
+    "uuid": [
+      "d2f81be2-2f1d-4def-a62f-56178889afaf",
+      "96c1ccbe-df6f-441e-9a8b-19f519b38a85"
+    ],
+    "referencedBy": [
+      "bloodItem",
+      "crewItem"
+    ]
+  },
+  "icon/fight/q1.png": {
+    "source": "../lantern/silk/../tools.png#13",
+    "uuid": [
+      "fc9a8cb2-c08e-4168-b702-ee90f156f482",
+      "1331c81f-ba35-4fed-80cc-82e7db1ed99e"
+    ],
+    "referencedBy": [
+      "handleLayer"
+    ]
+  },
+  "icon/fight/q2.png": {
+    "source": "../lantern/silk/../tools.png#14",
+    "uuid": [
+      "15e1c15f-68af-4cca-8a5b-3ee4ee8ac176",
+      "dbe765b0-cb97-46e9-8519-7dd2f5540311"
+    ],
+    "referencedBy": [
+      "handleLayer"
+    ]
+  },
+  "icon/fight/q3.png": {
+    "source": "../lantern/silk/../tools.png#15",
+    "uuid": [
+      "3baed614-1e4c-4840-bc63-75d1340c615f",
+      "6b7546ee-77b5-4ebd-9aea-7f47dbc58eb9"
+    ],
+    "referencedBy": [
+      "handleLayer"
+    ]
+  },
+  "icon/fight/q4.png": {
+    "source": "../lantern/silk/../tools.png#16",
+    "uuid": [
+      "ad3b58ed-da5d-4c52-b812-de906da7e7ba",
+      "2a6a763d-f073-4979-aba5-cfa360e5464b"
+    ],
+    "referencedBy": [
+      "handleLayer"
+    ]
+  },
+  "icon/fight/rage_image.png": {
+    "source": "../lantern/silk/../crests.png#6",
+    "uuid": [
+      "ff0c684b-9dd9-49c4-906c-f668f0215e36",
+      "e70de0fe-e555-48e4-ab6a-958e9554a457"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/fight/recovery_image.png": {
+    "source": "../lantern/silk/../crests.png#7",
+    "uuid": [
+      "1312108e-cfae-44b1-bbc2-77b278c5ebb6",
+      "12f82e01-b535-4280-acf5-4ea7b6b39de5"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "icon/fight/speed_image.png": {
+    "source": "../lantern/silk/../crests.png#8",
+    "uuid": [
+      "4e3d1d08-7304-40f7-bcef-3607013dedda",
+      "f1cdc218-0760-493e-b10b-426051de9d7b"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "hurtLayer"
+    ]
+  },
+  "inkStage/FerryKai.ttf": {
+    "source": "../lantern/silk/font/subset.py",
+    "uuid": [
+      "7d85f48e-1dbb-4693-8d89-a0402ec070e9"
+    ],
+    "referencedBy": [
+      "main",
+      "login",
+      "pve",
+      "titledLayer",
+      "bookLayer",
+      "mapLayer",
+      "BrushUi"
+    ]
+  },
+  "inkStage/FerryPixel.ttf": {
+    "source": "../lantern/pixel/font/subset.py",
+    "uuid": [
+      "be740190-38ac-4160-8572-e4a06100e09c"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/MoDuBrush.ttf": {
+    "source": "calligraphy",
+    "uuid": [
+      "4208cffa-c610-5c50-b669-03b6fb72dcab"
+    ],
+    "referencedBy": [
+      "login",
+      "main"
+    ]
+  },
+  "inkStage/ad.png": {
+    "source": "../lantern/silk/signs.png#0,634,320,284",
+    "uuid": [
+      "167d9e9f-82a7-583b-96d9-da8eb605ff8f",
+      "3053d349-7c6c-52fb-a901-a6a3d80616d9"
+    ],
+    "referencedBy": [
+      "adLayer",
+      "main"
+    ]
+  },
+  "inkStage/almond.png": {
+    "source": "../lantern/choices/art/kit.png#24,334,818,225",
+    "uuid": [
+      "b24a113b-e6c3-492a-ab47-fe1534cbbe0d",
+      "a831f63a-0805-425c-8d4f-a9c4de43f708"
+    ],
+    "referencedBy": [
+      "BrushUi"
+    ]
+  },
+  "inkStage/award.png": {
+    "source": "../lantern/silk/signs.png#612,634,306,284",
+    "uuid": [
+      "6b763df2-894b-5aca-b08e-e1447bda71b3",
+      "7df1002d-dd1d-5300-8ba3-1a419e4300a7"
+    ],
+    "referencedBy": [
+      "main",
+      "rankLayer",
+      "playLayer"
+    ]
+  },
+  "inkStage/bank1.jpg": {
+    "source": "../lantern/silkA.png#1",
+    "uuid": [
+      "18efa9b8-991f-52a1-b78b-95cd18212105",
+      "f60c4797-b398-5677-86ee-55cffa986f1d"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/bank2.jpg": {
+    "source": "../lantern/silkA.png#2",
+    "uuid": [
+      "eb3bf5f9-5d3d-5171-b9fb-ae4898d3cb88",
+      "9fb289df-95b6-5f13-9495-0352e71f1150"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/bank3.jpg": {
+    "source": "../lantern/silkA.png#3",
+    "uuid": [
+      "bb94f471-2d0b-5101-9d7a-153dce907c28",
+      "8f36e8de-a594-5943-9692-617c886dba4a"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/bank4.jpg": {
+    "source": "../lantern/silkB.png#1",
+    "uuid": [
+      "5467a2e8-9c1a-5f98-a4f2-273d7c646133",
+      "a867c252-e43d-5efe-a774-f9154ae95336"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/bank5.jpg": {
+    "source": "../lantern/silkB.png#2",
+    "uuid": [
+      "a4ef52c3-3a81-526b-a0e6-0c0483558fb0",
+      "b27d6b8d-c168-5482-8c68-36526889e161"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/bank6.jpg": {
+    "source": "../lantern/silkB.png#3",
+    "uuid": [
+      "00197fb3-f5d6-53b1-b0c3-33e04179c686",
+      "a10785cd-147a-5301-8569-d6a68eb206ff"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/bell.png": {
+    "source": "../lantern/choices/art/marks.png#314,941,313,313",
+    "uuid": [
+      "ed9091cb-eae9-50c2-9f5b-fd50c72a1412",
+      "3111d7a8-38ce-5e61-82bb-efc1d25d1280"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/bestiary.png": {
+    "source": "../lantern/choices/art/marks.png#314,627,313,313",
+    "uuid": [
+      "b34c96ad-1ad5-5184-bf89-82d68ffa6329",
+      "be18e21e-42a8-51fd-ac30-b2ebd1f652fc"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/bill.png": {
+    "source": "../lantern/silk/ticket.png",
+    "uuid": [
+      "b8a77255-c8d4-5072-ad7d-a52438420c4d",
+      "55017671-4bb1-562a-89be-7c79b77fe92d"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/boat.png": {
+    "source": "../lantern/silk/skiff.png",
+    "uuid": [
+      "a939cd31-6dac-5689-b165-ab50d8b09609",
+      "33c950f3-d173-548f-82a7-2ba6d47e6f51"
+    ],
+    "referencedBy": [
+      "load",
+      "WorldChat",
+      "BrushBook",
+      "BrushPrize",
+      "BrushSheets",
+      "BrushDiary"
+    ]
+  },
+  "inkStage/book.png": {
+    "source": "../lantern/silk/signs.png#320,918,292,336",
+    "uuid": [
+      "44bb46b5-f3bb-50bf-9753-6ab7c31a9b81",
+      "33a2e7f4-819b-59c8-9199-5d9ea7372802"
+    ],
+    "referencedBy": [
+      "bookLayer",
+      "rankLayer",
+      "playLayer"
+    ]
+  },
+  "inkStage/brushNib.png": {
+    "source": "../lantern/choices/art/marks.png#941,0,313,313",
+    "uuid": [
+      "8af24301-0bbc-46f5-8430-361ca768485c",
+      "adfa407d-ad4d-45e8-a8bd-a2cc3fda4a42"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/chat.png": {
+    "source": "../lantern/choices/art/marks.png#0,941,313,313",
+    "uuid": [
+      "7c004fea-e96b-53d2-a3bc-bd4cc839461b",
+      "a1ef9dda-8892-5a0a-b4bb-315937f97506"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/cinnabar.png": {
+    "source": "../lantern/choices/art/kit.png#31,66,819,208",
+    "uuid": [
+      "d71d619c-6562-5aae-83d2-b7b505dad036",
+      "291c3153-5bc4-55f3-bb8c-5fae575d40bf"
+    ],
+    "referencedBy": [
+      "login",
+      "update",
+      "runeSelectLayer"
+    ]
+  },
+  "inkStage/confirm.png": {
+    "source": "../lantern/choices/art/kit.png#31,66,819,208",
+    "uuid": [
+      "318359e5-576e-5b50-99b5-759465c55ffc",
+      "57885158-e8e1-578e-a786-719619de8a07"
+    ],
+    "referencedBy": [
+      "dialogLayer",
+      "pveCommonResult",
+      "pveResult",
+      "pveSet",
+      "runeSelectLayer",
+      "adLayer",
+      "bookHeroDetail",
+      "mapSelectLayer",
+      "nameLayer",
+      "playLayer",
+      "WorldChat.box"
+    ]
+  },
+  "inkStage/crossing1.jpg": {
+    "source": "../lantern/silk/../inkFigures.png#1",
+    "uuid": [
+      "a2ff4786-e616-5a7e-a93a-00688eeda0b6",
+      "80515900-0ef7-5797-98c9-b626d5289c67"
+    ],
+    "referencedBy": [
+      "mapPoint",
+      "MapPoint.setData"
+    ]
+  },
+  "inkStage/crossing2.jpg": {
+    "source": "../lantern/silk/../inkFigures.png#2",
+    "uuid": [
+      "860ac1bc-194a-5219-99ee-692e859efb03",
+      "3eb0bfea-cfa0-5323-b59f-0535e233e9af"
+    ],
+    "referencedBy": [
+      "MapPoint.setData"
+    ]
+  },
+  "inkStage/crossing3.jpg": {
+    "source": "../lantern/silk/../vignettes.png#3",
+    "uuid": [
+      "8c130d4b-510c-50ba-9e9b-b675a946b836",
+      "d6b6f1a9-0fee-5b75-980d-c049765104ef"
+    ],
+    "referencedBy": [
+      "MapPoint.setData"
+    ]
+  },
+  "inkStage/crossing4.jpg": {
+    "source": "../lantern/silk/../inkFigures.png#4",
+    "uuid": [
+      "2fd38876-41dc-5868-b01f-83b075194ea7",
+      "7a46b9cf-c388-5a7f-b4af-970d512c3695"
+    ],
+    "referencedBy": [
+      "MapPoint.setData"
+    ]
+  },
+  "inkStage/crossing5.jpg": {
+    "source": "../lantern/silk/../vignettes.png#5",
+    "uuid": [
+      "3bc64e04-61e4-5363-aef5-09f82e4824c5",
+      "68a3df84-7578-599e-a4f3-a0ac8632376f"
+    ],
+    "referencedBy": [
+      "MapPoint.setData"
+    ]
+  },
+  "inkStage/crossing6.jpg": {
+    "source": "../lantern/silk/../inkFigures.png#6",
+    "uuid": [
+      "f3b9814a-3119-5ad8-9b64-89a248991838",
+      "d647c808-1ddc-572a-a083-301d575c2359"
+    ],
+    "referencedBy": [
+      "MapPoint.setData"
+    ]
+  },
+  "inkStage/dragon.png": {
+    "source": "../lantern/hangers.png#3",
+    "uuid": [
+      "732cafb3-1d53-57e7-8433-af365392a506",
+      "3d16ab26-1eec-5d25-9807-5c5d3df99987"
+    ],
+    "referencedBy": [
+      "runeSelectLayer"
+    ]
+  },
+  "inkStage/dragonDisc.png": {
+    "source": "../lantern/silk/../circles.png#4",
+    "uuid": [
+      "f15fbe5b-2c78-553e-9872-b72a25e10678",
+      "ab554580-7d40-5df7-907b-0702e37b3edb"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ]
+  },
+  "inkStage/exchange.png": {
+    "source": "../lantern/silk/signs.png#320,634,292,284",
+    "uuid": [
+      "ee9694e2-644f-5561-8647-a3da84a8aa59",
+      "71494168-e729-59a0-bad6-37d240bf053a"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/face.png": {
+    "source": "../lantern/hangers.png#1",
+    "uuid": [
+      "f9ed8ebf-7eb3-55e7-848a-b209e4ec7448",
+      "fcdbb1f7-72b8-5d33-bb86-3af6a59a32d1"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/fan.png": {
+    "source": "../lantern/silk/signs.png#918,0,336,345",
+    "uuid": [
+      "27a63498-b2fc-5464-8b44-b72bb0afcbdc",
+      "2dd9ff7c-ab51-5cba-8b13-29d25030446c"
+    ],
+    "referencedBy": [
+      "main",
+      "bookLayer"
+    ]
+  },
+  "inkStage/gear.png": {
+    "source": "../lantern/choices/art/marks.png#941,627,313,313",
+    "uuid": [
+      "8c975bbf-c126-564b-8170-62cf73251021",
+      "4ec4f639-4b11-5813-8577-ee1defcb07b4"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/guard.png": {
+    "source": "../lantern/silk/../marks.png#1",
+    "uuid": [
+      "b0436967-a426-5bb7-a4a0-3e7513c05991",
+      "ae67257c-4695-5f8d-8447-5033c2ac1771"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/halo.png": {
+    "source": "../lantern/circles.png#3",
+    "uuid": [
+      "934d0237-89b7-559a-93d4-d4ad26f0fd8a",
+      "20e94d9e-73e3-58f6-8cfb-4e7d1cf8193c"
+    ],
+    "referencedBy": [
+      "login"
+    ]
+  },
+  "inkStage/homeFerry.png": {
+    "source": "../lantern/silk/skiff.png#10,109,1760,736 minus skiffLamp",
+    "uuid": [
+      "59908eb5-14eb-4b7d-957d-fda6aa5b0d29",
+      "56f88d78-4e6b-4514-a110-d56fb146d707"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/jade.png": {
+    "source": "../lantern/choices/art/kit.png#921,652,815,179",
+    "uuid": [
+      "7eb67186-6278-5b4d-a1f8-02bd58396007",
+      "63cf8c85-ded0-5f07-9c7d-91c846d6c47e"
+    ],
+    "referencedBy": [
+      "pve",
+      "tiledMap",
+      "update",
+      "dialogLayer",
+      "crewItem",
+      "machineSelectLayer",
+      "bookHeroItem",
+      "mapPoint2",
+      "nameLayer",
+      "WorldChat.box",
+      "main"
+    ]
+  },
+  "inkStage/lacquer.png": {
+    "source": "../lantern/choices/art/rails.png#731,59,341,968",
+    "uuid": [
+      "33f73e0a-68f4-56a4-8c8f-ab211939b949",
+      "8691b09e-83cb-550f-bae8-f23169e74198"
+    ],
+    "referencedBy": [
+      "crewItem",
+      "defendLayer",
+      "runeSelectLayer",
+      "bookMonsterItem",
+      "bookRuneItem",
+      "mapPoint",
+      "WorldChat.box"
+    ]
+  },
+  "inkStage/lamp.png": {
+    "source": "../lantern/silk/../icons.png#8",
+    "uuid": [
+      "f9d74692-35ae-56f3-bb76-e18a4e253dab",
+      "5b422e2f-7945-5397-bb97-99d7514a3107"
+    ],
+    "referencedBy": [
+      "login",
+      "main",
+      "dialogLayer",
+      "loading",
+      "tipsLayer",
+      "fightLayer",
+      "mapSelectLayer",
+      "rankLayer"
+    ]
+  },
+  "inkStage/leaf1.jpg": {
+    "source": "../lantern/choices/art/places.png#2,2,414,414",
+    "uuid": [
+      "bfd1e34a-1380-4baf-b1a6-6524750c0fd2",
+      "d26da223-8d03-40d5-ab87-2ff7a125ce0d"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf2.jpg": {
+    "source": "../lantern/choices/art/places.png#420,2,414,414",
+    "uuid": [
+      "63d1a50d-c98d-489b-aeff-83bdf31ba6f9",
+      "c7dc6d1b-8e81-45fc-bae4-62d1ff111dff"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf3.jpg": {
+    "source": "../lantern/choices/art/places.png#838,2,414,414",
+    "uuid": [
+      "68c19dfd-899f-44a3-8e0c-dc7ad836c685",
+      "a279cb03-c24f-4a20-b9c9-075c73ee2578"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf4.jpg": {
+    "source": "../lantern/choices/art/places.png#2,420,414,414",
+    "uuid": [
+      "3f71903a-db67-4f75-ab2e-e3dcada3ecb4",
+      "5f5f729f-f865-4d5e-9a71-d419e0c0eb95"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf5.jpg": {
+    "source": "../lantern/choices/art/places.png#420,420,414,414",
+    "uuid": [
+      "46b5d285-3ce5-4d18-8379-a350ecbddb3f",
+      "48856b9b-13ed-4426-98a0-693438b2e3a8"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf6.jpg": {
+    "source": "../lantern/choices/art/places.png#838,420,414,414",
+    "uuid": [
+      "7168fdd0-efc5-4325-931b-e8aab9ac131d",
+      "96298996-bd6e-47ef-a8f1-864751cda97c"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf7.jpg": {
+    "source": "../lantern/choices/art/places.png#2,838,414,414",
+    "uuid": [
+      "5baca5ca-c829-4c17-9393-c48773dcf052",
+      "8ce6d584-1ecf-49af-a0bb-98c88737d25d"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf8.jpg": {
+    "source": "../lantern/choices/art/places.png#420,838,414,414",
+    "uuid": [
+      "671904ac-73cf-4050-b058-b21d76ab7682",
+      "c4528c19-3296-47a1-851b-23f1a77542c8"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/leaf9.jpg": {
+    "source": "../lantern/choices/art/places.png#838,838,414,414",
+    "uuid": [
+      "2ba45fff-1c7e-467c-a803-ee335e7cf433",
+      "e8f917dd-1e4b-45a9-bdf6-e1a99fd3a8f4"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/loadScene.jpg": {
+    "source": "../lantern/mist-ui/img/loading.png",
+    "uuid": [
+      "1fc46e43-d374-5787-8cb1-58f833bcde8a",
+      "147108c2-2efd-529c-924e-ca3b81057aa7"
+    ],
+    "referencedBy": [
+      "load"
+    ]
+  },
+  "inkStage/login.jpg": {
+    "source": "../lantern/playflow/art/pine.png · B 版背景层",
+    "uuid": [
+      "abdfc3e2-6515-593a-af97-c66ab31ffd13",
+      "d36a9def-deda-50d7-8c19-ef9c59d44d16"
+    ],
+    "referencedBy": [
+      "login"
+    ]
+  },
+  "inkStage/mistHill.png": {
+    "source": "../lantern/silk/../marks.png#5",
+    "uuid": [
+      "3fc31066-630a-5e44-a785-1a264d937442",
+      "a62537b8-f768-5fdb-82d4-86a7a86ba0dd"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/night.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "afe2a872-deea-442e-9e5a-edbd01735db0",
+      "fbb2101f-eac0-4808-8aad-0b14c5c633ec"
+    ],
+    "referencedBy": [
+      "BrushUi"
+    ]
+  },
+  "inkStage/nocturne.png": {
+    "source": "../lantern/silk/../circles.png#1",
+    "uuid": [
+      "0f9d9a88-c1ad-5d93-ac23-14028b42ab26",
+      "3cb95ae8-1a61-5b4f-a96f-911ffba59dd0"
+    ],
+    "referencedBy": [
+      "crewItem"
+    ]
+  },
+  "inkStage/onStage.png": {
+    "source": "../lantern/silk/../rig.png",
+    "uuid": [
+      "6a5c1973-7a98-50a6-acd0-fa0c9ea6b42a",
+      "fa0b0b38-d126-5fca-8ec6-9178ca519492"
+    ],
+    "referencedBy": [
+      "adLayer",
+      "awardLayer",
+      "bookLayer",
+      "mapLayer",
+      "rankLayer"
+    ]
+  },
+  "inkStage/paper.png": {
+    "source": "../lantern/choices/art/rails.png#1081,56,361,980",
+    "uuid": [
+      "1f13b37b-4b21-56e1-a150-4eb1543972fd",
+      "fc63497c-4340-565d-81f8-aa9ed86d7690"
+    ],
+    "referencedBy": [
+      "runeSelectLayer",
+      "main"
+    ]
+  },
+  "inkStage/parchment.png": {
+    "source": "../lantern/silk/buttons.png#30,430,634,302",
+    "uuid": [
+      "f682abf5-482c-5de1-8d33-b8eaae491cdc",
+      "46bbea95-e31a-5782-b976-cac07f7eb59b"
+    ],
+    "referencedBy": [
+      "main",
+      "bookLayer"
+    ]
+  },
+  "inkStage/passage1.jpg": {
+    "source": "../lantern/theatre/river/jade.png",
+    "uuid": [
+      "af9db5dc-7b84-4404-a243-c038d28f4ffb",
+      "d1aa25b6-c636-4b1b-a952-140fde4113b4"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage2.jpg": {
+    "source": "../lantern/theatre/river/ochre.png",
+    "uuid": [
+      "7df21fd5-a140-4441-a96a-33c913288347",
+      "75446afb-9ef3-4426-9367-9a94fd1cdb24"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage3.jpg": {
+    "source": "../lantern/theatre/river/ice.png",
+    "uuid": [
+      "8f764658-1def-4532-82da-136e530284c7",
+      "de0351a6-3913-452a-b04f-8865591ec116"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage4.jpg": {
+    "source": "../lantern/theatre/river/letter.png",
+    "uuid": [
+      "96e4d00d-7d1f-470a-8a3f-7a5f4961d3f6",
+      "401d94a6-165d-4bff-a989-dedacd15aaf5"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage5.jpg": {
+    "source": "../lantern/theatre/river/bridge.png",
+    "uuid": [
+      "16f5ea7c-a8b1-436f-9598-6f51624affb0",
+      "4413ed2a-f444-413e-962e-e2f659c4d091"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage6.jpg": {
+    "source": "../lantern/theatre/river/dusk.png",
+    "uuid": [
+      "304ceb1c-60c7-4b02-b111-3b41df779de1",
+      "0a5e3238-2db9-41ad-b6c9-8224caf53ba1"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage7.jpg": {
+    "source": "../lantern/theatre/river/night.png",
+    "uuid": [
+      "42f932b5-010a-4963-b1bb-8b7201583e2f",
+      "ae7e92c9-36ff-434f-8827-ea21925bf0c3"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage8.jpg": {
+    "source": "../lantern/theatre/river/blue.png",
+    "uuid": [
+      "fb598b44-9f70-4712-9c53-2aa3b8a658a2",
+      "d30d4d06-134f-4d22-85c4-a64dd0debbbf"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/passage9.jpg": {
+    "source": "../lantern/theatre/river/citadel.png",
+    "uuid": [
+      "a8081416-6023-4032-ba6f-d2a723be3ecf",
+      "fb9d80fb-4b8a-4aa0-b298-66580664265f"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  },
+  "inkStage/pay.png": {
+    "source": "../lantern/choices/art/marks.png#314,314,313,313",
+    "uuid": [
+      "a55754df-71de-5303-a0ed-abb3fcd48f75",
+      "d7d5aa34-efae-5d38-9fc8-89b60b0d231d"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/pendant.png": {
+    "source": "../lantern/silk/../hangers.png#2",
+    "uuid": [
+      "ec6ebdd8-6aa5-5e8a-ab03-a57c3b55e0cc",
+      "f80747f8-de16-512e-91be-22e4918e839e"
+    ],
+    "referencedBy": [
+      "login",
+      "adLayer",
+      "awardLayer",
+      "bookLayer",
+      "mapLayer",
+      "rankLayer",
+      "main"
+    ]
+  },
+  "inkStage/plainXuan.jpg": {
+    "source": "../lantern/plainXuan.png",
+    "uuid": [
+      "893d45d6-b80e-48c0-8ad7-c825be4bb85a",
+      "65b7fe45-29d9-443d-bc3f-acb4febd06e0"
+    ],
+    "referencedBy": [
+      "pve",
+      "BrushDiary"
+    ]
+  },
+  "inkStage/plaque.png": {
+    "source": "../lantern/marks.png#3",
+    "uuid": [
+      "82b72658-2f0a-5a11-bd49-469f883c7685",
+      "4ac89021-e990-59dd-a7f9-ee7ed20ff339"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/poster.png": {
+    "source": "../lantern/silk/../marks.png#6",
+    "uuid": [
+      "2cb449d5-a2bf-5606-b30a-6d28914cbd10",
+      "08426cca-432f-5f77-aa8a-17362c9c2bbd"
+    ],
+    "referencedBy": [
+      "BrushBook"
+    ]
+  },
+  "inkStage/rail.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "df1ebda2-0d6a-4e4e-a0e3-4b42a2d24e1f",
+      "f0b84175-ffa2-4662-b533-3d8929359340"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud"
+    ]
+  },
+  "inkStage/rank.png": {
+    "source": "../lantern/silk/signs.png#918,634,336,284",
+    "uuid": [
+      "c8a77955-bcf9-5817-9024-0448b5461b0e",
+      "c0285a47-3063-5efa-ab34-26f4f39f392f"
+    ],
+    "referencedBy": [
+      "main",
+      "rankLayer",
+      "playLayer"
+    ]
+  },
+  "inkStage/reflection.png": {
+    "source": "../lantern/silk/../passage.png#2",
+    "uuid": [
+      "2f8fd25b-49ea-513d-ae47-4d78c603c7af",
+      "d4f19867-eeb9-591d-b672-485517c6e8f5"
+    ],
+    "referencedBy": [
+      "load",
+      "main"
+    ]
+  },
+  "inkStage/routeLamp.png": {
+    "source": "../lantern/choices/art/marks.png#627,314,313,313",
+    "uuid": [
+      "0a1ecada-6b56-4607-bd3b-59ea1e8be702",
+      "aacc6a68-1d15-453e-94ce-fd80eb074ea4"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/seal.png": {
+    "source": "../lantern/silk/../icons.png#12",
+    "uuid": [
+      "ec3f5dd0-a07c-5617-968a-961c2d677a65",
+      "6076c180-49a1-5d52-8e78-e2c78d6771d5"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/sealRed.png": {
+    "source": "../lantern/silk/../circles.png#2",
+    "uuid": [
+      "2e6ad26f-48a2-5651-9a70-eae004f49565",
+      "7c62822e-abc4-5054-a68c-a2bd7a7ae4cf"
+    ],
+    "referencedBy": [
+      "login",
+      "main",
+      "pve",
+      "bookLayer"
+    ]
+  },
+  "inkStage/shadow.png": {
+    "source": "../lantern/marks.png#2",
+    "uuid": [
+      "351b298f-75c5-57bf-b3c7-267ecb3394ac",
+      "5eff1ee4-3369-5ea9-ad79-73fe6c3a1bb2"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/shore.jpg": {
+    "source": "../lantern/river.png",
+    "uuid": [
+      "950a256b-6bf8-513f-9b97-6d03e3ba4c13",
+      "02f05558-c7c8-5d1a-b70a-81bae1de49ec"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/simple.png": {
+    "source": "../lantern/choices/art/kit.png#921,652,815,179",
+    "uuid": [
+      "f1f3bb17-5cc8-55d0-937d-b2790d672573",
+      "d0762904-d07d-5db0-9ff8-5af2096ed3ac"
+    ],
+    "referencedBy": [
+      "defendLayer",
+      "fightLayer",
+      "handleLayer",
+      "bookHeroDetail",
+      "playLayer"
+    ]
+  },
+  "inkStage/skiffLamp.png": {
+    "uuid": [
+      "7632955f-f432-4ae1-88bd-2a0f46540341",
+      "bb6889e2-a37b-4504-a3c4-9314284c7569"
+    ],
+    "referencedBy": [
+      "main"
+    ],
+    "source": "../lantern/silk/skiff.png#535,295,110,299"
+  },
+  "inkStage/slate.png": {
+    "source": "../lantern/skins.png#2",
+    "uuid": [
+      "b1d77fa6-1f0f-50ad-ac58-7f638642087f",
+      "4eb20140-9c63-5940-aae6-59a4910fbc3b"
+    ],
+    "referencedBy": [
+      "fightLayer",
+      "nameLayer",
+      "playLayer",
+      "main"
+    ]
+  },
+  "inkStage/soot.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "3b965296-eb3e-5f36-a56a-6a648d28efd7",
+      "c15806e1-699a-5371-82d8-a61301baa6ec"
+    ],
+    "referencedBy": [
+      "load",
+      "login",
+      "main",
+      "update",
+      "messageHint",
+      "fightLayer",
+      "runeSelectLayer",
+      "mapPoint",
+      "mapPoint2"
+    ]
+  },
+  "inkStage/soul.png": {
+    "source": "../lantern/choices/art/marks.png#627,941,313,313",
+    "uuid": [
+      "e8f5fa45-8715-52ac-b41f-86198cba11ba",
+      "2c159b2b-aeb0-5b26-b2c3-170544731a37"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/stageFrame.png": {
+    "source": "../lantern/silk/../paper.png",
+    "uuid": [
+      "fff6d5ea-34ec-5cef-bb52-c05f80e940da",
+      "ab566f2d-e041-50e8-923e-d5fa4cc9fb69"
+    ],
+    "referencedBy": [
+      "login"
+    ]
+  },
+  "inkStage/theatreBlack.png": {
+    "source": "../lantern/choices/art/kit.png#920,67,819,206",
+    "uuid": [
+      "660f7593-4070-4e6f-a469-3b07d514c294",
+      "ed5e1335-b0ee-4380-9c53-07718d5f8b8d"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook"
+    ]
+  },
+  "inkStage/theatreBuckler.png": {
+    "source": "../lantern/choices/art/marks.png#0,314,313,313",
+    "uuid": [
+      "971f8344-20c1-4974-9ee5-03a56b22a78e",
+      "e486100a-fb4f-495c-825c-f41d22d467be"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreCream.png": {
+    "source": "../lantern/choices/art/kit.png#35,652,815,179",
+    "uuid": [
+      "15dae718-c12a-4974-9cd5-b2bc39c50b1e",
+      "15533e49-e55b-481f-ab55-92106f003429"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook"
+    ]
+  },
+  "inkStage/theatreHome.jpg": {
+    "source": "../lantern/playflow/art/atlas.png · B 版背景层",
+    "uuid": [
+      "0a4313eb-44cf-4540-850b-85acbb1f75c9",
+      "af4c84bf-2a8d-4c45-9aa6-710013bc6bcb"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/terrace.png": {
+    "source": "../lantern/terrace/slabs.png + ../lantern/depth/materials.png · ../lantern/terrace/pack.cjs",
+    "uuid": [
+      "024c1b83-a444-41f7-b92b-8c8a1973c4c1",
+      "33ccdf3b-2d87-45bc-844e-3ca901d35db7"
+    ],
+    "referencedBy": [
+      "InkScroll",
+      "InkTerrace"
+    ]
+  },
+  "inkStage/theatreInk.png": {
+    "source": "../lantern/choices/art/marks.png#941,314,313,313",
+    "uuid": [
+      "b636ead4-b7cb-4fa2-85c1-4e5b10cb22a3",
+      "58293832-3fd2-43da-85a1-590420d68428"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreInvite.png": {
+    "source": "../lantern/choices/art/cameos.png#887,445,443,441",
+    "uuid": [
+      "0753af1d-d0fc-49c3-89f2-ad83441bb740",
+      "c73bda26-142b-4558-8a1f-77bd191ed237"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreMap.png": {
+    "source": "../lantern/choices/art/marks.png#0,627,313,313",
+    "uuid": [
+      "8ab9d2cc-9b14-4c90-84b7-ffef7ff32e7d",
+      "a726f72f-afd0-47e0-85fb-90b8b85671eb"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatrePuppet.png": {
+    "source": "../lantern/choices/art/cameos.png#443,445,443,441",
+    "uuid": [
+      "8ce16bf8-a4ea-4bf8-95ef-780851bb0dbc",
+      "1dc4792f-18d6-4bab-9ba1-da137b5c7e7b"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreRiver.jpg": {
+    "source": "../lantern/mist-ui/img/book.png",
+    "uuid": [
+      "65e2d91e-d79e-4456-ae18-ec0a85113dc9",
+      "96441bef-e6fa-4072-8b06-ec7d535114b4"
+    ],
+    "referencedBy": [
+      "BrushBook",
+      "BookLayer"
+    ]
+  },
+  "inkStage/theatreSilver.png": {
+    "source": "../lantern/choices/art/marks.png#941,941,313,313",
+    "uuid": [
+      "552946f2-45f8-4030-b41c-c1ad66800897",
+      "43fc2219-bfa2-4554-9b3c-de5d6c4ecf6f"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreSkiff.png": {
+    "source": "../lantern/choices/art/cameos.png#1330,445,443,441",
+    "uuid": [
+      "97fa13e6-fbce-413b-b0cc-c33fa20269c0",
+      "126da95c-1db2-4751-a983-21f1797e8feb"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreSlip.png": {
+    "source": "../lantern/choices/art/rails.png#1081,56,361,980",
+    "uuid": [
+      "0721b9d2-f689-40b7-933d-ef382481264c",
+      "6d2f3a57-e54f-4276-8a0b-162f5eca49f2"
+    ],
+    "referencedBy": [
+      "BrushSheets",
+      "BrushBook"
+    ]
+  },
+  "inkStage/theatreSwords.png": {
+    "source": "../lantern/choices/art/cameos.png#0,445,443,441",
+    "uuid": [
+      "92e832dd-55cf-4f22-bd19-20aab858ac5d",
+      "f44e5b38-250f-419b-8626-7e9f8c821c0b"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ]
+  },
+  "inkStage/theatreWine.png": {
+    "source": "../lantern/choices/art/kit.png#921,652,815,179",
+    "uuid": [
+      "fd6feb4e-e185-4605-88f8-f206947a8918",
+      "d58aa175-48a9-4c15-ade9-082bf3f7dc2f"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook"
+    ]
+  },
+  "inkStage/theatreWings.png": {
+    "source": "../lantern/choices/art/rails.png#731,59,341,968",
+    "uuid": [
+      "23d831f7-23ab-459a-8e32-b656cbf6afd4",
+      "fb1c46e7-befb-4b62-86b2-dfd917a0d8b0"
+    ],
+    "referencedBy": [
+      "BrushHud",
+      "BrushSheets",
+      "main"
+    ]
+  },
+  "inkStage/tome.png": {
+    "source": "../lantern/choices/art/marks.png#627,627,313,313",
+    "uuid": [
+      "0f5a2e60-6d69-56d5-a4fd-c80c196f9d07",
+      "1fe1f068-469e-5929-b8e2-c40e07501bef"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/tool-erase.png": {
+    "uuid": [
+      "f3c4af12-f5c9-4838-bd6b-bb4602e71468",
+      "e469b0dc-3cdb-4fbc-8be7-3836fdcb0651"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ],
+    "source": "../lantern/silk/marks.png#824,446,430,399"
+  },
+  "inkStage/tool-lamp.png": {
+    "uuid": [
+      "7c3f9ee2-309f-4048-aeb1-dab455347241",
+      "2fac2b8f-8714-420e-b728-39b7201ee491"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ],
+    "source": "../lantern/silk/marks.png#0,0,425,446"
+  },
+  "inkStage/tool-prison.png": {
+    "source": "../lantern/choices/art/marks.png#314,0,313,313",
+    "uuid": [
+      "34745771-a9b3-4d04-92ac-2c90e08b22bb",
+      "cd9caa7a-df67-480a-9d47-809b01adff73"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/tool-reverse.png": {
+    "uuid": [
+      "1c69c9ab-7ad6-4250-976f-88e11fbd6701",
+      "ff2b6a6c-ec7b-4bc6-8f14-59cdaa48fcf0"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ],
+    "source": "../lantern/silk/marks.png#425,845,399,409"
+  },
+  "inkStage/tool-river.png": {
+    "uuid": [
+      "0f7085ad-34a0-40f3-b64d-95224902b0a6",
+      "c867728d-8b10-4ed1-84ec-fe0fb7d74c7a"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ],
+    "source": "../lantern/silk/marks.png#425,446,399,399"
+  },
+  "inkStage/tool-seal.png": {
+    "uuid": [
+      "2a1da315-a3b0-4beb-b3ea-e4de252d1bb0",
+      "fd29bc9a-806e-4fb5-9875-f5ee7a0527a6"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ],
+    "source": "../lantern/silk/marks.png#0,845,425,409"
+  },
+  "inkStage/tool-shift.png": {
+    "source": "../lantern/choices/art/marks.png#627,0,313,313",
+    "uuid": [
+      "acd6471a-1590-4db9-901f-a52d5a054850",
+      "473a9d26-c9db-4456-9eb2-f5a8e5155e7e"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/tool-summon.png": {
+    "uuid": [
+      "c50a80a2-6106-4ba3-828e-ef30d667771f",
+      "e9719dbb-30ae-4950-a975-1a2af882c581"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ],
+    "source": "../lantern/silk/marks.png#0,446,425,399"
+  },
+  "inkStage/tool-wall.png": {
+    "source": "../lantern/choices/art/marks.png#0,0,313,313",
+    "uuid": [
+      "bd731d77-8bc1-46fa-9f3b-37ae3eb728db",
+      "fc7a828b-5cf4-4777-9f9f-ca798a339477"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud",
+      "BrushBook",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/topUp.png": {
+    "source": "../lantern/icons.png#9",
+    "uuid": [
+      "13124a7b-32d5-573e-9d69-ef95f0c2756a",
+      "59d64818-28da-5c24-bbd0-0006302787c7"
+    ],
+    "referencedBy": []
+  },
+  "inkStage/warFlag.png": {
+    "source": "../lantern/silk/../marks.png#4",
+    "uuid": [
+      "f919adbc-7383-5bf7-8a9c-a9f724169360",
+      "58f95b8e-dc7e-5b8b-a221-eb2979475745"
+    ],
+    "referencedBy": []
+  },
+  "map/battle.png": {
+    "source": "tiles2",
+    "uuid": [
+      "cab4a768-5497-4e8a-96fa-bf955f0f7b82",
+      "09f4bcf9-85f9-4ee2-87a7-3b6b860ffd96"
+    ],
+    "referencedBy": [
+      "battle.tsx"
+    ]
+  },
+  "map/battle.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "8b1c2345-1538-48f0-9304-349fd96238f2"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/heroPos.png": {
+    "source": "tiles1",
+    "uuid": [
+      "a9989fb0-e8ad-4e20-bb66-bd0a222df41b",
+      "9069cf9b-a9a7-4aa2-80b6-cef7ee480079"
+    ],
+    "referencedBy": [
+      "pve",
+      "heroPos.tsx"
+    ]
+  },
+  "map/heroPos.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "9aef693c-b829-4a57-ac93-f1b8a01d64de"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lr.png": {
+    "source": "tiles4",
+    "uuid": [
+      "d9d85937-de57-4d62-8a41-92a75918fa59",
+      "66e6e881-d705-4d74-bde3-4dc6cc522f0f"
+    ],
+    "referencedBy": [
+      "lr.tsx"
+    ]
+  },
+  "map/lr.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "638541f0-ce71-4c1c-a612-52d315b07518"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lr_r1.png": {
+    "source": "tiles5",
+    "uuid": [
+      "16edd829-ce1e-4b57-9926-bf3319d8f32f",
+      "cc164826-786a-49e9-beb9-c1043e220435"
+    ],
+    "referencedBy": [
+      "lr_r1.tsx"
+    ]
+  },
+  "map/lr_r1.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "dc093833-12e1-4f7a-84e7-3bb4db439f0f"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lr_r2.png": {
+    "source": "tiles6",
+    "uuid": [
+      "dd1cddf0-c050-4b8a-9911-2b49aa002e04",
+      "06dd1931-0bd3-4cb9-8e1a-0f3f25ad565c"
+    ],
+    "referencedBy": [
+      "lr_r2.tsx"
+    ]
+  },
+  "map/lr_r2.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "39d284b3-f788-4a73-9c4f-d77f73774948"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lr_r3.png": {
+    "source": "tiles7",
+    "uuid": [
+      "d6073fd7-b91b-4f4e-9d4b-8b70b3352699",
+      "6195590a-2797-4078-a3bb-d62c64705a2b"
+    ],
+    "referencedBy": [
+      "lr_r3.tsx"
+    ]
+  },
+  "map/lr_r3.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "a3791d98-97e7-4db5-9118-98f440ced8da"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lt.png": {
+    "source": "tiles4",
+    "uuid": [
+      "5b42d6c1-53ec-4814-9a34-4e7e4de79900",
+      "32700460-24f9-47b1-8032-00e0b3138621"
+    ],
+    "referencedBy": [
+      "lt.tsx"
+    ]
+  },
+  "map/lt.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "868fa15d-4aa2-450d-8c64-0891f4ef7a6f"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lt_r1.png": {
+    "source": "tiles5",
+    "uuid": [
+      "87a89b88-6a0b-4560-8bcc-260e7d4e342e",
+      "06248592-162f-4cbc-9555-c263b30240c0"
+    ],
+    "referencedBy": [
+      "lt_r1.tsx"
+    ]
+  },
+  "map/lt_r1.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "3cf60d5f-822f-4aeb-a86c-a5195b10c79a"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lt_r2.png": {
+    "source": "tiles6",
+    "uuid": [
+      "3b69ff32-884b-4d3d-8058-33ec8a4c3242",
+      "7cd50038-7c3c-4043-8a2c-647396381366"
+    ],
+    "referencedBy": [
+      "lt_r2.tsx"
+    ]
+  },
+  "map/lt_r2.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "0b63020f-26b0-4c3f-afc7-900edbd6d394"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/lt_r3.png": {
+    "source": "tiles7",
+    "uuid": [
+      "86b982e3-4c55-41e0-b275-0aa3b107fb8b",
+      "ad6c9464-2654-44dc-954e-e1e371db857d"
+    ],
+    "referencedBy": [
+      "lt_r3.tsx"
+    ]
+  },
+  "map/lt_r3.tsx": {
+    "source": "保留图块索引及尺寸",
+    "uuid": [
+      "08ca8856-7321-4b20-8207-077c7c9e0d06"
+    ],
+    "referencedBy": [
+      "map001.tmx",
+      "map002.tmx",
+      "map003.tmx",
+      "map004.tmx",
+      "map005.tmx",
+      "map006.tmx",
+      "specialMap001.tmx",
+      "specialMap002.tmx",
+      "specialMap003.tmx",
+      "specialMap004.tmx",
+      "specialMap005.tmx",
+      "specialMap006.tmx",
+      "specialMap007.tmx",
+      "specialMap008.tmx"
+    ]
+  },
+  "map/map001.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "fb13d0b6-f765-44a8-bee7-671b573272e8"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/map002.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "e0617317-6b80-41b8-befd-4eae07b9931e"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/map003.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "4299a78d-987d-4c50-8c67-b462639a2635"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/map004.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "7096e323-55bf-4909-b00d-5edd110e2f6b"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/map005.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "4e93faf3-fefa-4eaa-9dec-3f010d2eab13"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/map006.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "41e6014f-1875-4803-9eaf-8f3a3de3c1f0"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/mapAtlas.pac": {
+    "source": "保留 Creator 自动图集",
+    "uuid": [
+      "0342ced0-c919-48f8-8a20-8b110e41152e"
+    ],
+    "referencedBy": [
+      "Creator 构建"
+    ]
+  },
+  "map/map_1.png": {
+    "source": "../lantern/river.png",
+    "uuid": [
+      "c291313c-2a5d-4984-9dcf-04f2195e2452",
+      "ae013f1c-4b7d-47cb-bb82-d234d422ac05"
+    ],
+    "referencedBy": []
+  },
+  "map/specialMap001.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "5bd459e4-5dfe-41b0-8f71-a2d314e3702c"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap002.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "59b29a2f-fac5-42a1-9cc4-45137248f7a1"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap003.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "c11de49c-5933-44b8-9c03-cb76efbb96fb"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap004.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "c404e609-3ed9-43e4-b18a-4d24f2aeb85a"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap005.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "203839bb-f6d1-4a87-9d23-6b2a47000472"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap006.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "6b3d7b17-30d4-4bcf-bade-76f717190b5c"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap007.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "cdf8851e-91f8-44dc-8c1f-2adb94291088"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "map/specialMap008.tmx": {
+    "source": "保留原图层、格位、路径",
+    "uuid": [
+      "0a0ff6db-2281-4fd7-b04d-90775d251caf"
+    ],
+    "referencedBy": [
+      "PveScene.initMap"
+    ]
+  },
+  "inkStage/moonAction.png": {
+    "source": "../lantern/mist-ui/img/parts.png#1024,105,512,155",
+    "uuid": [
+      "8b64ba80-6af1-4723-9cf9-165a18f6ca08",
+      "7f178fdd-c776-4076-b60a-e01dcbd40caf"
+    ],
+    "referencedBy": [
+      "BrushHud",
+      "BrushSheets",
+      "BrushBook",
+      "main",
+      "login"
+    ]
+  },
+  "inkStage/moonPlate.png": {
+    "source": "../lantern/mist-ui/img/parts.png#1024,337,512,91",
+    "uuid": [
+      "56f65e9f-a333-4c7f-b9fb-1f78c606f3fd",
+      "3d8d602b-f3be-4ea6-b867-c639af71755f"
+    ],
+    "referencedBy": [
+      "BrushHud",
+      "BrushSheets",
+      "BrushBook",
+      "login"
+    ]
+  },
+  "inkStage/moonRing.png": {
+    "source": "../lantern/mist-ui/img/parts.png#1086,456,372,405",
+    "uuid": [
+      "38b64445-e302-4fbc-a874-73dcebb0d56e",
+      "f0277ef7-fc76-4d04-b147-3ca422d79de8"
+    ],
+    "referencedBy": [
+      "BrushHud",
+      "BrushSheets",
+      "BrushBook"
+    ]
+  },
+  "inkStage/moonRule.png": {
+    "source": "../lantern/mist-ui/img/parts.png#1024,878,512,80",
+    "uuid": [
+      "e548d77d-5b88-40aa-bee5-f6b38417e585",
+      "ef68ae3a-1a03-4f21-9d0c-633e11dd260b"
+    ],
+    "referencedBy": [
+      "MainScene",
+      "load",
+      "BrushSheets"
+    ]
+  },
+  "inkStage/moonCard.png": {
+    "source": "../lantern/mist-ui/img/c-screen.png",
+    "uuid": [
+      "fb6cf611-7335-4a7f-b29a-76653a58fc9e",
+      "c896ef12-f4e7-4746-91a9-a568f339749f"
+    ],
+    "referencedBy": [
+      "BrushSheets"
+    ]
+  },
+  "inkStage/moonWing.png": {
+    "source": "../lantern/mist-ui/img/c-screen.png",
+    "uuid": [
+      "8d1f937e-a056-4bfa-b008-3aea89e19584",
+      "a81cd131-75a7-4d40-b9dd-820ef334abf1"
+    ],
+    "referencedBy": [
+      "BrushHud",
+      "BrushUi"
+    ]
+  },
+  "inkStage/moonPanel.png": {
+    "source": "../lantern/mist-ui/img/c-screen.png",
+    "uuid": [
+      "1a9bf53d-d481-45d6-8a21-417ccf13f9eb",
+      "dee611b5-468d-499d-b116-96f04a058a11"
+    ],
+    "referencedBy": [
+      "BrushUi"
+    ]
+  },
+  "inkStage/moonTab.png": {
+    "source": "../lantern/mist-ui/img/tabs.png#98,150,1341,214",
+    "uuid": [
+      "60209b8d-3aff-4a1d-93a4-a0974c4aa666",
+      "6f97166c-9cd4-4ae5-91e9-d3bc54383d99"
+    ],
+    "referencedBy": [
+      "BrushUi",
+      "WorldChat",
+      "dialogLayer",
+      "tipsLayer",
+      "detaileLayer",
+      "newHero",
+      "titledLayer",
+      "playLayer",
+      "nameLayer",
+      "achieveItem",
+      "bookLayer",
+      "bookHeroDetail",
+      "bookMonsterDetail",
+      "bookRuneDetail",
+      "dailyItem",
+      "exchangeLayer",
+      "mapSelectLayer",
+      "signLayer",
+      "pveSet",
+      "pveCommonResult",
+      "pveResult",
+      "runeSelectLayer",
+      "machineSelectLayer",
+      "jobLayer",
+      "fightLayer",
+      "defendLayer",
+      "hurtLayer"
+    ]
+  },
+  "inkStage/moonBadge.png": {
+    "source": "../lantern/mist-ui/img/tabs.png#98,668,1341,214",
+    "uuid": [
+      "6b92134e-849e-49a2-832b-5ba8902b0a4c",
+      "26177dd4-c087-4f0e-9805-67a0ae659c73"
+    ],
+    "referencedBy": [
+      "BrushUi"
+    ]
+  },
+  "inkStage/moonMask.png": {
+    "source": "../lantern/mist-ui/img/icons.png#0,0,362,362",
+    "uuid": [
+      "b3c9125d-3939-4e61-b15a-938742635179",
+      "93f53898-f6da-4f21-b3b9-3b38fa118287"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonKnight.png": {
+    "source": "../lantern/mist-ui/img/icons.png#362,0,362,362",
+    "uuid": [
+      "4f1c4671-eef0-471d-ae63-b6c036b951ba",
+      "b76f7923-9cfa-4971-8534-aabb0f61d0ef"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonChat.png": {
+    "source": "../lantern/mist-ui/img/icons.png#724,0,362,362",
+    "uuid": [
+      "c0d9c4cf-01c5-4c8f-b237-5fc966d7fd94",
+      "d288bb9f-7049-42be-bf88-a5fa5db9c63d"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonFlower.png": {
+    "source": "../lantern/mist-ui/img/icons.png#1086,0,362,362",
+    "uuid": [
+      "786e8089-f648-459e-b00d-fc9c5d14785f",
+      "ddd91657-0832-4b4d-ba51-1acad379ec6e"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonAtlas.png": {
+    "source": "../lantern/mist-ui/img/icons.png#0,362,362,362",
+    "uuid": [
+      "ed688a59-4aa5-4554-b733-c631e6527c96",
+      "59199e2c-ea3e-4976-b30d-3f79bd0f2bb5"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonBrush.png": {
+    "source": "../lantern/mist-ui/img/icons.png#362,362,362,362",
+    "uuid": [
+      "d72f7476-46c8-4b9d-9e70-6f5b218c4e85",
+      "84fd3406-fec4-4e97-995a-1e46549feb1a"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonCoin.png": {
+    "source": "../lantern/mist-ui/img/icons.png#724,362,362,362",
+    "uuid": [
+      "87041631-6423-4498-aa52-2576c5b500f6",
+      "adc2d848-cbe6-47d8-bb03-b701c6b32ae2"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushHud"
+    ]
+  },
+  "inkStage/moonSoul.png": {
+    "source": "../lantern/mist-ui/img/icons.png#1086,362,362,362",
+    "uuid": [
+      "650de606-c071-42f5-9878-58979d4206aa",
+      "fd0a059b-6465-4309-b559-77b84cd7fcf5"
+    ],
+    "referencedBy": [
+      "main"
+    ]
+  },
+  "inkStage/moonSword.png": {
+    "source": "../lantern/mist-ui/img/icons.png#0,724,362,362",
+    "uuid": [
+      "b9b71afc-a8c3-4c9b-a49d-1269ac8f1a17",
+      "1763d957-a628-4be2-9daa-cdec6a76a795"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ]
+  },
+  "inkStage/moonMove.png": {
+    "source": "../lantern/mist-ui/img/icons.png#362,724,362,362",
+    "uuid": [
+      "ae88d8bf-25b4-47cb-8569-a97757ea7a36",
+      "9db62a1d-1ee1-4154-b53c-a6a904ab7f88"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ]
+  },
+  "inkStage/moonDrum.png": {
+    "source": "../lantern/mist-ui/img/icons.png#724,724,362,362",
+    "uuid": [
+      "8ed39954-2cfd-4b37-a23c-59eb03c1c84b",
+      "75a110a6-2f1b-4805-923c-8b28947c6e51"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ]
+  },
+  "inkStage/moonScroll.png": {
+    "source": "../lantern/mist-ui/img/icons.png#1086,724,362,362",
+    "uuid": [
+      "83674369-66c0-422e-be58-b00cafdf01df",
+      "be16ade9-3a29-4923-a57f-ac123b514172"
+    ],
+    "referencedBy": [
+      "BrushHud"
+    ]
+  },
+  "inkStage/moonSeal.png": {
+    "source": "../lantern/mist-ui/img/tabs.png#98,409,1341,214",
+    "uuid": [
+      "f87d4c57-a079-4fd9-829e-aacce2d63b39",
+      "8410261a-8db3-4121-a428-8ede81d37829"
+    ],
+    "referencedBy": [
+      "BrushUi",
+      "WorldChat",
+      "login",
+      "dialogLayer",
+      "playLayer",
+      "nameLayer",
+      "adLayer",
+      "bookHeroDetail",
+      "mapSelectLayer",
+      "pveSet",
+      "pveCommonResult",
+      "pveResult",
+      "runeSelectLayer"
+    ]
+  },
+  "inkStage/riverAtlas.png": {
+    "source": "墨渡 · 九渡行舟图 · 原创 AI 水墨背景",
+    "uuid": [
+      "ac4ed675-9c1c-4ffa-a41b-52792570c295",
+      "83204b6e-3094-47f9-bfeb-5ef97dd13ff1"
+    ],
+    "referencedBy": [
+      "main",
+      "BrushRoute"
+    ]
+  },
+  "inkStage/abyssTerrace.png": {
+    "source": "../../../assets/resources/inkStage/abyssTerrace.png",
+    "uuid": [
+      "2e421997-0cf2-4128-9482-ec907f0772a1",
+      "d14529df-e8c6-4aa6-9167-48cdab225798"
+    ],
+    "referencedBy": [
+      "BrushScene",
+      "BrushUi"
+    ]
+  }
+}

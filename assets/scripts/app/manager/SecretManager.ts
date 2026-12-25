@@ -1,17 +1,10 @@
 import { clone, ES, sortByKey } from "../other/Global";
+import { inheritBlade, nativeHero, prepareNativeSkill, prepareClassicRune } from "../model/hero/NativeArts";
 
 /**
  * 加密数据
  */
- class SecretManager {
-    private static instance_: SecretManager
-    static getInstance (): SecretManager {
-        if (!this.instance_) {
-            this.instance_ = new SecretManager()
-        }
-        return SecretManager.instance_
-    }
-
+class SecretManager {
     private encryptList = {
         static_hero: ["attack", "atkGrow", "atkSpeed", "crit", "critHurt", "rage", "maxRage", "upExp"],
         static_monster: ["hp", "hpGrow", "speed", "exp"],
@@ -31,21 +24,21 @@ import { clone, ES, sortByKey } from "../other/Global";
     secret (name: string, data) {
         let newData = [];
         let list: Array<string> = this.encryptList[name]
-        if (list) {
-            for (const key in data) {
-                let item = clone(data[key])
+        for (const key in data) {
+            const item = clone(data[key])
+            inheritBlade(name, item, data)
+            if (name === "static_hero") nativeHero(item)
+            else if (name === "static_skill") prepareNativeSkill(item)
+            else if (name === "static_buff" || name.indexOf("static_rune") === 0) prepareClassicRune(name,item)
+            if (list) {
                 for (let i = 0; i < list.length; i++) {
                     let t = item[list[i]]
                     if (t && typeof t == "number") {
                         item[list[i]] = ES(t)
                     }
                 }
-                newData.push(item)
             }
-        } else {
-            for (const key in data) {
-                newData.push(clone(data[key]))
-            }
+            newData.push(item)
         }
         
         sortByKey(newData, "id", "up")
@@ -53,4 +46,4 @@ import { clone, ES, sortByKey } from "../other/Global";
     }
 }
 
-export default SecretManager.getInstance()
+export default new SecretManager()

@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "count": 1,
+  "frames": 46,
+  "items": [
+    {
+      "id": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "name": "Five-Stage Sword Combo VFX",
+      "app": "https://vfxsmith.com",
+      "source": "https://vfxsmith.com/effects/smith/fc766f8d-eee3-46ec-9744-563e56e7d239/",
+      "sheetSize": [
+        1440,
+        1184
+      ],
+      "frameSize": [
+        240,
+        148
+      ],
+      "pivot": [
+        96,
+        112
+      ],
+      "columns": 6,
+      "rows": 8,
+      "frames": 46,
+      "fps": 30,
+      "durationMs": 1533,
+      "loop": false,
+      "beatSeconds": [],
+      "beatFrames": [],
+      "zip": "five-stage-sword-combo-vfx-v1-aaed4d8d.zip",
+      "sha256": "67a5712f7b9b0c3ea7e8043bc9d961db34c56aef2b1483c99cc4932b19591379",
+      "knownArchive": false,
+      "png": "five-stage-sword-combo-vfx-v1-aaed4d8d.png",
+      "json": "five-stage-sword-combo-vfx-v1-aaed4d8d.json",
+      "directory": "001-fc766f8d-eee3-46ec-9744-563e56e7d239"
+    }
+  ],
+  "errors": []
+}

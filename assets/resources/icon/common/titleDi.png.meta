@@ -34,7 +34,7 @@
       "uuid": "bfe32592-a770-419f-b636-a5efe054f4b9",
       "importer": "sprite-frame",
       "rawTextureUuid": "542af268-fe1f-4f98-9a4e-0efe7af9aad0",
-      "trimType": "auto",
+      "trimType": "none",
       "trimThreshold": 1,
       "rotated": false,
       "offsetX": 0,
@@ -45,10 +45,10 @@
       "height": 168,
       "rawWidth": 517,
       "rawHeight": 168,
-      "borderTop": 0,
-      "borderBottom": 0,
-      "borderLeft": 0,
-      "borderRight": 0,
+      "borderTop": 32,
+      "borderBottom": 32,
+      "borderLeft": 32,
+      "borderRight": 32,
       "subMetas": {}
     }
   }

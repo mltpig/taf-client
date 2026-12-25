@@ -1,0 +1,10 @@
+{
+  "name": "modu-hand-runtime",
+  "private": true,
+  "description": "Local art preparation and playback verification only",
+  "devDependencies": {
+    "sharp": "0.33.5",
+    "playwright-core": "1.66.0",
+    "typescript": "4.9.5"
+  }
+}

@@ -7,7 +7,7 @@
   "filterMode": "bilinear",
   "premultiplyAlpha": false,
   "genMipmaps": false,
-  "packable": true,
+  "packable": false,
   "width": 40,
   "height": 40,
   "platformSettings": {
@@ -34,7 +34,7 @@
       "uuid": "ac8ca7c4-b3ba-46ec-b158-71989d8b25ca",
       "importer": "sprite-frame",
       "rawTextureUuid": "4c704d6d-a454-4e48-a17f-e89bc0f6f3ef",
-      "trimType": "auto",
+      "trimType": "none",
       "trimThreshold": 1,
       "rotated": false,
       "offsetX": 0,

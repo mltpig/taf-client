@@ -1,3 +1,5 @@
+import {uiCopy,formatCopy} from "./ModuTables"
+import { runeText, upgradeText } from "./FerryRuneText";
 import List from "../../../framework/creator/List";
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
@@ -66,7 +68,7 @@ export default class MachineSelectLayer extends GameView {
     }
 
     showSelectTxt (num: number) {
-        this.tipsTxt.string = "可选任意钢铁符文(当前已选中:" + num + " 共计可选择:" + DS(this.actualMachine) + ")"
+        this.tipsTxt.string = formatCopy(uiCopy.MachineSelectLayer.showSelectTxt, num, DS(this.actualMachine))
     }
 
     onRuneListRender (item: cc.Node, idx: number) {
@@ -88,8 +90,8 @@ export default class MachineSelectLayer extends GameView {
         let hero = this.fm.getHeroByuid(data.heroUid)
         DisUtils.replaceSprite(PATHS.hero + "/" + hero.data.res, this.heroIcon)
 
-        this.runeDes.string = data.des
-        this.runeDes2.string = data.des2
+        this.runeDes.string = runeText(data)
+        this.runeDes2.string = upgradeText(data)
     }
 
     //检查选择

@@ -1,0 +1,341 @@
+{
+  "original": {
+    "solo": {
+      "readableFrames": [
+        4,
+        62
+      ],
+      "readableCount": 5,
+      "maxPairPercent": 11.2,
+      "peakFrame": 51,
+      "peakPairs": [],
+      "peakBodyPercent": 51.1,
+      "peakBodyFrame": 27,
+      "meanBodyPercent": 11.4,
+      "over25PctBody": 16.9,
+      "collisionFrames": 0,
+      "totalActiveFrames": 59,
+      "collisionsVisiblePct": 0,
+      "cleanFramesPerWord": {
+        "96": 36,
+        "117": 36,
+        "154": 37,
+        "263": 37,
+        "389": 37
+      },
+      "heightRangePx": [
+        8.8,
+        15.6,
+        21.3
+      ],
+      "spacingPx": [
+        0
+      ],
+      "movementPx": 81.4
+    },
+    "crowd": {
+      "readableFrames": [
+        4,
+        57
+      ],
+      "readableCount": 12,
+      "maxPairPercent": 59.3,
+      "peakFrame": 51,
+      "peakPairs": [
+        "154/423 59.3%",
+        "389/423 17.5%",
+        "96/462 59.3%",
+        "423/462 17.5%"
+      ],
+      "peakBodyPercent": 72,
+      "peakBodyFrame": 27,
+      "meanBodyPercent": 25.8,
+      "over25PctBody": 42,
+      "collisionFrames": 44,
+      "totalActiveFrames": 54,
+      "collisionsVisiblePct": 61.9,
+      "cleanFramesPerWord": {
+        "96": 8,
+        "117": 10,
+        "124": 10,
+        "132": 37,
+        "154": 1,
+        "215": 36,
+        "263": 27,
+        "304": 5,
+        "317": 5,
+        "389": 24,
+        "423": 3,
+        "462": 2
+      },
+      "heightRangePx": [
+        8.8,
+        15.8,
+        21.3
+      ],
+      "spacingPx": [
+        0,
+        32.84,
+        65.69
+      ],
+      "movementPx": 81.4
+    },
+    "cadence": {
+      "readableFrames": [
+        4,
+        57
+      ],
+      "readableCount": 12,
+      "maxPairPercent": 56.9,
+      "peakFrame": 39,
+      "peakPairs": [
+        "117/317 56.9%",
+        "124/304 56.9%",
+        "263/317 15%",
+        "317/304 15%",
+        "304/154 28.3%",
+        "154/423 44.4%",
+        "96/462 45.4%"
+      ],
+      "peakBodyPercent": 71.1,
+      "peakBodyFrame": 16,
+      "meanBodyPercent": 25.8,
+      "over25PctBody": 43.2,
+      "collisionFrames": 43,
+      "totalActiveFrames": 54,
+      "collisionsVisiblePct": 60.6,
+      "cleanFramesPerWord": {
+        "96": 9,
+        "117": 11,
+        "124": 11,
+        "132": 36,
+        "154": 1,
+        "215": 36,
+        "263": 26,
+        "304": 5,
+        "317": 5,
+        "389": 24,
+        "423": 3,
+        "462": 3
+      },
+      "heightRangePx": [
+        9.1,
+        15.8,
+        21.2
+      ],
+      "spacingPx": [
+        0,
+        32.84,
+        65.69
+      ],
+      "movementPx": 81.4
+    }
+  },
+  "current": {
+    "solo": {
+      "readableFrames": [
+        4,
+        62
+      ],
+      "readableCount": 5,
+      "maxPairPercent": 1,
+      "peakFrame": 35,
+      "peakPairs": [],
+      "peakBodyPercent": 23.6,
+      "peakBodyFrame": 25,
+      "meanBodyPercent": 2.8,
+      "over25PctBody": 0,
+      "collisionFrames": 0,
+      "totalActiveFrames": 59,
+      "collisionsVisiblePct": 0,
+      "cleanFramesPerWord": {
+        "96": 33,
+        "117": 32,
+        "154": 32,
+        "263": 33,
+        "389": 32
+      },
+      "heightRangePx": [
+        6.4,
+        11.3,
+        15.5
+      ],
+      "spacingPx": [
+        0
+      ],
+      "movementPx": 81.4
+    },
+    "crowd": {
+      "readableFrames": [
+        4,
+        55
+      ],
+      "readableCount": 12,
+      "maxPairPercent": 4.6,
+      "peakFrame": 42,
+      "peakPairs": [],
+      "peakBodyPercent": 23.6,
+      "peakBodyFrame": 25,
+      "meanBodyPercent": 3.9,
+      "over25PctBody": 0,
+      "collisionFrames": 0,
+      "totalActiveFrames": 52,
+      "collisionsVisiblePct": 0,
+      "cleanFramesPerWord": {
+        "96": 32,
+        "117": 32,
+        "124": 32,
+        "132": 32,
+        "154": 32,
+        "215": 32,
+        "263": 33,
+        "304": 33,
+        "317": 33,
+        "389": 32,
+        "423": 32,
+        "462": 32
+      },
+      "heightRangePx": [
+        6.5,
+        11.5,
+        15.5
+      ],
+      "spacingPx": [
+        0,
+        32.84,
+        65.69
+      ],
+      "movementPx": 81.4
+    },
+    "cadence": {
+      "readableFrames": [
+        4,
+        55
+      ],
+      "readableCount": 12,
+      "maxPairPercent": 4.6,
+      "peakFrame": 42,
+      "peakPairs": [],
+      "peakBodyPercent": 23.6,
+      "peakBodyFrame": 25,
+      "meanBodyPercent": 3.9,
+      "over25PctBody": 0,
+      "collisionFrames": 0,
+      "totalActiveFrames": 52,
+      "collisionsVisiblePct": 0,
+      "cleanFramesPerWord": {
+        "96": 32,
+        "117": 32,
+        "124": 32,
+        "132": 32,
+        "154": 32,
+        "215": 32,
+        "263": 33,
+        "304": 33,
+        "317": 33,
+        "389": 32,
+        "423": 32,
+        "462": 32
+      },
+      "heightRangePx": [
+        6.5,
+        11.5,
+        15.5
+      ],
+      "spacingPx": [
+        0,
+        32.84,
+        65.69
+      ],
+      "movementPx": 81.4
+    }
+  },
+  "fourDigits": {
+    "crowd": {
+      "readableFrames": [
+        4,
+        55
+      ],
+      "readableCount": 12,
+      "maxPairPercent": 4.6,
+      "peakFrame": 42,
+      "peakPairs": [],
+      "peakBodyPercent": 23.4,
+      "peakBodyFrame": 25,
+      "meanBodyPercent": 4.2,
+      "over25PctBody": 0,
+      "collisionFrames": 0,
+      "totalActiveFrames": 52,
+      "collisionsVisiblePct": 0,
+      "cleanFramesPerWord": {
+        "1176": 32,
+        "1246": 32,
+        "1326": 32,
+        "1546": 32,
+        "2156": 32,
+        "2636": 33,
+        "3046": 33,
+        "3176": 33,
+        "3896": 32,
+        "4236": 32,
+        "4626": 32,
+        "9666": 32
+      },
+      "heightRangePx": [
+        6.5,
+        11.5,
+        15.5
+      ],
+      "spacingPx": [
+        0,
+        32.84,
+        65.69
+      ],
+      "movementPx": 81.4
+    }
+  },
+  "upperRoute": {
+    "crowd": {
+      "readableFrames": [
+        4,
+        55
+      ],
+      "readableCount": 12,
+      "maxPairPercent": 4.6,
+      "peakFrame": 42,
+      "peakPairs": [],
+      "peakBodyPercent": 0,
+      "peakBodyFrame": 4,
+      "meanBodyPercent": 0,
+      "over25PctBody": 0,
+      "collisionFrames": 0,
+      "totalActiveFrames": 52,
+      "collisionsVisiblePct": 0,
+      "cleanFramesPerWord": {
+        "96": 32,
+        "117": 32,
+        "124": 32,
+        "132": 32,
+        "154": 32,
+        "215": 32,
+        "263": 33,
+        "304": 33,
+        "317": 33,
+        "389": 32,
+        "423": 32,
+        "462": 32
+      },
+      "heightRangePx": [
+        6.5,
+        11.5,
+        15.5
+      ],
+      "spacingPx": [
+        0,
+        32.84,
+        65.69
+      ],
+      "movementPx": 81.4
+    }
+  }
+}

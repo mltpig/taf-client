@@ -1,0 +1,666 @@
+{
+  "atlas": {
+    "steel": [
+      "sword",
+      "sabre",
+      "frost",
+      "arrow",
+      "trail",
+      "silk",
+      "mist",
+      "dry",
+      "ink",
+      "flash",
+      "split",
+      "shards",
+      "fan",
+      "ice",
+      "quake",
+      "flare"
+    ],
+    "spirit": [
+      "guard",
+      "halberd",
+      "pillar",
+      "sun",
+      "circle",
+      "ring",
+      "box",
+      "point",
+      "stun",
+      "freeze",
+      "aura",
+      "boost",
+      "wave",
+      "poison",
+      "bolt",
+      "fire"
+    ],
+    "splinters": [
+      "shred",
+      "gold",
+      "chip",
+      "petal",
+      "white",
+      "needle",
+      "bloodInk",
+      "fork",
+      "wash",
+      "halo",
+      "snow",
+      "ribbon",
+      "star",
+      "cleave",
+      "splash",
+      "embers"
+    ],
+    "bloom": [
+      "bloom",
+      "glint",
+      "filament",
+      "motes",
+      "cloud",
+      "wisp",
+      "drops",
+      "pool",
+      "haze",
+      "gilt",
+      "echo",
+      "rouge",
+      "cool",
+      "rime",
+      "flurry",
+      "down"
+    ]
+  },
+  "resources": {
+    "icon/rune/rune1.png": "book11",
+    "icon/rune/rune2.png": "book12",
+    "icon/rune/rune3.png": "book13",
+    "icon/rune/rune4.png": "book14",
+    "icon/rune/rune5.png": "book15",
+    "icon/rune/rune6.png": "book16",
+    "icon/rune/rune7.png": "book17",
+    "icon/rune/rune8.png": "book18",
+    "icon/rune/rune9.png": "book19",
+    "icon/rune/rune10.png": "book110",
+    "icon/rune/rune11.png": "book111",
+    "icon/rune/rune12.png": "book112",
+    "icon/rune/rune13.png": "book113",
+    "icon/rune/rune14.png": "book114",
+    "icon/rune/rune15.png": "book115",
+    "icon/rune/rune16.png": "book116",
+    "icon/rune/rune17.png": "book117",
+    "icon/rune/rune18.png": "book118",
+    "icon/rune/rune19.png": "book119",
+    "icon/rune/rune20.png": "book120",
+    "icon/rune/rune21.png": "book121",
+    "icon/rune/rune22.png": "book122",
+    "icon/rune/rune23.png": "book123",
+    "icon/rune/rune24.png": "book124",
+    "icon/rune/rune25.png": "book125",
+    "icon/rune/rune26.png": "book21",
+    "icon/rune/rune27.png": "book22",
+    "icon/rune/rune28.png": "book23",
+    "icon/rune/rune29.png": "book24",
+    "icon/rune/rune30.png": "book25",
+    "icon/rune/rune31.png": "book26",
+    "icon/rune/rune32.png": "book27",
+    "icon/rune/rune33.png": "book28",
+    "icon/rune/rune34.png": "book29",
+    "icon/rune/rune35.png": "book210",
+    "icon/rune/rune38.png": "book211",
+    "icon/rune/rune39.png": "book212",
+    "icon/rune/rune40.png": "book213",
+    "icon/rune/rune41.png": "book214",
+    "icon/rune/rune42.png": "book215",
+    "icon/rune/rune43.png": "book216",
+    "icon/rune/rune44.png": "book217",
+    "icon/rune/rune45.png": "book218",
+    "icon/rune/rune46.png": "book219",
+    "icon/rune/rune48.png": "book220",
+    "icon/rune/rune49.png": "book221",
+    "icon/rune/rune50.png": "book222",
+    "icon/rune/rune51.png": "book223",
+    "icon/rune/rune52.png": "book224",
+    "icon/rune/rune53.png": "book225",
+    "icon/rune/rune1001.png": "book31",
+    "icon/rune/rune1002.png": "book32",
+    "icon/rune/rune1003.png": "book33",
+    "icon/rune/rune1004.png": "book34",
+    "icon/rune/rune1005.png": "book35",
+    "icon/rune/rune1006.png": "book36",
+    "icon/rune/rune1007.png": "book37",
+    "icon/rune/rune1008.png": "book38",
+    "icon/rune/rune1009.png": "book39",
+    "icon/rune/rune1010.png": "book310",
+    "icon/rune/rune1011.png": "book311",
+    "icon/rune/rune1012.png": "book312",
+    "icon/rune/rune1013.png": "book313",
+    "icon/rune/rune1014.png": "book314",
+    "icon/rune/rune1015.png": "book315",
+    "icon/rune/rune1016.png": "book316",
+    "icon/rune/rune1017.png": "book317",
+    "icon/rune/rune1018.png": "book318",
+    "icon/rune/rune1019.png": "book319",
+    "icon/rune/rune1020.png": "book320",
+    "icon/rune/rune1021.png": "book321",
+    "icon/rune/rune1022.png": "book322",
+    "icon/rune/rune1023.png": "book323",
+    "icon/rune/rune1024.png": "book324",
+    "icon/rune/rune1025.png": "book325",
+    "icon/rune/rune54.png": "book41",
+    "icon/rune/rune55.png": "book42",
+    "icon/rune/rune56.png": "book43",
+    "icon/rune/rune1026.png": "book44",
+    "icon/rune/rune1027.png": "book45",
+    "icon/rune/rune1028.png": "book46",
+    "icon/rune/rune1029.png": "book47",
+    "icon/rune/rune1030.png": "book48",
+    "icon/rune/rune101.png": "treasure1",
+    "icon/rune/rune102.png": "treasure2",
+    "icon/rune/rune103.png": "treasure3",
+    "icon/rune/rune104.png": "treasure4",
+    "icon/rune/rune105.png": "treasure5",
+    "icon/rune/rune106.png": "treasure6",
+    "icon/rune/rune107.png": "treasure7",
+    "icon/rune/rune108.png": "treasure8",
+    "icon/rune/rune109.png": "treasure9",
+    "icon/rune/rune110.png": "treasure10",
+    "icon/rune/rune111.png": "treasure11",
+    "icon/rune/rune112.png": "treasure12",
+    "icon/rune/rune113.png": "treasure13",
+    "icon/rune/rune114.png": "treasure14",
+    "icon/rune/rune115.png": "treasure15",
+    "icon/rune/rune116.png": "treasure16",
+    "icon/rune/rune117.png": "treasure17",
+    "icon/rune/rune118.png": "treasure18",
+    "icon/rune/rune119.png": "treasure19",
+    "icon/rune/rune120.png": "treasure20",
+    "icon/rune/rune121.png": "treasure21",
+    "icon/rune/rune122.png": "treasure22",
+    "animation/bullet/100011b.png": {
+      "cells": [
+        "flare"
+      ],
+      "frames": 6
+    },
+    "animation/bullet/100012b.png": {
+      "cells": [
+        "silk"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/100021b.png": {
+      "cells": [
+        "sabre"
+      ],
+      "frames": 4
+    },
+    "animation/bullet/100031b.png": {
+      "cells": [
+        "book49"
+      ],
+      "frames": 6
+    },
+    "animation/bullet/100051b.png": {
+      "cells": [
+        "book414"
+      ],
+      "frames": 4
+    },
+    "animation/bullet/100052b.png": {
+      "cells": [
+        "quake"
+      ],
+      "frames": 10
+    },
+    "animation/bullet/100071b.png": {
+      "cells": [
+        "treasure23"
+      ],
+      "frames": 5
+    },
+    "animation/bullet/100072b.png": {
+      "cells": [
+        "wave"
+      ],
+      "frames": 12
+    },
+    "animation/bullet/100091b.png": {
+      "cells": [
+        "book16"
+      ],
+      "frames": 3
+    },
+    "animation/bullet/100111b.png": {
+      "cells": [
+        "book413"
+      ],
+      "frames": 6
+    },
+    "animation/bullet/100121b.png": {
+      "cells": [
+        "treasure25"
+      ],
+      "frames": 14
+    },
+    "animation/bullet/100151b.png": {
+      "cells": [
+        "trail"
+      ],
+      "frames": 6
+    },
+    "animation/bullet/100152b.png": {
+      "cells": [
+        "sabre"
+      ],
+      "frames": 6
+    },
+    "animation/bullet/100171b.png": {
+      "cells": [
+        "arrow"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/100262b.png": {
+      "cells": [
+        "book410"
+      ],
+      "frames": 4
+    },
+    "animation/bullet/100280b.png": {
+      "cells": [
+        "mist"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/100302b.png": {
+      "cells": [
+        "book22"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/100409b.png": {
+      "cells": [
+        "book412"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/110001b.png": {
+      "cells": [
+        "book413"
+      ],
+      "frames": 2
+    },
+    "animation/bullet/110002b.png": {
+      "cells": [
+        "trail"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/110004b.png": {
+      "cells": [
+        "mist"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/110008b.png": {
+      "cells": [
+        "dry"
+      ],
+      "frames": 1
+    },
+    "animation/bullet/800016b.png": {
+      "cells": [
+        "book46"
+      ],
+      "frames": 1
+    },
+    "animation/buff/30001bf.png": {
+      "cells": [
+        "stun"
+      ],
+      "frames": 10
+    },
+    "animation/buff/30004bf.png": {
+      "cells": [
+        "ring"
+      ],
+      "frames": 1
+    },
+    "animation/buff/30005bf.png": {
+      "cells": [
+        "split"
+      ],
+      "frames": 7
+    },
+    "animation/buff/30006bf.png": {
+      "cells": [
+        "freeze"
+      ],
+      "frames": 10
+    },
+    "animation/buff/30007bf.png": {
+      "cells": [
+        "aura"
+      ],
+      "frames": 8
+    },
+    "animation/buff/30009bf.png": {
+      "cells": [
+        "treasure4"
+      ],
+      "frames": 3
+    },
+    "animation/buff/30016bf.png": {
+      "cells": [
+        "boost"
+      ],
+      "frames": 9
+    },
+    "animation/buff/30022bf.png": {
+      "cells": [
+        "book318"
+      ],
+      "frames": 8
+    },
+    "animation/buff/30026bf.png": {
+      "cells": [
+        "pillar"
+      ],
+      "frames": 5
+    },
+    "animation/buff/30045bf.png": {
+      "cells": [
+        "sun"
+      ],
+      "frames": 8
+    },
+    "animation/buff/30051bf.png": {
+      "cells": [
+        "wave"
+      ],
+      "frames": 8
+    },
+    "animation/buff/30055bf.png": {
+      "cells": [
+        "fire"
+      ],
+      "frames": 8
+    },
+    "animation/buff/31023bf.png": {
+      "cells": [
+        "book123"
+      ],
+      "frames": 17
+    },
+    "animation/buff/31035bf.png": {
+      "cells": [
+        "circle"
+      ],
+      "frames": 1
+    },
+    "animation/buff/31106bf.png": {
+      "cells": [
+        "book117"
+      ],
+      "frames": 6
+    },
+    "animation/buff/31110bf.png": {
+      "cells": [
+        "book125"
+      ],
+      "frames": 8
+    },
+    "animation/buff/31112bf.png": {
+      "cells": [
+        "book22"
+      ],
+      "frames": 13
+    },
+    "animation/buff/50001bf.png": {
+      "cells": [
+        "arrow"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50002bf.png": {
+      "cells": [
+        "treasure5"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50003bf.png": {
+      "cells": [
+        "book411"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50004bf.png": {
+      "cells": [
+        "book15"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50005bf.png": {
+      "cells": [
+        "book41"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50006bf.png": {
+      "cells": [
+        "sun"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50007bf.png": {
+      "cells": [
+        "book317"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50008bf.png": {
+      "cells": [
+        "book33"
+      ],
+      "frames": 1
+    },
+    "animation/buff/50009bf.png": {
+      "cells": [
+        "book34"
+      ],
+      "frames": 1
+    },
+    "animation/hitEffect/100011h.png": {
+      "cells": [
+        "wave",
+        "flash"
+      ],
+      "frames": 13
+    },
+    "animation/hitEffect/100021h.png": {
+      "cells": [
+        "sabre",
+        "flash"
+      ],
+      "frames": 8
+    },
+    "animation/hitEffect/100061h.png": {
+      "cells": [
+        "fire",
+        "flash"
+      ],
+      "frames": 6
+    },
+    "animation/hitEffect/100062h.png": {
+      "cells": [
+        "fire",
+        "flash"
+      ],
+      "frames": 18
+    },
+    "animation/hitEffect/100072h.png": {
+      "cells": [
+        "frost",
+        "flash"
+      ],
+      "frames": 15
+    },
+    "animation/hitEffect/100081h.png": {
+      "cells": [
+        "bolt",
+        "flash"
+      ],
+      "frames": 9
+    },
+    "animation/hitEffect/100092h.png": {
+      "cells": [
+        "book416",
+        "flash"
+      ],
+      "frames": 8
+    },
+    "animation/hitEffect/100101h.png": {
+      "cells": [
+        "freeze",
+        "flash"
+      ],
+      "frames": 7
+    },
+    "animation/hitEffect/100111h.png": {
+      "cells": [
+        "split",
+        "flash"
+      ],
+      "frames": 14
+    },
+    "animation/hitEffect/100151h.png": {
+      "cells": [
+        "flash"
+      ],
+      "frames": 6
+    },
+    "animation/hitEffect/100162h.png": {
+      "cells": [
+        "shards",
+        "flash"
+      ],
+      "frames": 6
+    },
+    "animation/hitEffect/100181h.png": {
+      "cells": [
+        "quake",
+        "flash"
+      ],
+      "frames": 9
+    },
+    "animation/hitEffect/100192h.png": {
+      "cells": [
+        "pillar"
+      ],
+      "frames": 14
+    },
+    "animation/hitEffect/100231h.png": {
+      "cells": [
+        "sword",
+        "flash"
+      ],
+      "frames": 6
+    },
+    "animation/hitEffect/100241h.png": {
+      "cells": [
+        "poison",
+        "flash"
+      ],
+      "frames": 6
+    },
+    "animation/hitEffect/100271h.png": {
+      "cells": [
+        "bolt",
+        "flash"
+      ],
+      "frames": 7
+    },
+    "animation/hitEffect/100291h.png": {
+      "cells": [
+        "bolt",
+        "flash"
+      ],
+      "frames": 10
+    },
+    "animation/hitEffect/100292h.png": {
+      "cells": [
+        "quake",
+        "flash"
+      ],
+      "frames": 8
+    },
+    "animation/hitEffect/100401h.png": {
+      "cells": [
+        "wave",
+        "flash"
+      ],
+      "frames": 10
+    },
+    "animation/hitEffect/100601h.png": {
+      "cells": [
+        "fire",
+        "flash"
+      ],
+      "frames": 4
+    },
+    "animation/hitEffect/110008h.png": {
+      "cells": [
+        "ink",
+        "flash"
+      ],
+      "frames": 8
+    },
+    "animation/hitEffect/110009h.png": {
+      "cells": [
+        "quake",
+        "flash"
+      ],
+      "frames": 7
+    },
+    "animation/other/load.png": {
+      "cells": [
+        "book416"
+      ],
+      "frames": 8
+    },
+    "plist/skillDrag.png": {
+      "cells": [
+        "box",
+        "point",
+        "circle",
+        "ring"
+      ],
+      "frames": 6
+    },
+    "animation/spine/ball/ball.png": [
+      "sun",
+      "book416",
+      "circle",
+      "ring",
+      "book416",
+      "sun",
+      "circle",
+      "ring",
+      "book416",
+      "treasure25",
+      "circle",
+      "ring",
+      "book413",
+      "book414",
+      "book415",
+      "flash",
+      "quake",
+      "sun"
+    ],
+    "particle/fly_rune.png": "treasure25",
+    "particle/heroGet.plist": "flash"
+  }
+}

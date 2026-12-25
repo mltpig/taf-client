@@ -1,0 +1,34 @@
+{ loaded: 147 }
+{
+  deployed: [
+    [ 10001, 512, 55, 72 ],
+    [ 10002, 512, 55, 69 ],
+    [ 10010, 512, 55, 81 ],
+    [ 10017, 512, 55, 67 ]
+  ]
+}
+{ papers: 9 }
+{
+  stress: {
+    actions: { normal: 27, major: 32, rest: 32, walk: 32, recovery: 32 },
+    comparisons: 128,
+    handTracks: 320,
+    views: 96,
+    activeTracks: 672,
+    reused: true,
+    angle: 4.546939797747593,
+    types: 41,
+    units: 66,
+    lord: 102,
+    shield: 80002,
+    fallen: 0
+  }
+}
+{ spirits: { tails: 9, fox: 27, wraith: 10, tracks: 23 }, changes: 23 }
+{ night: 26, ink: [ 255, 255, 255 ], walk: 208, views: 104 }
+{ timeScales: [ 1, 2, 3 ] }
+{ major: [ 10001, 10002, 10010, 10017 ], pause: true }
+{
+  summary: { counts: { hit: 5, fall: 1, strike: 11 }, alive: 8, actors: 4 },
+  errors: []
+}

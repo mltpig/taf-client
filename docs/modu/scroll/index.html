@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨渡 · 九卷江行</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101c1e;color:#f0e3c7;font:17px/1.55 'Songti SC','SimSun',serif}
+main{width:min(94%,1300px);margin:0 auto;padding:20px 0 32px}
+header,footer,.line,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header{border-bottom:1px solid #b5976252;justify-content:space-between;padding-bottom:13px}
+h1,h2,p,figure{margin:0}
+h1{font-size:22px;letter-spacing:.16em;font-weight:500}
+button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0;text-decoration:none}
+button:hover,a:hover{color:white}
+:focus-visible{outline:2px solid #efba68;outline-offset:3px}
+nav,footer{font-size:15px;color:#ceae76}
+.line{margin:16px 0}
+h2{letter-spacing:.13em;font-size:clamp(20px,2vw,28px)}
+#verse{color:#d1c6b1;flex:1 1 240px}
+#modes{display:flex;gap:18px}
+#modes button{border-bottom:2px solid transparent}
+#modes [aria-pressed=true]{color:#f0c179;border-color:#ca5538}
+#picture{display:block;margin:auto;width:100%;height:min(65vh,52.88vw);object-fit:contain;background:#091214}
+#chapters{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin:20px 0}
+#chapters button{padding:0 0 5px;border-bottom:2px solid transparent;font-size:clamp(14px,1.35vw,17px)}
+#chapters img{display:block;width:100%;aspect-ratio:2.1;object-fit:cover;object-position:center 20%;margin-bottom:7px;opacity:.66}
+#chapters [aria-pressed=true]{color:#f1bc7f;border-color:#ca5538}
+#chapters button:hover img,#chapters [aria-pressed=true] img{opacity:1}
+footer{border-top:1px solid #b5976252;justify-content:space-between;padding-top:16px}
+footer span{color:#bbb4a7}
+@media(max-width:780px){main{padding-top:10px}.line,header,nav,footer{gap:8px 16px}#chapters{grid-template-columns:repeat(3,1fr);gap:10px}#picture{height:auto;max-height:none}#verse{font-size:15px}}
+</style>
+<main>
+<header><h1>墨渡 · 九卷江行</h1>
+<nav><a href="nine-scrolls.mp4">▶ 看九卷实战</a><a href="../cast/motion.html">三十二身段</a><a href="../index.html">六渡影谱</a></nav>
+</header>
+<div class="line" aria-live="polite"><h2></h2><p id="verse"></p>
+<div id="modes" role="group" aria-label="查看阶段"><button>原画</button><button>布阵</button><button>实战</button></div></div>
+<figure><a id="large" target="_blank" rel="noopener"><img id="picture" alt=""></a></figure>
+<div id="chapters" role="group" aria-label="选择画卷"></div>
+<footer><span>左右方向键换卷，点画面查看原尺寸。布阵与实战取自离线测试阵容。</span><a href="check/844-drag.jpg">查看拖动时的射程圈 ↗</a></footer>
+</main>
+<script>
+const story=[
+ ['芦灯渡','空舟系岸，水底有人敲舷。'],
+ ['走马堤','蹄声入地，暗渠奔出旧骑。'],
+ ['回声闸','冰裂三声，闸下万影争流。'],
+ ['寄书滩','旧信沾水，墨字化作归鸦。'],
+ ['双生埠','桥上无人，桥下倒影先行。'],
+ ['无名津','石碑无字，渡簿却在点名。'],
+ ['夜灯浦','灯船一沉，暗河便开了口。'],
+ ['青崖涧','山雨催潮，桥影藏着伏兵。'],
+ ['孤灯城','城门已封，墨祟循暗渠而来。']
+]
+const get=s=>document.querySelector(s)
+const modes=[...document.querySelectorAll('#modes button')]
+let current=3,mode=2
+const list=story.map(([name],i)=>{
+  const button=document.createElement('button')
+  const thumb=document.createElement('img')
+  thumb.src='../../../assets/resources/'+(i<6?'inkStage':'inkScroll')+'/bank'+(i+1)+'.jpg'
+  thumb.alt=''
+  button.append(thumb,name)
+  button.onclick=()=>show(i,mode)
+  get('#chapters').append(button)
+  return button
+})
+function show(i,m){
+  current=i;mode=m
+  const id=String(i+1).padStart(2,'0')
+  const [name,line]=story[i]
+  get('h2').textContent=name
+  get('#verse').textContent=line
+  const url=m?'check/'+id+(m===1?'-ready.jpg':'-battle.jpg'):'paintings/'+id+'.png'
+  get('#picture').src=get('#large').href=url
+  get('#picture').alt=name+' · '+modes[m].textContent
+  list.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+  modes.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===m)))
+}
+modes.forEach((b,n)=>b.onclick=()=>show(current,n))
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault()
+    show((current+(e.key==='ArrowRight'?1:-1)+list.length)%list.length,mode)
+    if(list.includes(document.activeElement))list[current].focus()
+  }
+})
+show(current,mode)
+</script>
+</html>

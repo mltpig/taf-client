@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨渡 · 影戏与雾山</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:1.2em;color:#ebdeca;background:#1d1b19;font:16px/1.55 system-ui,'PingFang SC',sans-serif;max-width:1840px}
+header,nav,footer{margin-bottom:1em;display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+h1{margin:0;font:600 1.6em 'Songti SC',serif}
+button,a{background:none;border:none;cursor:pointer;color:inherit;font:inherit;display:block;text-decoration:none;padding:0}
+nav button,footer a{padding:.4em .8em;box-shadow:0 0 0 1px #6c6052}
+nav button.selected{background:#e3d6bb;color:#291e13}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:1.5em}
+main a{background:#2d2925;display:grid;grid-template-rows:1fr auto}
+img{width:100%;height:100%;object-fit:contain;display:block;background:#171614}
+figcaption{padding:.4em .85em}
+footer{font-size:.9em}
+@media(max-width:1150px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{grid-template-columns:1fr}nav{gap:8px}h1{font-size:1.3em}}
+</style>
+<header><h1>墨渡 · 影戏与雾山</h1><span>客户端实机截图，点击看原图</span></header>
+<nav><button>九卷战斗</button><button>界面与备战</button><button>小屏横屏</button></nav>
+<main></main>
+<footer><a href="README.md">接入与验证记录</a></footer>
+<script>
+const sets=[
+ ['芦灯渡','走马堤','回声闸','寄书滩','双生埠','无名津','夜灯浦','青崖涧','孤灯城'].map((k,i)=>[k,'river-'+(i+1)]),
+ [['主页','1440-home'],['选关','1440-map'],['出战准备','1440-plan'],['自由布阵','1440-setup'],['战斗','1440-battle'],['战况与暂停','1440-battlePause'],['侠客图鉴','1280-heroes'],['奖励','offer.png'],['设置','1280-settings'],['更多','1280-more'],['聊天','1280-chat'],['固定阵位','1280-fixed']],
+ [['主页','667-home'],['选关','667-map'],['备战','667-plan'],['开局布阵','667-setup'],['战斗','667-battle'],['战况','667-battlePause'],['宽屏备战','844-plan'],['宽屏战斗','844-battle'],['宽屏战况','844-battlePause']]
+]
+const btns=Array.from(document.querySelectorAll('nav button'))
+const page=document.querySelector('main')
+function display(i){
+ btns.forEach((b,k)=>b.classList.toggle('selected',i===k))
+ page.replaceChildren()
+ for(const [label,n] of sets[i]){
+   const a=document.createElement('a')
+   a.href='check/'+n+(n.endsWith('.png')?'':'.jpg')
+   const im=new Image()
+   im.alt=label;im.src=a.href
+   const caption=document.createElement('figcaption')
+   caption.textContent=label
+   a.append(im,caption)
+   page.append(a)
+ }
+}
+btns.forEach((b,i)=>b.onclick=()=>display(i))
+display(0)
+</script>
+</html>

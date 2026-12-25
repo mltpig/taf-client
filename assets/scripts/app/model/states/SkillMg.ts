@@ -51,8 +51,9 @@ export default class SkillMg {
         if (this.full) { return }
 
         let m = DS(this.rage) + change
-        if (m > DS(this.maxRage)) { 
-            m = DS(this.maxRage)
+        const limit = DS(this.maxRage)
+        if (limit > 0 && m >= limit) {
+            m = limit
             this.full = true
             this.target.showCanCastSkill(true)
         }

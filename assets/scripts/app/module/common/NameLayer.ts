@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import PlayerManager from "../../manager/PlayerManager";
 import GameUtils from "../../other/GameUtils";
 import { checkTouchyWord } from "../../other/TouchyWord";
@@ -10,6 +11,8 @@ const { ccclass, property } = cc._decorator;
  */
 @ccclass
 export default class NameLayer extends GameView {
+    @property(cc.JsonAsset)
+    private nameFilter: cc.JsonAsset = null
     private callback: Function;
     private changeBox: cc.EditBox;
     private nameStr: string = "";
@@ -39,8 +42,13 @@ export default class NameLayer extends GameView {
             case "okBtn":
                 // 确定
                 if (this.nameStr != "") {
-                    if (!checkTouchyWord(this.nameStr)) {
-                        GameUtils.messageHint("用户名包含屏蔽字符!")
+                    const words = this.nameFilter && this.nameFilter.json
+                    if (!Array.isArray(words) || !words.length) {
+                        GameUtils.messageHint(uiCopy.NameLayer.onTouchEnd)
+                        return
+                    }
+                    if (!checkTouchyWord(this.nameStr, words)) {
+                        GameUtils.messageHint(uiCopy.NameLayer.onTouchEnd2)
                         return
                     }
 

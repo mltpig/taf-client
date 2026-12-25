@@ -1,0 +1,43 @@
+
+> test
+> npm run typecheck && node test/due-client.cjs && node test/world-chat.cjs && node test/modu.cjs && node test/ink-cast.cjs && node test/modu-stage.cjs && node test/fuse-sim.cjs && node test/fuse-names.cjs && node test/fuse-art.cjs && node test/fuse-startup.cjs && npm run test:brush
+
+
+> typecheck
+> tsc --noEmit
+
+due-client mock passed
+world-chat mock passed
+墨渡资料及导表合并检查通过
+Ink cast passed {
+  icons: 147,
+  units: {
+    riverPlayers: {
+      count: 32,
+      bones: 2164,
+      slots: 263,
+      vertices: 29830,
+      actions: 310
+    },
+    inkFoes: { count: 41, bones: 583, slots: 96, vertices: 18157, actions: 205 }
+  },
+  avatars: 109
+}
+墨渡界面、字体、地图与 UUID 检查通过
+Simulation checks passed 58 events
+Name filter passed { original: 22588, unique: 22503, probes: 112515 }
+96 strokes, ordered recovery, pause, FX toggle, health layer and reuse passed
+Login load order, retry and late callbacks passed
+
+> test:brush
+> node test/blade-guard.cjs && node test/brush-arts.cjs && node test/brush-chapter.cjs && node test/brush-field.cjs && node test/brush-thread.cjs && node test/last-light-harbor.cjs && node test/schools.cjs && node test/telemetry.cjs && node test/classic-balance.cjs
+
+Blade timings, recovery, lockout, contracts, checkpoint, 600 x 9 strikes per policy {"quick":{"perfects":0,"blocks":0,"misses":4800,"breaks":600,"ignored":0},"safe":{"perfects":0,"blocks":3600,"misses":0,"breaks":1800,"ignored":0},"mixed":{"perfects":1686,"blocks":2186,"misses":0,"breaks":150,"ignored":1378},"precise":{"perfects":5400,"blocks":0,"misses":0,"breaks":0,"ignored":0}}
+BrushArts passed: 32 heroes × 2 paths × 3 levels, 5 combos, contracts, timing and targeting
+Brush chapters passed: 648 scheduled waves, 6 stages, fixed HP, boss alerts, previews and counters
+Brush field passed: 7 pens, timed movement, shared gates, night paths, ink and guard lifetime
+Thread passed: training outcomes, boundary, capacity, cooldown, shears, anchors, assist, manual cuts, frost and fire
+Harbor passed: arrivals, warnings, impact timing, cargo, shields, interrupts and dual anchors.
+Schools passed: 32 heroes, eight roles, 16 specializations, crowd control, 12 relics, bounded chains and disposal
+Telemetry passed: first hit, pooled visits, median, escapes, burst load, idle gaps, 30s window and upgrades.
+Classic tables: 132 entries, 24 clone combinations. Max opening reference load: 0.844

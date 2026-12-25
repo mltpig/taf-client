@@ -1,0 +1,352 @@
+{
+  "animation/bullet/100011b.plist": [
+    "wave_red",
+    6
+  ],
+  "animation/bullet/100012b.plist": [
+    "lance",
+    1
+  ],
+  "animation/bullet/100021b.plist": [
+    "wave_gold",
+    4
+  ],
+  "animation/bullet/100031b.plist": [
+    "wave_blue",
+    6
+  ],
+  "animation/bullet/100051b.plist": [
+    "thin",
+    4
+  ],
+  "animation/bullet/100052b.plist": [
+    "scroll",
+    10
+  ],
+  "animation/bullet/100071b.plist": [
+    "wave_jade",
+    5
+  ],
+  "animation/bullet/100072b.plist": [
+    "sickle",
+    12
+  ],
+  "animation/bullet/100091b.plist": [
+    "wave_gold",
+    3
+  ],
+  "animation/bullet/100111b.plist": [
+    "wave_red",
+    6
+  ],
+  "animation/bullet/100121b.plist": [
+    "star",
+    14
+  ],
+  "animation/bullet/100151b.plist": [
+    "moon",
+    6
+  ],
+  "animation/bullet/100152b.plist": [
+    "brush",
+    6
+  ],
+  "animation/bullet/100171b.plist": [
+    "wave_amber",
+    1
+  ],
+  "animation/bullet/100262b.plist": [
+    "edge",
+    4
+  ],
+  "animation/bullet/100280b.plist": [
+    "silverLine",
+    1
+  ],
+  "animation/bullet/100302b.plist": [
+    "cross",
+    1
+  ],
+  "animation/bullet/100409b.plist": [
+    "star",
+    1
+  ],
+  "animation/bullet/110001b.plist": [
+    "star",
+    2
+  ],
+  "animation/bullet/110002b.plist": [
+    "silverLine",
+    1
+  ],
+  "animation/bullet/110004b.plist": [
+    "silverLine",
+    1
+  ],
+  "animation/bullet/110008b.plist": [
+    "shine",
+    1
+  ],
+  "animation/bullet/800016b.plist": [
+    "star",
+    1
+  ],
+  "animation/hitEffect/100011h.plist": [
+    "contact_red",
+    13
+  ],
+  "animation/hitEffect/100021h.plist": [
+    "contact_gold",
+    8
+  ],
+  "animation/hitEffect/100061h.plist": [
+    "contact_cinnabar",
+    6
+  ],
+  "animation/hitEffect/100062h.plist": [
+    "altar",
+    18
+  ],
+  "animation/hitEffect/100072h.plist": [
+    "sickle",
+    15
+  ],
+  "animation/hitEffect/100081h.plist": [
+    "shine",
+    9
+  ],
+  "animation/hitEffect/100092h.plist": [
+    "taiji",
+    8
+  ],
+  "animation/hitEffect/100101h.plist": [
+    "contact_frost",
+    7
+  ],
+  "animation/hitEffect/100111h.plist": [
+    "contact_red",
+    14
+  ],
+  "animation/hitEffect/100151h.plist": [
+    "moon",
+    6
+  ],
+  "animation/hitEffect/100162h.plist": [
+    "snow",
+    6
+  ],
+  "animation/hitEffect/100181h.plist": [
+    "contact_azure",
+    9
+  ],
+  "animation/hitEffect/100192h.plist": [
+    "smite",
+    14
+  ],
+  "animation/hitEffect/100231h.plist": [
+    "contact_lapis",
+    6
+  ],
+  "animation/hitEffect/100241h.plist": [
+    "contact_pine",
+    6
+  ],
+  "animation/hitEffect/100271h.plist": [
+    "contact_indigo",
+    7
+  ],
+  "animation/hitEffect/100291h.plist": [
+    "contact_cinnabar",
+    10
+  ],
+  "animation/hitEffect/100292h.plist": [
+    "volt",
+    8
+  ],
+  "animation/hitEffect/100401h.plist": [
+    "spark",
+    10
+  ],
+  "animation/hitEffect/100601h.plist": [
+    "shine",
+    4
+  ],
+  "animation/hitEffect/110008h.plist": [
+    "shine",
+    8
+  ],
+  "animation/hitEffect/110009h.plist": [
+    "spark",
+    7
+  ],
+  "animation/buff/30001bf.plist": [
+    "shine",
+    10
+  ],
+  "animation/buff/30004bf.plist": [
+    "storm",
+    1
+  ],
+  "animation/buff/30005bf.plist": [
+    "curse",
+    7
+  ],
+  "animation/buff/30006bf.plist": [
+    "water",
+    10
+  ],
+  "animation/buff/30007bf.plist": [
+    "bloom",
+    8
+  ],
+  "animation/buff/30009bf.plist": [
+    "razor",
+    3
+  ],
+  "animation/buff/30016bf.plist": [
+    "rank",
+    9
+  ],
+  "animation/buff/30022bf.plist": [
+    "scroll",
+    8
+  ],
+  "animation/buff/30026bf.plist": [
+    "spin",
+    5
+  ],
+  "animation/buff/30045bf.plist": [
+    "ward",
+    8
+  ],
+  "animation/buff/30051bf.plist": [
+    "tide",
+    8
+  ],
+  "animation/buff/30055bf.plist": [
+    "glyph",
+    8
+  ],
+  "animation/buff/31023bf.plist": [
+    "scroll",
+    17
+  ],
+  "animation/buff/31035bf.plist": [
+    "spin",
+    1
+  ],
+  "animation/buff/31106bf.plist": [
+    "bless",
+    6
+  ],
+  "animation/buff/31110bf.plist": [
+    "glyph",
+    8
+  ],
+  "animation/buff/31112bf.plist": [
+    "spin",
+    13
+  ],
+  "animation/buff/50001bf.plist": [
+    "fan",
+    1
+  ],
+  "animation/buff/50002bf.plist": [
+    "bless",
+    1
+  ],
+  "animation/buff/50003bf.plist": [
+    "scroll",
+    1
+  ],
+  "animation/buff/50004bf.plist": [
+    "scroll",
+    1
+  ],
+  "animation/buff/50005bf.plist": [
+    "glyph",
+    1
+  ],
+  "animation/buff/50006bf.plist": [
+    "scroll",
+    1
+  ],
+  "animation/buff/50007bf.plist": [
+    "riftCore",
+    1
+  ],
+  "animation/buff/50008bf.plist": [
+    "scroll",
+    1
+  ],
+  "animation/buff/50009bf.plist": [
+    "spin",
+    1
+  ],
+  "inkFx/stroke.plist": {
+    "sword": "shine",
+    "sabre": "spark",
+    "frost": "shine",
+    "arrow": "spark",
+    "trail": "shine",
+    "silk": "spark",
+    "mist": "shine",
+    "dry": "spark",
+    "ink": "shine",
+    "flash": "spark",
+    "split": "shine",
+    "shards": "spark",
+    "fan": "shine",
+    "ice": "spark",
+    "quake": "shine",
+    "flare": "spark",
+    "guard": "shine",
+    "halberd": "spark",
+    "pillar": "shine",
+    "sun": "spark",
+    "circle": "shine",
+    "ring": "spark",
+    "box": "shine",
+    "point": "spark",
+    "stun": "shine",
+    "freeze": "spark",
+    "aura": "shine",
+    "boost": "spark",
+    "wave": "shine",
+    "poison": "spark",
+    "bolt": "shine",
+    "fire": "spark",
+    "shred": "shine",
+    "gold": "spark",
+    "chip": "shine",
+    "petal": "spark",
+    "white": "shine",
+    "needle": "spark",
+    "bloodInk": "shine",
+    "fork": "spark",
+    "wash": "shine",
+    "halo": "spark",
+    "snow": "shine",
+    "ribbon": "spark",
+    "star": "shine",
+    "cleave": "spark",
+    "splash": "shine",
+    "embers": "spark",
+    "bloom": "shine",
+    "glint": "spark",
+    "filament": "shine",
+    "motes": "spark",
+    "cloud": "shine",
+    "wisp": "spark",
+    "drops": "shine",
+    "pool": "spark",
+    "haze": "shine",
+    "gilt": "spark",
+    "echo": "shine",
+    "rouge": "spark",
+    "cool": "shine",
+    "rime": "spark",
+    "flurry": "shine",
+    "down": "spark"
+  }
+}

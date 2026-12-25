@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "../pve/ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import LayerManager from "../../manager/LayerManager";
 import PlayerManager from "../../manager/PlayerManager";
@@ -77,12 +78,12 @@ export default class BookHeroItem extends GameView {
         this.patchTxt.node.active = true
         this.heroBar.node.active = true
 
-        let str = DS(this.heroLocalData.level) + "阶\n" + DS(this.heroLocalData.exp) + "级"
+        let str = formatCopy(uiCopy.BookHeroItem.setData, DS(this.heroLocalData.level), DS(this.heroLocalData.exp))
         this.stageTxt.string = str
 
         // 满级
         if (!this.upData) {
-            this.patchTxt.string = DS(this.heroLocalData.patch) + "/满阶"
+            this.patchTxt.string = formatCopy(uiCopy.BookHeroItem.setData2, DS(this.heroLocalData.patch))
             this.heroBar.progress = 1
             return
         }

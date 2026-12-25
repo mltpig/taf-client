@@ -1,0 +1,1934 @@
+{
+  "fonts": {
+    "font/pugongnumber_0.fnt": [
+      "resources/prefab/fight/flyItem.prefab"
+    ],
+    "font/baojinumber_0.fnt": [
+      "resources/prefab/fight/flyItem.prefab"
+    ]
+  },
+  "index": {
+    "animation/bg2Animation.anim": {
+      "uuid": "a1733b37-60e6-400e-a4ff-91ecf1cafb9d",
+      "uses": []
+    },
+    "animation/bgAnimation.anim": {
+      "uuid": "8c82df3b-d7ea-40ce-80ef-d85934d8af76",
+      "uses": []
+    },
+    "animation/buff/30001bf.plist": {
+      "uuid": "f182a225-24a4-4525-bdb8-fc056ce342d1",
+      "uses": [
+        "buff/30001 短时间眩晕"
+      ]
+    },
+    "animation/buff/30001bf.png": {
+      "uuid": "f15305cb-feff-4a51-8c1f-59ea8216cf17",
+      "uses": [
+        "animation/buff/30001bf.plist"
+      ]
+    },
+    "animation/buff/30004bf.plist": {
+      "uuid": "78742e30-323f-443e-bf5a-d234f3e5d31a",
+      "uses": [
+        "buff/30004 强化被动"
+      ]
+    },
+    "animation/buff/30004bf.png": {
+      "uuid": "210af8a6-9fe5-4437-87af-0d31924a817d",
+      "uses": [
+        "animation/buff/30004bf.plist"
+      ]
+    },
+    "animation/buff/30005bf.plist": {
+      "uuid": "5f01ce4e-9c2f-4df4-b9b0-aaa477c3ae42",
+      "uses": [
+        "buff/30005 增伤debuff"
+      ]
+    },
+    "animation/buff/30005bf.png": {
+      "uuid": "69b7d265-7aaa-4bde-b2a2-79c787ec2ba3",
+      "uses": [
+        "animation/buff/30005bf.plist"
+      ]
+    },
+    "animation/buff/30006bf.plist": {
+      "uuid": "3f62fb1a-e200-477e-9fdb-12bdf8e7a9f8",
+      "uses": [
+        "buff/30006 减速",
+        "buff/30024 减速",
+        "buff/30035 开心羊进入休眠状态",
+        "buff/30046 晕眩",
+        "buff/31108 感冒雪人减速",
+        "buff/51005 减速",
+        "buff/81005 进入休眠状态",
+        "buff/90031108 感冒雪人减速",
+        "buff/90081005 进入休眠状态"
+      ]
+    },
+    "animation/buff/30006bf.png": {
+      "uuid": "09ff976a-8c74-4ddb-8138-2a9281fa5c23",
+      "uses": [
+        "animation/buff/30006bf.plist"
+      ]
+    },
+    "animation/buff/30007bf.plist": {
+      "uuid": "097619fe-6afc-438c-9f59-59be8f655014",
+      "uses": [
+        "buff/30007 增加能量",
+        "buff/30048 丽丽恢复能量",
+        "buff/31056 萝卜，回复能量",
+        "buff/31113 假礼物，回复能量",
+        "buff/51001 大魔法师回60%能量",
+        "buff/61072 萝卜，回复能量",
+        "buff/90031056 萝卜，回复能量",
+        "buff/90031113 假礼物，回复能量",
+        "buff/90061072 萝卜，回复能量"
+      ]
+    },
+    "animation/buff/30007bf.png": {
+      "uuid": "34da83fe-a40b-463f-97bf-29c5a52ee1e6",
+      "uses": [
+        "animation/buff/30007bf.plist"
+      ]
+    },
+    "animation/buff/30009bf.plist": {
+      "uuid": "49a05578-479e-42a0-a5e4-939f60cb005a",
+      "uses": []
+    },
+    "animation/buff/30009bf.png": {
+      "uuid": "6f7855f3-9358-48a0-abc9-ea3b666a3263",
+      "uses": [
+        "animation/buff/30009bf.plist"
+      ]
+    },
+    "animation/buff/30016bf.plist": {
+      "uuid": "3a2a8f29-73cf-4731-b3da-f32b1df1f187",
+      "uses": [
+        "buff/30016 加攻击力"
+      ]
+    },
+    "animation/buff/30016bf.png": {
+      "uuid": "8dd684e7-22f1-4a17-b62b-0ab1eb264a55",
+      "uses": [
+        "animation/buff/30016bf.plist"
+      ]
+    },
+    "animation/buff/30022bf.plist": {
+      "uuid": "8171e551-f7e5-45a7-8c63-8136e7381d65",
+      "uses": [
+        "buff/30022 增加普攻伤害"
+      ]
+    },
+    "animation/buff/30022bf.png": {
+      "uuid": "509165d7-b567-4e7c-8d10-e11f6dec0350",
+      "uses": [
+        "animation/buff/30022bf.plist"
+      ]
+    },
+    "animation/buff/30026bf.plist": {
+      "uuid": "f29a5f78-0eee-418b-9d1d-70a10bdbf9b6",
+      "uses": [
+        "buff/30026 蜗牛能量上限"
+      ]
+    },
+    "animation/buff/30026bf.png": {
+      "uuid": "899b01b8-7872-40b5-97d7-c617c3b9a60e",
+      "uses": [
+        "animation/buff/30026bf.plist"
+      ]
+    },
+    "animation/buff/30045bf.plist": {
+      "uuid": "c19f9906-ab7c-4d4a-83c0-17316e1ee4be",
+      "uses": [
+        "buff/30045 强化被动"
+      ]
+    },
+    "animation/buff/30045bf.png": {
+      "uuid": "6489d6c3-8854-46ee-83c2-0e05dbce6840",
+      "uses": [
+        "animation/buff/30045bf.plist"
+      ]
+    },
+    "animation/buff/30051bf.plist": {
+      "uuid": "59a1c711-0ce0-4bb9-8f16-178829e5ca2e",
+      "uses": [
+        "buff/30051 美人鱼增加所有伤害"
+      ]
+    },
+    "animation/buff/30051bf.png": {
+      "uuid": "0f6eba9e-9c0b-4d12-a47d-ebe2895090d6",
+      "uses": [
+        "animation/buff/30051bf.plist"
+      ]
+    },
+    "animation/buff/30055bf.plist": {
+      "uuid": "a6d0f55b-a448-4dee-9baa-0d7e285f1294",
+      "uses": [
+        "buff/30055 螃蟹增加暴击伤害"
+      ]
+    },
+    "animation/buff/30055bf.png": {
+      "uuid": "aa81e575-0c00-4719-ae8b-54c852e152a5",
+      "uses": [
+        "animation/buff/30055bf.plist"
+      ]
+    },
+    "animation/buff/31023bf.plist": {
+      "uuid": "5d152ecc-a7fc-4861-bbb8-06f5d266b1fc",
+      "uses": [
+        "buff/31023 时光鸡加攻击力",
+        "buff/31061 时光鸡加能量回复",
+        "buff/31068 时光鸡加攻击力",
+        "buff/81046 增加暴击率",
+        "buff/90031023 时光鸡加攻击力",
+        "buff/90031061 时光鸡加能量回复",
+        "buff/90031068 时光鸡加攻击力",
+        "buff/90081046 增加暴击率"
+      ]
+    },
+    "animation/buff/31023bf.png": {
+      "uuid": "3116f628-4d9b-4075-a35d-e5cc049df5a4",
+      "uses": [
+        "animation/buff/31023bf.plist"
+      ]
+    },
+    "animation/buff/31035bf.plist": {
+      "uuid": "434a7dd6-8007-4e8c-8966-c5c1826afc08",
+      "uses": [
+        "buff/31035 在自身100码范围内没有敌人的情况下，提升300点攻速",
+        "buff/81019 在自身130码范围内没有敌人的情况下，提升3000点攻速",
+        "buff/81026 在自身130码范围内没有敌人的情况下，提升100%暴击率",
+        "buff/91019 在自身130码范围内没有敌人的情况下，提升3000点攻速",
+        "buff/90031035 在自身100码范围内没有敌人的情况下，提升300点攻速",
+        "buff/90081019 在自身130码范围内没有敌人的情况下，提升3000点攻速",
+        "buff/90081026 在自身130码范围内没有敌人的情况下，提升100%暴击率",
+        "buff/90091019 在自身130码范围内没有敌人的情况下，提升3000点攻速"
+      ]
+    },
+    "animation/buff/31035bf.png": {
+      "uuid": "65d77733-254a-4e68-bcc4-0a989639ad72",
+      "uses": [
+        "animation/buff/31035bf.plist"
+      ]
+    },
+    "animation/buff/31106bf.plist": {
+      "uuid": "1338c8e7-5d2b-47ca-bfd3-165d100b0d02",
+      "uses": [
+        "buff/31106 虫草回复能量",
+        "buff/91034 释放技能回蓝",
+        "buff/90031106 虫草回复能量",
+        "buff/90091034 释放技能回蓝"
+      ]
+    },
+    "animation/buff/31106bf.png": {
+      "uuid": "f559d453-8469-436f-aab2-6fb44cf3107b",
+      "uses": [
+        "animation/buff/31106bf.plist"
+      ]
+    },
+    "animation/buff/31110bf.plist": {
+      "uuid": "21f2e8d8-6109-4c6d-98de-5a65f49f1f2c",
+      "uses": [
+        "buff/31110 屠龙宝刀击杀BOSS加攻击力"
+      ]
+    },
+    "animation/buff/31110bf.png": {
+      "uuid": "7d07f28e-9c10-44ee-adb1-a0e9bcfbd957",
+      "uses": [
+        "animation/buff/31110bf.plist"
+      ]
+    },
+    "animation/buff/31112bf.plist": {
+      "uuid": "32751a76-4e58-43c9-a526-06fb0f161b52",
+      "uses": [
+        "buff/31112 黑音符，所有友军加攻击速度",
+        "buff/90031112 黑音符，所有友军加攻击速度"
+      ]
+    },
+    "animation/buff/31112bf.png": {
+      "uuid": "04069736-32c7-49cb-ab84-803d26cf976f",
+      "uses": [
+        "animation/buff/31112bf.plist"
+      ]
+    },
+    "animation/buff/50001bf.plist": {
+      "uuid": "a4203229-eb2f-4e3e-a0c8-43c059d753c1",
+      "uses": [
+        "buff/50001 猎魔人多重攻击"
+      ]
+    },
+    "animation/buff/50001bf.png": {
+      "uuid": "6117270e-6eb4-4b07-ab3e-00c018361595",
+      "uses": [
+        "animation/buff/50001bf.plist"
+      ]
+    },
+    "animation/buff/50002bf.plist": {
+      "uuid": "e7591b6d-ed65-4bd6-b9d0-66777749a7d8",
+      "uses": [
+        "buff/50002 释放技能回复能量"
+      ]
+    },
+    "animation/buff/50002bf.png": {
+      "uuid": "9ce28335-9117-4750-86d5-d9011b9d4b99",
+      "uses": [
+        "animation/buff/50002bf.plist"
+      ]
+    },
+    "animation/buff/50003bf.plist": {
+      "uuid": "b376ef1f-cc67-4e7c-bfb4-b29b882f9e3d",
+      "uses": [
+        "buff/50003 刺客1.5倍暴击爆伤"
+      ]
+    },
+    "animation/buff/50003bf.png": {
+      "uuid": "6d763b7e-1eaa-424b-8f07-c50d9384ad73",
+      "uses": [
+        "animation/buff/50003bf.plist"
+      ]
+    },
+    "animation/buff/50004bf.plist": {
+      "uuid": "b107956a-b5a1-4e9d-b662-a6a4a5970b25",
+      "uses": [
+        "buff/50004 复制符文给第一位英雄"
+      ]
+    },
+    "animation/buff/50004bf.png": {
+      "uuid": "d04f4d29-2382-4b71-989a-806bb0ffac8c",
+      "uses": [
+        "animation/buff/50004bf.plist"
+      ]
+    },
+    "animation/buff/50005bf.plist": {
+      "uuid": "bd260e9b-7da1-4e97-ab9a-964b25eb332b",
+      "uses": [
+        "buff/50005 异能者伤害次数加攻击力",
+        "buff/50016 新版本异能者"
+      ]
+    },
+    "animation/buff/50005bf.png": {
+      "uuid": "edd9023c-a39e-4521-b3d2-6b6f01ebf273",
+      "uses": [
+        "animation/buff/50005bf.plist"
+      ]
+    },
+    "animation/buff/50006bf.plist": {
+      "uuid": "46dd2455-8373-4a13-b12c-0c90ea5dbb69",
+      "uses": [
+        "buff/50006 通神者增加60%次攻击者攻击力"
+      ]
+    },
+    "animation/buff/50006bf.png": {
+      "uuid": "43ae3ed1-3518-46e5-b113-e4f18db375e4",
+      "uses": [
+        "animation/buff/50006bf.plist"
+      ]
+    },
+    "animation/buff/50007bf.plist": {
+      "uuid": "2339b870-8afa-4de2-a849-210d783660e7",
+      "uses": [
+        "buff/50007 空间使 光环效果"
+      ]
+    },
+    "animation/buff/50007bf.png": {
+      "uuid": "23b64334-1c56-41ea-997e-6e19ef48fc9f",
+      "uses": [
+        "animation/buff/50007bf.plist"
+      ]
+    },
+    "animation/buff/50008bf.plist": {
+      "uuid": "2a972bea-af1e-4864-9fd7-376a6857dadb",
+      "uses": [
+        "buff/50008 能源专家加攻击",
+        "buff/50015 新版本能源专家"
+      ]
+    },
+    "animation/buff/50008bf.png": {
+      "uuid": "d38492c7-b623-41f6-b397-ddf2b898417b",
+      "uses": [
+        "animation/buff/50008bf.plist"
+      ]
+    },
+    "animation/buff/50009bf.plist": {
+      "uuid": "d0fe8499-ef39-4f89-90ec-9548a5397d3c",
+      "uses": [
+        "buff/50009 教授加攻击",
+        "buff/50011 新版本教授普攻增加攻速"
+      ]
+    },
+    "animation/buff/50009bf.png": {
+      "uuid": "1f158d94-818b-4711-be82-55534f11019d",
+      "uses": [
+        "animation/buff/50009bf.plist"
+      ]
+    },
+    "animation/bullet/100011b.plist": {
+      "uuid": "9c0c1c8d-9022-442d-ba0e-fe7373eae04f",
+      "uses": [
+        "skill/100011 沈照红普通攻击",
+        "skill/100132 逐浪令",
+        "skill/100161 洛飞雪普通攻击"
+      ]
+    },
+    "animation/bullet/100011b.png": {
+      "uuid": "01e20c7d-6020-4a8a-93cc-53f1e46cc52c",
+      "uses": [
+        "animation/bullet/100011b.plist"
+      ]
+    },
+    "animation/bullet/100012b.plist": {
+      "uuid": "6a39f5ea-0b8b-411e-a26e-693b82ae92e2",
+      "uses": [
+        "skill/100012 一剑穿云",
+        "skill/100142 加经验",
+        "skill/110005 追锋印剑气",
+        "skill/900110005 追锋印剑气"
+      ]
+    },
+    "animation/bullet/100012b.png": {
+      "uuid": "a9cae680-ba78-48a7-a8e5-bd3263e90f61",
+      "uses": [
+        "animation/bullet/100012b.plist"
+      ]
+    },
+    "animation/bullet/100021b.plist": {
+      "uuid": "3d2ef1f2-c9f3-416c-bbbc-055f852607a6",
+      "uses": []
+    },
+    "animation/bullet/100021b.png": {
+      "uuid": "ec53001e-1ea4-4734-a5ca-25dc5ecdb391",
+      "uses": [
+        "animation/bullet/100021b.plist"
+      ]
+    },
+    "animation/bullet/100031b.plist": {
+      "uuid": "62df5dfe-7d0c-4f4e-bf9c-029009bc1279",
+      "uses": [
+        "skill/100031 秦听雨普通攻击",
+        "skill/100032 十针落雨"
+      ]
+    },
+    "animation/bullet/100031b.png": {
+      "uuid": "0c40575c-9eae-492e-8971-bb7ef68520d1",
+      "uses": [
+        "animation/bullet/100031b.plist"
+      ]
+    },
+    "animation/bullet/100051b.plist": {
+      "uuid": "6445b635-7c9d-4c1f-9206-929183245926",
+      "uses": [
+        "skill/100051 石千叠普通攻击"
+      ]
+    },
+    "animation/bullet/100051b.png": {
+      "uuid": "b895b4f4-c3a6-4010-b2e6-9c92d15a7119",
+      "uses": [
+        "animation/bullet/100051b.plist"
+      ]
+    },
+    "animation/bullet/100052b.plist": {
+      "uuid": "6a3ee889-f1fa-4ed6-a33b-8b2527530676",
+      "uses": []
+    },
+    "animation/bullet/100052b.png": {
+      "uuid": "bdc02b3a-a010-4ac0-8cb4-6a4a6104d4cd",
+      "uses": [
+        "animation/bullet/100052b.plist"
+      ]
+    },
+    "animation/bullet/100071b.plist": {
+      "uuid": "e2eaf6df-8e7a-4227-93ad-fd78fef606c7",
+      "uses": [
+        "skill/100071 顾雁行普通攻击"
+      ]
+    },
+    "animation/bullet/100071b.png": {
+      "uuid": "000ea13d-7584-4453-8742-a5490dcbd443",
+      "uses": [
+        "animation/bullet/100071b.plist"
+      ]
+    },
+    "animation/bullet/100072b.plist": {
+      "uuid": "166eb692-1cd7-45d7-8559-47f46e3fcc49",
+      "uses": []
+    },
+    "animation/bullet/100072b.png": {
+      "uuid": "daaf9143-ecb1-4048-8447-01f42d7220c8",
+      "uses": [
+        "animation/bullet/100072b.plist"
+      ]
+    },
+    "animation/bullet/100091b.plist": {
+      "uuid": "a48ab27f-7810-4de5-8a2b-56e0657fca54",
+      "uses": [
+        "skill/100091 巫青篆普通攻击"
+      ]
+    },
+    "animation/bullet/100091b.png": {
+      "uuid": "7eec40ea-3c78-43f4-9a7d-22f0e179e699",
+      "uses": [
+        "animation/bullet/100091b.plist"
+      ]
+    },
+    "animation/bullet/100111b.plist": {
+      "uuid": "0a2011c5-0a84-4c4b-a3ba-0c67d4954628",
+      "uses": [
+        "skill/100111 晏无咎普通攻击"
+      ]
+    },
+    "animation/bullet/100111b.png": {
+      "uuid": "ccb6d067-950a-48e8-831b-fa44397f8c81",
+      "uses": [
+        "animation/bullet/100111b.plist"
+      ]
+    },
+    "animation/bullet/100121b.plist": {
+      "uuid": "126d78e4-23be-40de-9ee8-276aee0e86ca",
+      "uses": [
+        "skill/100121 苏长明普通攻击"
+      ]
+    },
+    "animation/bullet/100121b.png": {
+      "uuid": "5af874d9-76e5-40cb-b2a0-00a8c54f9102",
+      "uses": [
+        "animation/bullet/100121b.plist"
+      ]
+    },
+    "animation/bullet/100151b.plist": {
+      "uuid": "9848269f-4a6a-429c-8c23-29238cd94649",
+      "uses": [
+        "skill/100151 金砺普通攻击"
+      ]
+    },
+    "animation/bullet/100151b.png": {
+      "uuid": "c7b062d4-349e-4dde-af0a-37eb9cf54c94",
+      "uses": [
+        "animation/bullet/100151b.plist"
+      ]
+    },
+    "animation/bullet/100152b.plist": {
+      "uuid": "e665158e-7a8c-4c0a-b8da-afcfcdc2a6d2",
+      "uses": [
+        "skill/100152 磨锋诀",
+        "skill/800012 为第一位增加暴击几率",
+        "skill/900800012 为第一位增加暴击几率"
+      ]
+    },
+    "animation/bullet/100152b.png": {
+      "uuid": "a198610c-cc6b-4c3f-bc22-003a222b809e",
+      "uses": [
+        "animation/bullet/100152b.plist"
+      ]
+    },
+    "animation/bullet/100171b.plist": {
+      "uuid": "7dc13696-7162-4b42-8b7e-e3cfaf3dbb27",
+      "uses": [
+        "skill/100171 燕北川普通攻击",
+        "skill/100172 六雁齐飞"
+      ]
+    },
+    "animation/bullet/100171b.png": {
+      "uuid": "40942319-2825-4116-b9ea-e8a5325c8b36",
+      "uses": [
+        "animation/bullet/100171b.plist"
+      ]
+    },
+    "animation/bullet/100262b.plist": {
+      "uuid": "f467328e-9f27-4798-be66-3a0a0318e15f",
+      "uses": [
+        "skill/100262 三鹤衔刃"
+      ]
+    },
+    "animation/bullet/100262b.png": {
+      "uuid": "fac84796-5f94-4932-8d63-cc03b082ade1",
+      "uses": [
+        "animation/bullet/100262b.plist"
+      ]
+    },
+    "animation/bullet/100280b.plist": {
+      "uuid": "5d84ee51-ea05-47ed-9e01-c056ed0cbc9e",
+      "uses": [
+        "skill/100280 常青山被动效果"
+      ]
+    },
+    "animation/bullet/100280b.png": {
+      "uuid": "e35bc93b-75e4-412f-be4b-9fd7ffab202d",
+      "uses": [
+        "animation/bullet/100280b.plist"
+      ]
+    },
+    "animation/bullet/100302b.plist": {
+      "uuid": "a7be5ea4-f23e-4616-b104-ea9543af6bc2",
+      "uses": [
+        "skill/100302 十面回声"
+      ]
+    },
+    "animation/bullet/100302b.png": {
+      "uuid": "6c8f5644-f280-4d5c-98f7-d2d2b97d4ee9",
+      "uses": [
+        "animation/bullet/100302b.plist"
+      ]
+    },
+    "animation/bullet/100409b.plist": {
+      "uuid": "ba94ddc2-d402-4f8f-8fd7-5897e7efcfc9",
+      "uses": [
+        "skill/100409 普攻发射江豚"
+      ]
+    },
+    "animation/bullet/100409b.png": {
+      "uuid": "b3c48930-fce1-4ffe-9930-f484c16a8ddf",
+      "uses": [
+        "animation/bullet/100409b.plist"
+      ]
+    },
+    "animation/bullet/110001b.plist": {
+      "uuid": "1886f4ab-1378-4a5a-b25e-7284d9ed029c",
+      "uses": [
+        "skill/110001 普攻加飞火",
+        "skill/610001 双鸣钹普攻三目标",
+        "skill/900110001 普攻加飞火",
+        "skill/900610001 双鸣钹普攻三目标"
+      ]
+    },
+    "animation/bullet/110001b.png": {
+      "uuid": "808fdce1-bf78-4009-9563-60d520b5a1f0",
+      "uses": [
+        "animation/bullet/110001b.plist"
+      ]
+    },
+    "animation/bullet/110002b.plist": {
+      "uuid": "56aaa5f9-cd92-45ec-b39d-822b47c59ab4",
+      "uses": [
+        "skill/100211 千丝照夜",
+        "skill/100212 墨连丝被动技能",
+        "skill/100502 遍照江心",
+        "skill/110002 cd飞火",
+        "skill/610002 cd飞火",
+        "skill/900110002 cd飞火",
+        "skill/900610002 cd飞火"
+      ]
+    },
+    "animation/bullet/110002b.png": {
+      "uuid": "ecdf6d34-b02d-4f80-8606-12a4d10204b8",
+      "uses": [
+        "animation/bullet/110002b.plist"
+      ]
+    },
+    "animation/bullet/110004b.plist": {
+      "uuid": "8d166954-7898-4f92-b9b4-d779e10740d6",
+      "uses": [
+        "skill/100201 机衡普通攻击",
+        "skill/110004 镜光攻击",
+        "skill/910001 镜光攻击",
+        "skill/900110004 镜光攻击",
+        "skill/900910001 镜光攻击"
+      ]
+    },
+    "animation/bullet/110004b.png": {
+      "uuid": "0b7c3f43-100a-4978-a758-69e02b22c145",
+      "uses": [
+        "animation/bullet/110004b.plist"
+      ]
+    },
+    "animation/bullet/110008b.plist": {
+      "uuid": "a1d883e7-71e2-4c79-ad32-7ad76b84dd72",
+      "uses": []
+    },
+    "animation/bullet/110008b.png": {
+      "uuid": "d9816c80-47e7-4e03-b0b4-c8abf85bc43b",
+      "uses": [
+        "animation/bullet/110008b.plist"
+      ]
+    },
+    "animation/bullet/800016b.plist": {
+      "uuid": "b4719ec5-36be-4a1c-85f8-aee0b2b1b245",
+      "uses": [
+        "skill/800016 夜鸦翅",
+        "skill/900800016 夜鸦翅"
+      ]
+    },
+    "animation/bullet/800016b.png": {
+      "uuid": "b2ad9323-07ed-478e-a298-1aba6aa9e361",
+      "uses": [
+        "animation/bullet/800016b.plist"
+      ]
+    },
+    "animation/clickAnimation.anim": {
+      "uuid": "dd635cef-f487-4b52-a903-2ba267aaecb0",
+      "uses": [
+        "resources/prefab/common/clickPrefab.prefab"
+      ]
+    },
+    "animation/eventBtnAnimation.anim": {
+      "uuid": "ab45b1b8-8b3d-4a69-9a51-38d09911798d",
+      "uses": [
+        "resources/prefab/fight/fightLayer.prefab"
+      ]
+    },
+    "animation/flyAwardAnimation.anim": {
+      "uuid": "fa6eb783-e58d-4ef8-a68e-b3ed1a8c77a2",
+      "uses": [
+        "resources/prefab/common/flyAward.prefab"
+      ]
+    },
+    "animation/flyItemAnimation.anim": {
+      "uuid": "8e86ade5-9db1-4f47-906f-3ffaa325a1cc",
+      "uses": [
+        "resources/prefab/fight/flyItem.prefab"
+      ]
+    },
+    "animation/hitEffect/100011h.plist": {
+      "uuid": "74dafc18-9a48-4da0-b49c-bfe8ac15de60",
+      "uses": [
+        "skill/100041 迟星野普通攻击",
+        "skill/100042 五更潮"
+      ]
+    },
+    "animation/hitEffect/100011h.png": {
+      "uuid": "cf2092dc-1e0b-4046-97fd-222dca1bf311",
+      "uses": [
+        "animation/hitEffect/100011h.plist"
+      ]
+    },
+    "animation/hitEffect/100021h.plist": {
+      "uuid": "8cd12370-ebd6-4544-b639-73b4fee3e5b3",
+      "uses": [
+        "skill/100021 陆横舟普通攻击"
+      ]
+    },
+    "animation/hitEffect/100021h.png": {
+      "uuid": "1f287667-d6b5-41c4-9920-0dc09965037b",
+      "uses": [
+        "animation/hitEffect/100021h.plist"
+      ]
+    },
+    "animation/hitEffect/100061h.plist": {
+      "uuid": "8515accb-e6aa-4c79-a460-68511871ff1a",
+      "uses": [
+        "skill/100061 祝飞焰普通攻击",
+        "skill/120001 盾牌爆炸"
+      ]
+    },
+    "animation/hitEffect/100061h.png": {
+      "uuid": "c7c8fe79-8d93-4a84-b15a-6c2036c4e06c",
+      "uses": [
+        "animation/hitEffect/100061h.plist"
+      ]
+    },
+    "animation/hitEffect/100062h.plist": {
+      "uuid": "7cda298f-be21-4622-bbc2-0b07089848c5",
+      "uses": [
+        "skill/100062 三轮流火",
+        "skill/100262 三鹤衔刃"
+      ]
+    },
+    "animation/hitEffect/100062h.png": {
+      "uuid": "5d485b37-2327-4a15-b3cc-e6ea3cb2c960",
+      "uses": [
+        "animation/hitEffect/100062h.plist"
+      ]
+    },
+    "animation/hitEffect/100072h.plist": {
+      "uuid": "896fb4b4-dffc-4d0d-a9ab-c2494786f75d",
+      "uses": [
+        "skill/100072 风卷千重"
+      ]
+    },
+    "animation/hitEffect/100072h.png": {
+      "uuid": "744705a1-92a1-4a98-b877-8d2a0bfb3361",
+      "uses": [
+        "animation/hitEffect/100072h.plist"
+      ]
+    },
+    "animation/hitEffect/100081h.plist": {
+      "uuid": "05fcc11b-270a-4325-8b64-175dc2fd6706",
+      "uses": [
+        "skill/100081 雷引秋被动献祭",
+        "skill/110003 cd范围攻击",
+        "skill/610003 cd范围攻击",
+        "skill/900110003 cd范围攻击",
+        "skill/900610003 cd范围攻击"
+      ]
+    },
+    "animation/hitEffect/100081h.png": {
+      "uuid": "8c972c36-1111-4401-be06-e953d6eb66bb",
+      "uses": [
+        "animation/hitEffect/100081h.plist"
+      ]
+    },
+    "animation/hitEffect/100092h.plist": {
+      "uuid": "b837d672-43eb-4c18-b361-ecfdaa1852ee",
+      "uses": [
+        "skill/100091 巫青篆普通攻击",
+        "skill/100092 百川同印"
+      ]
+    },
+    "animation/hitEffect/100092h.png": {
+      "uuid": "5d88a371-855a-4034-bbfc-ce25b0692528",
+      "uses": [
+        "animation/hitEffect/100092h.plist"
+      ]
+    },
+    "animation/hitEffect/100101h.plist": {
+      "uuid": "deba0d66-aca3-4508-8723-e8d4d1fba614",
+      "uses": [
+        "skill/100101 白凝霜普通攻击",
+        "skill/100102 寒梅十落"
+      ]
+    },
+    "animation/hitEffect/100101h.png": {
+      "uuid": "74022982-eeed-4f37-9cc8-3e049f7a2153",
+      "uses": [
+        "animation/hitEffect/100101h.plist"
+      ]
+    },
+    "animation/hitEffect/100111h.plist": {
+      "uuid": "8ef23250-4bb4-433c-b00b-55057006d5cb",
+      "uses": [
+        "skill/100112 朱砂破"
+      ]
+    },
+    "animation/hitEffect/100111h.png": {
+      "uuid": "99624d50-bb52-482e-99e3-b32fa1adecfd",
+      "uses": [
+        "animation/hitEffect/100111h.plist"
+      ]
+    },
+    "animation/hitEffect/100151h.plist": {
+      "uuid": "12020ca4-8c3b-488e-bf4d-7898c5adf8df",
+      "uses": [
+        "skill/100151 金砺普通攻击"
+      ]
+    },
+    "animation/hitEffect/100151h.png": {
+      "uuid": "e0400e78-acb0-48b6-a582-bd9efad4b40b",
+      "uses": [
+        "animation/hitEffect/100151h.plist"
+      ]
+    },
+    "animation/hitEffect/100162h.plist": {
+      "uuid": "54376881-ddad-4e33-ac5b-784dcb5277de",
+      "uses": [
+        "skill/100162 小雪封江"
+      ]
+    },
+    "animation/hitEffect/100162h.png": {
+      "uuid": "ebcd2e05-1f9f-4b5b-886c-d7b942d79645",
+      "uses": [
+        "animation/hitEffect/100162h.plist"
+      ]
+    },
+    "animation/hitEffect/100181h.plist": {
+      "uuid": "c25a166d-b700-4ebc-a9b0-a9c4118a1991",
+      "uses": [
+        "skill/100181 骆乘风普通攻击"
+      ]
+    },
+    "animation/hitEffect/100181h.png": {
+      "uuid": "3cf2bbdf-89da-434e-b436-0f813854163b",
+      "uses": [
+        "animation/hitEffect/100181h.plist"
+      ]
+    },
+    "animation/hitEffect/100192h.plist": {
+      "uuid": "74628cf6-1a6e-44a3-84d8-5f1e0491bd9b",
+      "uses": [
+        "skill/100192 金甲镇渡"
+      ]
+    },
+    "animation/hitEffect/100192h.png": {
+      "uuid": "e4c61e1b-db78-4795-87bd-dc3a0b2a5361",
+      "uses": [
+        "animation/hitEffect/100192h.plist"
+      ]
+    },
+    "animation/hitEffect/100231h.plist": {
+      "uuid": "903e3258-f709-4662-b0a5-0c1b73fff4a1",
+      "uses": [
+        "skill/100231 裴止戈普通攻击"
+      ]
+    },
+    "animation/hitEffect/100231h.png": {
+      "uuid": "73b25051-11f2-42c3-9d86-ce46ffb068b7",
+      "uses": [
+        "animation/hitEffect/100231h.plist"
+      ]
+    },
+    "animation/hitEffect/100241h.plist": {
+      "uuid": "ee6a1436-86dd-416a-a8cb-7fe2c7756c24",
+      "uses": [
+        "skill/100241 温含烟普通攻击",
+        "skill/100242 四叠瘴"
+      ]
+    },
+    "animation/hitEffect/100241h.png": {
+      "uuid": "5a9b5128-0173-417e-97d0-282073dd4e8b",
+      "uses": [
+        "animation/hitEffect/100241h.plist"
+      ]
+    },
+    "animation/hitEffect/100271h.plist": {
+      "uuid": "90ab2ea8-6c40-4197-b769-6d86dc160e9e",
+      "uses": [
+        "skill/100271 桑寄舟普通攻击",
+        "skill/100272 八影同行"
+      ]
+    },
+    "animation/hitEffect/100271h.png": {
+      "uuid": "36a6dd63-0e25-43da-b436-4980b93e005d",
+      "uses": [
+        "animation/hitEffect/100271h.plist"
+      ]
+    },
+    "animation/hitEffect/100291h.plist": {
+      "uuid": "9c5b438c-a724-4c64-b1ac-5020acc632a4",
+      "uses": [
+        "skill/100291 棠惊蛰普通攻击"
+      ]
+    },
+    "animation/hitEffect/100291h.png": {
+      "uuid": "2d796c25-481a-4307-8666-1c140b1e7ef8",
+      "uses": [
+        "animation/hitEffect/100291h.plist"
+      ]
+    },
+    "animation/hitEffect/100292h.plist": {
+      "uuid": "5bda33af-b768-460a-900a-3272218e92d2",
+      "uses": [
+        "skill/100292 惊蛰"
+      ]
+    },
+    "animation/hitEffect/100292h.png": {
+      "uuid": "c263eb22-e455-47ca-b20e-06a0060e956c",
+      "uses": [
+        "animation/hitEffect/100292h.plist"
+      ]
+    },
+    "animation/hitEffect/100401h.plist": {
+      "uuid": "043700ae-3b61-4705-aeba-7deaaf55a2e7",
+      "uses": [
+        "skill/100401 汐问潮普通攻击"
+      ]
+    },
+    "animation/hitEffect/100401h.png": {
+      "uuid": "8b7df901-6c91-416a-bed3-2c00f94d81cd",
+      "uses": [
+        "animation/hitEffect/100401h.plist"
+      ]
+    },
+    "animation/hitEffect/100601h.plist": {
+      "uuid": "65b4eea3-ca6b-48c2-9dd7-d12493dc751a",
+      "uses": [
+        "skill/100601 卓忘年普通攻击"
+      ]
+    },
+    "animation/hitEffect/100601h.png": {
+      "uuid": "2d43f89c-25e8-47d4-a4dc-de6effa8c047",
+      "uses": [
+        "animation/hitEffect/100601h.plist"
+      ]
+    },
+    "animation/hitEffect/110008h.plist": {
+      "uuid": "0fdf67b0-5472-4c7e-85ea-e4e385243b0f",
+      "uses": [
+        "skill/110008 所有敌人释放一个气波",
+        "skill/900110008 所有敌人释放一个气波"
+      ]
+    },
+    "animation/hitEffect/110008h.png": {
+      "uuid": "121263a2-c2a5-4c4e-af07-fa5aa4db7d1a",
+      "uses": [
+        "animation/hitEffect/110008h.plist"
+      ]
+    },
+    "animation/hitEffect/110009h.plist": {
+      "uuid": "b73a6da7-4b24-428f-ade1-cda4cdcc33d0",
+      "uses": [
+        "skill/110009 走潮步",
+        "skill/610006 流火签",
+        "skill/900110009 走潮步",
+        "skill/900610006 流火签"
+      ]
+    },
+    "animation/hitEffect/110009h.png": {
+      "uuid": "e50ec4c3-a46d-4e19-85b2-9668571167f1",
+      "uses": [
+        "animation/hitEffect/110009h.plist"
+      ]
+    },
+    "animation/jobBtnAnimation.anim": {
+      "uuid": "0dd4ba4a-baa8-4505-90ef-2ac9d1fb0a1f",
+      "uses": [
+        "resources/prefab/fight/crewItem.prefab"
+      ]
+    },
+    "animation/other/load.plist": {
+      "uuid": "414c6fc4-edbd-44e8-b564-499d9cd8ebb9",
+      "uses": []
+    },
+    "animation/other/load.png": {
+      "uuid": "4bb3dec7-42c0-4ea8-8a27-558afa7231b1",
+      "uses": [
+        "animation/other/load.plist"
+      ]
+    },
+    "animation/skillBtn_1_bg.anim": {
+      "uuid": "30b901f6-ee80-4aa6-98ae-1efac00af463",
+      "uses": [
+        "resources/prefab/fight/crewItem.prefab",
+        "resources/prefab/fight/hurtLayer.prefab"
+      ]
+    },
+    "animation/skillBtn_2_bg.anim": {
+      "uuid": "816b4b7c-c374-46ed-84b4-70e99065130d",
+      "uses": [
+        "resources/prefab/fight/crewItem.prefab",
+        "resources/prefab/fight/hurtLayer.prefab"
+      ]
+    },
+    "animation/skillBtn_3_bg.anim": {
+      "uuid": "8a189ab4-0d48-4ff7-9d09-110baef01d28",
+      "uses": [
+        "resources/prefab/fight/crewItem.prefab",
+        "resources/prefab/fight/hurtLayer.prefab"
+      ]
+    },
+    "animation/skillBtn_4_bg.anim": {
+      "uuid": "9aea12fc-77e7-4913-b68c-97a5db5b01c5",
+      "uses": [
+        "resources/prefab/fight/crewItem.prefab",
+        "resources/prefab/fight/hurtLayer.prefab"
+      ]
+    },
+    "animation/skillIconAnimation.anim": {
+      "uuid": "a5c56d51-4340-4ddc-8b6e-cabf55bac923",
+      "uses": [
+        "resources/prefab/fight/heroItem.prefab"
+      ]
+    },
+    "animation/slowBgTxtAnimation.anim": {
+      "uuid": "c393bf08-a9af-4833-a041-1bcb80bd94c5",
+      "uses": [
+        "resources/prefab/fight/fightLayer.prefab"
+      ]
+    },
+    "animation/spine/ball/ball.atlas": {
+      "uuid": "8634dd10-b277-49c6-b7be-b621eabc46b8",
+      "uses": []
+    },
+    "animation/spine/ball/ball.json": {
+      "uuid": "63e31f4f-c9cf-46e9-91b3-84ddb76fcd8b",
+      "uses": []
+    },
+    "animation/spine/ball/ball.png": {
+      "uuid": "f27cd28f-1f49-4dce-af2d-a0ad96ee71ff",
+      "uses": []
+    },
+    "animation/startGameButtonAnim.anim": {
+      "uuid": "fb878640-46e8-48fa-bcbc-9b2dbaad1475",
+      "uses": [
+        "res/scene/pve.fire"
+      ]
+    },
+    "particle/fly_rune.png": {
+      "uuid": "cb88b905-6243-41d8-aabc-877f968e69ba",
+      "uses": []
+    },
+    "particle/heroGet.plist": {
+      "uuid": "a0fbd347-4b36-486a-aa53-ca94c1bd094f",
+      "uses": []
+    },
+    "icon/rune/rune1.png": {
+      "uuid": "6361d7ed-69d2-404c-a2da-d2020150e4b5",
+      "uses": [
+        "rune/11001 破浪诀",
+        "rune_super/9011001 咒·破浪诀",
+        "shield/80001 盾牌1"
+      ]
+    },
+    "icon/rune/rune10.png": {
+      "uuid": "aa0f9fe1-c4bd-4101-90e2-c468fdf37aa8",
+      "uses": []
+    },
+    "icon/rune/rune1001.png": {
+      "uuid": "3ca5cfdf-bc92-4b8e-b711-2681599a7e59",
+      "uses": [
+        "rune2/81001 累锋珠",
+        "rune_super2/9081001 咒·累锋珠"
+      ]
+    },
+    "icon/rune/rune1002.png": {
+      "uuid": "ad441290-5e25-4480-889f-cd3cde956077",
+      "uses": [
+        "rune2/81002 负岳符",
+        "rune_super2/9081002 咒·负岳符"
+      ]
+    },
+    "icon/rune/rune1003.png": {
+      "uuid": "d1c15518-7326-45e6-ba1b-5f3acb0ec724",
+      "uses": [
+        "rune2/81003 燃灯芯",
+        "rune_super2/9081003 咒·燃灯芯"
+      ]
+    },
+    "icon/rune/rune1004.png": {
+      "uuid": "ac46d25f-1df7-44cd-9ee6-577737cc409d",
+      "uses": [
+        "rune2/81004 勤学简",
+        "rune_super2/9081004 咒·勤学简"
+      ]
+    },
+    "icon/rune/rune1005.png": {
+      "uuid": "103d455a-cc52-42e6-87a0-ba2a521b21de",
+      "uses": [
+        "rune2/81005 磐石印",
+        "rune_super2/9081005 咒·磐石印"
+      ]
+    },
+    "icon/rune/rune1006.png": {
+      "uuid": "4f1af999-424d-48eb-97f8-1084e1853b40",
+      "uses": [
+        "rune2/81006 破竹势",
+        "rune_super2/9081006 咒·破竹势"
+      ]
+    },
+    "icon/rune/rune1007.png": {
+      "uuid": "1d0ab152-df92-4665-b062-953835853e79",
+      "uses": [
+        "rune2/81007 五息咒",
+        "rune_super2/9081007 咒·五息咒"
+      ]
+    },
+    "icon/rune/rune1008.png": {
+      "uuid": "5ebd8b2a-c441-414b-a92f-ec2291fa99b6",
+      "uses": [
+        "rune2/81008 同袍歌",
+        "rune_super2/9081008 咒·同袍歌"
+      ]
+    },
+    "icon/rune/rune1009.png": {
+      "uuid": "c55e4a20-e904-45a1-9f41-7afd1d8e4c0a",
+      "uses": [
+        "rune2/81009 临阵鼓",
+        "rune_super2/9081009 咒·临阵鼓"
+      ]
+    },
+    "icon/rune/rune101.png": {
+      "uuid": "abae9476-6991-41e2-93b7-b792a6b0e9ea",
+      "uses": [
+        "rune/15001 镇江锤",
+        "rune2/115001 镇江锤"
+      ]
+    },
+    "icon/rune/rune1010.png": {
+      "uuid": "3188a16f-9c2e-42a8-ac07-56db5901e732",
+      "uses": [
+        "rune2/81010 伏潮弩",
+        "rune_super2/9081010 咒·伏潮弩"
+      ]
+    },
+    "icon/rune/rune1011.png": {
+      "uuid": "9ccd746d-e0a7-4382-921a-4df605862d38",
+      "uses": [
+        "rune2/81011 望海镜",
+        "rune_super2/9081011 咒·望海镜"
+      ]
+    },
+    "icon/rune/rune1012.png": {
+      "uuid": "bf8ca8f1-6639-408f-8460-c4808f65ee2e",
+      "uses": [
+        "rune2/81012 独鹤诀",
+        "rune_super2/9081012 咒·独鹤诀"
+      ]
+    },
+    "icon/rune/rune1013.png": {
+      "uuid": "8c9d18e6-d3d8-4c74-8eed-bfbd0e35ab3f",
+      "uses": [
+        "rune2/81013 千山引",
+        "rune_super2/9081013 咒·千山引"
+      ]
+    },
+    "icon/rune/rune1014.png": {
+      "uuid": "974a9263-bec6-4e38-8372-c1e6f9c57758",
+      "uses": [
+        "rune2/81014 纳珍匣",
+        "rune_super2/9081014 咒·纳珍匣"
+      ]
+    },
+    "icon/rune/rune1015.png": {
+      "uuid": "3002b2ee-7062-42a1-9d14-f672a0b6536e",
+      "uses": [
+        "rune2/81015 点兵旗",
+        "rune_super2/9081015 咒·点兵旗"
+      ]
+    },
+    "icon/rune/rune1016.png": {
+      "uuid": "0ee51ce0-1adc-4cb8-a660-e8a8a41b39f5",
+      "uses": [
+        "rune2/81016 虚怀卷",
+        "rune_super2/9081016 咒·虚怀卷"
+      ]
+    },
+    "icon/rune/rune1017.png": {
+      "uuid": "ce33d8f6-4a51-484f-8ea9-1d5a859e0b95",
+      "uses": [
+        "rune2/81017 回流阵",
+        "rune_super2/9081017 咒·回流阵"
+      ]
+    },
+    "icon/rune/rune1018.png": {
+      "uuid": "c7261da3-b148-41c3-97d9-74fa38313d0e",
+      "uses": [
+        "rune2/81018 授锋符",
+        "rune_super2/9081018 咒·授锋符"
+      ]
+    },
+    "icon/rune/rune1019.png": {
+      "uuid": "61240900-de1a-4293-bd61-93d3a046d73a",
+      "uses": [
+        "rune2/81019 烈酒令",
+        "rune_super2/9081019 咒·烈酒令"
+      ]
+    },
+    "icon/rune/rune102.png": {
+      "uuid": "af6538e9-f361-43c7-aa35-0cb592c6bbaa",
+      "uses": []
+    },
+    "icon/rune/rune1020.png": {
+      "uuid": "105a3126-8291-4673-a84e-a146bac5a848",
+      "uses": [
+        "rune2/81020 百年酿",
+        "rune_super2/9081020 咒·百年酿"
+      ]
+    },
+    "icon/rune/rune1021.png": {
+      "uuid": "14fdcac1-f193-4f12-9d53-d227ecd57608",
+      "uses": [
+        "rune2/81021 鹤翎",
+        "rune_super2/9081021 咒·鹤翎"
+      ]
+    },
+    "icon/rune/rune1022.png": {
+      "uuid": "612b1d89-72f7-44f9-ad1b-501ce2bb5850",
+      "uses": [
+        "rune2/81022 沙漏",
+        "rune_super2/9081022 咒·沙漏"
+      ]
+    },
+    "icon/rune/rune1023.png": {
+      "uuid": "942bbd93-51b1-4db2-82ce-de008c2f8ba7",
+      "uses": [
+        "rune2/81023 雪兔符",
+        "rune_super2/9081023 咒·雪兔符"
+      ]
+    },
+    "icon/rune/rune1024.png": {
+      "uuid": "e421523a-e8cf-41e8-aa6f-d6ab59033e3e",
+      "uses": [
+        "rune2/81024 虎啸图",
+        "rune_super2/9081024 咒·虎啸图"
+      ]
+    },
+    "icon/rune/rune1025.png": {
+      "uuid": "89e7a03d-1a27-4c00-bc1d-2b304a5f53d6",
+      "uses": [
+        "rune2/81025 龟鹤印",
+        "rune_super2/9081025 咒·龟鹤印"
+      ]
+    },
+    "icon/rune/rune1026.png": {
+      "uuid": "cc21401a-96dc-401e-a8d6-7c7d63e79c7c",
+      "uses": [
+        "rune2/81026 采日盘",
+        "rune_super2/9081026 咒·采日盘"
+      ]
+    },
+    "icon/rune/rune1027.png": {
+      "uuid": "82d41e84-9253-4b36-b9af-ebddc2088025",
+      "uses": [
+        "rune2/81027 朱砂记",
+        "rune_super2/9081027 咒·朱砂记"
+      ]
+    },
+    "icon/rune/rune1028.png": {
+      "uuid": "2d3201e0-e952-4504-a154-b4159da3d7cb",
+      "uses": [
+        "rune2/81028 夜鸦翅",
+        "rune_super2/9081028 咒·夜鸦翅"
+      ]
+    },
+    "icon/rune/rune1029.png": {
+      "uuid": "ba1d8689-1abb-4936-8f54-f73eb26a5779",
+      "uses": [
+        "rune2/81029 长青散",
+        "rune_super2/9081029 咒·长青散"
+      ]
+    },
+    "icon/rune/rune103.png": {
+      "uuid": "55e6706a-a1bc-41d6-9b1d-139a1dc04d16",
+      "uses": [
+        "rune/15003 星命簿",
+        "rune2/115003 星命簿"
+      ]
+    },
+    "icon/rune/rune1030.png": {
+      "uuid": "cb3d3972-07d1-4bf9-9156-9127219f2406",
+      "uses": [
+        "rune2/81030 冰心诀",
+        "rune_super2/9081030 咒·冰心诀"
+      ]
+    },
+    "icon/rune/rune104.png": {
+      "uuid": "9ca9f538-a782-4780-bec9-fcd1c65a35b1",
+      "uses": [
+        "rune/15004 追风铃",
+        "rune2/115004 追风铃"
+      ]
+    },
+    "icon/rune/rune105.png": {
+      "uuid": "d900eccd-6ecd-4c49-a3a1-aaf06d09d04a",
+      "uses": [
+        "rune/15005 引潮灯",
+        "rune2/115005 引潮灯"
+      ]
+    },
+    "icon/rune/rune106.png": {
+      "uuid": "62ef5682-db31-4997-a961-f863189bc4c4",
+      "uses": [
+        "rune/15007 双鱼笺",
+        "rune2/115007 双鱼笺"
+      ]
+    },
+    "icon/rune/rune107.png": {
+      "uuid": "d850e923-d4b0-4ca7-9ae1-069fca10d84a",
+      "uses": [
+        "rune/15008 照影面",
+        "rune2/115008 照影面"
+      ]
+    },
+    "icon/rune/rune108.png": {
+      "uuid": "9da7f6e1-c010-42ed-a9ac-9b455be1f09f",
+      "uses": []
+    },
+    "icon/rune/rune109.png": {
+      "uuid": "7b8206e5-cb3c-4e3e-9f16-2386edeebee6",
+      "uses": [
+        "rune/15010 赤焰轮",
+        "rune2/115010 赤焰轮"
+      ]
+    },
+    "icon/rune/rune11.png": {
+      "uuid": "63979d2b-ea2b-4365-a133-f13328bbd818",
+      "uses": [
+        "resources/prefab/fight/machineLayer.prefab",
+        "resources/prefab/fight/machineSelectLayer.prefab",
+        "resources/prefab/fight/randomLayer.prefab",
+        "resources/prefab/fight/runeSelectLayer.prefab",
+        "rune/11011 双鸣钹",
+        "rune_super/9011011 咒·双鸣钹"
+      ]
+    },
+    "icon/rune/rune110.png": {
+      "uuid": "d1616908-553c-45a3-86f7-abe0aa95229f",
+      "uses": [
+        "rune/15011 寂水轮",
+        "rune2/115011 寂水轮"
+      ]
+    },
+    "icon/rune/rune111.png": {
+      "uuid": "13e49be0-2b0a-4672-970f-d9f86fc66430",
+      "uses": [
+        "rune/15012 藏锋匣",
+        "rune2/115012 藏锋匣"
+      ]
+    },
+    "icon/rune/rune112.png": {
+      "uuid": "39eb3a0f-4b26-43ef-884b-993933c5d70f",
+      "uses": [
+        "rune/15013 破月弩",
+        "rune2/115013 破月弩"
+      ]
+    },
+    "icon/rune/rune113.png": {
+      "uuid": "4fe5edca-0ccb-4693-a68b-f448fb7e04d3",
+      "uses": [
+        "rune/15014 云顶冠",
+        "rune2/115014 云顶冠"
+      ]
+    },
+    "icon/rune/rune114.png": {
+      "uuid": "76978ac5-0c52-4822-8361-cce9ae8f84a7",
+      "uses": [
+        "rune/15015 朱绫冠",
+        "rune2/115015 朱绫冠"
+      ]
+    },
+    "icon/rune/rune115.png": {
+      "uuid": "2fd31cd2-414d-4674-b0fd-c769414ac5ae",
+      "uses": [
+        "rune/15016 闻潮琴",
+        "rune2/115016 闻潮琴"
+      ]
+    },
+    "icon/rune/rune116.png": {
+      "uuid": "b14a4257-6a56-4c56-8eff-ce2604bd9e60",
+      "uses": [
+        "rune/15017 镇浪鼎",
+        "rune2/115017 镇浪鼎"
+      ]
+    },
+    "icon/rune/rune117.png": {
+      "uuid": "1fe8c08a-7ab9-4a0e-89c4-6cace307528f",
+      "uses": [
+        "rune/15018 缚潮索",
+        "rune2/115018 缚潮索"
+      ]
+    },
+    "icon/rune/rune118.png": {
+      "uuid": "a33b02e4-29e3-490d-84da-e0192a8c2577",
+      "uses": [
+        "rune/15019 断水令",
+        "rune2/115019 断水令"
+      ]
+    },
+    "icon/rune/rune119.png": {
+      "uuid": "80c84e5b-8f5a-4e27-84f5-2e3b621386e2",
+      "uses": [
+        "rune/15020 沉金锭",
+        "rune2/115020 沉金锭"
+      ]
+    },
+    "icon/rune/rune12.png": {
+      "uuid": "1cb02fae-8e31-44fe-8de6-e31eec437f01",
+      "uses": []
+    },
+    "icon/rune/rune120.png": {
+      "uuid": "a8380792-37f0-48a3-81bc-933427c129d7",
+      "uses": [
+        "rune/15021 三叠印",
+        "rune2/115021 三叠印"
+      ]
+    },
+    "icon/rune/rune121.png": {
+      "uuid": "187b5a95-2cd6-46fd-a5c2-cfec9c1d3ffc",
+      "uses": [
+        "res/scene/main.fire",
+        "rune/15022 丹青笔",
+        "rune2/115022 丹青笔"
+      ]
+    },
+    "icon/rune/rune122.png": {
+      "uuid": "a822f2e7-d2fe-4bf5-8591-c973f6c703ba",
+      "uses": [
+        "rune/15023 引灵符",
+        "rune2/115023 引灵符"
+      ]
+    },
+    "icon/rune/rune13.png": {
+      "uuid": "5f8fbd65-1e43-4498-9501-c17eb9c68e9f",
+      "uses": [
+        "rune2/11013 牵潮线",
+        "rune_super2/9011013 咒·牵潮线"
+      ]
+    },
+    "icon/rune/rune14.png": {
+      "uuid": "2eb66672-2bf4-4e8c-a0fb-91ca4d2ecfee",
+      "uses": []
+    },
+    "icon/rune/rune15.png": {
+      "uuid": "6c06b420-4494-460e-8d8b-7bac489682bc",
+      "uses": [
+        "rune/11015 走潮步",
+        "rune_super/9011015 咒·走潮步"
+      ]
+    },
+    "icon/rune/rune16.png": {
+      "uuid": "0c1a71d5-8a27-4251-9afc-ca436b9ab207",
+      "uses": [
+        "rune/11016 听风扇",
+        "rune_super/9011016 咒·听风扇"
+      ]
+    },
+    "icon/rune/rune17.png": {
+      "uuid": "0c6fd8f1-4663-4ae4-a80a-d7264f91d26f",
+      "uses": [
+        "rune/11017 还息草",
+        "rune_super/9011017 咒·还息草"
+      ]
+    },
+    "icon/rune/rune18.png": {
+      "uuid": "d7323c89-04a2-47c1-9283-5aa516b408ce",
+      "uses": [
+        "rune/11018 千里目",
+        "rune_super/9011018 咒·千里目"
+      ]
+    },
+    "icon/rune/rune19.png": {
+      "uuid": "e34b4b2a-e449-485a-a439-9e2e6941def8",
+      "uses": [
+        "rune/11019 长虹弩",
+        "rune_super/9011019 咒·长虹弩"
+      ]
+    },
+    "icon/rune/rune2.png": {
+      "uuid": "58cdb493-7d5d-4117-a83e-f07288ea5798",
+      "uses": [
+        "resources/prefab/main/bookRuneItem.prefab",
+        "rune/11002 断魂戒",
+        "rune_super/9011002 咒·断魂戒",
+        "shield/80002 盾牌2"
+      ]
+    },
+    "icon/rune/rune20.png": {
+      "uuid": "e5368761-f207-478c-90e8-eec16b38cfd3",
+      "uses": [
+        "rune/11020 拾遗录",
+        "rune_super/9011020 咒·拾遗录"
+      ]
+    },
+    "icon/rune/rune21.png": {
+      "uuid": "e958e222-70e6-4c39-9b1a-3b7335a64eca",
+      "uses": [
+        "rune/11021 追锋印",
+        "rune_super/9011021 咒·追锋印"
+      ]
+    },
+    "icon/rune/rune22.png": {
+      "uuid": "334fbe5a-f994-46f8-b816-c072347c6023",
+      "uses": [
+        "rune/11022 凝霜结",
+        "rune_super/9011022 咒·凝霜结"
+      ]
+    },
+    "icon/rune/rune23.png": {
+      "uuid": "0bfa74b1-8b27-4010-84a2-93f5a87bafba",
+      "uses": [
+        "rune/11023 岁时钟",
+        "rune_super/9011023 咒·岁时钟"
+      ]
+    },
+    "icon/rune/rune24.png": {
+      "uuid": "fbed4287-ead0-4e1c-86e0-4594a73fef44",
+      "uses": [
+        "rune/11024 浅月盏",
+        "rune_super/9011024 咒·浅月盏"
+      ]
+    },
+    "icon/rune/rune25.png": {
+      "uuid": "b19d7368-e688-4bb3-af3d-72f5b3352abe",
+      "uses": [
+        "rune/11025 斩蛟刀",
+        "rune_super/9011025 咒·斩蛟刀"
+      ]
+    },
+    "icon/rune/rune26.png": {
+      "uuid": "672afc3a-0651-4c9f-8f1d-1ebe0e9eb29a",
+      "uses": [
+        "rune/11026 同心扣",
+        "rune_super/9011026 咒·同心扣"
+      ]
+    },
+    "icon/rune/rune27.png": {
+      "uuid": "f9fb8dba-29db-4b42-8e14-b4f8b6643afb",
+      "uses": [
+        "rune/11027 行军曲",
+        "rune_super/9011027 咒·行军曲"
+      ]
+    },
+    "icon/rune/rune28.png": {
+      "uuid": "a157a439-6085-4526-aadd-972cc70dc186",
+      "uses": [
+        "rune/11028 分灯诀",
+        "rune_super/9011028 咒·分灯诀"
+      ]
+    },
+    "icon/rune/rune29.png": {
+      "uuid": "37083659-f33c-4855-a9cc-5f72ebb4be7b",
+      "uses": [
+        "rune/11029 照岸镜",
+        "rune_super/9011029 咒·照岸镜"
+      ]
+    },
+    "icon/rune/rune3.png": {
+      "uuid": "e215e70d-7340-4779-8daa-dfbff81a1f15",
+      "uses": [
+        "rune/11003 滴漏谱",
+        "rune_super/9011003 咒·滴漏谱",
+        "shield/80003 盾牌3"
+      ]
+    },
+    "icon/rune/rune30.png": {
+      "uuid": "d19007bb-4914-4d64-b24c-748c3d5ff874",
+      "uses": [
+        "rune/11030 落星图",
+        "rune_super/9011030 咒·落星图"
+      ]
+    },
+    "icon/rune/rune31.png": {
+      "uuid": "031c891c-dec1-4c18-9002-bc0c029547c5",
+      "uses": []
+    },
+    "icon/rune/rune32.png": {
+      "uuid": "60055b70-23d3-4382-bdee-d801c5cef033",
+      "uses": [
+        "rune/11032 龙吟诀",
+        "rune_super/9011032 咒·龙吟诀"
+      ]
+    },
+    "icon/rune/rune33.png": {
+      "uuid": "1f086efa-48d4-4029-9efd-d596ca4bd8c2",
+      "uses": [
+        "rune/11033 凤舞诀",
+        "rune_super/9011033 咒·凤舞诀"
+      ]
+    },
+    "icon/rune/rune34.png": {
+      "uuid": "ac4bbf48-416b-499b-b955-d4e7db77de30",
+      "uses": [
+        "rune/11034 流火签",
+        "rune_super/9011034 咒·流火签"
+      ]
+    },
+    "icon/rune/rune35.png": {
+      "uuid": "1eab7749-de3d-432e-a73b-4efcfe189a3d",
+      "uses": [
+        "rune/11035 空山阵",
+        "rune_super/9011035 咒·空山阵"
+      ]
+    },
+    "icon/rune/rune38.png": {
+      "uuid": "a9f9ba95-3876-4350-8350-8a39c3171f8a",
+      "uses": [
+        "rune/11038 三更鼓",
+        "rune_super/9011038 咒·三更鼓"
+      ]
+    },
+    "icon/rune/rune39.png": {
+      "uuid": "b1f1280b-72b1-4c0c-aa23-3632ed0e9c0c",
+      "uses": [
+        "rune/11039 连枝花",
+        "rune_super/9011039 咒·连枝花"
+      ]
+    },
+    "icon/rune/rune4.png": {
+      "uuid": "f0b56929-4e61-4660-b9f9-63029d90eedd",
+      "uses": [
+        "rune/11004 疾风梭",
+        "rune_super/9011004 咒·疾风梭"
+      ]
+    },
+    "icon/rune/rune40.png": {
+      "uuid": "778e041b-efca-4b81-a161-86743d1cfb34",
+      "uses": [
+        "rune/11040 聚气鼎",
+        "rune_super/9011040 咒·聚气鼎"
+      ]
+    },
+    "icon/rune/rune41.png": {
+      "uuid": "91b4fbd2-1eec-4d0d-89de-d826d4f582e5",
+      "uses": [
+        "rune/11041 磨剑石",
+        "rune_super/9011041 咒·磨剑石"
+      ]
+    },
+    "icon/rune/rune42.png": {
+      "uuid": "ed6a46d6-9332-4940-adf8-31b6dad90ac4",
+      "uses": [
+        "rune/11042 回泉引",
+        "rune_super/9011042 咒·回泉引"
+      ]
+    },
+    "icon/rune/rune43.png": {
+      "uuid": "010b414f-d797-42a1-b84a-ff87c7ed2bf1",
+      "uses": [
+        "rune/11043 登楼梯",
+        "rune_super/9011043 咒·登楼梯"
+      ]
+    },
+    "icon/rune/rune44.png": {
+      "uuid": "4644ad75-83b0-4fd6-84eb-66df19a1292d",
+      "uses": [
+        "rune/11044 问心引",
+        "rune_super/9011044 咒·问心引"
+      ]
+    },
+    "icon/rune/rune45.png": {
+      "uuid": "75a63fa1-0638-4e3d-b176-98db3d838ec6",
+      "uses": []
+    },
+    "icon/rune/rune46.png": {
+      "uuid": "2e14436c-818a-40ed-8b0b-278affeb60e3",
+      "uses": [
+        "rune/11046 长河尺",
+        "rune_super/9011046 咒·长河尺"
+      ]
+    },
+    "icon/rune/rune48.png": {
+      "uuid": "31ca0c78-c02c-49ea-96f2-320f83218009",
+      "uses": [
+        "rune/11048 溢锋诀",
+        "rune_super/9011048 咒·溢锋诀"
+      ]
+    },
+    "icon/rune/rune49.png": {
+      "uuid": "38788de0-fcce-4756-9d30-156707fd2bb5",
+      "uses": [
+        "rune/11049 十响铳",
+        "rune_super/9011049 咒·十响铳"
+      ]
+    },
+    "icon/rune/rune5.png": {
+      "uuid": "1162594e-84b8-41ed-8a98-4fe167db88c0",
+      "uses": [
+        "rune/11005 叠浪经",
+        "rune_super/9011005 咒·叠浪经"
+      ]
+    },
+    "icon/rune/rune50.png": {
+      "uuid": "8becbf57-e703-4933-af59-27d11c6bbf4f",
+      "uses": [
+        "rune/11050 聚宝钱",
+        "rune_super/9011050 咒·聚宝钱"
+      ]
+    },
+    "icon/rune/rune51.png": {
+      "uuid": "f703d523-2a7b-4752-8db9-d8216940e221",
+      "uses": [
+        "rune/11051 归元参",
+        "rune_super/9011051 咒·归元参"
+      ]
+    },
+    "icon/rune/rune52.png": {
+      "uuid": "c3b7d78c-7422-43d5-a90d-659652471929",
+      "uses": [
+        "rune/11053 燕翎剑",
+        "rune_super/9011053 咒·燕翎剑"
+      ]
+    },
+    "icon/rune/rune53.png": {
+      "uuid": "02ef27ad-d36b-4976-8573-84e91b2458f5",
+      "uses": [
+        "rune/11055 透骨钉",
+        "rune_super/9011055 咒·透骨钉"
+      ]
+    },
+    "icon/rune/rune54.png": {
+      "uuid": "25985294-a31b-4e2d-959a-6ba4c40b5c3f",
+      "uses": [
+        "rune2/11056 惊夜钟",
+        "rune_super2/9011056 咒·惊夜钟"
+      ]
+    },
+    "icon/rune/rune55.png": {
+      "uuid": "ba402a35-4de2-4353-a3d4-bee039fe84e1",
+      "uses": [
+        "rune/11057 火捻子",
+        "rune_super/9011057 咒·火捻子"
+      ]
+    },
+    "icon/rune/rune56.png": {
+      "uuid": "d4637443-c6fb-40ba-b7ba-ff66a2b8ee6e",
+      "uses": [
+        "rune/11058 如意算盘",
+        "rune_super/9011058 咒·如意算盘"
+      ]
+    },
+    "icon/rune/rune6.png": {
+      "uuid": "32a615fe-afef-4e05-8340-e503dc109fa4",
+      "uses": [
+        "rune/11006 破军散",
+        "rune_super/9011006 咒·破军散"
+      ]
+    },
+    "icon/rune/rune7.png": {
+      "uuid": "16e1fed4-8706-4892-a724-593d7a27fbe8",
+      "uses": [
+        "rune/11007 催锋指",
+        "rune_super/9011007 咒·催锋指"
+      ]
+    },
+    "icon/rune/rune8.png": {
+      "uuid": "85b20e2d-e232-4947-89ff-701415b34e2a",
+      "uses": []
+    },
+    "icon/rune/rune9.png": {
+      "uuid": "3938aaa6-50b8-45a4-a18b-32e67c1282c2",
+      "uses": [
+        "rune/11009 回澜珏",
+        "rune_super/9011009 咒·回澜珏"
+      ]
+    },
+    "icon/rune/runeAtlas.pac": {
+      "uuid": "f767e9c2-79b4-49fc-aa1a-0e73681ff6a2",
+      "uses": [
+        "scripts/app/module/common/PropItem.ts",
+        "scripts/app/module/main/BookRuneDetail.ts",
+        "scripts/app/module/main/BookRuneItem.ts",
+        "scripts/app/module/pve/CrewItem.ts",
+        "scripts/app/module/pve/HurtLayer.ts",
+        "scripts/app/module/pve/MachineLayer.ts",
+        "scripts/app/module/pve/MachineSelectLayer.ts",
+        "scripts/app/module/pve/RandomLayer.ts",
+        "scripts/app/module/pve/RuneSelectItem.ts",
+        "scripts/app/module/pve/RuneSelectLayer.ts",
+        "scripts/app/module/pve/SkillLayer.ts",
+        "scripts/app/module/pveDefend/ShieldIcon.ts",
+        "scripts/app/module/pveDefend/ShopItem.ts"
+      ]
+    },
+    "plist/skillDrag.plist": {
+      "uuid": "2aafef50-e2b9-469d-9557-0ed6cad4e20f",
+      "uses": [
+        "scripts/app/model/FightManager.ts",
+        "scripts/app/module/pve/skillDrag/DragCircle.ts",
+        "scripts/app/module/pve/skillDrag/DragFan.ts",
+        "scripts/app/module/pve/skillDrag/DragFull.ts",
+        "scripts/app/module/pve/skillDrag/DragLine.ts",
+        "scripts/app/module/pve/skillDrag/DragOne.ts",
+        "scripts/app/module/pve/skillDrag/DragRect.ts",
+        "scripts/app/module/pve/skillDrag/DragSelf.ts"
+      ]
+    },
+    "plist/skillDrag.png": {
+      "uuid": "7f74d05b-2369-4634-82bf-e683de624220",
+      "uses": [
+        "plist/skillDrag.plist"
+      ]
+    },
+    "inkFx/breath.effect": {
+      "uuid": "33735072-893f-4ce6-a58b-8862808d6947",
+      "uses": []
+    },
+    "inkFx/contact.effect": {
+      "uuid": "a1c14be8-0690-49d6-9adb-e57b90cca927",
+      "uses": [
+        "scripts/app/model/FightManager.ts"
+      ]
+    },
+    "inkFx/current.png": {
+      "uuid": "f5f111ab-3c9f-4c29-a21d-c6c38e4a5741",
+      "uses": [
+        "scripts/app/model/FightManager.ts"
+      ]
+    },
+    "inkFx/edge.effect": {
+      "uuid": "03e7b84f-930d-4db3-8cde-e3a3421618c4",
+      "uses": [
+        "scripts/app/model/FightManager.ts"
+      ]
+    },
+    "inkFx/fog.png": {
+      "uuid": "34c5b3a8-3cb7-4c78-b189-ac027f813116",
+      "uses": []
+    },
+    "inkFx/foley/chime.wav": {
+      "uuid": "2ab4b21b-0228-47f1-96c9-5ef638ddf02f",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/crack.wav": {
+      "uuid": "057cfbb9-26b6-4107-b24d-afe5f800e61e",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/draw.wav": {
+      "uuid": "ca32aeaa-ae26-45f8-9f7e-c96e96dd0a27",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/gong.wav": {
+      "uuid": "dd18a4c5-41dc-46b6-84fd-e57e3a104273",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/land.wav": {
+      "uuid": "47bb488f-1e2d-4ee6-afee-d3027ba08413",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/plume.wav": {
+      "uuid": "ce079467-6df2-4676-b916-02b79fbbe956",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/slice.wav": {
+      "uuid": "0fc589e0-15cb-4742-8df4-fc0c9b3a1d4f",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/smash.wav": {
+      "uuid": "e2fec095-8e06-4975-8d5a-f3996466c5e0",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/string.wav": {
+      "uuid": "1a30bc45-f717-49f9-8fef-7c3c36bea23c",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/stroke.wav": {
+      "uuid": "5ed01d83-d8e7-413f-bbbd-2064fff2edc4",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/unsheathe.wav": {
+      "uuid": "70dcf5a8-52d2-45b2-810e-a2d6918fe057",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/foley/wood.wav": {
+      "uuid": "6527124f-1bc4-4821-880e-ef44d709441f",
+      "uses": [
+        "scripts/app/model/InkFoley.ts"
+      ]
+    },
+    "inkFx/river.effect": {
+      "uuid": "ab0e9b6b-10d4-4b7f-9220-a994fdbf1d32",
+      "uses": [
+        "scripts/app/model/FightManager.ts"
+      ]
+    },
+    "inkFx/riverArts.png": {
+      "uuid": "d11fbd2d-813e-4603-8b36-330adfa6db9f",
+      "uses": [
+        "scripts/app/model/FightManager.ts",
+        "scripts/app/model/InkWake.ts",
+        "scripts/app/module/pve/BrushEffects.ts"
+      ]
+    },
+    "inkFx/stroke.plist": {
+      "uuid": "9713acd1-e979-4ea6-b457-5abb0aa27bb0",
+      "uses": [
+        "scripts/app/model/FightManager.ts"
+      ]
+    },
+    "inkFx/stroke.png": {
+      "uuid": "49690b30-9ba6-4e36-a8f7-ccb70203dc07",
+      "uses": [
+        "inkFx/stroke.plist"
+      ]
+    },
+    "inkFx/tide.effect": {
+      "uuid": "81865011-f63a-464c-b335-eb630f1597f8",
+      "uses": [
+        "scripts/app/model/FightManager.ts"
+      ]
+    },
+    "inkFx/traces.png": {
+      "uuid": "30270003-38ac-418a-9950-580d4befb529",
+      "uses": []
+    }
+  }
+}

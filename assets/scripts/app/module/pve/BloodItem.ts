@@ -29,6 +29,8 @@ export default class BloodItem extends GameView {
     
     set hpProgress (progress: number) {
         this.hpLoad.progress = progress
+        // Keep a faint register over a full silhouette. Bring the remaining ink forward on damage.
+        this.hpLoadNode.opacity = progress >= 1 ? 158 : 249
     }
 
     set rageProgress (progress: number) {

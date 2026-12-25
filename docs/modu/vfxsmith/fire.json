@@ -1,0 +1,36 @@
+{
+  "before": {
+    "rings": 662,
+    "fireHits": 96,
+    "fireFrames": 150,
+    "comboFrames": 150,
+    "firstHit": 24,
+    "altarFrames": 102,
+    "native": [
+      140,
+      98
+    ],
+    "patch": [
+      48,
+      48
+    ],
+    "circleFrames": 126
+  },
+  "after": {
+    "rings": 0,
+    "fireHits": 96,
+    "fireFrames": 0,
+    "comboFrames": 150,
+    "firstHit": 24,
+    "altarFrames": 102,
+    "native": [
+      233,
+      163
+    ],
+    "patch": [
+      233,
+      163
+    ],
+    "circleFrames": 0
+  }
+}

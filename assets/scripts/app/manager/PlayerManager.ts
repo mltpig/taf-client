@@ -1,3 +1,4 @@
+import {playable} from "../model/SmithRoster"
 import EventDispatcher from "../../framework/utils/EventDispatcher";
 import LocalDataManager from "../../framework/utils/LocalDataManager";
 import Contants from "../other/Contants";
@@ -50,14 +51,6 @@ let initSoul: string = ES(0)
  * 数据需要实时刷新和记录
  */
 class PlayerManager {
-    private static instance_: PlayerManager
-    static getInstance (): PlayerManager {
-        if (!this.instance_) {
-            this.instance_ = new PlayerManager()
-        }
-        return PlayerManager.instance_
-    }
-
     // uid
     private uid_: string;
     set uid (uid: string) {
@@ -166,7 +159,12 @@ class PlayerManager {
     get playerData () { return this._playerData }
     get signData () { return this._signData }
     get mapData () { return this._mapData }
-    get bookData () { return this._bookData }
+    // UI access is restricted to equipped ultimates. Persist the full book
+    // below, including entries from an older release and their progression.
+    get bookData () { return this._bookData.filter(row=>playable(row.id)) }
+    recordBookHero (id:string) {
+        if (playable(id) && !this._bookData.some(v=>v.id==id)) this._bookData.push({id,type:1})
+    }
     get heroData () { return this._heroData }
     get dailyData () { return this._dailyData }
     get achieveData () { return this._achieveData }
@@ -303,7 +301,7 @@ class PlayerManager {
                 LocalDataManager.set(key, JSON.stringify(this.mapData))
                 break;
             case VER.LOCALSTORAGEKEY.bookData:
-                LocalDataManager.set(key, JSON.stringify(this.bookData))
+                LocalDataManager.set(key, JSON.stringify(this._bookData))
                 break;
             case VER.LOCALSTORAGEKEY.heroData:
                 LocalDataManager.set(key, JSON.stringify(this.heroData))
@@ -376,7 +374,7 @@ class PlayerManager {
         LocalDataManager.set(VER.LOCALSTORAGEKEY.playData, JSON.stringify(this.playerData))
         LocalDataManager.set(VER.LOCALSTORAGEKEY.signData, JSON.stringify(this.signData))
         LocalDataManager.set(VER.LOCALSTORAGEKEY.mapData, JSON.stringify(this.mapData))
-        LocalDataManager.set(VER.LOCALSTORAGEKEY.bookData, JSON.stringify(this.bookData))
+        LocalDataManager.set(VER.LOCALSTORAGEKEY.bookData, JSON.stringify(this._bookData))
         LocalDataManager.set(VER.LOCALSTORAGEKEY.heroData, JSON.stringify(this.heroData))
         LocalDataManager.set(VER.LOCALSTORAGEKEY.dailyData, JSON.stringify(this.dailyData))
         LocalDataManager.set(VER.LOCALSTORAGEKEY.achieveData, JSON.stringify(this.achieveData))
@@ -533,7 +531,7 @@ class PlayerManager {
     getHeroSoul () {
         let path: number = 0
         for (let i = 0; i < this._heroData.length; i++) {
-            if (DS(this._heroData[i].level) >= DS(Contants.MAXSTAGE)) {
+            if (playable(this._heroData[i].id) && DS(this._heroData[i].level) >= DS(Contants.MAXSTAGE)) {
                 path = path + DS(this._heroData[i].patch)
             }
         }
@@ -546,7 +544,7 @@ class PlayerManager {
         this._soulNumber = ES(DS(this._soulNumber) + num)
 
         for (let i = 0; i < this._heroData.length; i++) {
-            if (DS(this._heroData[i].level) >= DS(Contants.MAXSTAGE)) {
+            if (playable(this._heroData[i].id) && DS(this._heroData[i].level) >= DS(Contants.MAXSTAGE)) {
                 this._heroData[i].patch = ES(0)
             }
         }
@@ -837,7 +835,7 @@ class PlayerManager {
               id: id,
               type: 1,
             })
-            GameUtils.addHero(id)
+            if (playable(id)) GameUtils.addHero(id)
         }
     }
     
@@ -982,4 +980,4 @@ class PlayerManager {
 
 }
 
-export default PlayerManager.getInstance();
+export default new PlayerManager();

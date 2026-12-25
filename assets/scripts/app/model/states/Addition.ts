@@ -1,6 +1,7 @@
 import StaticManager from "../../manager/StaticManager";
 import { ADDITIONTYPE, CALCULATIONTYPE, SKILLTYPE } from "../../other/FightEnum";
 import ActorBase from "../ActorBase";
+import { nativeSkill } from "../hero/NativeArts";
 
 /**
  * 强化类型
@@ -30,46 +31,17 @@ export default class Addition {
             let id = ids[i]
             let def = StaticManager.getStaticValue("static_strength", id.toString()) as ADDITIONDATA
             
-            // 合并 / 非合并
-            if (merge) {
-                let key: number
-                for (let p = 0; p < this.addList.length; p++) {
-                    if (this.addList[p].data.id == def.id) {
-                        key = p
-                        break
-                    }
-                }
-                
-                if (key != undefined) {
-                    // 存在
-                    let vd = JSON.parse(this.addList[key].data.value)
-                    let vd2 = JSON.parse(def.value)
-
-                    for (let qq = 0; qq < vd.length; qq++) {
-                        vd[qq] = vd[qq] + vd2[qq]
-                    }
-                    this.addList[key].data.value = JSON.stringify(vd)
-                } else {
-                    // 不存在
-                    let uid = this.target.fm.uniqueId.toString()
-                    bids.push(uid)
-                    this.addList.push({
-                        uid: uid,
-                        data: def,
-                        type: def.type,
-                    })
-                }
-
+            const item = merge && this.addList.find(a => a.data.id == def.id)
+            if (item) {
+                const prev = JSON.parse(item.data.value)
+                const next = JSON.parse(def.value)
+                for (let q = 0; q < prev.length; q++) prev[q] += next[q]
+                item.data.value = JSON.stringify(prev)
             } else {
-                let uid = this.target.fm.uniqueId.toString()
+                const uid = this.target.fm.uniqueId.toString()
                 bids.push(uid)
-                this.addList.push({
-                    uid: uid,
-                    data: def,
-                    type: def.type,
-                })
+                this.addList.push({ uid, data: def, type: def.type })
             }
-
             this.checkChangeUpdate(def.type)
         }
         return bids
@@ -92,6 +64,10 @@ export default class Addition {
     getAdditionSkill (def: BULLETDATA, add: ADDDATA): BULLETDATA {
         // 计算
         let key = JSON.parse(add.data.key)
+        // Keep the classic item rewards for kills (拾遗录 and 采日盘).
+        // No classic item may put a status on the skill's target.
+        if (nativeSkill(def.id) && /^(buff|atkBuff|hurtBuff|killBuff|killCondition)$/.test(key[0]) &&
+            ![21004,21013,90021004,90021013].includes(+add.data.id)) return def
         let nt: any = JSON.parse(def[key[0]])
         let dt: any
         if (key[2]) {
@@ -162,46 +138,20 @@ export default class Addition {
     // 获取强化数据
     getSkillData (id: string): BULLETDATA {
         id = id.toString()
-        let def = StaticManager.getStaticValue("static_skill", id) as BULLETDATA
-        if (!def) { return }
-
-        let self = this
-        let newDef = function (): BULLETDATA {
-            for (let i = 0; i < self.addList.length; i++) {
-                let data = self.addList[i];
-                switch (data.type) {
-                    case ADDITIONTYPE.skillType:
-                        def = self.getAdditionSkill(def, data)
-                        break;
-                    case ADDITIONTYPE.normalSkill:
-                        if (def.skillType == SKILLTYPE.normal) {
-                            def = self.getAdditionSkill(def, data)
-                        }
-                        break;
-                    case ADDITIONTYPE.skillLaunch:
-                        let extra = JSON.parse(data.data.extra)[0]
-                        if (def.id.toString() == extra.toString()) {
-                            def = self.getAdditionSkill(def, data)
-                        }
-                        break;
-                    case ADDITIONTYPE.activeSkill:
-                        if (def.skillType != SKILLTYPE.normal) {
-                            def = self.getAdditionSkill(def, data)
-                        }
-                        break;
-                    default:
-                        break;
-                }
+        const cached = this.skillMap.get(id)
+        if (cached) return cached
+        const def = StaticManager.getStaticValue("static_skill", id) as BULLETDATA
+        if (!def) return
+        for (const item of this.addList) {
+            const type = item.type
+            if (type === ADDITIONTYPE.skillType ||
+                type === ADDITIONTYPE.normalSkill && def.skillType == SKILLTYPE.normal ||
+                type === ADDITIONTYPE.activeSkill && def.skillType != SKILLTYPE.normal ||
+                type === ADDITIONTYPE.skillLaunch && id === String(JSON.parse(item.data.extra)[0])) {
+                this.getAdditionSkill(def, item)
             }
-
-            self.skillMap.set(id, def)
-            return def
         }
-
-        if (this.skillMap.get(id) == null) {
-            newDef()
-        }
-
-        return this.skillMap.get(id)
+        this.skillMap.set(id, def)
+        return def
     }
 }

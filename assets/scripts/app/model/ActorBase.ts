@@ -1,8 +1,10 @@
-import AudioManager from "../manager/AudioManager";
+import InkTheatre from "./InkTheatre"
+import { raiseHand } from "./InkRelease"
+import { nativeSkill } from "./hero/NativeArts"
 import PlayerManager from "../manager/PlayerManager";
 import BloodItem from "../module/pve/BloodItem";
 import { ASYNTYPE, ATTRTYPE, BULLETTYPE, CAMPTYPE, DIALOGTYPE, INSTANTTYPE, SEARCHTYPE, SKILLTYPE, SPECIALTYPE, STATETYPE } from "../other/FightEnum";
-import { checkArrayIn, ES, sortByKey } from "../other/Global";
+import { checkArrayIn, ES } from "../other/Global";
 import BuffOwner from "./buff/BuffOwner";
 import Addition from "./states/Addition";
 import Condition from "./states/Condition";
@@ -13,6 +15,19 @@ import SpecialOwner from "./states/SpecialOwner";
 import Status from "./states/Status";
 import WorkFocus from "./states/WorkFocus";
 import UnitBase from "./UnitBase";
+
+// Skill configurations store camps as JSON. Scan camps in enum order, as before.
+const targetCamps = new Map<string, number[]>()
+function campsFor (raw: string) {
+    let ordered = targetCamps.get(raw)
+    if (!ordered) {
+        const camps = JSON.parse(raw)
+        ordered = []
+        for (let j = 0; j < CAMPTYPE.length; j++) if (checkArrayIn(camps, j)) ordered.push(j)
+        targetCamps.set(raw, ordered)
+    }
+    return ordered
+}
 
 // 特效层级
 const EFFECTZODER = {
@@ -95,7 +110,8 @@ export default class ActorBase extends UnitBase {
     }
 
     updateCd (dt: number) {
-        this.cdList.forEach((value, key) => { 
+        if (!this.cdList.size) return
+        this.cdList.forEach((value, key) => {
             this.cdList.set(key, value + dt)
         }) 
     }
@@ -120,23 +136,13 @@ export default class ActorBase extends UnitBase {
         // 执行中
         if (this.asynData) { return }
 
-        // check
-        let list: Array<STATEDATA> = [];
-        for (let i = 0; i < this.states.length; i++) {
-            const v = this.states[i];
-            let can = checkArrayIn(v.from, this.state)
-            if (can) {
-                can = this._condition.check(v)
-            }
-            if (can) {
-                list.push(v)
-            }
+        // Evaluate every eligible condition in order: later checks can start timers
+        // or consume random numbers. Keep the first match on equal priority.
+        let nextState: STATEDATA
+        for (const state of this.states) {
+            if (checkArrayIn(state.from, this.state) && this._condition.check(state) &&
+                (!nextState || +state.sort < +nextState.sort)) nextState = state
         }
-
-        sortByKey(list, "sort")
-
-        // change
-        let nextState: STATEDATA = list[0]
         if (!nextState) { return }
 
         if (this.curState) {
@@ -165,7 +171,7 @@ export default class ActorBase extends UnitBase {
                 let extra = JSON.parse(v.extra)
                 switch (v.pid) {
                     case INSTANTTYPE.buff:
-                        this._buffs.addBuffs(JSON.parse(v.extra), this._realValue.realFight)
+                        this._buffs.addBuffs(extra, this._realValue.realFight)
                         break;
                     case INSTANTTYPE.tSkill:
                         for (let i = 0; i < extra.length; i++) {
@@ -203,71 +209,55 @@ export default class ActorBase extends UnitBase {
         }
     }
     
-    // 按照顺序来
-    checkTarget (def: BULLETDATA): ActorBase | cc.Vec2 {
+    inRange (other: ActorBase, range: number) {
+        const a = this.node, b = other.node
+        const x = a.x - b.x, y = a.y - b.y, z = a.z - b.z
+        return Math.sqrt(x*x + y*y + z*z) <= range
+    }
 
-        // 攻击对象是英雄且...
-        let getRecordTarget = (t: ActorBase) => {
-            let ot: ActorBase = this._recordTarget.get(def.id.toString()) 
-            return ot ? ot : t
-        }
-
-        // 类型转化
-        function changeTarget (t: ActorBase): ActorBase | cc.Vec2 {
-            if (!t) { return undefined }
-            switch (def.type) {
-                case BULLETTYPE.one:
-                case BULLETTYPE.laser:
-                    return getRecordTarget(t)
+    // A single target prefers ordinary actors to seasonal ones, stable within
+    // each group. Multi-shot needs every target in original camp/array order.
+    private scanTargets (def: BULLETDATA, all?: ActorBase[]): ActorBase {
+        let fallback: ActorBase
+        for (const camp of campsFor(def.campType)) {
+            const actors = this.fm.getActorsByCamp(camp)
+            for (const actor of actors) {
+                if (actor.onState(STATETYPE.finish) || !this.inRange(actor, def.range)) continue
+                if (actor.isDead && def.skillType === SKILLTYPE.normal) continue
+                if (all) all.push(actor)
+                else if (!actor["season"] || def.search == SEARCHTYPE.enemy) return actor
+                else if (!fallback) fallback = actor
             }
-            return cc.v2(t.node.x, t.node.y)
         }
+        return fallback
+    }
 
-        if (def.search == SEARCHTYPE.out) {
-            return cc.v2(this.node.x, this.node.y)
-        }
-
-        let list = this.findTarget(def);
-        list.sort((a,b)=>{
-            let n1 = a["season"] ? -1 : 1
-            let n2 = b["season"] ? -1 : 1
-            return n2 - n1
-        })
+    private resolveTarget (def: BULLETDATA): ActorBase {
+        if (def.search == SEARCHTYPE.out) return this
+        const actor = this.scanTargets(def)
+        if (def.search == SEARCHTYPE.enemy) return actor && this
         if (def.search == SEARCHTYPE.call) {
-            
-            // 存在假想敌（自己）
-            if (PlayerManager.isForbidEnemy && this.fm.superFast) {
-                if (!list[0]) { return changeTarget(this) }
-            }
-
-            return changeTarget(list[0]) 
-        }
-
-        if (def.search == SEARCHTYPE.enemy) {
-            if (list.length > 0) {
-                return cc.v2(this.node.x, this.node.y)
-            }
+            return actor || (PlayerManager.isForbidEnemy && this.fm.superFast ? this : undefined)
         }
     }
 
-    findTarget (def: BULLETDATA) {
-        let list : Array<ActorBase> = []
-        let camps = JSON.parse(def.campType)
+    hasTarget (def: BULLETDATA) {
+        return !!this.resolveTarget(def)
+    }
 
-        for (let j = 0; j < CAMPTYPE.length; j++) {
-            if (checkArrayIn(camps, j)) {
-                let actors = this.fm.getActorsByCamp(j)
-                for (let i = 0; i < actors.length; i++) {
-                    let v = actors[i]
-                    let can1 = !v.onState(STATETYPE.finish)
-                    let can2 = this.node.position.sub(v.node.position).mag() <= def.range
-                    if (can1 && can2) {
-                        list.push(v)
-                    }
-                }
-            }
+    checkTarget (def: BULLETDATA): ActorBase | cc.Vec2 {
+        const actor = this.resolveTarget(def)
+        if (!actor) return
+        if (def.search == SEARCHTYPE.call && (def.type === BULLETTYPE.one || def.type === BULLETTYPE.laser)) {
+            return this._recordTarget.get(String(def.id)) || actor
         }
-        return list
+        return cc.v2(actor.node.x, actor.node.y)
+    }
+
+    findTarget (def: BULLETDATA) {
+        const actors: ActorBase[] = []
+        this.scanTargets(def, actors)
+        return actors
     }
 
     // 发射子弹
@@ -275,8 +265,22 @@ export default class ActorBase extends UnitBase {
         this._work.add(id, arg, speical)
     }
 
-    // 发射子弹
+    // 以疾风快刀的实际增益为准，续期、叠加与移除均由原战斗处理。
+    inkRapid () {
+        return this._buffs.buffList.some(v => v.id === "100022")
+    }
+
+    private liveEnemy (target: ActorBase) {
+        return target && target.campType === CAMPTYPE.monster && !target.isDead &&
+            cc.isValid(target, true) && target.node?.activeInHierarchy &&
+            !target.onState(STATETYPE.finish) && target._realValue.getUseAttr(ATTRTYPE.hp) > 0
+    }
+
     addLaunchStart (id: string, arg: ActorBase | cc.Vec2, speical: boolean = false) {
+        const def = this._addition.getSkillData(id)
+        // Possession may have swapped normalSkill since this work was queued.
+        const direct = this.campType === CAMPTYPE.hero && def.skillType === SKILLTYPE.normal && nativeSkill(def.id)
+        if (direct && !this.liveEnemy(arg as ActorBase)) return
         let target: ActorBase = arg as ActorBase
         let targetPos: cc.Vec2 = null;
         if (target && target.uid) {
@@ -291,15 +295,20 @@ export default class ActorBase extends UnitBase {
             return
         }
 
-        let def = this._addition.getSkillData(id) as BULLETDATA
         let buffs = JSON.parse(def.atkBuff)
         this._buffs.addBuffs(buffs, this._realValue.realFight, def)
 
+        this.fm.ink.cast(+def.id, this.node, targetPos, +def.id === 100021 && this.inkRapid(), def)
         this.addAtkAct(def.jump)
-        AudioManager.playEffect(def.launchSound)
+        const hand = direct ? raiseHand(this.node) : undefined
+        InkTheatre.draw(this.fm.ink,+def.id,this,targetPos,target,hand)
 
         this._notes.addSkillNotes(def)
-        this.fm.pveScene.createLaunch({
+        // Resolve on the gesture itself. No projectile, area, or later timer
+        // can deliver this attack again. Damage still owns hit FX and kills.
+        if (direct) {
+            target._hurtDeal.addHurt(def, this._realValue.realFight)
+        } else this.fm.pveScene.createLaunch({
             attacker: this,
             target: target,
             targetPos: targetPos,
@@ -308,8 +317,13 @@ export default class ActorBase extends UnitBase {
             startPos: cc.v2(this.node.x, this.node.y),
         })
         
+        // A release, not a hit, is the only entry for the second cast.
+        if (this.campType === CAMPTYPE.hero) {
+            this.fm.brush?.mirror?.(this, def, target, targetPos, direct)
+        }
+
         // 多重施法
-        if (!speical) {
+        if (!speical && !direct) {
             this._special.checkSkillPro(def, arg)
             this._special.checkSkillNormal(def, arg)
         }
@@ -368,9 +382,10 @@ export default class ActorBase extends UnitBase {
         // 普攻攻击有前后摇 其他无
         if (def.skillType == SKILLTYPE.normal) {
             let self = this
+            const lockedUid = target instanceof ActorBase ? target.uid : null
             let cb = function () {
                 if (target instanceof ActorBase) {
-                    if (!target.isValid) {
+                    if (!target.isValid || target.uid !== lockedUid || target.isDead || target.onState(STATETYPE.finish)) {
                         // 目标不存在 重新查询目标
                         target = self.checkTarget(def)
                     }
@@ -379,6 +394,8 @@ export default class ActorBase extends UnitBase {
                 self.addLaunch(state.skillId, target)
             }
 
+            const aim=target instanceof ActorBase ? target.node : target
+            InkTheatre.prepare(this.fm.ink,+def.id,this,aim,def.actTime/1000)
             this.setAsynData({
                 type: ASYNTYPE.skill,
                 act: def.actTime / 1000,

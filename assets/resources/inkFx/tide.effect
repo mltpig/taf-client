@@ -1,0 +1,48 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: tideVS
+      frag: tideFS
+      blendState:
+        targets:
+        - blend: true
+      rasterizerState:
+        cullMode: none
+      properties:
+        texture: { value: white }
+}%
+
+CCProgram tideVS %{
+  precision highp float;
+  #include <cc-global>
+  #include <cc-local>
+  in vec3 a_position;
+  in vec2 a_uv0;
+  in vec4 a_color;
+  out vec2 st;
+  out vec4 shade;
+  void main () {
+    vec4 world = vec4(a_position,1.0);
+    #if CC_USE_MODEL
+      world = cc_matWorld * world;
+    #endif
+    gl_Position = cc_matViewProj * world;
+    st = a_uv0;
+    shade = a_color;
+  }
+}%
+
+CCProgram tideFS %{
+  precision highp float;
+  #include <texture>
+  uniform sampler2D texture;
+  in vec2 st;
+  in vec4 shade;
+  void main () {
+    vec4 color = vec4(1.0);
+    #if USE_TEXTURE
+      CCTexture(texture, st, color);
+    #endif
+    gl_FragColor = color * shade;
+  }
+}%

@@ -1,0 +1,134 @@
+{
+  "platform": "Cocos Creator 2.4.6 Web Mobile, debug, Chrome",
+  "isolatedSnapshot": true,
+  "inputTables": {
+    "modu_balance.json": "da313beb6a9f46b99cbf45955d0847f5128eb23c1294f4032f290981b19eef6d",
+    "modu_chapters.json": "31edbdbefc7864b73f6ba1d1da357059440c6f69e3b3afb397085b001ca5936a",
+    "modu_combat.json": "5783dab3c851ecb1f34a15da0d8f9548a62c1402023bbbfe4e44aa1f2e0b4f03",
+    "modu_cues.json": "22a85df76d9184617bd88909eb82297c690d428018e4edfa6b536ba2473e6e4f",
+    "modu_effects.json": "77550469659b2b9408f2cc0dbde7b0784d5d40f8d1204308ca0aab4c2084a30d",
+    "modu_native.json": "31a138a73239875cf7204c09f01d85da30cf298a2b0bc41192a4e73ca486ebc9",
+    "modu_pacts.json": "be20fb56235584997c88c2dd400344df6c5ab7e72d7d38fa4e1448e4d1e65202",
+    "modu_progression.json": "f4d2fde95433444a7a0efb45704fe2b87d323b5cf06fe16057b70dfe422be5d2",
+    "modu_roster.json": "eb1f5386f9e3f3a5a253b76916d096a8b4871ffdc888dec7e03ea50edc05324c",
+    "modu_schools.json": "8e258cbfd5f5bb992b93c477b45d97f309c89cce0c6717ae59c229e0fa05c51b",
+    "modu_text.json": "211d7fdc2a738b82278a14e791bf951c4dc2cba79244bbe1ca6fd7bda9d97b52",
+    "modu_trials.json": "0f69ef011487e75a8edbccfbc870ca970f1ad5084dd42fe7e7fbb3ee8bf1eb69",
+    "modu_waves.json": "f77423b1f3f26ad9ce8fcad94783ca73ebe500a4c562f5e11f6edac68d2f8a15"
+  },
+  "scenarioChecks": {
+    "scheduleCount": 3888,
+    "scheduleMismatches": 0,
+    "attacksChecked": 118,
+    "attackMismatches": 0,
+    "notes": "9 main chapters + 9 trials × 18 waves × 2 deployment modes × 6 contracts. Every spawn includes path, tag, HP, time and reinforcement flag. Compared normalized skill rows before and after extracting the direct hit template."
+  },
+  "npm": [
+    "due-client mock passed",
+    "world-chat mock passed",
+    "墨渡资料及导表合并检查通过",
+    "Modified data and rejected invalid rows passed: schedule, UI, costs, undo, growth, damage 140 → 275 → 140",
+    "Ink cast passed {",
+    "墨渡界面、字体、地图与 UUID 检查通过",
+    "Native attacks and evolution damage passed 19 heroes",
+    "Simulation checks passed 58 events",
+    "Name filter passed { original: 22588, unique: 22503, probes: 112515 }",
+    "96 strokes, ordered recovery, pause, FX toggle, health layer and reuse passed",
+    "Login load order, retry and late callbacks passed",
+    "Ink progression passed: 19 kits, 38 paths, contact, lockouts, save/reload, defeat, practice and failed writes",
+    "BrushArts passed: 5 native combos, tier gates, target selection, delayed strikes and disposal",
+    "Brush chapters passed: 648 scheduled waves, 6 stages, fixed HP, boss alerts, previews and counters",
+    "Brush field passed: timed movement, wave arrivals, night paths, hero control and paper guard lifetime",
+    "Harbor passed: hero damage without lamp attacks, arrivals, warnings, impact timing, cargo, shields, interrupts and dual anchors.",
+    "Schools passed: 32 heroes, eight roles, 16 specializations, evolution gates, paper soldiers, bounded chains and disposal",
+    "Telemetry passed: first hit, pooled visits, median, escapes, burst load, idle gaps, 30s window and upgrades.",
+    "Classic tables: 132 entries, 24 clone combinations. Max opening reference load: 0.704"
+  ],
+  "web": [
+    "Atelier passed 667 375 entry, help, fixed paths, drag, tap, both specializations, undo, auto, go",
+    "Atelier passed 844 390 entry, help, fixed paths, drag, tap, both specializations, undo, auto, go",
+    "Atelier passed 1280 720 entry, help, fixed paths, drag, tap, both specializations, undo, auto, go",
+    "Reward pages passed 1280 720 campaign win",
+    "Reward pages passed 844 390 campaign loss and retry",
+    "Reward pages passed 1024 768 10007 win",
+    "Modified build responses passed: life 5, first enemy at 0.1775 seconds, UI 自动上阵, recruit price 37, balance 213 → 176 → 213"
+  ],
+  "control": "Original schedule, growth and pulse modules. Direct-hit browser control retained concurrent attack changes and inlined the same native skill rows. Timer, movement and combat algorithms were not rebalanced.",
+  "queueTest": {
+    "seed": 1247,
+    "episodes": 100800,
+    "entries": 168,
+    "baselineCasesSha256": "57f79bb64cd02b2fe5eb571ddb2bf71f219250a2ce4ae01f8e9ad57c3eabf2fc",
+    "configuredCasesSha256": "57f79bb64cd02b2fe5eb571ddb2bf71f219250a2ce4ae01f8e9ad57c3eabf2fc",
+    "failedTtk": 168,
+    "maxLoad": 0.7919,
+    "passed": false
+  },
+  "classic60101": {
+    "target": [
+      1.2,
+      1.4
+    ],
+    "beforeDirectHit": {
+      "visible": true,
+      "lineup": [
+        10001,
+        10002,
+        10003,
+        10004
+      ],
+      "day": 2,
+      "first": 46,
+      "clock": 46.04999999999941,
+      "lost": false,
+      "lambda": 0.9,
+      "mu": 0.8333333333333334,
+      "rho": 1.08,
+      "ttk": 1.3999999999999204,
+      "samples": 35,
+      "upgrade": 0.5,
+      "alive": 17
+    },
+    "directHitControl": {
+      "visible": true,
+      "lineup": [
+        10001,
+        10002,
+        10003,
+        10004
+      ],
+      "day": 2,
+      "first": 46,
+      "clock": 46.04999999999941,
+      "lost": false,
+      "lambda": 0.9,
+      "mu": 1.4864864864864678,
+      "rho": 0.6054545454545531,
+      "ttk": 0.7500000000000107,
+      "samples": 43,
+      "upgrade": 0.33333333333333326,
+      "alive": 9
+    },
+    "configured": {
+      "visible": true,
+      "lineup": [
+        10001,
+        10002,
+        10003,
+        10004
+      ],
+      "day": 2,
+      "first": 46,
+      "clock": 46.04999999999941,
+      "lost": false,
+      "lambda": 0.9,
+      "mu": 1.4864864864864678,
+      "rho": 0.6054545454545531,
+      "ttk": 0.7500000000000107,
+      "samples": 43,
+      "upgrade": 0.33333333333333326,
+      "alive": 9
+    },
+    "passed": false
+  }
+}

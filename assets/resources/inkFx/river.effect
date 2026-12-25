@@ -1,0 +1,76 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: riverVS
+      frag: riverFS
+      blendState:
+        targets:
+        - blend: true
+      rasterizerState:
+        cullMode: none
+      properties:
+        texture: { value: white }
+        texel: { value: [0.00023, 0.00023] }
+}%
+
+CCProgram riverVS %{
+  precision highp float;
+  #include <cc-global>
+  #include <cc-local>
+  in vec3 a_position;
+  in vec2 a_uv0;
+  in vec4 a_color;
+  out vec2 st;
+  out vec4 shade;
+  void main () {
+    vec4 world = vec4(a_position,1.0);
+    #if CC_USE_MODEL
+      world = cc_matWorld * world;
+    #endif
+    gl_Position = cc_matViewProj * world;
+    st = a_uv0;
+    shade = a_color;
+  }
+}%
+
+CCProgram riverFS %{
+  precision highp float;
+  #include <texture>
+  uniform sampler2D texture;
+  uniform Pigment {
+    vec2 texel;
+  };
+  in vec2 st;
+  in vec4 shade;
+  void main () {
+    // Contour-directed resampling. Work only in pigment space. The
+    // source alpha at st is kept untouched for all particles and wisps.
+    vec4 center = texture2D(texture,st);
+    vec2 q = texel;
+    vec4 l=texture2D(texture,st-vec2(q.x,0.));
+    vec4 r=texture2D(texture,st+vec2(q.x,0.));
+    vec4 u=texture2D(texture,st-vec2(0.,q.y));
+    vec4 d=texture2D(texture,st+vec2(0.,q.y));
+    const vec3 light = vec3(.24,.62,.14);
+    float lum=dot(center.rgb,light);
+    vec2 grad = vec2(dot(r.rgb*r.a-l.rgb*l.a,light),dot(d.rgb*d.a-u.rgb*u.a,light));
+    vec2 dir = vec2(-grad.y,grad.x)/(length(grad)+.0001);
+    vec4 p=texture2D(texture,st+dir*q);
+    vec4 m=texture2D(texture,st-dir*q);
+    float weight=p.a+m.a;
+    vec3 ridge=(p.rgb*p.a + m.rgb*m.a + center.rgb*.6)/(weight+.6);
+    float ink=1.0-smoothstep(.025,.55,abs(dot(ridge,light)-lum));
+    vec3 pigment=mix(center.rgb,ridge,.48*ink);
+    float fringe = clamp(center.a-min(min(l.a,r.a),min(u.a,d.a)),0.,1.);
+    float brush = smoothstep(.09,.58,length(grad));
+    float seam=(smoothstep(.39,.77,lum)-.47)*brush;
+    pigment *= 1.0-fringe*(.28-.19*lum);
+    pigment += seam*vec3(.11,.1,.083);
+    vec4 result=vec4(clamp(pigment,0.,1.),center.a)*shade;
+    #if USE_BGRA
+      gl_FragColor=result.bgra;
+    #else
+      gl_FragColor=result;
+    #endif
+  }
+}%

@@ -1,3 +1,4 @@
+import InkCast from "./InkCast";
 import Contants from "../../other/Contants";
 import { CAMPTYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
@@ -21,11 +22,12 @@ import { extraState } from "../states/StateBase";
         let size = JSON.parse(this.data.size)
         this.nsize = cc.size(size[0], size[1])
         this.bodyCollider.size = this.nsize
+        this.getComponent(InkCast).dress(String(data.id), this.nsize, this.fm)
 
         this.bloodItem = this.addBloodItem()
         this.bloodItem.hpActive = true
         this.bloodItem.hpProgress = 1
-        this.bloodItem.hpColor = cc.Color.CYAN
+        this.bloodItem.hpColor = cc.color(49, 162, 172)
 
         this._realValue.initBaseData(this.data)
 
@@ -50,6 +52,11 @@ import { extraState } from "../states/StateBase";
         this.updateWinkStates()
     }
     
+    dodead (state: STATEDATA) {
+        super.dodead(state)
+        this.getComponent(InkCast).fall()
+    }
+
     onCollisionEnter (other, self) {
         let node = other.node as cc.Node
         switch (node.group) {

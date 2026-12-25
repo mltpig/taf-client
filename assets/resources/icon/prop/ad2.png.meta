@@ -8,7 +8,7 @@
   "premultiplyAlpha": false,
   "genMipmaps": false,
   "packable": true,
-  "width": 80,
+  "width": 88,
   "height": 88,
   "platformSettings": {
     "android": {
@@ -41,9 +41,9 @@
       "offsetY": 0,
       "trimX": 0,
       "trimY": 0,
-      "width": 80,
+      "width": 88,
       "height": 88,
-      "rawWidth": 80,
+      "rawWidth": 88,
       "rawHeight": 88,
       "borderTop": 0,
       "borderBottom": 0,

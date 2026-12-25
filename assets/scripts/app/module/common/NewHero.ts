@@ -1,3 +1,4 @@
+import {heroStory} from "../pve/InkEvolution"
 import DisUtils from "../../../framework/utils/DisUtils";
 import LayerManager from "../../manager/LayerManager";
 import StaticManager from "../../manager/StaticManager";
@@ -31,7 +32,7 @@ export default class NewHero extends GameView {
         let heroData = StaticManager.getStaticValue("static_hero", this.heroId) as HEROINFO
         DisUtils.replaceSprite(PATHS.hero + "/" + heroData.res, this.heroIcon)
         this.nameTxt.string = heroData.name
-        this.desTxt.string = heroData.des
+        this.desTxt.string = heroStory(+heroData.id,heroData.des)
     }
 
     closeComplete_ () {

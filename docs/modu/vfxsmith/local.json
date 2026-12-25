@@ -1,0 +1,131 @@
+[
+  {
+    "label": "裂隙斩  ·  每只怪物一道",
+    "start": 0.0,
+    "range": [
+      34,
+      91
+    ],
+    "before": {
+      "voidCut": 32
+    },
+    "after": {},
+    "rifts": [
+      {
+        "frame": 43,
+        "living": 11,
+        "cuts": 11
+      }
+    ],
+    "cyclones": [],
+    "effects": {
+      "100231/strike": 12,
+      "100232/release": 11
+    }
+  },
+  {
+    "label": "湖蓝旋风挑斩  ·  三个目标",
+    "start": 1.9333333333333333,
+    "range": [
+      34,
+      96
+    ],
+    "before": {},
+    "after": {},
+    "rifts": [],
+    "cyclones": [
+      {
+        "frame": 43,
+        "living": 11,
+        "targets": 3
+      }
+    ],
+    "effects": {
+      "100181/swift": 3,
+      "100181/strike": 8,
+      "100182/release": 3,
+      "0/strike": 2
+    }
+  },
+  {
+    "label": "三轮流火  ·  目标点一座红阵",
+    "start": 4.033333333333333,
+    "range": [
+      34,
+      151
+    ],
+    "before": {
+      "altar": 32
+    },
+    "after": {},
+    "rifts": [],
+    "cyclones": [],
+    "effects": {
+      "100061/strike": 22,
+      "100062/release": 1,
+      "0/strike": 31
+    }
+  },
+  {
+    "label": "太极八卦印  ·  一印群攻",
+    "start": 7.966666666666667,
+    "range": [
+      34,
+      103
+    ],
+    "before": {
+      "taiji": 32
+    },
+    "after": {},
+    "rifts": [],
+    "cyclones": [],
+    "effects": {
+      "100091/swift": 2,
+      "100091/strike": 5,
+      "100092/field": 1,
+      "0/strike": 13
+    }
+  },
+  {
+    "label": "朱砂破  ·  移除全屏背景",
+    "start": 10.3,
+    "range": [
+      34,
+      103
+    ],
+    "before": {
+      "grasp": 50
+    },
+    "after": {},
+    "rifts": [],
+    "cyclones": [],
+    "effects": {
+      "100111/strike": 1,
+      "100112/field": 1,
+      "100112/pulse": 1,
+      "0/strike": 7
+    }
+  },
+  {
+    "label": "寒梅十落  ·  移除全屏背景",
+    "start": 12.633333333333333,
+    "range": [
+      34,
+      103
+    ],
+    "before": {
+      "snow": 32
+    },
+    "after": {},
+    "rifts": [],
+    "cyclones": [],
+    "effects": {
+      "100101/swift": 2,
+      "100102/field": 10,
+      "30006/passive": 47,
+      "100101/strike": 5,
+      "100102/pulse": 10,
+      "0/strike": 42
+    }
+  }
+]

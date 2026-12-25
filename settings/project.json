@@ -60,7 +60,6 @@
     ]
   ],
   "excluded-modules": [
-    "DragonBones",
     "Physics",
     "PageView",
     "PageViewIndicator",

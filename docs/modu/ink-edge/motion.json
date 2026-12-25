@@ -1,0 +1,237 @@
+[
+  {
+    "ids": [
+      10001,
+      10017
+    ],
+    "hits": 32,
+    "activeContacts": 9,
+    "bladePeak": 1,
+    "statusFrames": {
+      "chill": 0,
+      "stun": 0
+    },
+    "surfacePeak": 6,
+    "sweepPeak": 8,
+    "maxLayers": 4,
+    "litFrames": 67,
+    "missingLayers": 0,
+    "probeHitFrames": [
+      13,
+      48,
+      48
+    ],
+    "peakHitAngleStep": [
+      2.99,
+      2.99
+    ],
+    "pathHash": "8bc297b1067183baf4224cfe2239528707a297fed0cb9bf63f1495b9dee286a9",
+    "maxBrushes": [
+      64,
+      64
+    ],
+    "frames": [
+      [
+        16.7,
+        17.5
+      ],
+      [
+        16.5,
+        17.7
+      ]
+    ],
+    "draws": [
+      [
+        77.0,
+        83.0
+      ],
+      [
+        78.0,
+        86.0
+      ]
+    ]
+  },
+  {
+    "ids": [
+      10002,
+      10010
+    ],
+    "hits": 56,
+    "activeContacts": 10,
+    "bladePeak": 0,
+    "statusFrames": {
+      "chill": 765,
+      "stun": 0
+    },
+    "surfacePeak": 10,
+    "sweepPeak": 14,
+    "maxLayers": 4,
+    "litFrames": 99,
+    "missingLayers": 0,
+    "probeHitFrames": [
+      63,
+      84,
+      87,
+      102,
+      114
+    ],
+    "peakHitAngleStep": [
+      3.6,
+      3.6
+    ],
+    "pathHash": "1b9654cde8427e8c624ec01b50a4f11ab313931e58b252a451c32ba18001e3c3",
+    "maxBrushes": [
+      66,
+      66
+    ],
+    "frames": [
+      [
+        16.7,
+        17.6
+      ],
+      [
+        16.6,
+        18.4
+      ]
+    ],
+    "draws": [
+      [
+        87.0,
+        92.0
+      ],
+      [
+        89.5,
+        94.0
+      ]
+    ]
+  },
+  {
+    "ids": [
+      10019
+    ],
+    "hits": 55,
+    "activeContacts": 11,
+    "bladePeak": 0,
+    "statusFrames": {
+      "chill": 0,
+      "stun": 0
+    },
+    "surfacePeak": 9,
+    "sweepPeak": 10,
+    "maxLayers": 4,
+    "litFrames": 120,
+    "missingLayers": 0,
+    "probeHitFrames": [
+      97,
+      108,
+      120
+    ],
+    "peakHitAngleStep": [
+      2.02,
+      2.02
+    ],
+    "pathHash": "703c9395f03c1cf092eb82177aec63dfb5d61a313981137728c6f3b071a7284b",
+    "maxBrushes": [
+      63,
+      63
+    ],
+    "frames": [
+      [
+        16.5,
+        18.1
+      ],
+      [
+        16.7,
+        18.01
+      ]
+    ],
+    "draws": [
+      [
+        73.0,
+        80.0
+      ],
+      [
+        75.0,
+        82.0
+      ]
+    ]
+  },
+  {
+    "ids": [
+      10003,
+      10006,
+      10024,
+      10029
+    ],
+    "hits": 528,
+    "activeContacts": 21,
+    "bladePeak": 0,
+    "statusFrames": {
+      "chill": 0,
+      "stun": 621
+    },
+    "surfacePeak": 20,
+    "sweepPeak": 18,
+    "maxLayers": 4,
+    "litFrames": 133,
+    "missingLayers": 0,
+    "probeHitFrames": [
+      18,
+      21,
+      24,
+      26,
+      32,
+      37,
+      40,
+      43,
+      45,
+      48,
+      54,
+      57,
+      63,
+      69,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84,
+      87,
+      94,
+      102,
+      114,
+      129,
+      129,
+      144
+    ],
+    "peakHitAngleStep": [
+      3.43,
+      2.94
+    ],
+    "pathHash": "5c3b2b05ea8a6aaf8bf865b0381651fbf34c274fa2ab509005cd6a69ae85f994",
+    "maxBrushes": [
+      67,
+      84
+    ],
+    "frames": [
+      [
+        16.7,
+        18.5
+      ],
+      [
+        16.8,
+        18.3
+      ]
+    ],
+    "draws": [
+      [
+        126.0,
+        157.2
+      ],
+      [
+        126.0,
+        154.0
+      ]
+    ]
+  }
+]

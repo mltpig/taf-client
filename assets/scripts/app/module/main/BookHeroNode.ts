@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import ListItem from "../../../framework/creator/ListItem";
 import { BOOKLOCKTYPE } from "../../other/Enum";
 import BookHeroItem from "./BookHeroItem";
@@ -41,7 +42,7 @@ export default class BookHeroNode extends ListItem {
         if (index < 0) {
             this.lockNode.opacity = 255
             this.node.setContentSize(this.node.getContentSize().width, 80)
-            let str = index == BOOKLOCKTYPE.open ? "<-------------------------- 已解锁 -------------------------->" : "<-------------------------- 未解锁 -------------------------->"
+            let str = index == BOOKLOCKTYPE.open ? uiCopy.BookHeroNode.setData : uiCopy.BookHeroNode.setData2
             this.lockTxt.string = str
             return
         }

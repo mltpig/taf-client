@@ -1,0 +1,247 @@
+[
+  {
+    "hero": 10001,
+    "label": "穿云直刺",
+    "start": 0.0,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100011/strike": 3,
+      "100012/release": 1,
+      "0/strike": 8
+    }
+  },
+  {
+    "hero": 10002,
+    "label": "拔刀提速",
+    "start": 2.633,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100021/strike": 23,
+      "100022/release": 2,
+      "30020/passive": 1
+    }
+  },
+  {
+    "hero": 10003,
+    "label": "蓝针十发",
+    "start": 5.267,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100031/strike": 10,
+      "100032/release": 2,
+      "0/strike": 37,
+      "100032/strike": 66
+    }
+  },
+  {
+    "hero": 10004,
+    "label": "五更兽吼",
+    "start": 7.9,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100041/swift": 3,
+      "100041/strike": 10,
+      "100042/release": 1,
+      "0/strike": 32
+    }
+  },
+  {
+    "hero": 10006,
+    "label": "单阵流火",
+    "start": 10.533,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100061/strike": 33,
+      "100062/release": 1,
+      "0/strike": 31
+    }
+  },
+  {
+    "hero": 10007,
+    "label": "五重风刃",
+    "start": 13.167,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100071/strike": 3,
+      "0/strike": 40,
+      "100072/sweep": 5
+    }
+  },
+  {
+    "hero": 10009,
+    "label": "太极八卦印",
+    "start": 15.8,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100091/swift": 2,
+      "100091/strike": 5,
+      "100092/field": 1,
+      "0/strike": 13
+    }
+  },
+  {
+    "hero": 10010,
+    "label": "十次霜爆",
+    "start": 18.433,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100101/swift": 2,
+      "100102/field": 10,
+      "30006/passive": 50,
+      "100101/strike": 8,
+      "100102/pulse": 10,
+      "0/strike": 42
+    }
+  },
+  {
+    "hero": 10011,
+    "label": "聚气碎影",
+    "start": 21.067,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100111/strike": 2,
+      "100112/field": 1,
+      "100112/pulse": 1,
+      "0/strike": 7
+    }
+  },
+  {
+    "hero": 10017,
+    "label": "扇形六箭",
+    "start": 23.7,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100171/strike": 3,
+      "100172/release": 1,
+      "0/strike": 11,
+      "100172/strike": 30
+    }
+  },
+  {
+    "hero": 10018,
+    "label": "三道旋风挑斩",
+    "start": 26.333,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100181/swift": 4,
+      "100181/strike": 8,
+      "100182/release": 3,
+      "0/strike": 2
+    }
+  },
+  {
+    "hero": 10019,
+    "label": "十五道落剑",
+    "start": 28.967,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100191/swift": 3,
+      "100191/assist": 3,
+      "100192/release": 1,
+      "0/strike": 40,
+      "100192/strike": 15
+    }
+  },
+  {
+    "hero": 10021,
+    "label": "镜光牵丝",
+    "start": 31.6,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100211/release": 1,
+      "0/strike": 64,
+      "100211/strike": 33,
+      "100212/strike": 31
+    }
+  },
+  {
+    "hero": 10023,
+    "label": "逐敌裂隙斩",
+    "start": 34.233,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100231/strike": 12,
+      "100232/release": 11,
+      "100232/assist": 1
+    }
+  },
+  {
+    "hero": 10024,
+    "label": "虚空坍缩",
+    "start": 36.867,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100241/swift": 3,
+      "100241/strike": 117,
+      "100242/release": 1,
+      "0/strike": 96
+    }
+  },
+  {
+    "hero": 10025,
+    "label": "卷轴祈愿",
+    "start": 39.5,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "30042/passive": 1,
+      "100252/release": 1
+    }
+  },
+  {
+    "hero": 10027,
+    "label": "延迟次元斩",
+    "start": 42.133,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100271/swift": 3,
+      "100271/strike": 10,
+      "100272/strike": 8
+    }
+  },
+  {
+    "hero": 10029,
+    "label": "惊蛰落雷",
+    "start": 44.767,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "100292/field": 1,
+      "0/strike": 8,
+      "100291/swift": 2,
+      "100291/strike": 8
+    }
+  },
+  {
+    "hero": 10030,
+    "label": "十面交锋",
+    "start": 47.4,
+    "frames": 158,
+    "screen": {},
+    "shots": {
+      "30047/passive": 2,
+      "100301/swift": 3,
+      "100301/assist": 3,
+      "30042/passive": 2,
+      "100302/release": 1,
+      "0/strike": 10,
+      "100302/strike": 10
+    }
+  }
+]

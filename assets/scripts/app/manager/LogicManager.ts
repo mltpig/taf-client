@@ -7,14 +7,6 @@ import PlayerManager from "./PlayerManager";
  * 游戏内所有状态逻辑的处理
  */
 class LogicManager {
-    private static instance_: LogicManager
-    static getInstance (): LogicManager {
-        if (!this.instance_) {
-            this.instance_ = new LogicManager()
-        }
-        return LogicManager.instance_
-    }
-    
     init () {
         EventDispatcher.addEventListener(Events.game_logic_event, this.commonDeal, this)
     }
@@ -73,7 +65,7 @@ class LogicManager {
     }
 
     // 登录
-    // 瓜摊或结算页领取奖励
+    // 灯市或结算页领取奖励
     dealAd () {
         PlayerManager.updateDailyData(DAILYTYPE.ad, 1)
         PlayerManager.updateAchieveData(ACHIEVETYPE.ad, 1)
@@ -118,4 +110,4 @@ class LogicManager {
     }
 }
 
-export default LogicManager.getInstance();
+export default new LogicManager();

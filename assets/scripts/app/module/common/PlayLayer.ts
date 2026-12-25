@@ -1,6 +1,7 @@
+import {uiCopy} from "../pve/ModuTables"
 import { UIACT } from "../../../framework/utils/Enumer";
 import { addQQ, setClipText } from "../../../sdk/native/NativeUtils";
-import AudioManager from "../../manager/AudioManager";
+import { text } from "../pve/BrushUi"
 import { CLOUDFUN } from "../../manager/CloundKey";
 import GameManager from "../../manager/GameManager";
 import LayerManager from "../../manager/LayerManager";
@@ -26,8 +27,6 @@ export default class PlayLayer extends GameView {
     private qqTxt: cc.Label;
     private verTxt: cc.Label;
     private codeBox: cc.EditBox;
-    private musicSlider: cc.Slider; 
-    private soundSlider: cc.Slider; 
 
     onLoad () {
         super.onLoad()
@@ -37,27 +36,21 @@ export default class PlayLayer extends GameView {
         this.qqTxt = this.getCpByType("qqTxt", cc.Label)
         this.verTxt = this.getCpByType("verTxt", cc.Label)
         this.codeBox = this.getCpByType("codeBox", cc.EditBox)
-        this.musicSlider = this.getCpByType("musicSlider", cc.Slider)
-        this.soundSlider = this.getCpByType("soundSlider", cc.Slider)
         
+        text(this.node,uiCopy.PlayLayer.onLoad,0,288,261,36,"#FFE9C9",true)
+        const offline=PlayerManager.isOutLine
+        const message=offline?uiCopy.PlayLayer.onLoad2:uiCopy.PlayLayer.onLoad3
+        text(this.node,message,0,-230,908,24,"#FFDA90")
+        text(this.node,uiCopy.PlayLayer.onLoad4,0,-296,477,23,"#DDDFEA")
+        if(offline){
+            for(const key of ["uidBtn","qqBtn","qqBtn2","commentBtn","codeBtn"]){
+                this.getNode(key).opacity=161
+            }
+        }
         this.nameTxt.string = PlayerManager.playerData.name
-        this.uidTxt.string = PlayerManager.uid
+        this.uidTxt.string = PlayerManager.uid || uiCopy.PlayLayer.onLoad5
         this.qqTxt.string = "1004630344"
         this.verTxt.string = VER.ver
-        
-        this.musicSlider.node.on("slide", this.changeMusic, this)
-        this.soundSlider.node.on("slide", this.changeSound, this)
-
-        this.musicSlider.progress = AudioManager.musicVolume
-        this.soundSlider.progress = AudioManager.soundVolume
-    }
-
-    changeMusic () {
-        AudioManager.musicVolume = this.musicSlider.progress
-    }
-
-    changeSound () {
-        AudioManager.soundVolume = this.soundSlider.progress
     }
 
     onTouchEnd (name: string) {
@@ -79,7 +72,7 @@ export default class PlayLayer extends GameView {
                 break;
             case "qqBtn":
                 if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint("离线模式无法使用该功能")
+                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
                     return 
                 }
 
@@ -87,19 +80,20 @@ export default class PlayLayer extends GameView {
                 break;
             case "qqBtn2":
                 if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint("离线模式无法使用该功能")
+                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
                     return 
                 }
                 
                 addQQ(1)
                 break;
             case "uidBtn":
+                if (!PlayerManager.uid) return GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd2)
                 setClipText(this.uidTxt.string)
-                GameUtils.messageHint("已复制到粘贴板")
+                GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd3)
                 break;
             case "commentBtn":
                 if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint("离线模式无法使用该功能")
+                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
                     return 
                 }
 
@@ -107,44 +101,26 @@ export default class PlayLayer extends GameView {
                 cc.sys.openURL("https://www.taptap.com/app/222245")
 
                 // 解决图鉴未记录问题(保留隐藏功能)
-                for (let i = 0; i < PlayerManager.heroData.length; i++) {
-                    let v = PlayerManager.heroData[i]
-
-                    let has: boolean = false
-                    for (let j = 0; j < PlayerManager.bookData.length; j++) {
-                        let v1 = PlayerManager.bookData[j]
-
-                        if (v1.id == v.id) {
-                            has = true
-                        }
-                    }
-
-                    if (!has) {
-                        PlayerManager.bookData.push({
-                            id: v.id,
-                            type: 1,
-                        })   
-                    }
-                }
+                for (const hero of PlayerManager.heroData) PlayerManager.recordBookHero(hero.id)
                 PlayerManager.refreshLocalStorage(VER.LOCALSTORAGEKEY.bookData)
                 break;
             case "codeBtn":
                 // 离线模式
                 if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint("离线模式无法使用该功能")
+                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
                     return
                 }
 
                 // 未输入兑换
                 let code: string = this.codeBox.textLabel.string
                 if (code == "") {
-                    GameUtils.messageHint("请输入兑换码")
+                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd4)
                     return
                 }
                 
                 // 兑换码已领取
                 if (checkArrayIn(PlayerManager.codeData, code)) {
-                    GameUtils.messageHint("兑换码奖励已领取")
+                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd5)
                     return
                 }
 
@@ -196,11 +172,11 @@ export default class PlayLayer extends GameView {
 
                         // 存在版本不契合奖励
                         if (hasBad) {
-                            GameUtils.messageHint("游戏版本过低，部分奖励无法获取！")
+                            GameUtils.messageHint(uiCopy.PlayLayer.getCode)
                         }
 
                         if (rewards.length == 0 && !hasBad) {
-                            GameUtils.messageHint("无可领取奖励！")
+                            GameUtils.messageHint(uiCopy.PlayLayer.getCode2)
                         }
 
                         return
@@ -212,7 +188,7 @@ export default class PlayLayer extends GameView {
                     if (awards) {
                         let award = JSON.parse(awards)
                         if (checkCode(award)) {
-                            GameUtils.messageHint("游戏版本过低，无法领取！")
+                            GameUtils.messageHint(uiCopy.PlayLayer.getCode3)
                             return
                         } else {
                             PlayerManager.addProp(award)
@@ -220,7 +196,7 @@ export default class PlayLayer extends GameView {
                             return       
                         }
                     } else {
-                        GameUtils.messageHint("无效的兑换码")
+                        GameUtils.messageHint(uiCopy.PlayLayer.getCode4)
                     }
                 }
 

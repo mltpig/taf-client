@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 const {ccclass, menu, property} = cc._decorator;
 
 import GameView from "../GameView"
@@ -13,7 +14,9 @@ export default class MessageHint extends GameView {
     }
 
     show (str: string, type: MESSAGETYPE = MESSAGETYPE.client) {
-        this.txt.string = str;
+        this.txt.string = str === "英雄未机械化符文超过4个方可开启"
+            ? uiCopy.MessageHint.show
+            : str;
 
         switch (type) {
             case MESSAGETYPE.client:

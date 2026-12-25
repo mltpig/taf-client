@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>墨渡 · 三版招式对照</title>
+<style>
+:root{color-scheme:dark;--gold:#f3c18b;--dim:#aec1ba;--ink:#0d1b1c;--rule:#344b48;--bg:#ede6d1;--paper:#f4e9cd}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.45 'PingFang SC',sans-serif}
+main{max-width:1792px;margin:auto;padding:16px clamp(14px,2.8vw,44px)}
+header,section,.row,.cols,footer,.tools,article header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.tools,section{justify-content:space-between}
+header{padding:10px 0 17px;border-bottom:1px solid var(--rule)}
+h1,h2,h3{font:600 25px 'Songti SC',serif;letter-spacing:2px;margin:0}h2{color:var(--gold);font-size:23px}
+h1 b{background:#a33821;font:600 20px 'Songti SC',serif;padding:4px 5px;margin-right:14px;border:1px solid #cd6043;color:#fff0d0}
+a,button,select{border:none;color:var(--dim);background:transparent;cursor:pointer;padding:8px 10px;font:inherit;text-decoration:none;transition:background-color .15s}
+button:hover,a:hover{background:#263a37;color:var(--gold)}
+select,button.sel{background:#263b3b;color:var(--gold);max-width:96vw}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+section{margin:18px auto 8px}.cols{align-items:stretch;flex-wrap:nowrap;gap:12px}
+article{flex:1;min-width:0}canvas{display:block;width:100%;background:var(--bg);aspect-ratio:840/528;cursor:zoom-in}
+article header{border:0;padding:10px 2px;gap:4px;align-items:baseline}
+article h3{font-size:21px;letter-spacing:1px}
+article header span,aside,output,footer,p{color:var(--dim);font-size:14px}article header span{font-size:13px}
+article h3 i{font:14px Georgia,serif;color:#87a29b;margin-right:11px}
+article:last-child h3,article:last-child h3 i{color:var(--gold)}
+.timing{position:relative;height:30px;margin-top:7px;display:flex;align-items:center}
+input{width:100%;margin:0;accent-color:#efa36c;cursor:pointer}
+#play{background:var(--gold);color:var(--ink);min-width:76px;font-weight:bold}
+#impact{color:var(--gold);border-bottom:1px solid #746146}
+output{font-variant-numeric:tabular-nums;min-width:92px}#source{overflow-wrap:anywhere}
+#detail{padding:18px 0 15px;border-top:1px solid var(--rule);margin-top:16px;align-items:baseline}#remark{font:18px 'Songti SC',serif;color:var(--paper)}
+#title{min-width:168px}
+.tools .row,.mini{gap:4px}
+footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:8px;font-size:13px}
+#stage[data-focus] article{display:none}
+#stage[data-focus="0"] article:nth-child(1),#stage[data-focus="1"] article:nth-child(2),#stage[data-focus="2"] article:nth-child(3){display:block;margin:auto;flex:0 1 950px;max-width:min(100%,94vh)}
+#stage[data-focus] canvas{cursor:zoom-out}
+#stage[data-loading] canvas{opacity:.5}
+#prior,#more{font-size:23px;line-height:20px}
+[hidden]{display:none !important}
+@media(max-width:1024px){article header span,.key{display:none}body{font-size:14px}button,a,select{padding:7px 8px}.cols{gap:7px}article h3{font-size:19px}main{padding:8px 14px}}
+@media(max-width:700px){body{font-size:13px}main{padding:7px 10px}h1{font-size:19px}h1 b{font-size:16px}h2{font-size:18px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px}article:last-child{grid-column:1/-1}article:last-child canvas{max-height:30vh;object-fit:contain}#stage[data-focus]{display:flex}#stage[data-focus] article canvas{max-height:none}article header{padding:6px 0}article h3{font-size:16px}article h3 i{margin-right:6px;font-size:12px}.row{gap:4px}header{padding:8px 0}#audit,.mini .hideMobile{display:none}section{margin:10px auto 5px;gap:6px}.tools{gap:5px}button,a,select{padding:5px 7px}#choose{max-width:calc(100vw - 97px)}#detail{padding:10px 0;margin-top:10px}#remark{font-size:16px}#play{min-width:52px}aside,footer{font-size:12px}footer{gap:5px}#status{display:none}}
+</style>
+<main>
+<header><h1><b>墨渡</b>三版招式对照</h1><div class="row mini"><a href="index.html">十九侠实战 ↗</a><a id="audit" href="fidelity.json">校验记录 ↗</a></div></header>
+<section><div class="row mini"><button id="prior" aria-label="上一招">‹</button><select id="choose" aria-label="选择招式"></select><button id="more" aria-label="下一招">›</button></div>
+<div class="row"><div class="row mini"><button id="all" class="sel">三版同看</button><button id="solo">只看手绘</button></div>
+<div class="row mini"><button id="paper" class="sel">宣纸</button><button id="dark">夜色</button><button id="mask">透明度</button></div></div></section>
+<div class="cols" id="stage" data-loading>
+<article><header><h3><i>01</i>原包</h3><span>原始像素</span></header><canvas width="840" height="528" role="button" tabindex="0" aria-label="放大原包"></canvas></article>
+<article><header><h3><i>02</i>彩墨</h3><span>原帧着色</span></header><canvas width="840" height="528" role="button" tabindex="0" aria-label="放大彩墨"></canvas></article>
+<article><header><h3><i>03</i>写意手绘</h3><span id="beat">独立演绎</span></header><canvas width="1260" height="792" role="button" tabindex="0" aria-label="放大写意手绘"></canvas></article>
+</div>
+<div class="timing"><input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="共同播放进度"></div>
+<div class="tools"><div class="row"><button id="play">暂停</button><button id="prev">上一帧</button><button id="next">下一帧</button><output></output><button id="impact">看爆发帧</button></div>
+<div class="row"><button data-speed=".25">0.25 ×</button><button data-speed=".5">0.5 ×</button><button data-speed="1" class="sel">原速</button><button id="auto" aria-pressed="false">连播</button></div></div>
+<section id="detail"><div class="row"><h2 id="title">读取招式…</h2><span id="remark"></span></div><aside id="source"></aside></section>
+<footer><div><div id="check">正在读取 28 套原始帧…</div><span>手绘版独立编排起势与收笔，三栏共用原包的总时长。点击画面可放大。</span></div><span class="key">空格 暂停　← → 逐帧　↑ ↓ 换招</span></footer>
+</main>
+<script src="freehand/score.js"></script>
+<script>
+const entries=[
+['lance','沈照红 · 一剑穿云'],['dash','陆横舟 · 疾风快刀'],['cut','陆横舟 · 拔刀横光'],['brush','秦听雨 · 十针落雨 / 飞白斩'],['arc','秦听雨 · 追踪秘箭 / 魔法球'],['roar','迟星野 · 五更潮'],['altar','祝飞焰 · 三轮流火'],['sickle','顾雁行 · 风卷千重'],['taiji','巫青篆 · 百川同印'],['snow','白凝霜 · 寒梅十落'],['grasp','晏无咎 · 朱砂破'],['fan','燕北川 · 六雁齐飞'],['cyclone','骆乘风 · 白驹过隙'],['rain','闻九章 · 金甲镇渡'],['laser','墨连丝 · 千丝照夜'],['voidCut','裴止戈 · 藏锋式 / 次元斩'],['barrage','裴止戈 · 灵剑齐发'],['rift','温含烟 · 四叠瘴'],['scroll','唐小满 · 放灯愿'],['delayCut','桑寄舟 · 八影同行'],['storm','棠惊蛰 · 惊蛰'],['cross','柳十音 · 十面回声'],['moon','普攻 · 月波形态剑气'],['razor','被动 · 刃障'],['water','被动 · 沐水'],['ward','被动 · 护魂'],['bloom','被动 · 生花'],['rank','被动 · 升级']]
+const q=s=>document.querySelector(s),picker=q('#choose'),scrub=q('#scrub'),stage=q('#stage')
+const screens=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d'))
+const cells=screens.slice(0,2).map(()=>document.createElement('canvas').getContext('2d',{willReadFrequently:true}))
+const load=src=>{const img=new Image();img.src=src;return img.decode().then(()=>img)}
+const images=new Map()
+function fetchImage(src){
+ if(!images.has(src)){
+    if(images.size>=6)images.delete(images.keys().next().value)
+    images.set(src,load(src).catch(e=>{images.delete(src);throw e}))
+ }
+ return images.get(src)
+}
+let db,pages,raw,grid,sheet,clip,card,name,frame=0,selected=-1,pending=0,speed=1,running=true,stamp=0,elapsed=0,mask=false,auto=false,total=1,relative=0,active=true
+function draw(){
+ if(!clip)return
+ const {x,y,w,h}=clip.rects[frame],[page,tx,ty,tw,th,ox,oy]=clip.tiles[frame]
+ const zoom=Math.min(799/w,482/h,5)
+ let prev,diff=0
+ for(let c=0;c<2;c++){
+    const m=cells[c],g=screens[c]
+    if(m.canvas.width!==w||m.canvas.height!==h){m.canvas.width=w;m.canvas.height=h}
+    m.globalCompositeOperation='source-over';m.clearRect(0,0,w,h)
+    if(c===0)m.drawImage(raw,x,y,w,h,0,0,w,h)
+    else m.drawImage(pages[page],tx,ty,tw,th,clip.box[0]+ox,clip.box[1]+oy,tw,th)
+    const data=m.getImageData(0,0,w,h).data
+    if(prev)for(let i=3;i<data.length;i+=4)if(prev[i]!==data[i])diff++
+    prev=data
+    if(mask){m.globalCompositeOperation='source-in';m.fillStyle='#182526';m.fillRect(0,0,w,h)}
+    g.clearRect(0,0,840,528);g.imageSmoothingEnabled=c===1&&!mask
+    g.drawImage(m.canvas,(840-w*zoom)/2,(528-h*zoom)/2,w*zoom,h*zoom)
+ }
+ q('#check').textContent='原包与彩墨 · 本帧透明度差异　'+diff+' 像素'
+ q('output').textContent=(frame+1)+' / '+clip.ms.length+' 帧'
+ scrub.value=frame
+}
+function third(){
+ if(!clip)return
+ relative=elapsed/total
+ Freehand.render(screens[2],name,sheet,grid[card[0]],relative,mask)
+ const beat=relative<card[5]*.62?'蓄势':relative<card[5]-.05?'运锋':relative<card[5]+.14?'爆发':'收笔'
+ if(q('#beat').textContent!==beat)q('#beat').textContent=beat
+}
+function play(show){running=show;q('#play').textContent=show?'暂停':'播放';stamp=performance.now()}
+function locate(time){
+ const idx=clip.ends.findIndex(t=>t>time)
+ return idx<0?clip.ms.length-1:idx
+}
+function step(i){
+ if(!clip)return
+ play(false);frame=(i+clip.ms.length)%clip.ms.length
+ elapsed=clip.ends[frame]-clip.ms[frame]/2
+ draw();third()
+}
+function toggleFocus(n){
+ const focus=n<0||stage.dataset.focus===String(n)?-1:n
+ if(focus===-1)delete stage.dataset.focus
+ else stage.dataset.focus=focus
+ q('#all').classList.toggle('sel',focus===-1)
+ q('#solo').classList.toggle('sel',focus===2)
+ screens.forEach((g,i)=>g.canvas.setAttribute('aria-pressed',String(focus===i)))
+}
+async function choose(i){
+ const key=++pending
+ i=(i+entries.length)%entries.length
+ const [id,title]=entries[i],definition=Freehand.book[id]
+ picker.selectedIndex=i
+ active=false
+ stage.dataset.loading='true'
+ try{
+    const [orig,art]=await Promise.all([fetchImage('raw/'+id+'.png'),fetchImage('freehand/'+definition[0]+'.png')])
+    if(key!==pending)return
+    name=id;card=definition;sheet=art;raw=orig;selected=i;frame=0;clip=db[id]
+    elapsed=0;total=0;clip.ends=clip.ms.map(v=>total+=v);scrub.max=clip.ms.length-1
+    q('#title').textContent=title;q('#remark').textContent=card[6]
+    q('#source').textContent=clip.source+'　·　'+clip.fps+' fps　·　'+(total/1000).toFixed(2)+' 秒'
+    history.replaceState(null,'','#'+name)
+    delete stage.dataset.loading;active=true
+    play(true);draw();third()
+    if(auto){
+       const [next]=entries[(i+1)%entries.length]
+       fetchImage('raw/'+next+'.png').catch(()=>{})
+       fetchImage('freehand/'+Freehand.book[next][0]+'.png').catch(()=>{})
+    }
+ }catch(err){if(key===pending){q('#check').textContent='读取失败，请重新选择招式。';console.error(err)}}
+}
+function tick(t){
+ if(clip&&active&&running&&!document.hidden){
+    elapsed+=Math.min(100,Math.max(0,t-stamp))*speed
+    if(auto&&elapsed>=total){choose(selected+1)}
+    else{
+       elapsed%=total
+       const next=locate(elapsed)
+       if(frame!==next){frame=next;draw()}
+       third()
+    }
+ }
+ stamp=t;requestAnimationFrame(tick)
+}
+async function start(){
+ if(location.protocol==='file:'){location.replace('http://127.0.0.1:19928/plates.html'+location.hash);return}
+ const [data,a,b,layout]=await Promise.all([fetch('sources.json').then(r=>r.json()),load('riverArts.png'),load('current.png'),fetch('freehand/grid.json').then(r=>r.json())])
+ db=data;pages=[a,b];grid=layout
+ entries.forEach(([k,t],i)=>picker.add(new Option(('0'+(i+1)).slice(-2)+'　'+t,k)))
+ picker.onchange=()=>choose(picker.selectedIndex)
+ q('#prior').onclick=()=>choose(picker.selectedIndex-1);q('#more').onclick=()=>choose(picker.selectedIndex+1)
+ q('#play').onclick=()=>play(!running);q('#prev').onclick=()=>step(frame-1);q('#next').onclick=()=>step(frame+1)
+ q('#impact').onclick=()=>{if(clip){step(locate(total*card[5]));elapsed=total*card[5];third()}}
+ q('#all').onclick=()=>toggleFocus(-1);q('#solo').onclick=()=>toggleFocus(2)
+ q('#auto').onclick=()=>{auto=!auto;q('#auto').classList.toggle('sel',auto);q('#auto').setAttribute('aria-pressed',String(auto));if(auto)play(true)}
+ screens.forEach(({canvas},i)=>{canvas.onclick=()=>toggleFocus(i);canvas.onkeydown=e=>{if(e.key==='Enter')toggleFocus(i)}})
+ scrub.oninput=()=>step(+scrub.value)
+ for(const b of document.querySelectorAll('[data-speed]'))b.onclick=()=>{speed=+b.dataset.speed;for(const el of document.querySelectorAll('[data-speed]'))el.classList.toggle('sel',b===el)}
+ for(const b of [q('#paper'),q('#mask'),q('#dark')])b.onclick=()=>{mask=b.id==='mask';document.documentElement.style.setProperty('--bg',b.id==='dark'?'#10121d':'#ede6d1');for(const el of [q('#paper'),q('#dark'),q('#mask')])el.classList.toggle('sel',el===b);draw();third()}
+ document.onkeydown=e=>{
+   if(e.target===picker)return
+   const action={' ':()=>play(!running),ArrowRight:()=>step(frame+1),ArrowLeft:()=>step(frame-1),ArrowUp:()=>choose(selected-1),ArrowDown:()=>choose(selected+1),Escape:()=>toggleFocus(-1)}[e.key]
+   if(action){e.preventDefault();action()}
+ }
+ const startHash=()=>{const i=entries.findIndex(v=>v[0]===location.hash.slice(1));return choose(i>=0?i:6)}
+ window.onhashchange=startHash
+ await startHash();requestAnimationFrame(tick)
+}
+start().catch(err=>{console.error(err);q('#check').textContent='未能读取本机素材，请检查本机对照服务与原包目录。'})
+</script></html>

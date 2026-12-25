@@ -1,0 +1,202 @@
+{
+  "fps": 30,
+  "frames": 1856,
+  "cuts": [
+    {
+      "name": "altar",
+      "title": "祝飞焰 · 三轮流火",
+      "duration": 2792,
+      "samples": 84,
+      "start": 0
+    },
+    {
+      "name": "storm",
+      "title": "棠惊蛰 · 惊蛰",
+      "duration": 2792,
+      "samples": 84,
+      "start": 84
+    },
+    {
+      "name": "voidCut",
+      "title": "裴止戈 · 藏锋式 / 次元斩",
+      "duration": 1100,
+      "samples": 66,
+      "start": 168
+    },
+    {
+      "name": "fan",
+      "title": "燕北川 · 六雁齐飞",
+      "duration": 1100,
+      "samples": 66,
+      "start": 234
+    },
+    {
+      "name": "lance",
+      "title": "沈照红 · 一剑穿云",
+      "duration": 517,
+      "samples": 60,
+      "start": 300
+    },
+    {
+      "name": "dash",
+      "title": "陆横舟 · 疾风快刀",
+      "duration": 867,
+      "samples": 60,
+      "start": 360
+    },
+    {
+      "name": "cut",
+      "title": "陆横舟 · 拔刀横光",
+      "duration": 617,
+      "samples": 60,
+      "start": 420
+    },
+    {
+      "name": "brush",
+      "title": "秦听雨 · 十针落雨 / 飞白斩",
+      "duration": 600,
+      "samples": 60,
+      "start": 480
+    },
+    {
+      "name": "arc",
+      "title": "秦听雨 · 追踪秘箭 / 魔法球",
+      "duration": 1900,
+      "samples": 60,
+      "start": 540
+    },
+    {
+      "name": "roar",
+      "title": "迟星野 · 五更潮",
+      "duration": 1200,
+      "samples": 72,
+      "start": 600
+    },
+    {
+      "name": "sickle",
+      "title": "顾雁行 · 风卷千重",
+      "duration": 700,
+      "samples": 60,
+      "start": 672
+    },
+    {
+      "name": "taiji",
+      "title": "巫青篆 · 百川同印",
+      "duration": 3233,
+      "samples": 97,
+      "start": 732
+    },
+    {
+      "name": "snow",
+      "title": "白凝霜 · 寒梅十落",
+      "duration": 2000,
+      "samples": 60,
+      "start": 829
+    },
+    {
+      "name": "grasp",
+      "title": "晏无咎 · 朱砂破",
+      "duration": 1800,
+      "samples": 60,
+      "start": 889
+    },
+    {
+      "name": "cyclone",
+      "title": "骆乘风 · 白驹过隙",
+      "duration": 1542,
+      "samples": 60,
+      "start": 949
+    },
+    {
+      "name": "rain",
+      "title": "闻九章 · 金甲镇渡",
+      "duration": 1717,
+      "samples": 103,
+      "start": 1009
+    },
+    {
+      "name": "laser",
+      "title": "墨连丝 · 千丝照夜",
+      "duration": 967,
+      "samples": 60,
+      "start": 1112
+    },
+    {
+      "name": "barrage",
+      "title": "裴止戈 · 灵剑齐发",
+      "duration": 1100,
+      "samples": 60,
+      "start": 1172
+    },
+    {
+      "name": "rift",
+      "title": "温含烟 · 四叠瘴",
+      "duration": 2792,
+      "samples": 84,
+      "start": 1232
+    },
+    {
+      "name": "scroll",
+      "title": "唐小满 · 放灯愿",
+      "duration": 600,
+      "samples": 60,
+      "start": 1316
+    },
+    {
+      "name": "delayCut",
+      "title": "桑寄舟 · 八影同行",
+      "duration": 1200,
+      "samples": 60,
+      "start": 1376
+    },
+    {
+      "name": "cross",
+      "title": "柳十音 · 十面回声",
+      "duration": 867,
+      "samples": 60,
+      "start": 1436
+    },
+    {
+      "name": "moon",
+      "title": "普攻 · 月波形态剑气",
+      "duration": 733,
+      "samples": 60,
+      "start": 1496
+    },
+    {
+      "name": "razor",
+      "title": "被动 · 刃障",
+      "duration": 1200,
+      "samples": 60,
+      "start": 1556
+    },
+    {
+      "name": "water",
+      "title": "被动 · 沐水",
+      "duration": 1933,
+      "samples": 60,
+      "start": 1616
+    },
+    {
+      "name": "ward",
+      "title": "被动 · 护魂",
+      "duration": 2000,
+      "samples": 60,
+      "start": 1676
+    },
+    {
+      "name": "bloom",
+      "title": "被动 · 生花",
+      "duration": 1133,
+      "samples": 60,
+      "start": 1736
+    },
+    {
+      "name": "rank",
+      "title": "被动 · 升级",
+      "duration": 1433,
+      "samples": 60,
+      "start": 1796
+    }
+  ]
+}

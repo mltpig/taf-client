@@ -1,0 +1,183 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "generate",
+  "transparent_background": true,
+  "reference_images": [],
+  "layout": {
+    "columns": 4,
+    "rows": 4,
+    "framesPerSkill": 8,
+    "order": "left-to-right, top-to-bottom",
+    "note": "三张均为原图。部分笔锋的留白小于提示词中的目标。xCuts 和 yCuts 是推荐切分像素坐标，接缝检测取两侧各一列或一行。"
+  },
+  "sheets": {
+    "ribbon.png": {
+      "skills": [
+        "十面回声",
+        "灵剑齐发"
+      ],
+      "prompt": "Use case: stylized-concept. Make an ORIGINAL game VFX frame atlas for Mo Du. Transparent PNG, square canvas, 4 columns x 4 rows = EXACTLY 16 separate painted animation poses. Strict mathematical 4 by 4 invisible grid. Each row contains exactly FOUR separate sprites centered respectively at 12.5%, 37.5%, 62.5%, 87.5% of canvas width. Row centers at 12.5%, 37.5%, 62.5%, 87.5% of height. Each square cell must be independently sliceable, including enclosed transparent padding of 10% of cell width on all four edges. ALL particle tips must stay inside the margin; large clear transparent gutters. Maintain consistent camera, scale and pivot. No cell borders, NO text, numbers, logos or gridlines. No paper, background, vignette, tile, stickers, checkers, UI, characters, scene or prop illustrations.\nStyle: premium original Chinese xianxia hand-painted animated combat effects, the energy and calligraphic timing of 雾山五行. Decisive dark thick brush edges, bold interlocking facets of intensely luminous mineral pigment, liquid sharp ivory-white cutting cores, unmistakeable combs of broken dry-bristle streaks and ragged flying-white 飞白 gaps, a few tiny flecks of ink. Strong dynamic silhouettes, flat hand-inked guofeng key animation, emotive and powerful, readable at small size. Avoid 3-D, vector icons, gradients, fuzzy glow haze, generic magic-circle ornaments.\nFrame order: ROW 1 then ROW 2 read left to right for ONE continuous action of 8 successive frames. ROW 3 then ROW 4 for a DIFFERENT action of 8 successive frames. The second and fourth rows are follow-through from their previous row, no repeated starts. Each effect begins small, draws out, explodes in a bold distinct peak, runs out and dissipates by pose eight. All 16 cells contain some visible pigment.\nTOP TWO ROWS ONLY — 十面回声, two curved peach-pink sword-cut ribbons meeting as a dynamic X. Peach blossom pink and carmine with dark mulberry contours.\nRow 1 (four frames): tiny rising crescent, first diagonal blade streak swings up, second diagonal snaps down across it, explosive X-shaped double slash with a sharp ivory impact point.\nRow 2 (four frames): crossing arcs cleave past one another, curving tips peel into pink petal brush marks, scattered petals trail the split curves, last few loose pink flecks. No physical sword in these pink cells.\nBOTTOM TWO ROWS ONLY — 灵剑齐发, three to five parallel lapis-blue spirit swords condensed from brush strokes in one tight volley, elegant blade silhouettes with small crossguards and long razor tapered edges, all pointing right. Lapis blue, brilliant cyan, ink navy.\nRow 3 (four frames): tiny converging blue ink, first sword emerges, three spirit blades condense together at a slight fan angle, five slender sword strokes launch rightwards with streaming blue tails to the left.\nRow 4 (four frames): full speed five-blade cluster with ivory tips, three streaking blades break into dry brush ribbons, the blade streaks fragment into dashes, final blue brush specks. Maintain left-to-right force within each cell. No display of individual collectible objects.\nReminder: draw a SQUARE transparent 4x4 sprite sheet. Exactly FOUR equally spaced sprites across every row; exactly FOUR rows. Each pose fits wholly within its invisible cell.",
+      "originalFile": "exec-f93aef50-05a8-49a8-a352-d5b495127113.png",
+      "sha256": "0811daa08a26273ffe7dc045da4bf4f9fe6c165a3d00ebd326c060cf98177436",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "xCuts": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "yCuts": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "maxAlphaAtVerticalSeams": [
+        1,
+        1,
+        1
+      ],
+      "maxAlphaAtHorizontalSeams": [
+        1,
+        1,
+        1
+      ],
+      "pixelsAtAlpha96OrHigher": [
+        3249,
+        12781,
+        18446,
+        29338,
+        21073,
+        12686,
+        6647,
+        2064,
+        2251,
+        5570,
+        10436,
+        18632,
+        21496,
+        11390,
+        3701,
+        952
+      ]
+    },
+    "ward.png": {
+      "skills": [
+        "被动刃障",
+        "被动沐水"
+      ],
+      "prompt": "Use case: stylized-concept. Make an ORIGINAL game VFX frame atlas for Mo Du. Transparent PNG, square canvas, 4 columns x 4 rows = EXACTLY 16 separate painted animation poses. Strict mathematical 4 by 4 invisible grid. Each row contains exactly FOUR separate sprites centered respectively at 12.5%, 37.5%, 62.5%, 87.5% of canvas width. Row centers at 12.5%, 37.5%, 62.5%, 87.5% of height. Each square cell must be independently sliceable, including enclosed transparent padding of 10% of cell width on all four edges. ALL particle tips must stay inside the margin; large clear transparent gutters. Maintain consistent camera, scale and pivot. No cell borders, NO text, numbers, logos or gridlines. No paper, background, vignette, tile, stickers, checkers, UI, characters, scene or prop illustrations.\nStyle: premium original Chinese xianxia hand-painted animated combat effects, the energy and calligraphic timing of 雾山五行. Decisive dark thick brush edges, bold interlocking facets of intensely luminous mineral pigment, liquid sharp ivory-white cutting cores, unmistakeable combs of broken dry-bristle streaks and ragged flying-white 飞白 gaps, a few tiny flecks of ink. Strong dynamic silhouettes, flat hand-inked guofeng key animation, emotive and powerful, readable at small size. Avoid 3-D, vector icons, gradients, fuzzy glow haze, generic magic-circle ornaments.\nFrame order: ROW 1 then ROW 2 read left to right for ONE continuous action of 8 successive frames. ROW 3 then ROW 4 for a DIFFERENT action of 8 successive frames. The second and fourth rows are follow-through from their previous row, no repeated starts. Each effect begins small, draws out, explodes in a bold distinct peak, runs out and dissipates by pose eight. All 16 cells contain some visible pigment.\nTOP TWO ROWS ONLY — 被动刃障. Three short, curved, golden blade-shaped brushstrokes orbit clockwise around a large EMPTY transparent central opening, like a dynamic protective ring of three sickle arcs. Fine ivory glint along each curved edge, rich ochre gold and dark burnt umber. No shields, no handles, no solid disc, no central object.\nRow 1 (four frames): three tiny curved gold marks around the hollow center, arcs lengthen as they rotate, three crescent slashes unfurl, three broad gilded whirling blades sweep up powerful golden trails.\nRow 2 (four frames): blades continue clockwise through the most vivid spinning golden sweep, arc tails break into gold shavings, only broken curves and a few gold sparks, last few gold brush flecks. Open central space always visible.\nBOTTOM TWO ROWS ONLY — 被动沐水. An airy column of frosty blue sacred water DESCENDS straight from above, strikes low, splashes outward to both sides. Ice blue, turquoise, white, dark indigo accents. The water column must be self-contained even at the top; no ceiling or landscape.\nRow 3 (four frames): suspended slender descending blue drops, a narrow vertical brush stream, lengthening stream falls towards its base, tall fluid blue column strikes and begins to splash to both sides.\nRow 4 (four frames): exuberant broad fan of upward water splashes on both sides of the descending column, stream thins into curving spray, airy spray arcs fragment into droplets, only a few crisp suspended droplets remain.\nReminder: draw a SQUARE transparent 4x4 sprite sheet. Exactly FOUR equally spaced sprites across every row; exactly FOUR rows. Each pose fits wholly within its invisible cell.",
+      "originalFile": "exec-d9d8b27c-cd75-4753-807a-86762218b244.png",
+      "sha256": "d9323ec3c75dd9fb78a979feaeb052f28bd039ce0b62cdb21aec37ca7df7f5be",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "xCuts": [
+        0,
+        319,
+        627,
+        940,
+        1254
+      ],
+      "yCuts": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "maxAlphaAtVerticalSeams": [
+        5,
+        2,
+        3
+      ],
+      "maxAlphaAtHorizontalSeams": [
+        2,
+        2,
+        2
+      ],
+      "pixelsAtAlpha96OrHigher": [
+        2418,
+        7469,
+        15015,
+        22823,
+        28004,
+        13780,
+        5481,
+        918,
+        1507,
+        3255,
+        9420,
+        20259,
+        22654,
+        9753,
+        2290,
+        804
+      ]
+    },
+    "bloom.png": {
+      "skills": [
+        "被动护魂",
+        "被动生花"
+      ],
+      "prompt": "Use case: stylized-concept. Make an ORIGINAL game VFX frame atlas for Mo Du. Transparent PNG, square canvas, 4 columns x 4 rows = EXACTLY 16 separate painted animation poses. Strict mathematical 4 by 4 invisible grid. Each row contains exactly FOUR separate sprites centered respectively at 12.5%, 37.5%, 62.5%, 87.5% of canvas width. Row centers at 12.5%, 37.5%, 62.5%, 87.5% of height. Each square cell must be independently sliceable, including enclosed transparent padding of 10% of cell width on all four edges. ALL particle tips must stay inside the margin; large clear transparent gutters. Maintain consistent camera, scale and pivot. No cell borders, NO text, numbers, logos or gridlines. No paper, background, vignette, tile, stickers, checkers, UI, characters, scene or prop illustrations.\nStyle: premium original Chinese xianxia hand-painted animated combat effects, the energy and calligraphic timing of 雾山五行. Decisive dark thick brush edges, bold interlocking facets of intensely luminous mineral pigment, liquid sharp ivory-white cutting cores, unmistakeable combs of broken dry-bristle streaks and ragged flying-white 飞白 gaps, a few tiny flecks of ink. Strong dynamic silhouettes, flat hand-inked guofeng key animation, emotive and powerful, readable at small size. Avoid 3-D, vector icons, gradients, fuzzy glow haze, generic magic-circle ornaments.\nFrame order: ROW 1 then ROW 2 read left to right for ONE continuous action of 8 successive frames. ROW 3 then ROW 4 for a DIFFERENT action of 8 successive frames. The second and fourth rows are follow-through from their previous row, no repeated starts. Each effect begins small, draws out, explodes in a bold distinct peak, runs out and dissipates by pose eight. All 16 cells contain some visible pigment.\nTOP TWO ROWS ONLY — 被动护魂. Ruby-red protective soul flames: three curved tongues of crimson spirit fire orbit around a small central floating flame. Ruby, vermilion and dark oxblood contours. Entirely painted fire, absolutely no physical lantern, lamp, candle, torch, person or object.\nRow 1 (four frames): a little red spark, a small ruby flame licks upward, three protective flames appear around the small center flame, three distinct curving flame wisps rotate into a protective aura.\nRow 2 (four frames): broadest and brightest three curving flame strokes shielding a small flame, curling fire trails detach and thin out, fragmented crimson sparks float away, a few tiny red embers fade.\nBOTTOM TWO ROWS ONLY — 被动生花. A healing pink lotus made entirely of freehand, luminous soft-rose brush strokes. Vivid rose, blush pink, ivory white and dark plum edges. No stem, leaf, vase, water, garden or botanical still life. Each petal is a dynamic tapered brush stroke with bristle gaps.\nRow 3 (four frames): a tiny rising pink brush mark, two strokes form a closed bud, loose side petals begin spreading, a radiant lotus opens from the middle outwards.\nRow 4 (four frames): fully extended, layered pink lotus blossom in an explosive flourish, petals peel off and drift upwards in an airy swirl, separate scattered pink petal strokes flutter away, last few small petals and pink pigment flecks.\nReminder: draw a SQUARE transparent 4x4 sprite sheet. Exactly FOUR equally spaced sprites across every row; exactly FOUR rows. Each pose fits wholly within its invisible cell.",
+      "originalFile": "exec-6055511d-8be7-41ab-9f5d-8cd419a2a92a.png",
+      "sha256": "fb56faae9145cf0009e46f2530170aacce3718195521a2e728333a41c5e39531",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "xCuts": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "yCuts": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "maxAlphaAtVerticalSeams": [
+        2,
+        2,
+        1
+      ],
+      "maxAlphaAtHorizontalSeams": [
+        1,
+        1,
+        1
+      ],
+      "pixelsAtAlpha96OrHigher": [
+        1211,
+        4548,
+        13020,
+        23391,
+        35566,
+        17564,
+        6586,
+        1601,
+        633,
+        7139,
+        14787,
+        23491,
+        33722,
+        20894,
+        5381,
+        2040
+      ]
+    }
+  }
+}

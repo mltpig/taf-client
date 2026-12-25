@@ -1,3 +1,4 @@
+import InkTheatre from "../InkTheatre"
 import StaticManager from "../../manager/StaticManager";
 import { ATTRTYPE, SKILLTYPE, SPECIALTYPE } from "../../other/FightEnum";
 import { checkArrayIn, DS, random2 } from "../../other/Global";
@@ -12,7 +13,7 @@ import ActorBase from "../ActorBase";
 interface SPECIALINFO {
     uid: string,
     type: SPECIALTYPE,
-    data: SPECIALDATA,
+    values: any[],
 }
 
 export default class SpecialOwner {
@@ -41,7 +42,7 @@ export default class SpecialOwner {
 
             list.push({
                 uid: uid,
-                data: def,
+                values: JSON.parse(def.value),
                 type: def.type,
             })
             this.specialList.set(def.type, list)
@@ -74,29 +75,25 @@ export default class SpecialOwner {
 
         let d = this.specialList.get(SPECIALTYPE.skill_pro)
         for (let i = 0; i < d.length; i++) {
-            let pro = JSON.parse(d[i].data.value)[0]
+            let pro = d[i].values[0]
             if (random2(0, 100) <= pro) {
                 this.target.addLaunch(data.id, target, true)
             }
         }
     }
 
-    checkDistance (hitter: ActorBase, type: SKILLTYPE, hurt: number) {
-        let d = this.specialList.get(SPECIALTYPE.distance)
-        if (d.length == 0) { return 0 }
-        if (type != SKILLTYPE.normal) { return 0 }
-        
-        let newHurt: number = 0
-        for (let i = 0; i < d.length; i++) {
-            let pos1 = cc.v2(hitter.node.x, hitter.node.y)
-            let pos2 = cc.v2(this.target.node.x, this.target.node.y)
-            let num = JSON.parse(d[i].data.value)[0]
-            let dis = pos1.sub(pos2).mag()
-            let h = Math.floor(dis / 100) * num / 100 * hurt 
-            newHurt = newHurt + h
-        }
+    private distanceBonus (kind: SPECIALTYPE, hitter: ActorBase, hurt: number) {
+        const list = this.specialList.get(kind)
+        if (!list.length) return 0
+        const dx = hitter.node.x - this.target.node.x, dy = hitter.node.y - this.target.node.y
+        const steps = Math.floor(Math.sqrt(dx*dx + dy*dy) / 100)
+        let bonus = 0
+        for (const entry of list) bonus += steps * entry.values[0] / 100 * hurt
+        return bonus
+    }
 
-        return newHurt
+    checkDistance (hitter: ActorBase, type: SKILLTYPE, hurt: number) {
+        return type == SKILLTYPE.normal ? this.distanceBonus(SPECIALTYPE.distance, hitter, hurt) : 0
     }
 
     checkCampAtk (hitter: ActorBase) {
@@ -105,7 +102,7 @@ export default class SpecialOwner {
 
         if (hitter.campType == this.target.campType) {
             for (let i = 0; i < d.length; i++) {
-                let buffs = JSON.parse(d[i].data.value)
+                let buffs = d[i].values
                 this.target._buffs.addBuffs(buffs, this.target._realValue.realFight)
             }
         }
@@ -116,7 +113,7 @@ export default class SpecialOwner {
         if (d.length == 0) { return 0 }
 
         for (let i = 0; i < d.length; i++) {
-            let id = JSON.parse(d[i].data.value)[0]
+            let id = d[i].values[0]
             this.target.addLaunch(id, hitter, true)
         }
     }
@@ -130,28 +127,16 @@ export default class SpecialOwner {
         }
     }
 
-    checkCrit (): number {
-        let d = this.specialList.get(SPECIALTYPE.crit)
-        if (d.length == 0) { return 1 }
-
-        let num: number = 1
-        for (let i = 0; i < d.length; i++) {
-            num = num + JSON.parse(d[i].data.value)[0]
-        }
-        return num 
+    private multiplier (type: SPECIALTYPE) {
+        let factor = 1
+        for (const entry of this.specialList.get(type)) factor += entry.values[0]
+        return factor
     }
 
-    checkCritHurt (): number {
-        let d = this.specialList.get(SPECIALTYPE.critHurt)
-        if (d.length == 0) { return 1 }
+    checkCrit () { return this.multiplier(SPECIALTYPE.crit) }
+    checkCritHurt () { return this.multiplier(SPECIALTYPE.critHurt) }
+    checkAtkSpeed () { return this.multiplier(SPECIALTYPE.atkSpeed) }
 
-        let num: number = 1
-        for (let i = 0; i < d.length; i++) {
-            num = num + JSON.parse(d[i].data.value)[0]
-        }
-        return num 
-    }
-    
     // 全体加攻击
     checkRage2Atk (rage: number) {
         let d = this.specialList.get(SPECIALTYPE.rage2Atk)
@@ -159,8 +144,9 @@ export default class SpecialOwner {
         
         let heros = this.target.fm.getHeros()
         for (let i = 0; i < d.length; i++) {
-            let pro = JSON.parse(d[i].data.value)[0]
+            let pro = d[i].values[0]
             let num = Math.floor(rage * pro / 100)
+            if (num>0 && this.target.fm.ink) this.target.fm.ink.traitCue(10022,this.target.node)
             for (let j = 0; j < heros.length; j++) {
                 heros[j]._realValue.setOtherAddAttr({
                     uid: "-1",
@@ -178,10 +164,12 @@ export default class SpecialOwner {
         if (d.length == 0) { return 0 }
 
         for (let i = 0; i < d.length; i++) {
-            let data = JSON.parse(d[i].data.value)
-            if (data && data != 0) {
+            let data = d[i].values
+            if (data && Number(data) !== 0) {
                 // 加buff
                 this.target._buffs.addBuffs(data, this.target._realValue.realFight)
+                if (this.target.fm.ink && (+data[0]===30023 || +data[0]===30028))
+                    this.target.fm.ink.traitCue(+data[0]===30023 ? 10020 : 10022,this.target.node)
             }   
         }
     }
@@ -192,7 +180,7 @@ export default class SpecialOwner {
         if (d.length == 0) { return 0 }
 
         for (let i = 0; i < d.length; i++) {
-            let data = JSON.parse(d[i].data.value)[0]
+            let data = d[i].values[0]
             if (data && data != 0) {
                 // 释放技能
                 this.target.addLaunch(data, hitter, true)
@@ -202,11 +190,13 @@ export default class SpecialOwner {
 
     // 等级转化为攻击力
     checkLv2Atk () {
+        // Called by HeroActor.upLevel for both attack and support heroes.
+        if (DS(this.target._level)>1) InkTheatre.cue(this.target.fm.ink,0,'passive',this.target.node)
         let d = this.specialList.get(SPECIALTYPE.lv2Atk)
         if (d.length == 0) { return 0 }
 
         for (let i = 0; i < d.length; i++) {
-            let data = JSON.parse(d[i].data.value)[0]
+            let data = d[i].values[0]
             let num: number = DS(this.target._level) * data
             this.target._realValue.setOtherAddAttr({
                 uid: "-1",
@@ -219,23 +209,9 @@ export default class SpecialOwner {
 
     // 技能距离增伤
     checkSkillDistance (hitter: ActorBase, type: SKILLTYPE, hurt: number) {
-        let d = this.specialList.get(SPECIALTYPE.skillDistance)
-        if (d.length == 0) { return 0 }
-        if (type == SKILLTYPE.normal) { return 0 }
-        
-        let newHurt: number = 0
-        for (let i = 0; i < d.length; i++) {
-            let pos1 = cc.v2(hitter.node.x, hitter.node.y)
-            let pos2 = cc.v2(this.target.node.x, this.target.node.y)
-            let num = JSON.parse(d[i].data.value)[0]
-            let dis = pos1.sub(pos2).mag()
-            let h = Math.floor(dis / 100) * num / 100 * hurt 
-            newHurt = newHurt + h
-        }
-        
-        return newHurt
+        return type != SKILLTYPE.normal ? this.distanceBonus(SPECIALTYPE.skillDistance, hitter, hurt) : 0
     }
-    
+
     // 检测super
     addSuper () { this.specialSignSuper = true }
     checkSuper (): boolean {
@@ -252,7 +228,7 @@ export default class SpecialOwner {
         let d = this.specialList.get(SPECIALTYPE.kill)
         if (d.length == 0) { return hurt }
 
-        let data = JSON.parse(d[0].data.value)[0]
+        let data = d[0].values[0]
         let pro = hitter._realValue.getUseAttr(ATTRTYPE.hp) / hitter._realValue.getUseAttr(ATTRTYPE.maxHp) * 100
         if (data && data >= pro) {
             let nh: number = hitter._realValue.getUseAttr(ATTRTYPE.hp) + 1
@@ -273,21 +249,6 @@ export default class SpecialOwner {
     }
 
     /**
-     * 特性18 攻速倍率
-     * @returns 
-     */
-    checkAtkSpeed (): number {
-        let d = this.specialList.get(SPECIALTYPE.atkSpeed)
-        if (d.length == 0) { return 1 }
-
-        let num: number = 1
-        for (let i = 0; i < d.length; i++) {
-            num = num + JSON.parse(d[i].data.value)[0]
-        }
-        return num 
-    }
-
-    /**
      * 转化比例
      */
     checkHurt2Normal (hurt: number): number {
@@ -296,7 +257,7 @@ export default class SpecialOwner {
 
         let num: number = 0
         for (let i = 0; i < d.length; i++) {
-            num = num + JSON.parse(d[i].data.value)[0] * hurt / 100
+            num = num + d[i].values[0] * hurt / 100
         }
         return num 
     }
@@ -307,7 +268,7 @@ export default class SpecialOwner {
         if (d.length == 0) { return 0 }
 
         for (let i = 0; i < d.length; i++) {
-            let num = JSON.parse(d[i].data.value)[0]
+            let num = d[i].values[0]
             this.target._realValue.setOtherAddAttr({
                 uid: "-1",
                 key: "critHurt",

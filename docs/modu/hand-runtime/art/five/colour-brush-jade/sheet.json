@@ -1,0 +1,1079 @@
+{
+  "frames": [
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 1",
+      "frame": {
+        "x": 240,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 2",
+      "frame": {
+        "x": 480,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 3",
+      "frame": {
+        "x": 720,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 4",
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 5",
+      "frame": {
+        "x": 1200,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 6",
+      "frame": {
+        "x": 0,
+        "y": 148,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 7",
+      "frame": {
+        "x": 240,
+        "y": 148,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 8",
+      "frame": {
+        "x": 480,
+        "y": 148,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 9",
+      "frame": {
+        "x": 720,
+        "y": 148,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 10",
+      "frame": {
+        "x": 960,
+        "y": 148,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 11",
+      "frame": {
+        "x": 1200,
+        "y": 148,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 12",
+      "frame": {
+        "x": 0,
+        "y": 296,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 13",
+      "frame": {
+        "x": 240,
+        "y": 296,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 14",
+      "frame": {
+        "x": 480,
+        "y": 296,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 15",
+      "frame": {
+        "x": 720,
+        "y": 296,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 16",
+      "frame": {
+        "x": 960,
+        "y": 296,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 17",
+      "frame": {
+        "x": 1200,
+        "y": 296,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 18",
+      "frame": {
+        "x": 0,
+        "y": 444,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 19",
+      "frame": {
+        "x": 240,
+        "y": 444,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 20",
+      "frame": {
+        "x": 480,
+        "y": 444,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 21",
+      "frame": {
+        "x": 720,
+        "y": 444,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 22",
+      "frame": {
+        "x": 960,
+        "y": 444,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 23",
+      "frame": {
+        "x": 1200,
+        "y": 444,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 24",
+      "frame": {
+        "x": 0,
+        "y": 592,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 25",
+      "frame": {
+        "x": 240,
+        "y": 592,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 26",
+      "frame": {
+        "x": 480,
+        "y": 592,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 27",
+      "frame": {
+        "x": 720,
+        "y": 592,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 28",
+      "frame": {
+        "x": 960,
+        "y": 592,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 29",
+      "frame": {
+        "x": 1200,
+        "y": 592,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 30",
+      "frame": {
+        "x": 0,
+        "y": 740,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 31",
+      "frame": {
+        "x": 240,
+        "y": 740,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 32",
+      "frame": {
+        "x": 480,
+        "y": 740,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 33",
+      "frame": {
+        "x": 720,
+        "y": 740,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 34",
+      "frame": {
+        "x": 960,
+        "y": 740,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 35",
+      "frame": {
+        "x": 1200,
+        "y": 740,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 36",
+      "frame": {
+        "x": 0,
+        "y": 888,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 37",
+      "frame": {
+        "x": 240,
+        "y": 888,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 38",
+      "frame": {
+        "x": 480,
+        "y": 888,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 39",
+      "frame": {
+        "x": 720,
+        "y": 888,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 40",
+      "frame": {
+        "x": 960,
+        "y": 888,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 41",
+      "frame": {
+        "x": 1200,
+        "y": 888,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 42",
+      "frame": {
+        "x": 0,
+        "y": 1036,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 43",
+      "frame": {
+        "x": 240,
+        "y": 1036,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 34
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 44",
+      "frame": {
+        "x": 480,
+        "y": 1036,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    },
+    {
+      "filename": "five-stage-sword-combo-vfx-v1-aaed4d8d 45",
+      "frame": {
+        "x": 720,
+        "y": 1036,
+        "w": 240,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 240,
+        "h": 148
+      },
+      "duration": 33
+    }
+  ],
+  "meta": {
+    "app": "https://vfxsmith.com",
+    "version": "1",
+    "image": "sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1440,
+      "h": 1184
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "five-stage-sword-combo-vfx",
+        "from": 0,
+        "to": 45,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "smith/fc766f8d-eee3-46ec-9744-563e56e7d239",
+      "name": "Five-Stage Sword Combo VFX",
+      "fps": 30,
+      "loop": false,
+      "frames": 46,
+      "frameSize": [
+        240,
+        148
+      ],
+      "pivot": [
+        96,
+        112
+      ],
+      "columns": 6,
+      "options": {
+        "palette": [
+          "#0d1428",
+          "#182b56",
+          "#235394",
+          "#348fd4",
+          "#5cd4f2",
+          "#a6f0ff",
+          "#e0fbff",
+          "#ffffff"
+        ],
+        "seed": 7
+      },
+      "playbackSpeed": 1,
+      "source": "https://vfxsmith.com/effects/smith/fc766f8d-eee3-46ec-9744-563e56e7d239/",
+      "beatSeconds": []
+    },
+    "modu": {
+      "stage": "colour",
+      "sourceZipSha256": "67a5712f7b9b0c3ea7e8043bc9d961db34c56aef2b1483c99cc4932b19591379",
+      "motion": "brush",
+      "tone": "jade",
+      "box": [
+        9,
+        19,
+        195,
+        129
+      ]
+    }
+  }
+}

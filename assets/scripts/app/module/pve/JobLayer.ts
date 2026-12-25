@@ -1,3 +1,4 @@
+import {uiCopy} from "./ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
 import StaticManager from "../../manager/StaticManager";
@@ -53,7 +54,7 @@ export default class JobLayer extends GameView {
         for (let i = 1; i <= JOBTYPE.length; i++) {
             if (first && i == JOBTYPE.rune) {
                 // 首位不可选择符文大师
-                this.desList[i] = "第一个上阵的英雄无法获得该能力"
+                this.desList[i] = uiCopy.JobLayer.showComplete_
                 DisUtils.gray(this.getCpByType("jobSp_Icon_" + i, cc.Sprite))
                 continue
             }
@@ -61,9 +62,9 @@ export default class JobLayer extends GameView {
             if ((i == JOBTYPE.rune || i == JOBTYPE.energy) && this.fm.pveType == SCENETYPE.repeat) {
                 // 特殊模式不可选择符文大师/能源专家
                 if (i == JOBTYPE.rune) {
-                    this.desList[i] = "该模式下无法觉醒符文大师"
+                    this.desList[i] = uiCopy.JobLayer.showComplete_2
                 } else if (i == JOBTYPE.energy) {
-                    this.desList[i] = "该模式下无法觉醒符文能源"
+                    this.desList[i] = uiCopy.JobLayer.showComplete_3
                 }
 
                 DisUtils.gray(this.getCpByType("jobSp_Icon_" + i, cc.Sprite))
@@ -74,7 +75,7 @@ export default class JobLayer extends GameView {
                 this.selectList.push(i)
                 this.desList[i] = ""
             } else {
-                this.desList[i] = "当前能力已被其他角色觉醒"
+                this.desList[i] = uiCopy.JobLayer.showComplete_4
                 DisUtils.gray(this.getCpByType("jobSp_Icon_" + i, cc.Sprite))
             }
         }

@@ -1,3 +1,4 @@
+import {playable} from "../model/SmithRoster"
 import StaticManager from "./StaticManager";
 import { checkArrayInKey, clone, DS, ES, sortByKey } from "../other/Global"
 import PlayerManager from "./PlayerManager";
@@ -7,17 +8,10 @@ import Contants from "../other/Contants";
  * 英雄数据
  */
 class HeroManager {
-    private static instance_: HeroManager
-    static getInstance (): HeroManager {
-        if (!this.instance_) {
-            this.instance_ = new HeroManager()
-        }
-        return HeroManager.instance_
-    }
-
     private heroData_: Array<HEROINFO> = [];
 
     init () {
+        this.heroData_.length = 0
         let heros = StaticManager.getStaticValues("static_hero")
         for (let i = 0; i < heros.length; i++) {
             const e = heros[i];
@@ -47,7 +41,7 @@ class HeroManager {
     
     // 获取所有英雄
     get heroData (): Array<HEROINFO> {
-        return this.heroData_
+        return this.heroData_.filter(hero=>playable(hero.id))
     }
 
     getHeroDataById (id: string): HEROINFO {
@@ -157,4 +151,4 @@ class HeroManager {
 
 }
 
-export default HeroManager.getInstance()
+export default new HeroManager()

@@ -1,0 +1,50 @@
+{
+  "native": {
+    "size": 11358227,
+    "sha256": "de8a5cf9533b8cbfe86158e1f691844c601415baf7e00acbc74fa5d00d7c14d6",
+    "frames": 568,
+    "duration": "00:00:18.93"
+  },
+  "skills": {
+    "size": 15149780,
+    "sha256": "55162a6e7da7d4554ed4535b5e4c6674702bb5f157d35e159c5862c5de696586",
+    "frames": 530,
+    "duration": "00:00:17.67"
+  },
+  "field": {
+    "size": 4597235,
+    "sha256": "f096cea001ef153bd8b716534697adf27a22715d46f7d8c55421be41329ab6c7",
+    "frames": 228,
+    "duration": "00:00:07.60"
+  },
+  "local": {
+    "size": 11891332,
+    "sha256": "588f90a22e7ee82293a9d7b5852986be37a8eca83ac6f6cd64320f940179d32f",
+    "frames": 449,
+    "duration": "00:00:14.97"
+  },
+  "heroes": {
+    "size": 21884766,
+    "sha256": "8130d9741774f5d999143565e0b25f87d62246ca3879d4b3b3d8aa630702c364",
+    "frames": 3002,
+    "duration": "00:00:50.03"
+  },
+  "new": {
+    "size": 9801892,
+    "sha256": "5a218c637aeada3468ee7551880fc5e56096f0451105215fc2e5ea9a440cc811",
+    "frames": 612,
+    "duration": "00:00:15.30"
+  },
+  "battle": {
+    "size": 10036684,
+    "sha256": "69185cd7777d8e948e7efeadcd6671eba156d8326246781a800777e971b69d11",
+    "frames": 660,
+    "duration": "00:00:22.00"
+  },
+  "waves": {
+    "size": 14263344,
+    "sha256": "2203a0c079fe3f777fe4b90d96c9075c3362725a3d3d45ead0c08be924db9121",
+    "frames": 414,
+    "duration": "00:00:13.80"
+  }
+}

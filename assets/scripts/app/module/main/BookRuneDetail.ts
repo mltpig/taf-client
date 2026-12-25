@@ -1,3 +1,4 @@
+import { runeText, upgradeText } from "../pve/FerryRuneText";
 import DisUtils from "../../../framework/utils/DisUtils";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
@@ -30,8 +31,8 @@ export default class BookRuneDetail extends GameView {
 
     initView () {
         this.nameTxt.string = this.runeData.name
-        this.desTxt.string = this.runeData.des
-        this.machineTxt.string = this.runeData.des2
+        this.desTxt.string = runeText(this.runeData)
+        this.machineTxt.string = upgradeText(this.runeData)
 
         DisUtils.replaceSprite(PATHS.rune + "/" + this.runeData.img, this.runeIcon)
     }

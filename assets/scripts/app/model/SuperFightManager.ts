@@ -6,14 +6,6 @@ import FightManager from "./FightManager";
  * 特殊模式：变态符文
  */
 class SuperFightManager extends FightManager {
-    private static cinstance_: SuperFightManager
-    static getInstance (): SuperFightManager {
-        if (!this.cinstance_) {
-            this.cinstance_ = new SuperFightManager()
-        }
-        return SuperFightManager.cinstance_
-    }
-
     // 初始4个变态符文
     initModel () {
         let id = PlayerManager.getSuperTime()

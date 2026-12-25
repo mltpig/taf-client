@@ -134,56 +134,6 @@ export default class ListItem extends ViewBase {
         return evt;
     }
 
-    showAni(aniType: number, callFunc: Function, del: boolean) {
-        let acts: any[];
-        switch (aniType) {
-            case 0: //向上消失
-                acts = [
-                    cc.scaleTo(.2, .7),
-                    cc.moveBy(.3, 0, this.node.height * 2),
-                ];
-                break;
-            case 1: //向右消失
-                acts = [
-                    cc.scaleTo(.2, .7),
-                    cc.moveBy(.3, this.node.width * 2, 0),
-                ];
-                break;
-            case 2: //向下消失
-                acts = [
-                    cc.scaleTo(.2, .7),
-                    cc.moveBy(.3, 0, this.node.height * -2),
-                ];
-                break;
-            case 3: //向左消失
-                acts = [
-                    cc.scaleTo(.2, .7),
-                    cc.moveBy(.3, this.node.width * -2, 0),
-                ];
-                break;
-            default: //默认：缩小消失
-                acts = [
-                    cc.scaleTo(.3, .1),
-                ];
-                break;
-        }
-        if (callFunc || del) {
-            acts.push(cc.callFunc(() => {
-                if (del) {
-                    this.list._delSingleItem(this.node);
-                    for (let n: number = this.list.displayData.length - 1; n >= 0; n--) {
-                        if (this.list.displayData[n].id == this.listId) {
-                            this.list.displayData.splice(n, 1);
-                            break;
-                        }
-                    }
-                }
-                callFunc();
-            }));
-        }
-        this.node.runAction(cc.sequence(acts));
-    }
-
     onClickThis() {
         this.list.selectedId = this.listId;
     }

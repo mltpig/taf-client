@@ -1,0 +1,145 @@
+{
+  "openingTTK": [
+    1.2,
+    1.4
+  ],
+  "wardRate": 0.03,
+  "decrees": [
+    "前 4 秒走得慢，随后加速",
+    "敌人有护甲，4 秒后消失",
+    "靠近或定住敌人，多打 70% 伤害",
+    "打倒一个敌人，全队回复怒气"
+  ],
+  "cadence": 0.71,
+  "base": 252,
+  "linear": 56,
+  "quadratic": 12,
+  "earlyReduction": 76,
+  "reductionStep": 16,
+  "chapterGrowth": 0.018,
+  "crossing": {
+    "boss": 29,
+    "captain": 14,
+    "night": 14,
+    "lamp": 14,
+    "letter": 10,
+    "ward": 11
+  },
+  "fast": 8.4,
+  "lateFast": 7.3,
+  "lateWave": 13,
+  "normal": 12.5,
+  "wardRush": 1.23,
+  "rush": 1.17,
+  "swiftHp": 0.78,
+  "cargo": 50000,
+  "goldLamp": 90000,
+  "coat": {
+    "id": 50012,
+    "hp": 1.2,
+    "at": 12.2,
+    "gap": 0.68
+  },
+  "finalDelay": 22,
+  "pause": 3,
+  "riverCleanup": 7,
+  "fixedCleanup": 5.5,
+  "groupTime": 5.4,
+  "fill": 0.7,
+  "fillStep": 0.105,
+  "introWaves": 2,
+  "spread": 2.8,
+  "gap": 0.64,
+  "split": 0.6666666666666666,
+  "riderWave": 4,
+  "openingCleanup": 6,
+  "classic": {
+    "dps": 194,
+    "swarm": 100,
+    "swarmHp": 210,
+    "defaultHp": 160,
+    "opening": {
+      "50021": 165,
+      "50041": 165,
+      "90031": 124,
+      "90041": 165,
+      "90061": 125,
+      "90081": 124
+    },
+    "bossWeight": 1.65,
+    "endlessWeight": 1.15,
+    "alternating": [
+      1.3,
+      0.8
+    ],
+    "openingWeight": 1.6,
+    "defendWeight": 2.35,
+    "fade": 3,
+    "openingSpread": {
+      "90031": 0.72,
+      "90061": 0.92
+    },
+    "denseMin": 60,
+    "denseMax": 100,
+    "denseSpread": 0.82,
+    "keepOpeningSpread": [90061],
+    "spread": 0.71,
+    "bossSpread": 0.64,
+    "spreadMax": 0.92,
+    "spreadBase": 0.995,
+    "pressureRate": 0.18
+  },
+  "maxMonster": 90,
+  "defaultChapter": 1,
+  "recommend": 10010,
+  "priority": [
+    "normal",
+    "double",
+    "armor",
+    "crack",
+    "charge",
+    "coat",
+    "ward",
+    "shears",
+    "captain",
+    "boss"
+  ],
+  "impact": {
+    "shatter": 100102,
+    "storm": 100292,
+    "wildfire": 100062,
+    "venom": 100242,
+    "chord": 100192,
+    "default": 100012
+  },
+  "hazard": {
+    "startPaths": [
+      960001,
+      960004
+    ],
+    "travel": 10,
+    "range": 65,
+    "warning": 1.6,
+    "flood": {
+      "count": 2,
+      "interval": 9
+    },
+    "start": 5,
+    "duplicateAfter": 3,
+    "duplicate": 50042
+  },
+  "shift": {
+    "distance": 45,
+    "radius": 118,
+    "damage": 2.2,
+    "counter": 4.4,
+    "freeze": 1.3
+  },
+  "openingRage": 0.74,
+  "arrivalRage": 0.65,
+  "rushWait": 3,
+  "riverDelay": 0.64,
+  "fixedDelay": 1.25,
+  "covered": 1.2,
+  "exposed": 0.7
+}

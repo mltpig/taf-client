@@ -1,3 +1,4 @@
+import {uiCopy} from "../pve/ModuTables"
 import { TIPSTYPE } from "../../other/Enum";
 import GameView from "../GameView";
 
@@ -42,7 +43,11 @@ export default class DialogLayer extends GameView {
 
     showComplete_ () {
         this.setCallback(this.cusData_.callback)
+        const actions = this.cusData_.actions
         this.strTxt.string = this.cusData_.word
+        this.getCpByType("titleTxt", cc.Label).string = actions?.title || uiCopy.DialogLayer.showComplete_
+        this.okBtn.getComponentInChildren(cc.Label).string = actions?.accept || uiCopy.DialogLayer.showComplete_2
+        this.cancelBtn.getComponentInChildren(cc.Label).string = actions?.cancel || uiCopy.DialogLayer.cancel
 
         switch (this.cusData_.type) {
             case TIPSTYPE.ok:

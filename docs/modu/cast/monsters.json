@@ -1,0 +1,1093 @@
+{
+  "50000": {
+    "source": "lanterns#1",
+    "name": "芦灯浮水",
+    "profile": "lamp",
+    "size": 168,
+    "group": 0,
+    "width": 158,
+    "height": 168,
+    "bones": 10,
+    "slots": 2,
+    "vertices": 148,
+    "actions": {
+      "arrive": 6,
+      "idle": 86,
+      "walk": 65,
+      "hurt": 5,
+      "depart": 5
+    }
+  },
+  "50001": {
+    "source": "night/shadow50001#2",
+    "name": "贴苇扑行",
+    "profile": "prowl",
+    "size": 168,
+    "group": 0,
+    "width": 168,
+    "height": 84,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 565,
+    "actions": {
+      "arrive": 6,
+      "idle": 51,
+      "walk": 16,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      6,
+      4,
+      10,
+      5,
+      8,
+      9,
+      7,
+      11
+    ],
+    "sheet": "night/frames/50001.png"
+  },
+  "50002": {
+    "source": "night/shadow50002#2",
+    "name": "浪上疾走",
+    "profile": "stride",
+    "size": 168,
+    "group": 0,
+    "width": 124,
+    "height": 168,
+    "bones": 11,
+    "slots": 3,
+    "vertices": 620,
+    "actions": {
+      "arrive": 6,
+      "idle": 63,
+      "walk": 21,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50002.png"
+  },
+  "50003": {
+    "source": "ivory1#1",
+    "name": "横刀沉舟",
+    "profile": "march",
+    "size": 274,
+    "group": 0,
+    "width": 264,
+    "height": 274,
+    "bones": 20,
+    "slots": 2,
+    "vertices": 277,
+    "actions": {
+      "arrive": 6,
+      "idle": 107,
+      "walk": 31,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "50011": {
+    "source": "night/shadow50011#2",
+    "name": "赤蹄奔堤",
+    "profile": "gallop",
+    "size": 168,
+    "group": 1,
+    "width": 168,
+    "height": 116,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 565,
+    "actions": {
+      "arrive": 6,
+      "idle": 57,
+      "walk": 17,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50011.png"
+  },
+  "50012": {
+    "source": "night/shadow50012#2",
+    "name": "负碑蹒行",
+    "profile": "prowl",
+    "size": 168,
+    "group": 1,
+    "width": 168,
+    "height": 150,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 569,
+    "actions": {
+      "arrive": 6,
+      "idle": 96,
+      "walk": 22,
+      "hurt": 7,
+      "depart": 8
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50012.png"
+  },
+  "50013": {
+    "source": "ivory1#2",
+    "name": "凌空扬辔",
+    "profile": "soar",
+    "size": 274,
+    "group": 1,
+    "width": 274,
+    "height": 260,
+    "bones": 25,
+    "slots": 2,
+    "vertices": 244,
+    "actions": {
+      "arrive": 6,
+      "idle": 82,
+      "walk": 36,
+      "hurt": 5,
+      "depart": 5
+    }
+  },
+  "50021": {
+    "source": "night/shadow50021#2",
+    "name": "逐闸洄游",
+    "profile": "swim",
+    "size": 168,
+    "group": 1,
+    "width": 168,
+    "height": 85,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 552,
+    "actions": {
+      "arrive": 6,
+      "idle": 70,
+      "walk": 24,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50021.png"
+  },
+  "50022": {
+    "source": "night/shadow50022#2",
+    "name": "恶灵探爪",
+    "profile": "drift",
+    "size": 168,
+    "group": 2,
+    "width": 162,
+    "height": 168,
+    "bones": 10,
+    "slots": 2,
+    "vertices": 560,
+    "actions": {
+      "arrive": 6,
+      "idle": 86,
+      "walk": 26,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50022.png"
+  },
+  "50023": {
+    "source": "ivory1#3",
+    "name": "扛闸过河",
+    "profile": "march",
+    "size": 274,
+    "group": 2,
+    "width": 219,
+    "height": 274,
+    "bones": 20,
+    "slots": 2,
+    "vertices": 257,
+    "actions": {
+      "arrive": 6,
+      "idle": 112,
+      "walk": 31,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "50031": {
+    "source": "night/shadow50031#2",
+    "name": "九尾踏云",
+    "profile": "soar",
+    "size": 168,
+    "group": 2,
+    "width": 168,
+    "height": 142,
+    "bones": 27,
+    "slots": 11,
+    "vertices": 666,
+    "actions": {
+      "arrive": 6,
+      "idle": 72,
+      "walk": 20,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50031.png"
+  },
+  "50032": {
+    "source": "night/shadow50032#2",
+    "name": "囊中风",
+    "profile": "drift",
+    "size": 168,
+    "group": 2,
+    "width": 168,
+    "height": 168,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 548,
+    "actions": {
+      "arrive": 6,
+      "idle": 74,
+      "walk": 29,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50032.png"
+  },
+  "50033": {
+    "source": "ivory1#4",
+    "name": "燃笺引路",
+    "profile": "drift",
+    "size": 274,
+    "group": 3,
+    "width": 273,
+    "height": 274,
+    "bones": 20,
+    "slots": 2,
+    "vertices": 221,
+    "actions": {
+      "arrive": 6,
+      "idle": 110,
+      "walk": 41,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "50041": {
+    "source": "night/shadow50041#2",
+    "name": "欠身照面",
+    "profile": "bow",
+    "size": 168,
+    "group": 3,
+    "width": 115,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 572,
+    "actions": {
+      "arrive": 6,
+      "idle": 108,
+      "walk": 26,
+      "hurt": 7,
+      "depart": 8
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50041.png"
+  },
+  "50042": {
+    "source": "night/shadow50042#2",
+    "name": "顾影追人",
+    "profile": "stride",
+    "size": 168,
+    "group": 3,
+    "width": 122,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 656,
+    "actions": {
+      "arrive": 6,
+      "idle": 52,
+      "walk": 16,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50042.png"
+  },
+  "50043": {
+    "source": "ivory1#5",
+    "name": "双面巡更",
+    "profile": "march",
+    "size": 274,
+    "group": 3,
+    "width": 252,
+    "height": 274,
+    "bones": 22,
+    "slots": 2,
+    "vertices": 209,
+    "actions": {
+      "arrive": 6,
+      "idle": 123,
+      "walk": 32,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "50051": {
+    "source": "night/shadow50051#2",
+    "name": "红线牵身",
+    "profile": "stride",
+    "size": 168,
+    "group": 4,
+    "width": 112,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 612,
+    "actions": {
+      "arrive": 6,
+      "idle": 61,
+      "walk": 17,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50051.png"
+  },
+  "50052": {
+    "source": "night/shadow50052#2",
+    "name": "挥剪行夜",
+    "profile": "stride",
+    "size": 168,
+    "group": 4,
+    "width": 168,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 572,
+    "actions": {
+      "arrive": 6,
+      "idle": 58,
+      "walk": 17,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/50052.png"
+  },
+  "50053": {
+    "source": "ivory1#6",
+    "name": "点簿断名",
+    "profile": "march",
+    "size": 274,
+    "group": 4,
+    "width": 207,
+    "height": 274,
+    "bones": 22,
+    "slots": 3,
+    "vertices": 220,
+    "actions": {
+      "arrive": 6,
+      "idle": 129,
+      "walk": 31,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90000": {
+    "source": "lanterns#2",
+    "name": "金灯照渡",
+    "profile": "lamp",
+    "size": 168,
+    "group": 4,
+    "width": 151,
+    "height": 168,
+    "bones": 12,
+    "slots": 2,
+    "vertices": 148,
+    "actions": {
+      "arrive": 6,
+      "idle": 117,
+      "walk": 65,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90001": {
+    "source": "night/shadow90001#2",
+    "name": "火腹蠹",
+    "profile": "prowl",
+    "size": 168,
+    "group": 5,
+    "width": 168,
+    "height": 96,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 576,
+    "actions": {
+      "arrive": 6,
+      "idle": 46,
+      "walk": 16,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90001.png"
+  },
+  "90002": {
+    "source": "ivory1#7",
+    "name": "吞灯扛刃",
+    "profile": "march",
+    "size": 274,
+    "group": 5,
+    "width": 269,
+    "height": 274,
+    "bones": 24,
+    "slots": 3,
+    "vertices": 316,
+    "actions": {
+      "arrive": 6,
+      "idle": 127,
+      "walk": 32,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90011": {
+    "source": "night/shadow90011#2",
+    "name": "纸靴踏鼓",
+    "profile": "stride",
+    "size": 168,
+    "group": 5,
+    "width": 129,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 572,
+    "actions": {
+      "arrive": 6,
+      "idle": 55,
+      "walk": 18,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90011.png"
+  },
+  "90012": {
+    "source": "night/shadow90012#2",
+    "name": "重折回身",
+    "profile": "stride",
+    "size": 168,
+    "group": 5,
+    "width": 136,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 572,
+    "actions": {
+      "arrive": 6,
+      "idle": 64,
+      "walk": 18,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90012.png"
+  },
+  "90013": {
+    "source": "ivory1#8",
+    "name": "纸杖问路",
+    "profile": "bow",
+    "size": 274,
+    "group": 6,
+    "width": 202,
+    "height": 274,
+    "bones": 19,
+    "slots": 2,
+    "vertices": 192,
+    "actions": {
+      "arrive": 6,
+      "idle": 116,
+      "walk": 30,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90031": {
+    "source": "night/shadow90031#2",
+    "name": "逐风折翼",
+    "profile": "flap",
+    "size": 168,
+    "group": 6,
+    "width": 168,
+    "height": 129,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 548,
+    "actions": {
+      "arrive": 6,
+      "idle": 52,
+      "walk": 15,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90031.png"
+  },
+  "90032": {
+    "source": "night/shadow90032#2",
+    "name": "逆风回旋",
+    "profile": "flap",
+    "size": 168,
+    "group": 6,
+    "width": 168,
+    "height": 110,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 548,
+    "actions": {
+      "arrive": 6,
+      "idle": 57,
+      "walk": 16,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90032.png"
+  },
+  "90041": {
+    "source": "night/shadow90041#2",
+    "name": "碎桨鳄",
+    "profile": "prowl",
+    "size": 168,
+    "group": 6,
+    "width": 168,
+    "height": 56,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 557,
+    "actions": {
+      "arrive": 6,
+      "idle": 74,
+      "walk": 18,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90041.png"
+  },
+  "90042": {
+    "source": "shade-river#1",
+    "name": "缠索锁江",
+    "profile": "prowl",
+    "size": 274,
+    "group": 7,
+    "width": 274,
+    "height": 63,
+    "bones": 23,
+    "slots": 3,
+    "vertices": 104,
+    "actions": {
+      "arrive": 6,
+      "idle": 102,
+      "walk": 17,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90051": {
+    "source": "night/shadow90051#2",
+    "name": "角面巡林",
+    "profile": "stride",
+    "size": 168,
+    "group": 7,
+    "width": 117,
+    "height": 168,
+    "bones": 11,
+    "slots": 3,
+    "vertices": 616,
+    "actions": {
+      "arrive": 6,
+      "idle": 56,
+      "walk": 22,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90051.png"
+  },
+  "90052": {
+    "source": "ivory2#2",
+    "name": "双角负月",
+    "profile": "march",
+    "size": 274,
+    "group": 7,
+    "width": 250,
+    "height": 274,
+    "bones": 20,
+    "slots": 2,
+    "vertices": 233,
+    "actions": {
+      "arrive": 6,
+      "idle": 117,
+      "walk": 31,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90061": {
+    "source": "night/shadow90061#2",
+    "name": "城根潜伏",
+    "profile": "prowl",
+    "size": 168,
+    "group": 7,
+    "width": 168,
+    "height": 80,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 563,
+    "actions": {
+      "arrive": 6,
+      "idle": 64,
+      "walk": 19,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90061.png"
+  },
+  "90062": {
+    "source": "ivory2#3",
+    "name": "破城背刃",
+    "profile": "march",
+    "size": 274,
+    "group": 8,
+    "width": 216,
+    "height": 274,
+    "bones": 21,
+    "slots": 2,
+    "vertices": 255,
+    "actions": {
+      "arrive": 6,
+      "idle": 104,
+      "walk": 31,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90071": {
+    "source": "night/shadow90071#2",
+    "name": "走失碑",
+    "profile": "march",
+    "size": 168,
+    "group": 8,
+    "width": 111,
+    "height": 168,
+    "bones": 11,
+    "slots": 2,
+    "vertices": 564,
+    "actions": {
+      "arrive": 6,
+      "idle": 97,
+      "walk": 22,
+      "hurt": 7,
+      "depart": 8
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90071.png"
+  },
+  "90072": {
+    "source": "ivory2#4",
+    "name": "篆面六臂",
+    "profile": "orbit",
+    "size": 274,
+    "group": 8,
+    "width": 254,
+    "height": 274,
+    "bones": 20,
+    "slots": 2,
+    "vertices": 245,
+    "actions": {
+      "arrive": 6,
+      "idle": 137,
+      "walk": 45,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "90081": {
+    "source": "night/shadow90081#2",
+    "name": "鸢尾照卷",
+    "profile": "swim",
+    "size": 168,
+    "group": 8,
+    "width": 168,
+    "height": 109,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 548,
+    "actions": {
+      "arrive": 6,
+      "idle": 80,
+      "walk": 26,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/90081.png"
+  },
+  "90082": {
+    "source": "ivory2#5",
+    "name": "缝页藏经",
+    "profile": "march",
+    "size": 274,
+    "group": 9,
+    "width": 212,
+    "height": 274,
+    "bones": 22,
+    "slots": 2,
+    "vertices": 189,
+    "actions": {
+      "arrive": 6,
+      "idle": 126,
+      "walk": 31,
+      "hurt": 7,
+      "depart": 8
+    }
+  },
+  "100001": {
+    "source": "night/shadow100001#2",
+    "name": "残金流",
+    "profile": "drift",
+    "size": 168,
+    "group": 9,
+    "width": 157,
+    "height": 168,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 543,
+    "actions": {
+      "arrive": 6,
+      "idle": 81,
+      "walk": 26,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/100001.png"
+  },
+  "100002": {
+    "source": "night/shadow100002#2",
+    "name": "回澜流",
+    "profile": "drift",
+    "size": 168,
+    "group": 9,
+    "width": 168,
+    "height": 168,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 541,
+    "actions": {
+      "arrive": 6,
+      "idle": 91,
+      "walk": 28,
+      "hurt": 7,
+      "depart": 8
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/100002.png"
+  },
+  "100003": {
+    "source": "night/shadow100003#2",
+    "name": "焦火流",
+    "profile": "drift",
+    "size": 168,
+    "group": 9,
+    "width": 166,
+    "height": 168,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 542,
+    "actions": {
+      "arrive": 6,
+      "idle": 64,
+      "walk": 23,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/100003.png"
+  },
+  "100004": {
+    "source": "night/shadow100004#2",
+    "name": "走电流",
+    "profile": "drift",
+    "size": 168,
+    "group": 10,
+    "width": 168,
+    "height": 168,
+    "bones": 9,
+    "slots": 2,
+    "vertices": 552,
+    "actions": {
+      "arrive": 6,
+      "idle": 56,
+      "walk": 21,
+      "hurt": 5,
+      "depart": 5
+    },
+    "cels": 12,
+    "walk": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sheet": "night/frames/100004.png"
+  }
+}

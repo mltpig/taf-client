@@ -1,0 +1,737 @@
+{
+  "assets/resources/icon/hero/hero10001.png": [
+    "paper1#1",
+    "mounts#1",
+    10001
+  ],
+  "assets/resources/icon/hero/hero10002.png": [
+    "paper1#2",
+    "mounts#1",
+    10002
+  ],
+  "assets/resources/icon/hero/hero10003.png": [
+    "paper1#3",
+    "mounts#1",
+    10003
+  ],
+  "assets/resources/icon/hero/hero10004.png": [
+    "paper1#4",
+    "mounts#1",
+    10004
+  ],
+  "assets/resources/icon/hero/hero10005.png": [
+    "paper2#1",
+    "mounts#1",
+    10005
+  ],
+  "assets/resources/icon/hero/hero10006.png": [
+    "paper2#2",
+    "mounts#1",
+    10006
+  ],
+  "assets/resources/icon/hero/hero10007.png": [
+    "paper2#3",
+    "mounts#1",
+    10007
+  ],
+  "assets/resources/icon/hero/hero10008.png": [
+    "paper2#4",
+    "mounts#1",
+    10008
+  ],
+  "assets/resources/icon/hero/hero10009.png": [
+    "paper3#1",
+    "mounts#1",
+    10009
+  ],
+  "assets/resources/icon/hero/hero10010.png": [
+    "mist-selected#1",
+    "mounts#1",
+    10010
+  ],
+  "assets/resources/icon/hero/hero10011.png": [
+    "paper3#3",
+    "mounts#1",
+    10011
+  ],
+  "assets/resources/icon/hero/hero10012.png": [
+    "paper3#4",
+    "mounts#1",
+    10012
+  ],
+  "assets/resources/icon/hero/hero10013.png": [
+    "paper4#1",
+    "mounts#1",
+    10013
+  ],
+  "assets/resources/icon/hero/hero10015.png": [
+    "paper4#2",
+    "mounts#1",
+    10015
+  ],
+  "assets/resources/icon/hero/hero10016.png": [
+    "paper4#3",
+    "mounts#1",
+    10016
+  ],
+  "assets/resources/icon/hero/hero10017.png": [
+    "paper4#4",
+    "mounts#1",
+    10017
+  ],
+  "assets/resources/icon/hero/hero10018.png": [
+    "paper5#1",
+    "mounts#1",
+    10018
+  ],
+  "assets/resources/icon/hero/hero10019.png": [
+    "paper5#2",
+    "mounts#1",
+    10019
+  ],
+  "assets/resources/icon/hero/hero10020.png": [
+    "paper5#3",
+    "mounts#1",
+    10020
+  ],
+  "assets/resources/icon/hero/hero10021.png": [
+    "paper5#4",
+    "mounts#1",
+    10021
+  ],
+  "assets/resources/icon/hero/hero10022.png": [
+    "paper6#1",
+    "mounts#1",
+    10022
+  ],
+  "assets/resources/icon/hero/hero10023.png": [
+    "paper6#2",
+    "mounts#1",
+    10023
+  ],
+  "assets/resources/icon/hero/hero10024.png": [
+    "paper6#3",
+    "mounts#1",
+    10024
+  ],
+  "assets/resources/icon/hero/hero10025.png": [
+    "paper6#4",
+    "mounts#1",
+    10025
+  ],
+  "assets/resources/icon/hero/hero10026.png": [
+    "paper7#1",
+    "mounts#1",
+    10026
+  ],
+  "assets/resources/icon/hero/hero10027.png": [
+    "paper7#2",
+    "mounts#1",
+    10027
+  ],
+  "assets/resources/icon/hero/hero10028.png": [
+    "paper7#3",
+    "mounts#1",
+    10028
+  ],
+  "assets/resources/icon/hero/hero10029.png": [
+    "paper7#4",
+    "mounts#1",
+    10029
+  ],
+  "assets/resources/icon/hero/hero10030.png": [
+    "paper8#1",
+    "mounts#1",
+    10030
+  ],
+  "assets/resources/icon/hero/hero10031.png": [
+    "paper8#2",
+    "mounts#1",
+    10031
+  ],
+  "assets/resources/icon/hero/hero10032.png": [
+    "paper8#3",
+    "mounts#1",
+    10032
+  ],
+  "assets/resources/icon/hero/hero10033.png": [
+    "paper8#4",
+    "mounts#1",
+    10033
+  ],
+  "assets/resources/icon/hero/hero100030.png": [
+    "paper1#1",
+    "",
+    10001
+  ],
+  "assets/resources/icon/hero/hero100031.png": [
+    "paper1#2",
+    "",
+    10002
+  ],
+  "assets/resources/icon/hero/hero100032.png": [
+    "mist-selected#1",
+    "",
+    10010
+  ],
+  "assets/resources/icon/hero/hero10040.png": [
+    "paper4#4",
+    "",
+    10017
+  ],
+  "assets/resources/icon/hero/hero10060.png": [
+    "paper5#2",
+    "",
+    10019
+  ],
+  "assets/resources/icon/prop/15002.png": [
+    "paper1#1",
+    "mounts#2",
+    10001
+  ],
+  "assets/resources/icon/prop/15003.png": [
+    "paper1#2",
+    "mounts#2",
+    10002
+  ],
+  "assets/resources/icon/prop/15004.png": [
+    "paper1#3",
+    "mounts#2",
+    10003
+  ],
+  "assets/resources/icon/prop/15005.png": [
+    "paper1#4",
+    "mounts#2",
+    10004
+  ],
+  "assets/resources/icon/prop/15006.png": [
+    "paper2#1",
+    "mounts#2",
+    10005
+  ],
+  "assets/resources/icon/prop/15007.png": [
+    "paper2#2",
+    "mounts#2",
+    10006
+  ],
+  "assets/resources/icon/prop/15008.png": [
+    "paper2#3",
+    "mounts#2",
+    10007
+  ],
+  "assets/resources/icon/prop/15009.png": [
+    "paper2#4",
+    "mounts#2",
+    10008
+  ],
+  "assets/resources/icon/prop/15010.png": [
+    "paper3#1",
+    "mounts#2",
+    10009
+  ],
+  "assets/resources/icon/prop/15011.png": [
+    "mist-selected#1",
+    "mounts#2",
+    10010
+  ],
+  "assets/resources/icon/prop/15012.png": [
+    "paper3#3",
+    "mounts#2",
+    10011
+  ],
+  "assets/resources/icon/prop/15013.png": [
+    "paper3#4",
+    "mounts#2",
+    10012
+  ],
+  "assets/resources/icon/prop/15014.png": [
+    "paper4#1",
+    "mounts#2",
+    10013
+  ],
+  "assets/resources/icon/prop/15016.png": [
+    "paper4#2",
+    "mounts#2",
+    10015
+  ],
+  "assets/resources/icon/prop/15017.png": [
+    "paper4#3",
+    "mounts#2",
+    10016
+  ],
+  "assets/resources/icon/prop/15018.png": [
+    "paper4#4",
+    "mounts#2",
+    10017
+  ],
+  "assets/resources/icon/prop/15019.png": [
+    "paper5#1",
+    "mounts#2",
+    10018
+  ],
+  "assets/resources/icon/prop/15020.png": [
+    "paper5#2",
+    "mounts#2",
+    10019
+  ],
+  "assets/resources/icon/prop/15021.png": [
+    "paper5#3",
+    "mounts#2",
+    10020
+  ],
+  "assets/resources/icon/prop/15022.png": [
+    "paper5#4",
+    "mounts#2",
+    10021
+  ],
+  "assets/resources/icon/prop/15023.png": [
+    "paper6#1",
+    "mounts#2",
+    10022
+  ],
+  "assets/resources/icon/prop/15024.png": [
+    "paper6#2",
+    "mounts#2",
+    10023
+  ],
+  "assets/resources/icon/prop/15025.png": [
+    "paper6#3",
+    "mounts#2",
+    10024
+  ],
+  "assets/resources/icon/prop/15026.png": [
+    "paper6#4",
+    "mounts#2",
+    10025
+  ],
+  "assets/resources/icon/prop/15027.png": [
+    "paper7#1",
+    "mounts#2",
+    10026
+  ],
+  "assets/resources/icon/prop/15028.png": [
+    "paper7#2",
+    "mounts#2",
+    10027
+  ],
+  "assets/resources/icon/prop/15029.png": [
+    "paper7#3",
+    "mounts#2",
+    10028
+  ],
+  "assets/resources/icon/prop/15030.png": [
+    "paper7#4",
+    "mounts#2",
+    10029
+  ],
+  "assets/resources/icon/prop/15031.png": [
+    "paper8#1",
+    "mounts#2",
+    10030
+  ],
+  "assets/resources/icon/prop/15032.png": [
+    "paper8#2",
+    "mounts#2",
+    10031
+  ],
+  "assets/resources/icon/prop/15033.png": [
+    "paper8#3",
+    "mounts#2",
+    10032
+  ],
+  "assets/resources/icon/prop/15034.png": [
+    "paper8#4",
+    "mounts#2",
+    10033
+  ],
+  "assets/resources/icon/prop/14001.png": [
+    "rewards#1",
+    "",
+    14001
+  ],
+  "assets/resources/icon/prop/16001.png": [
+    "rewards#2",
+    "",
+    16001
+  ],
+  "assets/resources/icon/prop/16002.png": [
+    "rewards#3",
+    "",
+    16002
+  ],
+  "assets/resources/icon/prop/16003.png": [
+    "rewards#4",
+    "",
+    16003
+  ],
+  "assets/resources/icon/prop/16004.png": [
+    "rewards#5",
+    "",
+    16004
+  ],
+  "assets/resources/icon/prop/16005.png": [
+    "rewards#6",
+    "",
+    16005
+  ],
+  "assets/resources/icon/prop/16006.png": [
+    "rewards#7",
+    "",
+    16006
+  ],
+  "assets/resources/icon/prop/16007.png": [
+    "rewards#8",
+    "",
+    16007
+  ],
+  "assets/resources/icon/prop/16008.png": [
+    "rewards#9",
+    "",
+    16008
+  ],
+  "assets/resources/icon/prop/16009.png": [
+    "rewards#10",
+    "",
+    16009
+  ],
+  "assets/resources/icon/prop/16010.png": [
+    "rewards#11",
+    "",
+    16010
+  ],
+  "assets/resources/icon/prop/ad1.png": [
+    "rewards#12",
+    "",
+    "ad1"
+  ],
+  "assets/resources/icon/prop/ad2.png": [
+    "rewards#13",
+    "",
+    "ad2"
+  ],
+  "assets/resources/icon/prop/ad3.png": [
+    "rewards#14",
+    "",
+    "ad3"
+  ],
+  "assets/resources/icon/prop/ad4.png": [
+    "rewards#15",
+    "",
+    "ad4"
+  ],
+  "assets/resources/icon/prop/ad5.png": [
+    "rewards#16",
+    "",
+    "ad5"
+  ],
+  "assets/resources/icon/prop/prop.png": [
+    "rewards#3",
+    "mounts#4",
+    16002
+  ],
+  "assets/resources/icon/lord/lord.png": [
+    "keeper#1",
+    "",
+    "lord"
+  ],
+  "assets/resources/icon/monster/monster99999.png": [
+    "lanterns#1",
+    "",
+    50000
+  ],
+  "assets/resources/icon/monster/monster10001.png": [
+    "night/shadow50001#2",
+    "mounts#3",
+    50001
+  ],
+  "assets/resources/icon/monster/monster10002.png": [
+    "night/shadow50002#2",
+    "mounts#3",
+    50002
+  ],
+  "assets/resources/icon/monster/monster10003.png": [
+    "ivory1#1",
+    "mounts#3",
+    50003
+  ],
+  "assets/resources/icon/monster/monster10011.png": [
+    "night/shadow50011#2",
+    "mounts#3",
+    50011
+  ],
+  "assets/resources/icon/monster/monster10012.png": [
+    "night/shadow50012#2",
+    "mounts#3",
+    50012
+  ],
+  "assets/resources/icon/monster/monster10013.png": [
+    "ivory1#2",
+    "mounts#3",
+    50013
+  ],
+  "assets/resources/icon/monster/monster10021.png": [
+    "night/shadow50021#2",
+    "mounts#3",
+    50021
+  ],
+  "assets/resources/icon/monster/monster10022.png": [
+    "night/shadow50022#2",
+    "mounts#3",
+    50022
+  ],
+  "assets/resources/icon/monster/monster10023.png": [
+    "ivory1#3",
+    "mounts#3",
+    50023
+  ],
+  "assets/resources/icon/monster/monster10031.png": [
+    "night/shadow50031#2",
+    "mounts#3",
+    50031
+  ],
+  "assets/resources/icon/monster/monster10032.png": [
+    "night/shadow50032#2",
+    "mounts#3",
+    50032
+  ],
+  "assets/resources/icon/monster/monster10033.png": [
+    "ivory1#4",
+    "mounts#3",
+    50033
+  ],
+  "assets/resources/icon/monster/monster10041.png": [
+    "night/shadow50041#2",
+    "mounts#3",
+    50041
+  ],
+  "assets/resources/icon/monster/monster10042.png": [
+    "night/shadow50042#2",
+    "mounts#3",
+    50042
+  ],
+  "assets/resources/icon/monster/monster10043.png": [
+    "ivory1#5",
+    "mounts#3",
+    50043
+  ],
+  "assets/resources/icon/monster/monster10051.png": [
+    "night/shadow50051#2",
+    "mounts#3",
+    50051
+  ],
+  "assets/resources/icon/monster/monster10052.png": [
+    "night/shadow50052#2",
+    "mounts#3",
+    50052
+  ],
+  "assets/resources/icon/monster/monster10053.png": [
+    "ivory1#6",
+    "mounts#3",
+    50053
+  ],
+  "assets/resources/icon/monster/monster99998.png": [
+    "lanterns#2",
+    "",
+    90000
+  ],
+  "assets/resources/icon/monster/monster90001.png": [
+    "night/shadow90001#2",
+    "mounts#3",
+    90001
+  ],
+  "assets/resources/icon/monster/monster90002.png": [
+    "ivory1#7",
+    "mounts#3",
+    90002
+  ],
+  "assets/resources/icon/monster/monster90011.png": [
+    "night/shadow90011#2",
+    "mounts#3",
+    90011
+  ],
+  "assets/resources/icon/monster/monster90012.png": [
+    "night/shadow90012#2",
+    "mounts#3",
+    90012
+  ],
+  "assets/resources/icon/monster/monster90013.png": [
+    "ivory1#8",
+    "mounts#3",
+    90013
+  ],
+  "assets/resources/icon/monster/monster90031.png": [
+    "night/shadow90031#2",
+    "mounts#3",
+    90031
+  ],
+  "assets/resources/icon/monster/monster90032.png": [
+    "night/shadow90032#2",
+    "mounts#3",
+    90032
+  ],
+  "assets/resources/icon/monster/monster90041.png": [
+    "night/shadow90041#2",
+    "mounts#3",
+    90041
+  ],
+  "assets/resources/icon/monster/monster90042.png": [
+    "shade-river#1",
+    "mounts#3",
+    90042
+  ],
+  "assets/resources/icon/monster/monster90051.png": [
+    "night/shadow90051#2",
+    "mounts#3",
+    90051
+  ],
+  "assets/resources/icon/monster/monster90052.png": [
+    "ivory2#2",
+    "mounts#3",
+    90052
+  ],
+  "assets/resources/icon/monster/monster90071.png": [
+    "night/shadow90071#2",
+    "mounts#3",
+    90071
+  ],
+  "assets/resources/icon/monster/monster90072.png": [
+    "ivory2#4",
+    "mounts#3",
+    90072
+  ],
+  "assets/resources/icon/monster/monster100001.png": [
+    "night/shadow100001#2",
+    "mounts#3",
+    100001
+  ],
+  "assets/resources/icon/monster/monster100002.png": [
+    "night/shadow100002#2",
+    "mounts#3",
+    100002
+  ],
+  "assets/resources/icon/monster/monster100003.png": [
+    "night/shadow100003#2",
+    "mounts#3",
+    100003
+  ],
+  "assets/resources/icon/monster/monster100004.png": [
+    "night/shadow100004#2",
+    "mounts#3",
+    100004
+  ],
+  "assets/resources/icon/monster/monster10004.png": [
+    "night/shadow90061#2",
+    "",
+    90061
+  ],
+  "assets/resources/icon/monster/monster10005.png": [
+    "ivory2#3",
+    "",
+    90062
+  ],
+  "assets/resources/icon/monster/monster10006.png": [
+    "night/shadow90081#2",
+    "",
+    90081
+  ],
+  "assets/resources/icon/monster/monster10007.png": [
+    "ivory2#5",
+    "",
+    90082
+  ],
+  "assets/resources/icon/monster/monster10008.png": [
+    "ivory2#2",
+    "",
+    90052
+  ],
+  "assets/resources/icon/monster/monster10009.png": [
+    "ivory2#4",
+    "",
+    90072
+  ],
+  "assets/resources/icon/monster/monster10010.png": [
+    "ivory1#6",
+    "",
+    50053
+  ],
+  "assets/resources/icon/monster/s1.png": [
+    "ivory1#1",
+    "mounts#3",
+    50003
+  ],
+  "assets/resources/icon/monster/s2.png": [
+    "ivory1#2",
+    "mounts#3",
+    50013
+  ],
+  "assets/resources/icon/monster/s3.png": [
+    "ivory1#3",
+    "mounts#3",
+    50023
+  ],
+  "assets/resources/icon/monster/s4.png": [
+    "ivory1#4",
+    "mounts#3",
+    50033
+  ],
+  "assets/resources/icon/monster/s5.png": [
+    "ivory1#5",
+    "mounts#3",
+    50043
+  ],
+  "assets/resources/icon/monster/s6.png": [
+    "ivory1#6",
+    "mounts#3",
+    50053
+  ],
+  "assets/resources/icon/monster/ss2.png": [
+    "ivory1#7",
+    "mounts#3",
+    90002
+  ],
+  "assets/resources/icon/monster/ss3.png": [
+    "echo1#1",
+    "mounts#3",
+    "seal10001"
+  ],
+  "assets/resources/icon/monster/ss4.png": [
+    "ivory1#8",
+    "mounts#3",
+    90013
+  ],
+  "assets/resources/icon/monster/ss5.png": [
+    "night/shadow90032#2",
+    "mounts#3",
+    90032
+  ],
+  "assets/resources/icon/monster/ss6.png": [
+    "shade-river#1",
+    "mounts#3",
+    90042
+  ],
+  "assets/resources/icon/monster/ss7.png": [
+    "echo1#10",
+    "mounts#3",
+    "seal10010"
+  ],
+  "assets/resources/icon/monster/ss8.png": [
+    "ivory2#3",
+    "mounts#3",
+    90062
+  ],
+  "assets/resources/icon/monster/ss9.png": [
+    "ivory2#4",
+    "mounts#3",
+    90072
+  ],
+  "assets/resources/icon/monster/ss10.png": [
+    "ivory2#5",
+    "mounts#3",
+    90082
+  ],
+  "assets/resources/icon/monster/s10.png": [
+    "ivory2#2",
+    "mounts#3",
+    90052
+  ]
+}

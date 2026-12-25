@@ -33,6 +33,7 @@ class XHR {
     abort() { this.onerror() }
 }
 const modules = {
+    ModuTables: require("../scripts/load-modu.cjs"),
     GameManager: {default:{addLoading(){loading++},delLoading(){loading--},setServerTime(){}}},
     PlayerManager: {default: player}, GameUtils: {default:{messageHint: msg => hints.push(msg)}},
     GameView: {default:function(){}}, Ver:{default:{version:1149}},

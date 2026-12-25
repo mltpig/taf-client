@@ -1,0 +1,24 @@
+{ loaded: 147 }
+{
+  deployed: [
+    [ 10001, 2048, 55, 3 ],
+    [ 10002, 2048, 55, 3 ],
+    [ 10010, 2048, 55, 3 ],
+    [ 10017, 2048, 55, 3 ]
+  ]
+}
+{
+  stress: {
+    reused: true,
+    angle: -6.2939410271991445,
+    types: 41,
+    units: 66,
+    lord: 102,
+    shield: 80002,
+    fallen: 0
+  }
+}
+{
+  summary: { counts: { hit: 23, fall: 14, strike: 11 }, alive: 13, actors: 4 },
+  errors: []
+}

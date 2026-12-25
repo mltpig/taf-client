@@ -1,6 +1,7 @@
+import {swift} from '../InkRepertoire'
+import PlayerManager from "../../manager/PlayerManager"
 import CCAnimation from "../../../framework/creator/CCAnimation";
-import { getMoveVector } from "../../../framework/utils/MoveUtil";
-import { CAMPTYPE, NODEPOOLTYPE, STATETYPE } from "../../other/FightEnum";
+import { NODEPOOLTYPE } from "../../other/FightEnum";
 import ActorBase from "../ActorBase";
 import UnitBase from "../UnitBase";
 
@@ -18,6 +19,7 @@ export default class BulletBase extends UnitBase {
     public hited: boolean = false;
     public attacker: ActorBase;
 
+    public inkFinal = false
     public aniNode: cc.Node;
 
     onLoad () {
@@ -54,10 +56,49 @@ export default class BulletBase extends UnitBase {
         }
 
         // 子弹样式
+        this.showFlight()
+    }
+
+    private frames: cc.SpriteFrame[]
+    private rate = 1
+    private elapsed = 0
+    private tailX: number
+    private tailY: number
+    private brushed = false
+
+    protected showFlight () {
+        this.aniNode.setPosition(0,0)
+        this.aniNode.setAnchorPoint(.5,.5)
         this.aniNode.angle = 180 * this.data.res_dir
-        if (parseInt(this.data.res) != 0) {
-            let effect = this.aniNode.getComponent(CCAnimation)
-            this.fm.playEffect(effect, "bullet/", this.data.res, cc.WrapMode.Loop)
+        this.aniNode.scale = 1
+        this.aniNode.opacity = PlayerManager.isForbidEffect ? 0 : 255
+        const sprite = this.aniNode.getComponent(cc.Sprite)
+        sprite.type = cc.Sprite.Type.SIMPLE
+        sprite.sizeMode = cc.Sprite.SizeMode.TRIMMED
+        sprite.spriteFrame = null
+        // A delayed area or instant wave has a single visual on the
+        // stage. Leave the original, invisible simulation node intact.
+        const id=+this.data.id%900000000
+        if(id===100012||swift.has(id))return
+        this.brushed = this.fm.ink.dress(this.data, this.aniNode)
+        // Target and velocity are assigned after setData. Never flash a
+        // default left-facing image on the first frame of a pooled shot.
+        if(this.brushed)this.aniNode.opacity=0
+        if (this.brushed || !parseInt(this.data.res)) return
+        const [key, rate] = this.data.res.split(",")
+        const atlas = this.fm.inkBullets.get(key)
+        if (!atlas) return
+        this.rate = +rate || 1
+        this.frames = atlas.getSpriteFrames()
+        sprite.spriteFrame = this.frames[0]
+    }
+
+    update2 (dt: number) {
+        super.update2(dt)
+        this.elapsed += dt
+        if (this.frames && this.frames.length > 1) {
+            const i = Math.floor(this.elapsed * this.rate * this.frames.length) % this.frames.length
+            this.aniNode.getComponent(cc.Sprite).spriteFrame = this.frames[i]
         }
     }
     
@@ -67,6 +108,20 @@ export default class BulletBase extends UnitBase {
 
         let scaley = Math.abs(angle) >= 90 && Math.abs(angle) <= 270 ? -1 : 1
         this.aniNode.scaleY = scaley
+        if (this.elapsed > 0) {
+            if (this.brushed) this.aniNode.angle=+this.data.id%900000000===100262?270:180
+            if (this.brushed) this.fm.ink.flight(+this.data.id,this.node,this.node.angle+180,this.elapsed,this.aniNode)
+            const x = this.node.x, y = this.node.y
+            const dx = x-this.tailX, dy = y-this.tailY
+            const gap = this.brushed ? 19 : 37
+            if (dx*dx+dy*dy >= gap*gap) {
+                if ((this.brushed || this.frames) && !this.fm.ink.tide.handDrawn(this.aniNode)) {
+                    this.fm.ink.trail(+this.data.id, this.node, this.node.angle+180, dx, dy)
+                }
+                this.tailX=x
+                this.tailY=y
+            }
+        }
     }
 
     setAttacker (attacker: ActorBase) {
@@ -75,6 +130,8 @@ export default class BulletBase extends UnitBase {
     
     setStartPos (pos: cc.Vec2) {
         this.node.setPosition(pos)
+        this.tailX=pos.x
+        this.tailY=pos.y
     }
 
     setTarget (target: ActorBase) {
@@ -101,11 +158,14 @@ export default class BulletBase extends UnitBase {
         let size: Array<number> = JSON.parse(this.data.hurtRect)
         if (size.length == 0) { return }
 
-        this.fm.pveScene.createHurtRects({
+        const field = {
             pos: pos,
             fight: this.realFight,
             bAttr: this.data,
-        })
+            origin: this.node
+        }
+        const area = this.fm.pveScene.createHurtRects(field)
+        area.inkFinal = this.inkFinal
     }
     
     onCollisionEnter (other, self) {
@@ -120,6 +180,8 @@ export default class BulletBase extends UnitBase {
     }
 
     clear () {
+        this.fm.ink.tide.release(this.aniNode)
+        this.fm.ink.blade.release(this.aniNode)
         this.aniNode.getComponent(CCAnimation).clear()
         this.node.removeComponent(this)
         this.fm.putPool(NODEPOOLTYPE.bullet, this.node)

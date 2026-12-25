@@ -27,7 +27,7 @@ export default class MapPoint2 extends GameView {
     setData (data: MAPDATA) {
         this.data = data
         this.mapName.string = data.name
-        this.mapDes.string = data.small_des
+        this.mapDes.string = data.small_des || data.des.split("。")[0]
 
         DisUtils.replaceSprite(PATHS.monster + "/" + data.img, this.bossImage)
     }

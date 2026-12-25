@@ -1,3 +1,8 @@
+import BrushScene from "../module/pve/BrushScene"
+import InkStage from "./InkStage"
+import { UI_ZORDER } from "../../framework/utils/Enumer"
+import FlyItem from "../module/pve/FlyItem"
+import ActorBase from "./ActorBase"
 import CCAnimation from "../../framework/creator/CCAnimation"
 import DisUtils from "../../framework/utils/DisUtils"
 import EventDispatcher from "../../framework/utils/EventDispatcher"
@@ -26,13 +31,15 @@ interface RUNECDDATA {
  * 战斗的一些基础逻辑处理
  */
 class FightManager {
-    // 备注： 必须private 否则子类不会创建新的
-    private static instance_: FightManager
-    static getInstance (): FightManager {
-        if (!this.instance_) {
-            this.instance_ = new FightManager()
+    // Retain a distinct instance per mode, even when a subclass is requested first.
+    private static instances = new Map<Function, FightManager>()
+    static getInstance<T extends FightManager>(this: new () => T): T {
+        let fm = FightManager.instances.get(this)
+        if (!fm) {
+            fm = new this()
+            FightManager.instances.set(this, fm)
         }
-        return FightManager.instance_
+        return fm as T
     }
 
     // 预制体(外部加载处理)
@@ -41,6 +48,15 @@ class FightManager {
     private spriteAtlas: Map<string, cc.SpriteAtlas> = new Map();
 
     //pvescene
+    public ink: InkStage
+    private drawings:cc.Texture2D
+    private breathPaint:cc.EffectAsset
+    private current:cc.Texture2D
+    private tidePaint: cc.EffectAsset
+    private edgePaint: cc.EffectAsset
+    private contactPaint: cc.EffectAsset
+    private strokes: cc.SpriteAtlas
+    public inkBullets = new Map<string, cc.SpriteAtlas>()
     public pveScene: PveScene;
     // 地图节点
     public tiledNode: cc.Node;
@@ -66,6 +82,7 @@ class FightManager {
     public waveId: string;
     // 自定义
     public customData: any;
+    public brush: BrushScene
     // 关卡数据
     public stageDatas: Array<WAVESTAGEDATA>;
     // 时间
@@ -108,9 +125,6 @@ class FightManager {
     public nodePools: Array<cc.NodePool>;
     // 游戏速度
     public speed: string;
-    // 符文刷新次数
-    public runeRefresh: string;
-    public runeStart: boolean;
     // 超级加速
     public superFast: boolean;
     // 当前游戏速度
@@ -170,6 +184,15 @@ class FightManager {
      */
     init (pveScene: PveScene, tiledNode: cc.Node) {
         this.pveScene = pveScene
+        this.ink = pveScene.canvas.addComponent(InkStage)
+        this.ink.fm = this
+        this.ink.atlas = this.strokes
+        this.ink.surface.effect = this.contactPaint
+        this.ink.blade.effect = this.edgePaint
+        this.ink.tide.effect = this.tidePaint
+        this.ink.tide.install(this.current)
+        this.ink.tide.breathEffect=this.breathPaint
+        this.ink.tide.installBreath(this.drawings)
         this.tiledNode = tiledNode
         this.battleList = []
         this.uniqueId_ = 0
@@ -200,8 +223,6 @@ class FightManager {
         this.artifacts = []
         this.cdList.clear()
         this.speed = ES(1)
-        this.runeRefresh = ES(0);
-        this.runeStart = true;
         this.superFast = false;
         this.gameSpeed = ES(1);
         this.flyNumber = 0;
@@ -284,7 +305,7 @@ class FightManager {
 
         this.startFightModel(list)
 
-        PlayerManager.refreshFightBattle(this.mapId, list)
+        if (!this.brush) PlayerManager.refreshFightBattle(this.mapId, list)
     }
 
     startFightModel (list: Array<BATTLEHEROLOCALDATA>) { }
@@ -472,25 +493,18 @@ class FightManager {
         return DS(this.curRandom) > 0 
     }
 
-    // 选择符文
+    // 普通河灯一次选一件，自选试炼允许批量确认。
+    protected readonly runeSelection: RUNESELECTTYPE = RUNESELECTTYPE.single
+
     selectRune () {
         if (!this.canRandom()) { return }
         this.pauseGame()
-        
-        if (this.runeStart) {
-            LayerManager.pop({
-                script: "RuneSelectLayer",
-                prefab: PATHS.fight + "/runeSelectLayer",
-                opacity: 180,
-                data: RUNESELECTTYPE.single,
-            })
-        } else {
-            LayerManager.pop({
-                script: "RandomLayer",
-                prefab: PATHS.fight + "/randomLayer",
-                opacity: 180,
-            })
-        }
+        LayerManager.pop({
+            script: "RuneSelectLayer",
+            prefab: PATHS.fight + "/runeSelectLayer",
+            opacity: 180,
+            data: this.runeSelection,
+        })
     }
 
     // 选择钢铁符文
@@ -498,8 +512,8 @@ class FightManager {
         if (this.canMachine()) {
             this.pauseGame()
             LayerManager.pop({
-                script: "MachineLayer",
-                prefab: PATHS.fight + "/machineLayer",
+                script: "MachineSelectLayer",
+                prefab: PATHS.fight + "/machineSelectLayer",
                 opacity: 180,
             })
         } else {
@@ -558,7 +572,15 @@ class FightManager {
     }
 
     playEffect (clip: CCAnimation, path: string, res: string, wrapMode?: cc.WrapMode) {
+        if (path === "buff/" && (parseInt(res) === 30006 || parseInt(res) === 30001) &&
+            this.ink && this.ink.mark(clip.node)) return
         if (PlayerManager.isForbidEffect) { return }    // 不显示特效
+        if (path === "buff/" && parseInt(res) === 30006) {
+            // Keep the persistent chill at the feet, clear of weapon and face.
+            clip.node.setPosition(0,-17)
+            clip.node.scale = .44
+            clip.node.opacity = 203
+        }
         clip.play(path, res, wrapMode)
     }
 
@@ -566,40 +588,51 @@ class FightManager {
 
     // 加载
     loadPrefabs (callback: Function) {
-        let self = this
-        let index = 0
-        let fightList = [ "skillDrag", ]
-        
-        let getSpriteAtlas = function () {
-            cc.resources.load("plist/" + fightList[index], cc.SpriteAtlas, (err, atlas) => {
-                self.spriteAtlas.set(fightList[index], <cc.SpriteAtlas>atlas)
-                index = index + 1
-
-                if (index >= fightList.length) {
-                    callback()
-                } else {
-                    getSpriteAtlas()
-                }
-            });
+        // The prefabs, effects and projectile atlases are independent.
+        // Hold the scene transition until every group has finished.
+        let pending = 1
+        const ready = () => { if (!--pending) callback() }
+        const ink = <T extends cc.Asset>(name: string, type: typeof cc.Asset & {new(): T}, assign: (asset: T) => void) => {
+            pending++
+            cc.resources.load<T>("inkFx/" + name, type, (err, asset) => {
+                if (!err && asset) assign(asset.addRef() as T)
+                else cc.warn("inkFx/" + name, err)
+                ready()
+            })
         }
-
-        cc.resources.loadDir(PATHS.fight, function (err, assets) {
-            for (const key in assets) {
-                const element = <cc.Prefab>assets[key];
-                self.prefabs.set(element.name, element)
+        ink("riverArts", cc.Texture2D, a => this.drawings = a)
+        ink("current", cc.Texture2D, a => this.current = a)
+        ink("river", cc.EffectAsset, a => this.breathPaint = a)
+        ink("tide", cc.EffectAsset, a => this.tidePaint = a)
+        ink("edge", cc.EffectAsset, a => this.edgePaint = a)
+        ink("contact", cc.EffectAsset, a => this.contactPaint = a)
+        ink("stroke", cc.SpriteAtlas, a => this.strokes = a)
+        pending++
+        cc.resources.load(PATHS.plist + "/skillDrag", cc.SpriteAtlas, (err, atlas) => {
+            if (err) cc.warn("skillDrag", err)
+            else this.spriteAtlas.set("skillDrag", atlas as cc.SpriteAtlas)
+            ready()
+        })
+        pending++
+        cc.resources.loadDir("animation/bullet", cc.SpriteAtlas, (err, atlases) => {
+            if (err) cc.warn("animation/bullet", err)
+            for (const a of atlases || []) {
+                this.inkBullets.set(a.name.replace(/\.plist$/, ""), a.addRef() as cc.SpriteAtlas)
             }
-            getSpriteAtlas()
-        });
+            ready()
+        })
+        pending++
+        cc.resources.loadDir<cc.Prefab>(PATHS.fight, cc.Prefab, (err, assets) => {
+            if (err) cc.warn(PATHS.fight, err)
+            for (const asset of assets || []) this.prefabs.set(asset.name, asset)
+            ready()
+        })
+        ready()
     }
 
-    // 释放 reelease
     releasePrefabs () {
-        this.prefabs.forEach((value , key) =>{
-            cc.resources.release("prefab/fight/" + key, cc.Prefab)
-        });
-        this.spriteAtlas.forEach((value , key) =>{
-            cc.resources.release("plist/" + key, cc.SpriteAtlas)
-        });
+        this.prefabs.forEach((_, key) => cc.resources.release(PATHS.fight + "/" + key, cc.Prefab))
+        this.spriteAtlas.forEach((_, key) => cc.resources.release(PATHS.plist + "/" + key, cc.SpriteAtlas))
         this.prefabs.clear()
         this.spriteAtlas.clear()
     }
@@ -803,6 +836,7 @@ class FightManager {
     }
     
     putPool (type: NODEPOOLTYPE, node: cc.Node) {
+        if (type === NODEPOOLTYPE.monster && this.ink) this.ink.releaseContact(node)
         this.nodePools[type].put(node)
     }
 
@@ -837,8 +871,21 @@ class FightManager {
 
     /****************************** 游戏的暂停和恢复 ******************************/
 
+    private pauseActorArt (paused: boolean) {
+        for (const actor of this.pveScene.monsters) {
+            if (paused) actor._buffs.pauseEffect()
+            else actor._buffs.resumeEffect()
+            if (!actor.effectNode) continue
+            for (const child of actor.effectNode.children) {
+                const clip = child.getComponent(CCAnimation)
+                if (clip) paused ? clip.pause() : clip.resume()
+            }
+        }
+    }
+
     pauseGame () {
         this.isPause = true
+        this.pauseActorArt(true)
         for (let i = 0; i < this.pveScene.heros.length; i++) {
             this.pveScene.heros[i]._buffs.pauseEffect()
         }
@@ -852,6 +899,7 @@ class FightManager {
 
     resumeGame () {
         this.isPause = false
+        this.pauseActorArt(false)
         for (let i = 0; i < this.pveScene.heros.length; i++) {
             this.pveScene.heros[i]._buffs.resumeEffect()
         }
@@ -948,10 +996,17 @@ class FightManager {
         hero.setJob(data)
     }
 
-    flyNum (word: string, type: FLYTYPE = FLYTYPE.hurt, pos: cc.Vec2) {
-        if (this.flyNumber > 200) { return }
-        this.flyNumber = this.flyNumber + 1
-        GameUtils.fly(word, type, pos)
+    flyNum (word: string, type: FLYTYPE, pos: {x:number,y:number}, target?: ActorBase) {
+        if (this.flyNumber >= 200 || PlayerManager.isForbidNumber) return
+        const node = this.getPool(NODEPOOLTYPE.fly, this.getPrefabByName("flyItem"))
+        this.ink.layer(UI_ZORDER.flyZoder).addChild(node)
+        this.flyNumber++
+        this.ink.trackNumber(node.getComponent(FlyItem), word, type === FLYTYPE.crit, pos, target)
+    }
+
+    recycleInkNumber (node: cc.Node) {
+        this.flyNumber--
+        this.putPool(NODEPOOLTYPE.fly, node)
     }
 
     /****************************** 游戏速率的问题 ******************************/
@@ -999,7 +1054,6 @@ class FightManager {
 
         this.curScore = data.curScore
         this.curRandom = data.curRandom
-        this.runeRefresh = data.runeRefresh
         this.allHurt = DS(data.allHurt)
 
         // 符文
@@ -1105,7 +1159,6 @@ class FightManager {
             curScore: this.curScore,
             curRandom: this.curRandom,
             curJob: this.curJob,
-            runeRefresh: this.runeRefresh,
             allHurt: ES(this.allHurt),
             equips: equips,
             artifacts: artifacts,
@@ -1139,6 +1192,28 @@ class FightManager {
     }
 
     clear () {
+        this.brush = null
+        this.isPause = false
+        // A paper battle owns InkStage on a child. Cocos may already have
+        // destroyed the component before clearing the parent scene.
+        if (this.ink?.fm === this) this.ink.close()
+        this.ink = null
+        if (this.breathPaint) this.breathPaint.decRef()
+        if (this.drawings) this.drawings.decRef()
+        this.drawings=null
+        this.breathPaint=null
+        if (this.current) this.current.decRef()
+        this.current=null
+        if (this.tidePaint) this.tidePaint.decRef()
+        this.tidePaint = null
+        if (this.edgePaint) this.edgePaint.decRef()
+        this.edgePaint = null
+        if (this.contactPaint) this.contactPaint.decRef()
+        this.contactPaint = null
+        if (this.strokes) this.strokes.decRef()
+        this.strokes = null
+        this.inkBullets.forEach(a => a.decRef())
+        this.inkBullets.clear()
         this.heroHurt.clear()
         this.cachePoint.clear()
         this.cacheMonster.clear()

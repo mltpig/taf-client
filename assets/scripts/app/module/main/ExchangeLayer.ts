@@ -1,3 +1,4 @@
+import {uiCopy,formatCopy} from "../pve/ModuTables"
 import List from "../../../framework/creator/List";
 import HeroManager from "../../manager/HeroManager";
 import PlayerManager from "../../manager/PlayerManager";
@@ -35,11 +36,25 @@ export default class ExchangeLayer extends GameView {
         this.heroData = HeroManager.heroData
         this.heroList.numItems = this.heroData.length
         this.showSoul()
-        this.costTxt.string = "消耗数量:0"
+        this.selectQuantity(1)
+        this.costTxt.string = uiCopy.ExchangeLayer.onLoad
+    }
+
+    private selectQuantity (count: number) {
+        this.exNum = count
+        const price = count * DS(Contants.S2P)
+        this.getCpByType("tipsTxt",cc.Label).string = formatCopy(uiCopy.ExchangeLayer.selectQuantity, count, price)
+        const quantities=[1,10,100]
+        quantities.forEach((n,i)=>{
+            const label=this.getCpByType("num"+(i+1)+"Txt",cc.Label)
+            label.string=n===count?formatCopy(uiCopy.ExchangeLayer.selectQuantity2, n):"×"+n
+            label.enableBold=n===count
+            label.node.color=new cc.Color().fromHEX(n===count?"#FFE4A3":"#D1D9E5")
+        })
     }
 
     showSoul () {
-        this.numTxt.string = "灵魂碎片:" + DS(PlayerManager.soulNumber).toString()
+        this.numTxt.string = formatCopy(uiCopy.ExchangeLayer.showSoul, DS(PlayerManager.soulNumber).toString())
     }   
 
     onHeroListRender (item: cc.Node, idx: number) {
@@ -58,7 +73,7 @@ export default class ExchangeLayer extends GameView {
         let cost: number = (m + this.exNum)* DS(Contants.S2P)
         if (cost > DS(soul)) {
             //灵魂碎片不足
-            GameUtils.messageHint("灵魂碎片不足")
+            GameUtils.messageHint(formatCopy(uiCopy.ExchangeLayer.addPath, (cost-DS(soul))))
             return 
         }
 
@@ -68,7 +83,7 @@ export default class ExchangeLayer extends GameView {
         this.heroExchange.set(id, num)
         item.setNum(num)
 
-        this.costTxt.string = "消耗数量:" + cost.toString()
+        this.costTxt.string = formatCopy(uiCopy.ExchangeLayer.addPath2, (m+this.exNum), cost)
     }
 
     closeComplete_ () {
@@ -82,46 +97,46 @@ export default class ExchangeLayer extends GameView {
                 // 一键分解(满阶英雄可分解)
                 let soul = PlayerManager.getHeroSoul()
                 if (soul == 0) {
-                    GameUtils.messageHint("当前可转化灵魂碎片为0")
+                    GameUtils.messageHint(uiCopy.ExchangeLayer.onTouchEnd)
                     return
                 }
 
                 let refresh = ()=> {
                     this.showSoul()
-                    GameUtils.messageHint("转化成功")
+                    GameUtils.messageHint(uiCopy.ExchangeLayer.refresh)
                 }
-                let des: string = "当前满阶英雄溢出的碎片，可兑换灵魂碎片的数量为：" + soul + ",是否兑换？"
+                let des: string = formatCopy(uiCopy.ExchangeLayer.onTouchEnd2, soul)
                 GameUtils.addTips(des, (confirm)=> {
                     if (confirm) {
                         PlayerManager.heroSoul()
                         refresh()
                     }
-                }, TIPSTYPE.all)
+                }, TIPSTYPE.all, 180, { title:uiCopy.ExchangeLayer.onTouchEnd3, accept:uiCopy.ExchangeLayer.onTouchEnd4 })
                 break;
             case "exchangeBtn":
                 // 兑换（非满阶英雄可选）
                 if (this.heroExchange.size == 0) {
-                    GameUtils.messageHint("未选择英雄")
+                    GameUtils.messageHint(uiCopy.ExchangeLayer.onTouchEnd5)
                     return
                 }
 
                 PlayerManager.heroSoul2Path(this.heroExchange)
-                GameUtils.messageHint("转化成功")
+                GameUtils.messageHint(uiCopy.ExchangeLayer.onTouchEnd6)
 
                 // 刷新
                 this.heroExchange.clear()
                 this.heroList.updateAll()
                 this.showSoul()
-                this.costTxt.string = "消耗数量:0"
+                this.costTxt.string = uiCopy.ExchangeLayer.onLoad
                 break;
             case "num1Btn":
-                this.exNum = 1
+                this.selectQuantity(1)
                 break;
             case "num2Btn":
-                this.exNum = 10
+                this.selectQuantity(10)
                 break;
             case "num3Btn":
-                this.exNum = 100
+                this.selectQuantity(100)
                 break;
             default:
                 break;

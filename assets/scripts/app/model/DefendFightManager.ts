@@ -8,14 +8,6 @@ import FightManager from "./FightManager";
  * 特殊模式：防守类
  */
 class DefendFightManager extends FightManager {
-    private static cinstance_: DefendFightManager
-    static getInstance (): DefendFightManager {
-        if (!this.cinstance_) {
-            this.cinstance_ = new DefendFightManager()
-        }
-        return DefendFightManager.cinstance_
-    }
-
     // 灵魂点
     public soulNum: string;
     // 最大时间
