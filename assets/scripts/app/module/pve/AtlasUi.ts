@@ -1,8 +1,8 @@
 import {uiCopy} from "./ModuTables"
 import type {BrushPlan} from "./BrushTypes"
 import HeroManager from "../../manager/HeroManager"
-import {box,button,picture,text} from "./BrushUi"
-import {brushWash,glyph} from "./BrushGlyph"
+import {bodyFont,box,button,picture,plaque,surface,text,theme} from "./BrushUi"
+import {glyph} from "./BrushGlyph"
 
 // A return from the first placement screen keeps a draft for one transition.
 // Persisting progress still belongs to startFight.
@@ -16,7 +16,8 @@ export function takeSelection(){
     return previous
 }
 
-export const jade="#244F47", ink="#193831", cream="#FFF2D6", red="#923D2B", brown="#2D231F", sand="#E9CB98"
+export const {jade,ink,white:cream,red}=theme
+export const brown="#2D231F",sand="#E9CB98"
 export function tone(hex:string,alpha=255){
     const c=new cc.Color().fromHEX(hex)
     c.a=alpha
@@ -43,14 +44,13 @@ export function plate(node:cc.Node,fill:string,border?:string,radius=7,alpha=255
 
 export function caption(p:cc.Node,value:string,x:number,y:number,w:number,size:number,color=cream,bold=false){
     const l=text(p,value,x,y,w,size,color,bold)
-    l.useSystemFont=true
-    l.fontFamily="PingFang SC, Microsoft YaHei, sans-serif"
+    if(size>32)bodyFont(l)
     return l
 }
 
 export function action(p:cc.Node,key:string,value:string,x:number,y:number,w:number,h:number,click:()=>void,fill=jade,size=31){
     const n=button(p,key,x,y,w,h,click)
-    brushWash(n,w,h,fill)
+    plaque(n,0,0,w,h,fill===red?"red":fill===jade?"jade":"ink")
     caption(n,value,0,0,w-15,size,cream,true)
     return n
 }
@@ -60,65 +60,83 @@ export function portrait(p:cc.Node,id:number,x:number,y:number,size:number){
     return picture(p,"icon/hero/"+h.res,x,y,size,size)
 }
 
-export function help(parent:cc.Node){
-    const mask=plate(box(parent,"atlasGuide",0,0,5000,4000),"#0D221F",null,0,170)
+export function help(parent:cc.Node,tower=false){
+    const mask=plate(box(parent,"atlasGuide",0,0,5000,4000),ink,null,0,169)
     mask.zIndex=80
     mask.addComponent(cc.BlockInputEvents)
-    const page=picture(mask,"plainXuan",0,0,981,550)
-    text(page,uiCopy.AtlasUi.howTo,0,201,500,48,ink,true)
-    const steps=[
+    const page=surface(mask,0,0,1070,568,cream,16)
+    const close=()=>{mask.active=false;mask.destroy()}
+    const story=uiCopy.Shanhai
+    text(page,tower?uiCopy.AtlasUi.howTo:story.guide,-222,219,500,42,ink,true,true)
+    glyph(button(page,"atlasGuideClose",465,218,94,92,close),"close",0,0,39,theme.muted)
+    surface(page,0,153,948,2,theme.line,0)
+    const steps=tower?[
         [uiCopy.AtlasUi.help,uiCopy.AtlasUi.help2],
         [uiCopy.AtlasUi.place,uiCopy.AtlasUi.help3],
         [uiCopy.AtlasUi.lamp,uiCopy.AtlasUi.help4]
-    ]
+    ]:[[story.step1,story.how1],[story.step2,story.how2],[story.step3,story.how3]]
     steps.forEach(([label,hint],i)=>{
-        const y=99-95*i
-        glyph(page,["map","plus","heart"][i],-420,y,43,red)
-        text(page,label,-323,y,132,32,ink,true)
-        caption(page,hint,80,y,752,27,ink).horizontalAlign=cc.Label.HorizontalAlign.LEFT
+        const y=98-(tower?96:78)*i
+        glyph(page,(tower?["map","plus","heart"]:["team","flag","swords"])[i],-452,y,35,jade)
+        text(page,label,-350,y,121,28,jade,true,true)
+        text(page,hint,116,y,720,26,ink,false,true)
     })
-    action(page,"atlasGuideDone",uiCopy.AtlasUi.dismiss,0,-195,270,75,()=>{mask.active=false;mask.destroy()})
+    if(!tower)text(page,story.guideNote,0,-125,944,24,theme.muted,false,true)
+    action(page,"atlasGuideDone",uiCopy.AtlasUi.dismiss,344,-208,260,80,close,red)
 }
 
 // Editing uses a draft until confirmation. The original roster and stored loadout stay intact.
 export function chooseTeam(parent:cc.Node,team:number[],done:(ids:number[])=>void,reset=false){
     const draft=team.slice()
-    const mask=plate(box(parent,"atlasTeam",0,0,5000,4000),"#101D1F",null,0,166)
+    const mask=plate(box(parent,"atlasTeam",0,0,5000,4000),ink,null,0,169)
     mask.addComponent(cc.BlockInputEvents)
     mask.zIndex=85
-    const page=picture(mask,"plainXuan",0,0,1130,630)
+    const page=surface(mask,0,0,1216,650,cream,16)
     const close=()=>{mask.active=false;mask.destroy()}
-    text(page,uiCopy.AtlasUi.switchTeam,-445,254,180,44,ink,true)
-    caption(page,reset?uiCopy.AtlasUi.chooseTeam:uiCopy.AtlasUi.chooseTeam2,0,250,730,26,ink)
-    caption(button(page,"atlasTeamBack",505,252,85,80,close),"×",0,0,70,43,ink)
-    let slot=0,roster:cc.Node
-    const draw=()=>{
-        if(roster){roster.active=false;roster.destroy()}
-        roster=box(page,"slots",0,0,1,1)
-        draft.forEach((id,i)=>{
-            const n=button(roster,"atlasSlot"+i,(i-(draft.length-1)/2)*243,163,224,93,()=>{slot=i;draw()})
-            if(i===slot)brushWash(n,217,90)
-            portrait(n,id,-58,0,73)
-            caption(n,HeroManager.getHeroDataById(String(id)).name,40,0,120,28,i===slot?cream:ink,true)
+    text(page,uiCopy.AtlasUi.switchTeam,-460,263,180,42,ink,true,true)
+    text(page,reset?uiCopy.AtlasUi.chooseTeam:uiCopy.AtlasUi.chooseTeam2,32,262,730,26,theme.muted,false,true)
+    glyph(button(page,"atlasTeamBack",544,262,94,92,close),"close",0,0,39,theme.muted)
+    const roster=box(page,"slots",0,0,1,1)
+    // Keep portraits mounted while switching slots. Replacing a hero affects only
+    // that slot and the old slot of a teammate, if they were already selected.
+    let slot=0
+    const seats=draft.map((id,i)=>{
+        const n=button(roster,"atlasSlot"+i,(i-(draft.length-1)/2)*268,160,252,96,()=>refresh(i))
+        surface(n,0,0,252,96,theme.paper)
+        const selected=surface(n,0,0,252,96,theme.tint,12,jade)
+        const name=text(n,"",40,0,125,28,ink,true)
+        return {n,selected,name,hero:0,face:null as cc.Node}
+    })
+    const all=HeroManager.heroData
+    const rows=Math.ceil(all.length/10)
+    const size=rows>2?50:72
+    const portraits=all.map((h,i)=>{
+        const id=+h.id
+        const n=button(roster,"atlasHero"+id,(i%10-4.5)*112,86-Math.floor(i/10)*(268/rows)-134/rows,106,260/rows,()=>{
+            const old=draft.indexOf(id)
+            if(old!==-1)draft[old]=draft[slot]
+            draft[slot]=id
+            refresh((slot+1)%draft.length)
         })
-        const all=HeroManager.heroData
-        const rows=Math.ceil(all.length/10)
-        const size=rows>2?50:66
-        all.forEach((h,i)=>{
-            const id=+h.id
-            const n=button(roster,"atlasHero"+id,(i%10-4.5)*106,80-(i/10|0)*(268/rows)-134/rows,98,260/rows,()=>{
-                const old=draft.indexOf(id)
-                if(old!==-1)draft[old]=draft[slot]
-                draft[slot]=id
-                slot=(slot+1)%draft.length
-                draw()
-            })
-            if(draft.includes(id))glyph(n,"check",32,40,34,jade)
-            portrait(n,id,0,16,size)
-            caption(n,h.name,0,-size/2-5,99,23,ink)
+        portrait(n,id,0,16,size)
+        const mark=plate(box(n,"checked",28,36,31,31),jade,null,15)
+        glyph(mark,"check",0,0,22,cream)
+        text(n,h.name,0,-size/2-5,105,24,ink)
+        return {id,mark}
+    })
+    function refresh(next:number){
+        slot=next
+        seats.forEach((seat,i)=>{
+            seat.selected.active=i===slot
+            if(seat.hero===draft[i])return
+            seat.hero=draft[i]
+            seat.name.string=HeroManager.getHeroDataById(String(seat.hero)).name
+            if(seat.face){seat.face.active=false;seat.face.destroy()}
+            seat.face=portrait(seat.n,seat.hero,-75,0,72)
         })
+        portraits.forEach(({id,mark})=>mark.active=draft.includes(id))
     }
-    draw()
-    action(page,"atlasTeamDone",uiCopy.AtlasUi.chooseTeam3,0,-248,284,75,()=>{close();done(draft)})
+    refresh(0)
+    surface(page,0,-187,1100,2,theme.line,0)
+    action(page,"atlasTeamDone",uiCopy.AtlasUi.chooseTeam3,408,-252,284,80,()=>{close();done(draft)},red)
 }
-

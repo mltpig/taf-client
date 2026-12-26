@@ -1,5 +1,6 @@
 // No Cocos or network required. Use the real installed Luban rows.
 const assert=require('node:assert/strict'),fs=require('fs'),ts=require('typescript')
+const {gods,god,clipFor,posesFor}=require('./jade-gods.cjs')
 const {PNG}=require('pngjs')
 const data=require('../scripts/load-modu.cjs')
 const load=(name,deps={},cc={v2:(x,y)=>({x,y})})=>{
@@ -12,15 +13,27 @@ const load=(name,deps={},cc={v2:(x,y)=>({x,y})})=>{
 const {checkBattle}=load('JadeService')
 const {motion,homePoint,spawnPoint,approachRatio,timeline,releaseTime,beatTime,accents,stageClock}=load('HuntMotion')
 const board=data.tables.board[0],team=data.tables.progression.starters
-const b={mode:'turn',cells:board.defaultCells.slice(),id:'demo',team,region:0,tier:0,bossId:90001,
+const b={mode:'turn',cells:board.defaultCells.slice(),id:'demo',team,region:3,tier:0,bossId:90001,
     hp:100,win:true,durationMs:2240,reason:'kill',roundLimit:2,rageMax:100}
 function combatant(id,i){
     const row=id<0?data.tables.enemies.find(e=>e.id===-id):data.tables.units.find(u=>u.id===id)
-    return {id,hp:100,rage:100,name:row.name,skin:row.skin||'hero',speed:row.speed,
+    return {id:id<0?-1:id,hp:100,rage:100,name:row.name,skin:row.skin||'hero',speed:row.speed,
         ranged:row.role==='ranged',cell:id<0?row.cell:b.cells[i],ultimate:row.ultimate}
 }
-assert.deepEqual(data.tables.enemies.map(e=>[e.id,e.name,e.skin,e.ultimate]),[[1,'刑天','lord','干戚裂岳']])
-assert.deepEqual(data.tables.styles.filter(s=>s.id<0).map(s=>s.id),[-1])
+assert.equal(data.tables.abyss.regions.length,gods.length)
+assert.equal(data.tables.enemies.length,gods.length)
+assert.deepEqual(data.tables.styles.filter(s=>s.id<0).map(s=>s.id).sort(),gods.map(g=>g.id).sort())
+const routines=new Set()
+for(const {id,name,skin,ultimate,beats,fx,region,art} of gods){
+    const e=data.bossForRegion(region),style=data.tables.styles.find(s=>s.id===id)
+    assert.deepEqual([-e.id,e.name,e.skin,e.ultimate,e.beats,e.fx,e.region,style.art],
+        [id,name,skin,ultimate,beats,fx,region,art])
+    assert.equal(e.beats*e.damage,750,'regional power changed')
+    for(const key of [...style.routine,style.finisher]){
+        assert(!routines.has(key),'shared boss clip '+key)
+        routines.add(key)
+    }
+}
 for(const dir of ['inkFilms','inkPortrait','inkFoes']){
     const retired=fs.readdirSync('assets/resources/'+dir).filter(name=>/^(?:-[23]|blade|archer)[._]/.test(name))
     assert.deepEqual(retired,[],'retired combat assets in '+dir)
@@ -40,6 +53,19 @@ assert.deepEqual(timeline(b.events).map(x=>[x.at,x.action.hero,x.hit?.target]),[
 ])
 assert(releaseTime(attack,true)<releaseTime(attack,false))
 assert.equal(checkBattle(b),b)
+// Never use an art id as a server combatant. Each region must resolve
+// exactly one enemy, even if another region has identical hit counts.
+for(const {id,region} of gods){
+    const battle={...b,region,units:[...b.units.slice(0,-1),combatant(id)]}
+    assert.equal(checkBattle(battle),battle)
+    for(const other of gods)if(other.region!==region)
+        assert.throws(()=>checkBattle({...battle,region:other.region}),/invalid enemy/)
+    for(const patch of [{id:-4},{skin:'blade'},{cell:3},{ultimate:'unknown'},{name:'unknown'},{ranged:!battle.units.at(-1).ranged}]){
+        const invalid=structuredClone(battle)
+        Object.assign(invalid.units.at(-1),patch)
+        assert.throws(()=>checkBattle(invalid),/invalid enemy/)
+    }
+}
 // A migrated single-boss report keeps the saved lineup and round limit,
 // regardless of the current tuning or ordering of its units.
 const old={...b,roundLimit:100000,units:b.units.slice().reverse(),
@@ -87,6 +113,31 @@ const reject=edit=>{
     const copy=JSON.parse(JSON.stringify(b))
     edit(copy)
     assert.throws(()=>checkBattle(copy))
+}
+// Old saved battles have neither field. Current reports carry one
+// validated tactical snapshot per action, independent of today's lineup.
+{
+    const live=structuredClone(b)
+    live.spirit=data.tables.spirits[0].id
+    for(const e of live.events)e.tactic={armor:42,resist:35,armorBreak:72,resistBreak:0,weaken:0,rally:0,open:true}
+    assert.equal(checkBattle(live),live)
+    for(const edit of [
+        x=>x.spirit=0,x=>delete x.spirit,x=>delete x.events[1].tactic,
+        x=>x.events[0].tactic.guard=true,x=>x.events[0].tactic.open='true',
+        x=>x.events[0].tactic.armor=-1,x=>x.events[0].tactic.resistBreak=101
+    ]){
+        const copy=structuredClone(live)
+        edit(copy)
+        assert.throws(()=>checkBattle(copy),/invalid (spirit|tactic)/)
+    }
+    for(const edit of [
+        a=>a.modu_wards[0].spirit=0,a=>a.modu_spirits[0].armorBreak=-1,
+        a=>a.modu_disciplines.pop(),a=>a.modu_board[0].numbers[0]=1
+    ]){
+        const assets=data.readAssets()
+        edit(assets)
+        assert.throws(()=>data.createRuntime(assets),/modu_/)
+    }
 }
 reject(x=>x.mode='auto')
 reject(x=>x.roundLimit=0)
@@ -160,7 +211,7 @@ const clips=new Set(data.tables.poses.map(row=>row.clip))
 for(const clip of clips){
     const kind=data.tables.styles.some(row=>row.finisher===clip)?'ultimate':'normal'
     const owner=data.tables.styles.find(s=>s.finisher===clip)
-    const total=owner?.folio?(owner.id>0?data.tables.units:data.tables.enemies).find(u=>u.id===Math.abs(owner.id)).beats:2
+    const total=owner?(owner.id>0?data.tables.units:data.tables.enemies).find(u=>u.id===Math.abs(owner.id)).beats:2
     const action={...attack,kind,hits:Array.from({length:total},(_,n)=>({...attack.hits[0],kind,at:500+Math.floor(240*n/Math.max(1,total-1))}))}
     const start=motion(action,0,false,clip),contact=motion(action,500,false,clip),end=motion(action,900,false,clip)
     assert.equal(start.travel,0)
@@ -248,11 +299,25 @@ for(const style of data.tables.styles){
         const seq=sheet.clips[name]
         assert(seq?.length&&seq.every(i=>Number.isInteger(i)&&sheet.frames[i]),path+'/'+name)
     }
-    const seq=style.id>0?sheet.clips.ritual:sheet.clips.quell
-    assert.equal(seq?.length,style.id>0?24:26,'missing casting poses '+style.id)
-    // The boss settles back into the initial stance at frame 21.
-    const unique=style.id<0&&seq[21]===seq[0]?seq.length-1:seq.length
-    assert.equal(new Set(seq).size,unique,'repeated casting frames '+style.id)
+    const seq=sheet.clips[clipFor(style.id)]
+    assert.equal(seq?.length,posesFor(style.id),'missing casting poses '+style.id)
+    if(style.id< -1){
+        // Held exposures are intentional on the illustrated gods.
+        const {breath,flinch,fall}=sheet.clips
+        const stage=data.tables.stage[0]
+        assert.deepEqual([breath.length,flinch.length,fall.length],stage.restFrames)
+        for(const name of [...style.routine,style.finisher]){
+            assert.deepEqual([0,1,2].map(i=>sheet.clips[name+i].length),
+                name===style.finisher?stage.ultimateFrames:stage.normalFrames)
+        }
+        assert(new Set(seq).size>=4,'frozen casting motion '+style.id)
+        // Kui strikes the drum twice, lifting its hoof between contacts.
+        assert(new Set(seq.slice(14,25)).size>2,'unchanged contact poses '+style.id)
+    }else{
+        // Xingtian settles back into the initial stance at frame 21.
+        const unique=style.id===-1&&seq[21]===seq[0]?seq.length-1:seq.length
+        assert.equal(new Set(seq).size,unique,'repeated casting frames '+style.id)
+    }
     for(const n of seq)assert(sheet.frames[n]?.length===11&&sheet.frames[n].slice(7).every(Number.isFinite),
         'missing casting pins '+style.id)
     for(const [page,x,y,w,h,px,py,gx,gy,tx,ty] of sheet.frames){
@@ -264,40 +329,158 @@ for(const style of data.tables.styles){
 }
 
 const castRows=data.tables.styles.filter(s=>s.id!==10001)
-assert.equal(castRows.length,19)
+assert.equal(castRows.length,23)
 const haloPath='inkPortrait/heroHalo'
 const haloIds=data.tables.styles.map(s=>s.id).filter(id=>id>0).sort((a,b)=>a-b)
 assert.equal(haloIds.length,19)
 assert.deepEqual(Object.keys(score).map(Number).sort((a,b)=>a-b),castRows.map(s=>s.id).sort((a,b)=>a-b))
-const motifs=castRows.map(({id})=>score[id].motif)
-assert.equal(new Set(motifs).size,castRows.length,'each actor needs a separate skill motif')
-assert(motifs.every(n=>Number.isInteger(n)&&n>=0&&n<21),'skill motif outside the atlas')
+for(const {id} of castRows){
+    const {flight,windup}=score[id]
+    assert(flight>0&&windup>flight+39,'invalid release window '+id)
+}
 
-// Compare silhouettes of the actual halo crops. Tinting one drawing nineteen
-// ways cannot pass. Leave the final utility cell out of the actor list.
-function checkHalos(png){
-    const {data,width,height}=PNG.sync.read(png),seen=new Set()
-    assert.deepEqual([width,height],[1920,1536])
-    for(const [i,id] of haloIds.entries()){
-        const left=i%5*384,top=Math.floor(i/5)*384
+// Inspect all twelve real drawings per artist. Distinct file names and
+// palettes alone must not pass this check if the motion is duplicated.
+const originals=new Map(),silhouettes=new Set()
+const huntSheets=load('HuntSheets'),{strips,crop,cell,fields,layout,guardIndex}=huntSheets
+const fieldPath=id=>'inkOriginals/field/'+fields[id].page
+assert.deepEqual(Object.keys(strips).sort(),Object.keys(score).sort())
+assert.deepEqual(Object.keys(fields).sort(),Object.keys(score).sort())
+const fieldPages=new Map()
+for(const {id} of castRows){
+    const path='inkOriginals/'+id,png=fs.readFileSync('assets/resources/'+path+'.png')
+    assert.equal(png[25],6,'expected an RGBA sheet '+path)
+    const {data:pixels,width,height}=PNG.sync.read(png)
+    assert.deepEqual([width,height],[1536,1024],'unexpected canvas '+id)
+    const {lead,beats,out,marks}=strips[id]
+    const row=(id<0?data.tables.enemies:data.tables.units).find(r=>r.id===Math.abs(id))
+    assert.equal(lead.length,4)
+    assert.equal(beats[0],1)
+    assert.equal(beats.at(-1),row.beats)
+    assert.equal(1+lead.length+beats.length+out.length,12)
+    assert(lead.at(-1)<0&&out[0]>0)
+    for(const times of [lead,beats,out])assert(times.every((v,j)=>!j||v>times[j-1]),'out of order '+id)
+    assert.equal(marks.length,5)
+    const field=fields[id],page=fieldPath(id)
+    assert.match(page,/^inkOriginals\/field\/[a-z]+$/)
+    assert([0,8].includes(field.offset))
+    assert.equal(field.lead.length+field.beats.length+field.out.length,8,'invalid field sequence '+id)
+    assert(field.lead.at(-1)<0&&field.out[0]>0)
+    assert.equal(field.beats[0],1)
+    assert.equal(field.beats.at(-1),row.beats,'field misses final blow '+id)
+    for(const times of [field.lead,field.beats,field.out])
+        assert(times.every((v,j)=>!j||v>times[j-1]),'out of order field '+id)
+    if(!fieldPages.has(page))fieldPages.set(page,new Array(16))
+    const labels=fieldPages.get(page)
+    for(let i=0;i<8;i++){
+        assert(!labels[field.offset+i],'reused field sequence '+id)
+        labels[field.offset+i]='field '+id+' #'+i
+    }
+    const drawings=[]
+    for(let i=0;i<12;i++){
+        const cols=id<0?3:4,cw=width/cols,left=i%cols*cw,top=Math.floor(i/cols)*256
+        const [cx,cy,w,h]=crop(id,i)
+        assert.deepEqual(cell(id,i),[left,top])
+        assert(cx>=0&&cx+w<=width&&Math.abs(cx-left)<38&&Math.abs(cx+w-left-cw)<38&&
+            cy>=0&&cy+h<=height&&Math.abs(cy-top)<13&&Math.abs(cy+h-top-256)<13&&w>=cw-42&&h>=244,
+            'incorrect painted crop '+path+' #'+i)
+        const {height:bodyHeight,feet}=strips[id]
+        assert(bodyHeight>200&&bodyHeight<=256&&feet[i][0]>0&&feet[i][0]<cw)
+        // Require clear gutters on all four sides of the actual cut.
+        const clear=(x,y)=>pixels[4*(y*width+x)+3]<100
+        for(let x=cx;x<cx+w;x++)assert(clear(x,cy)&&clear(x,cy+h-1),'clipped row '+id+' #'+i)
+        for(let y=cy;y<cy+h;y++)assert(clear(cx,y)&&clear(cx+w-1,y),'clipped column '+id+' #'+i)
+        let shape='',air=0,body=0
+        for(let y=2;y<256;y+=4)for(let x=2;x<cw;x+=4){
+            const alpha=pixels[4*((top+y)*width+left+x)+3]
+            if(alpha<50)air++
+            if(alpha>220)body++
+            shape+=alpha>145?'x':' '
+        }
+        assert(air>256&&body>700,'blank or opaque cel '+path+' #'+i)
+        assert(!silhouettes.has(shape),'duplicate drawing '+path+' #'+i)
+        silhouettes.add(shape)
+        drawings.push(shape)
+        if(i>=5&&i<10){
+            // Require actual pigment around the registered five contact poses.
+            const [mx,my]=marks[i-5]
+            assert(mx>0&&mx<cw&&(mx-feet[i][0])*Math.sign(id)>0&&my>0&&my<256,'invalid contact mark '+id)
+            let ink=0
+            for(let y=Math.max(0,my-35);y<Math.min(256,my+35);y++)
+                for(let x=Math.max(0,mx-35);x<Math.min(cw,mx+35);x++)
+                    if(pixels[4*((top+y)*width+left+x)+3]>145)ink++
+            assert(ink>100,'empty strike '+path+' #'+i)
+        }
+    }
+    originals.set(path,{width,height,drawings})
+}
+assert.equal(silhouettes.size,23*12)
+for(const {id} of data.tables.units){
+    const path='inkOriginals/'+id
+    const {width,height,data:pixels}=PNG.sync.read(fs.readFileSync('assets/resources/'+path+'.png'))
+    assert.deepEqual([width,height],[1536,1024])
+    if(id===10001)originals.set(path,{width,height})
+    for(let col=0;col<4;col++){
+        const i=guardIndex(id,col)
+        assert.equal(i,id===10001?col:12+col)
+        const [x,y,w,h]=crop(id,i)
+        assert(x>=0&&y>=0&&x+w<=width&&y+h<=height&&w>300&&h>235)
+        let silhouette='',air=0,body=0
+        for(let j=y;j<y+h;j+=4)for(let k=x;k<x+w;k+=4){
+            const a=pixels[(j*width+k)*4+3]
+            if(a>180)body++
+            if(a<60)air++
+            silhouette+=a>130?'x':' '
+        }
+        assert(air>250&&body>560,'invalid guard '+path+' '+col)
+        assert(!silhouettes.has(silhouette),'repeated guard pose '+path)
+        silhouettes.add(silhouette)
+    }
+}
+assert.equal(silhouettes.size,23*12+19*4)
+// Two eight-frame sequences share each 4 × 4 page. The guardian in
+// the upper half of vow moves separately from the attack on the board.
+const effects=new Set()
+const vow=fieldPages.get(fieldPath(10002))
+assert.equal(fields[10002].offset,8)
+for(let i=0;i<8;i++){
+    assert(!vow[i])
+    vow[i]='guardian #'+i
+}
+for(const [path,labels] of fieldPages){
+    const png=fs.readFileSync('assets/resources/'+path+'.png')
+    const width=png.readUInt32BE(16),height=png.readUInt32BE(20)
+    assert.equal(png[25],6,'expected transparent field '+path)
+    assert(width===height&&width>=1024,'invalid field size '+path)
+    checkDrawings(png,4,width/4,labels,effects)
+    originals.set(path,{width,height})
+}
+assert.equal(effects.size,24*8)
+// Sample the actual alpha silhouettes. Tinting a sheet or giving the same
+// drawing a second resource name does not create a new effect.
+function checkDrawings(png,columns,size,labels,seen=new Set()){
+    const {data,width,height}=PNG.sync.read(png)
+    assert.deepEqual([width,height],[columns*size,Math.ceil(labels.length/columns)*size])
+    for(const [i,label] of labels.entries()){
+        assert(label,'unregistered drawing')
+        const left=Math.round(i%columns*size),top=Math.round(Math.floor(i/columns)*size)
         let shape=''
-        for(let y=2;y<384;y+=4)for(let x=2;x<384;x+=4)
+        for(let y=2;y<size;y+=4)for(let x=2;x<size;x+=4)
             shape+=data[4*((top+y)*width+left+x)+3]>=96?'x':' '
-        assert(shape.includes('x')&&shape.includes(' '),'empty or opaque halo '+id)
-        assert(!seen.has(shape),'duplicate halo '+id)
+        assert(shape.includes('x')&&shape.includes(' '),'empty or opaque '+label)
+        assert(!seen.has(shape),'duplicate '+label)
         seen.add(shape)
     }
 }
 
 async function replayResources(){
     const calls=[],refs=new Map()
-    const spirit={tide:'inkPortrait/shenTide',tip:'inkPortrait/shenSpirit',axe:'inkPortrait/xingtian',refs}
+    const spirit={tide:'inkPortrait/shenTide',tip:'inkPortrait/shenSpirit',refs,calls}
     spirit.paths=[spirit.tide,spirit.tip]
-    spirit.effects=[0,1,2].map(i=>'inkPortrait/castFx'+i)
-    const atlases=new Map([...spirit.paths,spirit.axe,haloPath,...spirit.effects].map(path=>{
+    const atlases=new Map([...spirit.paths,haloPath].map(path=>{
         const png=fs.readFileSync('assets/resources/'+path+'.png')
         assert.equal(png[25],6,'RGBA atlas '+path)
-        if(path===haloPath)checkHalos(png)
+        if(path===haloPath)checkDrawings(png,5,384,haloIds.map(id=>'halo '+id))
         return [path,{width:png.readUInt32BE(16),height:png.readUInt32BE(20)}]
     }))
     let fail='inkFilms/'+team[0]+'_0',starts=0
@@ -305,6 +488,7 @@ async function replayResources(){
     const cc={
         JsonAsset:class {},Texture2D:class {
             static PixelFormat={RGBA8888:1}
+            static Filter={LINEAR:1}
             initWithData(pixels,format,w,h){
                 assert.equal(format,1)
                 assert.equal(pixels.length,w*h*4)
@@ -315,11 +499,11 @@ async function replayResources(){
         },Graphics:class {},Sprite:{SizeMode:{CUSTOM:0},Type:{SIMPLE:0}},
         winSize:{width:1440,height:720},Color:{BLACK:{}},color:()=>({}),
         v2:(x=0,y=0)=>({x,y,set(p){this.x=p.x;this.y=p.y}}),
-        rect:(x,y,w,h)=>[x,y,w,h],isValid:value=>!!value&&!value.disposed,
+        rect:(x,y,w,h)=>[x,y,w,h],size:(width,height)=>({width,height}),isValid:value=>!!value&&!value.disposed,
         SpriteFrame:class{
-            constructor(texture,rect){
+            constructor(texture,rect=[0,0,texture.width,texture.height],rotated,offset,original){
                 this.path=texture.path;this.rect=rect;this.getTexture=()=>texture
-                if(atlases.has(this.path)||/^inkPortrait\/-?\d+$/.test(this.path)){
+                if(originals.has(this.path)||atlases.has(this.path)||/^inkPortrait\/-?\d+$/.test(this.path)){
                     const [x,y,w,h]=rect
                     assert(rect.every(Number.isInteger)&&x>=0&&y>=0&&w>0&&h>0&&
                         x+w<=texture.width&&y+h<=texture.height,'out-of-bounds crop '+this.path+' '+rect)
@@ -329,12 +513,21 @@ async function replayResources(){
             destroy(){assert(!this.disposed);this.disposed=true}
         },
         resources:{load(path,type,done){
-            assert.doesNotMatch(path,/^inkPortrait\/(?:shenSweep|cast\d+)$/,'a removed giant was requested')
+            if(path.startsWith('inkPortrait/')&&!atlases.has(path))
+                assert.match(path,/^inkPortrait\/-?\d+$/,'unexpected effect sheet '+path)
+            assert(!path.startsWith('inkFx/'),'staged casts requested a tower sheet '+path)
             calls.push(path)
             if(path===fail){fail=null;done(Error('missing page'));return}
             const asset={path,json:sheets.get(path),width:1280,height:1600,
                 addRef(){refs.set(path,(refs.get(path)||0)+1)},
                 decRef(){assert(refs.get(path)>0);refs.set(path,refs.get(path)-1)}}
+            if(path.startsWith('inkOriginals/')){
+                const sheet=originals.get(path)
+                assert(sheet,'unexpected hand-painted sheet '+path)
+                assert.equal(type,cc.Texture2D)
+                asset.width=sheet.width
+                asset.height=sheet.height
+            }
             if(atlases.has(path)){
                 assert.equal(type,cc.Texture2D)
                 spirit.requests.push(path)
@@ -364,11 +557,56 @@ async function replayResources(){
         parent?.children.push(node)
         return node
     }
-    const paper=load('HuntPaper',{'./BrushUi':{box}},cc)
+    const paper=load('HuntPaper',{'./BrushUi':{box},'./HuntSheets':huntSheets},cc)
+    const replacement=data.tables.units.find(row=>!team.includes(row.id)).id
+    const changed=[replacement,...team.slice(1)]
+    const lineup={team:[...team,replacement],cells:[0,1,2,3,4],rev:1}
+    let profile,remote=false
     const service=load('JadeService',{
-        './HuntPaper':paper,'./InkEvolution':{onlineJade:()=>true},
-        '../../net/CloudCommand':{request:async()=>{starts++;return {battle:b}}}
+        '../../manager/PlayerManager':{default:{isOutLine:false}},
+        './HuntPaper':paper,'./InkEvolution':{onlineJade:()=>remote,setRemote:v=>{remote=!!v}},
+        '../../net/CloudCommand':{request:async(path,incoming)=>{
+            if(path==='jade/profile')return {jade:data.tables.jade,abyss:data.tables.abyss,profile,
+                five:{...lineup,heroes:lineup.team.map(id=>({id,passive:{}})),regions:data.tables.abyss.regions}}
+            if(path==='jade/loadout'){
+                if(incoming.rev!==profile.loadout.rev)throw {status:409}
+                const {team,cells,rev}=incoming
+                profile={loadout:{team,cells,rev:rev+1}}
+                return {profile}
+            }
+            assert.equal(path,'jade/start')
+            assert.deepEqual(Object.keys(incoming).sort(),['loadoutRev','region','requestId','tier'])
+            assert.equal(incoming.loadoutRev,profile.loadout.rev)
+            starts++
+            return {battle:b}
+        }}
     })
+    profile={loadout:lineup}
+    await service.connectJade()
+    const draft=service.savedHunt()
+    draft.team.reverse()
+    assert.deepEqual(service.savedHunt(),lineup)
+    const updated=await service.saveHunt(draft)
+    assert.deepEqual(updated,{...draft,rev:2})
+    profile={loadout:{...lineup,rev:3}}
+    await assert.rejects(service.saveHunt(updated),err=>err.status===409)
+    assert.deepEqual(service.savedHunt(),profile.loadout)
+    // Sweep all the region previews. Only the current idle page(s) can
+    // remain resident. Full clips and hero sheets are loaded at launch.
+    for(const {id,skin} of gods){
+        await paper.preparePaper([],[id])
+        assert.equal(paper.originalSheet(id),undefined,'idle preview loaded a full action '+id)
+        assert.equal(paper.fieldSheet(id),undefined,'idle preview loaded an effect '+id)
+        const preview=paper.paperActor(null,skin,144),path='inkFilms/'+id
+        assert.equal(preview.node.name,skin)
+        preview.node.sprite.tick(data.tables.stage[0].breathMs/4000)
+        const film=sheets.get(path)
+        const pages=new Set([path,...film.clips.breath.map(i=>path+'_'+film.frames[i][0])])
+        assert(pages.has(preview.node.sprite.spriteFrame.path))
+        preview.dispose()
+        for(const [p,n] of refs)assert.equal(n,pages.has(p)?1:0,'stale or missing idle page '+p)
+    }
+    calls.length=0
     await Promise.all([paper.preparePaper(),paper.preparePaper()])
     assert.equal(calls.length,new Set(calls).size)
     const preview=new paper.PaperActor(null,-1,144,true)
@@ -379,15 +617,27 @@ async function replayResources(){
 
     // A stale requested party must not override the saved report. If a page
     // fails, the second start retries loading the same server battle.
-    const replacement=data.tables.units.find(row=>!team.includes(row.id)).id
-    const changed=[replacement,...team.slice(1)]
-    const start=()=>service.startHunt(changed,0,0,b.cells)
+    const hit=(fx,damage,kind="jade")=>({kind,fx,damage})
+    assert.deepEqual(service.turnImpact({events:[
+        {hero:1,channel:{cast:{skill:12}},hits:[hit("storm",24,"normal"),hit("storm",7),hit("echo",24),hit("river",8,"combo")]},
+        {hero:-1,hits:[hit("echo",99)]},
+        {hero:2,hits:[hit("shatter",11)]}
+    ]}),{casts:1,chase:18,echo:24})
+    const start=()=>service.startHunt(0,0)
     await assert.rejects(start(),/missing page/)
     assert.equal(service.pendingBattle(),b)
     assert.equal(await start(),b)
     assert.equal(starts,1)
     assert(!calls.includes('inkFilms/'+replacement))
     const party=()=>b.units.map(u=>new paper.PaperActor(null,u.id,100))
+    for(const id of [...team,-1]){
+        const sheet=paper.originalSheet(id),field=paper.fieldSheet(id)
+        if(id===10001)assert(!sheet&&!field,'Shen must keep her sword-rain choreography')
+        else{
+            assert.equal(sheet.path,'inkOriginals/'+id)
+            assert.equal(field.path,fieldPath(id))
+        }
+    }
     const actors=party(),hero=actors[0],sheet=sheets.get('inkFilms/'+team[0])
     const titan=actors.at(-1),body=sheets.get('inkFilms/-1'),quell=body.clips.quell
     try{
@@ -446,6 +696,19 @@ async function replayResources(){
     for(const id of changed.concat(b.units.filter(u=>u.id<0).map(u=>u.id)))new paper.PaperActor(null,id,100).dispose()
     for(const [path,n] of refs)assert.equal(n,previewAssets.has(path)?1:0,path)
     preview.dispose()
+    // A missing action sheet propagates like a missing paper page. Keep
+    // only the idle preview, and ensure the next attempt reloads the cel.
+    for(const missing of ['inkOriginals/-1',fieldPath(-1)]){
+        fail=missing
+        await assert.rejects(paper.preparePaper(team),/missing page/)
+        assert.equal(paper.originalSheet(-1),undefined)
+        assert.equal(paper.fieldSheet(-1),undefined)
+        await paper.preparePaper(team)
+        assert.equal(paper.originalSheet(-1).path,'inkOriginals/-1')
+        assert.equal(paper.fieldSheet(-1).path,fieldPath(-1))
+        for(const actor of party())actor.dispose()
+        for(const [path,n] of refs)assert.equal(n,previewAssets.has(path)?1:0,path)
+    }
     await replayUltimates(cc,box,paper,spirit)
     for(const [path,n] of refs)assert.equal(n,previewAssets.has(path)?1:0,path)
 }
@@ -455,27 +718,33 @@ async function replayResources(){
 async function replayUltimates(cc,box,paper,spirit){
     const settings={}
     const deps={
-        './HuntCastScore':castScore,'./HuntPaper':paper,'./BrushUi':{box,text:parent=>({node:box(parent,'label')})},
+        './HuntCastScore':castScore,'./HuntPaper':paper,'./HuntSheets':huntSheets,
+        './BrushUi':{box,text:parent=>({node:box(parent,'label')})},
         '../../manager/PlayerManager':{default:settings},
         '../../model/InkTheatre':{default:{cue(ink,id,part){ink.cues.push(part)}}},
         '../../../framework/utils/Enumer':{UI_ZORDER:{heroZoder:2000,hitDownZoder:1000,hitUpZoder:3000,actorZoder:1200,flyZoder:4000}},
-        '../../model/InkRepertoire':{toneOf:()=>'rouge'},'../../model/SmithFrames':{shades:{rouge:[0,1,2,3]}}
+        '../../model/PixelClips':{sheet:()=>null},
+        '../../model/InkRepertoire':{toneOf:()=>'rouge'},'../../model/SmithFrames':{clips:{},shades:{rouge:[0,1,2,3]}}
     }
-    for(const key of ['HuntMotion','HuntFighter','HuntBrushwork','HuntSignatures','HuntBlade','HuntHalo','HuntRift','HuntCast'])
+    for(const key of ['HuntMotion','HuntInk','HuntPainting','HuntField','HuntPigment','HuntFighter','HuntBrushwork',
+                      'HuntSignatures','HuntBlade','HuntHalo','HuntRift','HuntCast'])
         deps['./'+key]=load(key,deps,cc)
     const Playback=load('HuntPlayback',deps,cc).default,Portrait=load('HuntPortrait',deps,cc).default
     const shen=10001,boss=-1
+    const firstDrawings=new Set()
     let fullTrace
     // Verify the actual crop and foot pivot. A fixed node alone would miss
     // jitter caused by a wrong pivot or by playing the wrong source frame.
     function castPins(mini,id){
         const sheet=sheets.get('inkFilms/'+id),node=mini.node
-        assert.equal(mini.clip,id>0?'ritual':'quell','missing casting animation '+id)
+        assert.equal(id,shen)
+        assert.equal(mini.clip,clipFor(id),'missing casting animation '+id)
         const [page,x,y,w,h,px,py,gx,gy,tx,ty]=sheet.frames[sheet.clips[mini.clip][mini.index]]
         assert.deepEqual(node.anchor,[px/w,1-py/h])
         assert.deepEqual(node.size,[w,h])
         assert.deepEqual(node.sprite.spriteFrame.rect,[x,y,w,h])
         assert.equal(node.sprite.spriteFrame.path,'inkFilms/'+id+'_'+page)
+        assert(gx!=null,'missing sword pins')
         return [gx-px,py-gy,tx-px,py-ty]
     }
     function verifySweep(blade,canvas,target){
@@ -498,26 +767,83 @@ async function replayUltimates(cc,box,paper,spirit){
         assert(Object.values(pose).every(Number.isFinite),'invalid sword trail')
         return pose
     }
-    function verifyCast(cast,id,canvas,target){
-        const {cel,x,y,tipX,tipY,index,age,flight}=cast.pose
-        assert.equal(cast.pose.id,id,'wrong actor '+id)
-        assert(!cast.root.getChildByName('caster'),'oversized caster on stage '+id)
-        assert(cast.ready(id)&&cast.root.active,'inactive stage '+id)
-        const mini=cast.miniatures.get(id),node=mini?.node,frame=node?.sprite.spriteFrame
-        assert(node?.active&&node.opacity>0&&node.scale>0&&frame&&!frame.disposed&&
-            frame.path.startsWith('inkFilms/'+id+'_'),'missing paper caster '+id)
-        const [gx,gy,tx,ty]=castPins(mini,id)
-        if(id===boss){
-            const height=Math.min(cc.winSize.height/canvas.scaleY,cc.winSize.width/canvas.scaleX*.53)
-            assert(node.scale*sheets.get('inkFilms/'+id).height>.33*height,'boss at hero scale')
+    function verifyField(cast,id,target){
+        const {field}=cast.pigment,s=cast.scene,fx=fields[id]
+        const main=fx.back?field.back:field.front,other=fx.back?field.front:field.back
+        assert(!other.node.active,'stale layer from the previous cast '+id)
+        if(id!==10002)assert(!field.spirit.node.active,'guardian on the wrong actor '+id)
+        if(s.dt<20){
+            assert(main.node.active&&main.node.opacity>0,'missing field on impact '+id)
+            if(id===10002)assert(field.spirit.node.active,'missing guardian')
+            assert(Math.hypot(field.x-target.foot.x,field.y-target.foot.y)<.01,'field missed target '+id)
         }
-        const px=v=>node.x+v*node.scale,py=v=>node.y+v*node.scale
-        assert(Math.hypot(x-px(gx),y-py(gy))<.5,'hand left the paper actor '+id)
-        assert(Math.hypot(tipX-px(tx),tipY-py(ty))<.5,'light left the weapon '+id)
-        const pose={cel,x,y,tipX,tipY,index,age,flight,frame:mini.index,angle:node.angle,
-            seatX:(node.x-target.foot.x)*canvas.scaleX,seatY:(node.y-target.foot.y)*canvas.scaleY}
-        assert(Object.values(pose).every(Number.isFinite),'invalid paper caster '+id)
-        return pose
+        function sample({node,spriteFrame:image},offset){
+            if(!node.active)return null
+            const sheet=paper.fieldSheet(id)
+            assert(image&&!image.disposed&&image.getTexture()===sheet,'wrong field texture '+id)
+            assert.equal(image.path,fieldPath(id))
+            const [x,y,w,h]=image.rect
+            const col=Math.floor(4*(x+w/2)/sheet.width),row=Math.floor(4*(y+h/2)/sheet.height)
+            const frame=4*row+col-offset
+            const cw=sheet.width/4,ch=sheet.height/4
+            assert(frame>=0&&frame<8&&Math.abs(w-cw)<6&&Math.abs(h-ch)<6&&
+                Math.abs(x+w/2-(col+.5)*cw)<1&&Math.abs(y+h/2-(row+.5)*ch)<1,'wrong field crop '+id)
+            assert(node.width>0&&node.height>0,'empty field '+id)
+            assert.equal(node.scaleX,Math.sign(id),'reversed field '+id)
+            const pose={frame,x:node.x,y:node.y,width:node.width,height:node.height,opacity:node.opacity,angle:node.angle}
+            assert(Object.values(pose).every(Number.isFinite),'invalid field pose '+id)
+            return pose
+        }
+        const spell=sample(main,fx.offset),guardian=sample(field.spirit,0)
+        if(spell){
+            assert.equal(spell.frame,field.frame,'wrong field drawing '+id)
+            assert(Math.abs(spell.x-field.x)<.01,'field sprite missed its mark '+id)
+            if(s.dt<20){
+                const expected=fx.lead.length+fx.beats.filter(beat=>beat<=s.index+1).length-1
+                assert.equal(spell.frame,expected,'mistimed field on hit '+id+' #'+(s.index+1))
+            }
+        }
+        return {spell,guardian}
+    }
+    function verifyCast(cast,id,canvas,target,actor){
+        const {pose,pigment,root}=cast,{frame,x,y,tipX,tipY}=pose
+        assert.equal(pose.id,id,'wrong actor '+id)
+        assert(cast.ready(id)&&root.active&&pigment.node===root,'inactive stage '+id)
+        assert.equal(pigment.frame,frame)
+        assert(Number.isInteger(frame)&&frame>=0&&frame<12,'bad painted frame '+id)
+        const page=paper.originalSheet(id),image=root.sprite.spriteFrame
+        assert(image&&!image.disposed&&image.getTexture()===page,'wrong painted action '+id)
+        assert.equal(image.path,'inkOriginals/'+id)
+        assert.deepEqual(image.rect,crop(id,frame),'wrong cell '+id)
+        const [u,v,w,h]=image.rect,dir=Math.sign(id),k=root.width/w
+        assert.deepEqual(root.anchor,[0,1])
+        assert.equal(root.scaleX,1,'boss poses already face left')
+        assert.equal(root.scaleY,1)
+        assert(k>0&&Math.abs(k-root.height/h)<.001,'stretched drawing '+id)
+        const [cx,cy]=cell(id,frame)
+        const X=p=>root.x+(p-u+cx)*k,Y=q=>root.y-(q-v+cy)*k
+        const strip=strips[id],[mx,my]=strip.marks[Math.max(0,Math.min(4,frame-5))]
+        const [ex,base]=strip.feet[frame],ey=base-strip.height*.55
+        assert.equal(root.opacity,255)
+        assert.equal(actor.node.opacity,0)
+        assert(Math.abs(k*strip.height-actor.height)<.01,'cast changed scale '+id)
+        assert(Math.hypot(x-X(ex),y-Y(ey))<.01,'misaligned actor '+id)
+        assert(Math.hypot(tipX-X(mx),tipY-Y(my))<.01,'misaligned strike '+id)
+        assert(root.height*canvas.scaleY<cc.winSize.height,'cast covered the arena '+id)
+        const dash=fields[id].dash,s=cast.scene,ground=Y(base)
+        if(!dash||s.age<=-dash[0]||s.end>=dash[2]+135){
+            assert(Math.hypot(x-actor.foot.x,ground-actor.foot.y)<.01,'caster left formation '+id)
+        }else if(s.dt<20){
+            const reach=(strip.marks[0][0]-strip.feet[5][0])*k
+            assert(Math.hypot(x+reach-target.foot.x,ground-target.foot.y)<.01,'melee feet drifted '+id)
+            assert(Math.abs(tipX-target.foot.x)<.45*target.height,'melee missed target '+id)
+        }
+        assert(Object.values(pose).every(Number.isFinite),'non-finite pose '+id)
+        return {...pose,field:verifyField(cast,id,target),camera:[canvas.x,canvas.y,canvas.scaleX,canvas.scaleY]}
+    }
+    function assertOffstage({node,receiver,field}){
+        assert(!node.active&&!receiver.active,'actor or defender survived recovery')
+        assert(!field.back.node.active&&!field.front.node.active&&!field.spirit.node.active,'field survived recovery')
     }
     function verifyHalo(stage,id,unavailable){
         const {root,ring}=stage.halo
@@ -528,7 +854,7 @@ async function replayUltimates(cc,box,paper,spirit){
         const frame=ring.spriteFrame
         assert(ring.node.active&&root.opacity>0&&ring.node.opacity>0&&frame&&!frame.disposed,'hidden aura '+id)
         assert.equal(frame.path,haloPath)
-        const foot=id===shen?stage.blade.seated.node:stage.miniatures.get(id).node
+        const foot=stage.blade.seated.node
         const height=cc.winSize.height/stage.board.scaleY,r=ring.node.width*129/384
         assert(Math.abs(root.x-foot.x)<.01&&root.y-foot.y>.21*height,'caster not below halo centre '+id)
         assert(Math.abs(root.y-foot.y-r)<.09*height,'caster outside lower rim '+id)
@@ -539,12 +865,16 @@ async function replayUltimates(cc,box,paper,spirit){
         return {canvas:box(null,'canvas'),fm:{ink:{cues:[],cast(){}}},fx(){},
             heroes:battle.team.map(pid=>({pid,node:box(null,'hero'),bloodItem:{}}))}
     }
-    async function run(mode,n=4,hero=shen,unavailable=null){
+    async function run(mode,n=4,hero=shen,unavailable=null,portraits=true,enemy=hero<0?hero:boss){
+        const loads=spirit.calls.length
         const missing=mode==='missing'?unavailable:null,late=mode==='late'?unavailable:null
         Object.assign(spirit,{requests:[],frames:[],pending:[],missing,late})
         const targetId=hero<0?shen:boss,otherTarget=team[1]
         const kind=mode==='normal'?'normal':'ultimate'
-        const battle=structuredClone(b),victim=battle.units.find(u=>u.id===targetId)
+        const battle=structuredClone(b)
+        battle.region=god(enemy).region
+        battle.units[battle.units.findIndex(u=>u.id===boss)]=combatant(enemy)
+        const victim=battle.units.find(u=>u.id===targetId)
         if(hero>0&&!team.includes(hero)){
             battle.team[0]=hero
             battle.units[0]=combatant(hero,0)
@@ -555,7 +885,8 @@ async function replayUltimates(cc,box,paper,spirit){
         if(targetId===boss)battle.hp=victim.hp
         victim.rage=0
         const row=(hero<0?data.tables.enemies:data.tables.units).find(r=>r.id===Math.abs(hero))
-        const times=Array.from({length:n},(_,i)=>510+Math.floor(290*i/Math.max(n-1,3)))
+        const intervals=hero<0?Math.max(n-1,1):Math.max(n-1,3)
+        const times=Array.from({length:n},(_,i)=>510+Math.floor(290*i/intervals))
         const hits=times.flatMap((at,i)=>{
             const hp=victim.hp-10-i*(echo?20:10)
             const main={...hit(at,targetId,hp),kind,fx:row.fx,damage:10,rage:Math.min(100,10*(i+1))}
@@ -574,35 +905,81 @@ async function replayUltimates(cc,box,paper,spirit){
             Object.assign(hits[n-1],{target:otherTarget,hp:90})
         }
         const firstTarget=hits.filter(h=>h.target===targetId)
-        const e={...attack,hero,kind,target:targetId,end:1200,hits}
+        const e={...attack,hero:hero<0?boss:hero,kind,target:targetId,end:hero<0?1050:1200,hits}
         const win=targetId===boss&&hits.at(-1).hp===0
         Object.assign(battle,{events:[e],reason:win?'kill':'limit',win,roundLimit:1,durationMs:e.end})
         const before=structuredClone(checkBattle(battle))
-        await paper.preparePaper(battle.team)
+        await paper.preparePaper(battle.team,[enemy])
+        assert.equal(paper.guardSheet(enemy),undefined)
         const scene=stageFor(battle)
         settings.isForbidEffect=mode==='disabled'
         settings.isForbidNumber=mode==='hidden'
         const p=new Playback(scene,battle),overlay=new Portrait(scene.canvas,battle)
-        if(mode==='short')p.toggle()
+        assert.equal(p.portraitsEnabled,portraits,'unexpected portrait preference')
+        const uninterrupted=portraits?null:stageClock(battle.events,battle.durationMs,enemy)
+        let elapsed=0
         const target=p.fighters[e.target],actor=p.fighters[e.hero],cels=new Set()
-        const compact=mode==='short'||mode==='disabled'
+        assert.equal(actor.artId,hero)
+        assert.equal(p.fighters[boss].artId,enemy)
+        assert.equal(p.fighters[boss].style.art,gods[battle.region].art)
+        const compact=mode==='disabled'
         const solo=!compact&&kind==='ultimate'&&mode!=='legacy'
         const totalsAtHit=firstTarget.filter((h,i)=>firstTarget[i+1]?.at!==h.at)
             .map(({hp},i)=>(i?i+1+'击':'')+'-'+(victim.hp-hp))
         const trace=new Map(),plates=new Set(),closeups=new Set(),shots=new Map()
         const contacts=new Set(),angles=new Map()
         const missingOpening=unavailable==='inkPortrait/'+hero
+        const drawings=new Map()
+        let previousImage=null,uploads=0
+        function verifyPigment(){
+            const {scene:ink,pigment:paint}=p.cast
+            const {node,frame,revision,contact}=paint
+            const image=node.sprite.spriteFrame
+            assert.equal(contact,ink.dt<104,'mistimed impact '+hero)
+            if(target.artId<0){
+                const {node,clip,index}=target.paper,sheet=sheets.get('inkFilms/'+enemy)
+                const [page,x,y,w,h,px,py]=sheet.frames[sheet.clips[clip][index]]
+                assert(!paint.receiver.active,'a second boss replaced the live body')
+                assert.equal(node.opacity,255)
+                assert.equal(node.sprite.spriteFrame.path,'inkFilms/'+enemy+'_'+page)
+                assert.deepEqual(node.sprite.spriteFrame.rect,[x,y,w,h])
+                assert.deepEqual(node.anchor,[px/w,1-py/h])
+                assert(paint.field.back.node.zIndex<target.node.zIndex&&target.node.zIndex<paint.field.front.node.zIndex)
+                if(ink.index<0)assert.equal(clip,'breath')
+                if(!target.hp)assert.equal(clip,'fall')
+            }else if(target.hp&&p.blackout>=.98){
+                const guard=paint.receiver.sprite.spriteFrame
+                assert(paint.receiver.active&&guard.getTexture()===paper.guardSheet(target.artId))
+                assert.deepEqual(guard.rect,crop(target.artId,guardIndex(target.artId,paint.reaction)))
+                assert.equal(target.paper.node.opacity,0,'doubled defender '+hero)
+                assert.equal(paint.receiver.scaleX,1)
+                assert(Math.abs(paint.receiver.height*layout(target.artId).height/guard.rect[3]-target.height)<.01)
+                if(ink.index<0)assert.equal(paint.reaction,0)
+                if(ink.dt<20)assert(paint.reaction>0,'no reaction on impact '+hero)
+            }
+            if(image!==previousImage)uploads++
+            previousImage=image
+            assert.equal(revision,uploads,'holding a cel must not reload it '+hero)
+            if(drawings.has(frame))assert.equal(image,drawings.get(frame),'replaced cel '+hero)
+            else drawings.set(frame,image)
+            return originals.get(image.path).drawings[frame]
+        }
         function step(ms){
             if(mode==='silence'&&p.hits)settings.isForbidEffect=true
             scene.time=p.advance(ms/1000)
             const done=p.tick()
             overlay.tick(p)
-            const halo=(p.rift||p.cast)?.halo
+            if(uninterrupted){
+                elapsed+=ms
+                assert.equal(scene.time,uninterrupted(elapsed)/1000,'hidden opening delayed the cast '+hero)
+                assert(!p.compact&&!p.planted&&p.cutIn===-1&&!overlay.root.active,'portrait switch hid the stage '+hero)
+            }
+            const halo=p.rift?.halo
             if(halo?.root.active){
                 assert(hero>0&&halo.id===hero&&unavailable!==haloPath,'halo on wrong actor')
                 if(p.cutIn<0){
                     const angle=halo.ring.node.angle
-                    if(halo.root.opacity>=130)verifyHalo(p.rift||p.cast,hero,unavailable)
+                    if(halo.root.opacity>=130)verifyHalo(p.rift,hero,unavailable)
                     assert(Number.isFinite(angle))
                     if(angles.has(scene.time))assert.equal(angle,angles.get(scene.time),'halo moved during a hold')
                     angles.set(scene.time,angle)
@@ -624,8 +1001,8 @@ async function replayUltimates(cc,box,paper,spirit){
                     assert.equal(actor.node.x,actor.foot.x,'the paper actor must not dash')
                     assert.equal(actor.node.y,actor.foot.y+actor.height*.5,'the paper actor must not jump')
                     assert.equal(Math.abs(actor.node.angle),0)
-                    assert.equal(actor.paper.clip,actor.style.finisher+'0')
-                    assert.equal(actor.paper.index,12,'one planted guard throughout the staged attack')
+                    assert.equal(actor.paper.clip,hero===shen?actor.style.finisher+'0':'breath')
+                    assert.equal(actor.paper.index,hero===shen?12:0,'one planted guard throughout the staged attack')
                     if(actor.echo){
                         assert.equal(actor.echo.clip,actor.paper.clip)
                         assert.equal(actor.echo.index,actor.paper.index)
@@ -646,21 +1023,22 @@ async function replayUltimates(cc,box,paper,spirit){
             }
             if(p.cast?.root.active){
                 assert(solo&&hero!==shen&&!settings.isForbidEffect&&p.blackout>0,'illustration outside a solo ultimate')
-                const pose=verifyCast(p.cast,hero,scene.canvas,target)
+                assert.equal(p.shadeAlpha,0,'opaque veil covered the battle '+hero)
+                assert(scene.canvas.scaleX<=1.04&&scene.canvas.scaleY<=1.04,'left the tower view '+hero)
+                for(const f of p.lineup)if(f!==actor&&f!==target&&f.hp)assert(f.node.opacity>0,'vanishing bystander '+hero)
+                const pose=verifyCast(p.cast,hero,scene.canvas,target,actor)
                 if(trace.has(scene.time))assert.deepEqual(trace.get(scene.time),pose,'cast advanced while paused')
                 trace.set(scene.time,pose)
-                if(!actual.length)assert(!p.cast.flash.active,'impact before the report '+hero)
-                if(hero===boss){
-                    for(const {node,spriteFrame:frame} of p.cast.marks){
-                        if(!node.active)continue
-                        if(node.parent===p.cast.front)assert(actual.length,'early boss hit spark')
-                        if(frame.path!==spirit.axe)continue
-                        const cut=p.cast.paints.indexOf(frame)
-                        assert([27,28,29,30].includes(cut),'unknown boss effect')
-                        if(cut===28)assert(n>=2&&actual.length,'axe fell before shield or after a lethal shield')
-                        if(cut===30)assert.equal(actual.length,3,'early ground rupture')
-                        plates.add(cut)
-                    }
+                if(!actual.length)assert(!p.cast.pigment.contact,'impact before the report '+hero)
+                const ink=p.cast.scene
+                assert.equal(ink.id,hero)
+                assert.deepEqual(ink.hits,hits.filter(h=>h.kind===kind).map(h=>h.at-hits[0].at))
+                const primary=actual.filter(h=>h.kind===kind)
+                assert.equal(ink.index,primary.length-1,'invented or missed contact '+hero)
+                const geometry=verifyPigment()
+                if(contact&&impact===0&&mode==='full'&&portraits){
+                    assert(!firstDrawings.has(geometry),'repeated contact geometry '+hero)
+                    firstDrawings.add(geometry)
                 }
                 if(impact>=0){
                     assert.equal(pose.index,impact,'wrong accented beat '+hero)
@@ -668,15 +1046,12 @@ async function replayUltimates(cc,box,paper,spirit){
                 }
             }
             if(contact&&solo&&hero!==shen&&!settings.isForbidEffect&&mode!=='skip'){
-                assert(p.cast?.front.active&&p.blackout>=.98,'missing stage at contact '+hero)
+                assert(p.cast?.root.active&&p.blackout>=.98,'missing stage at contact '+hero)
                 assert(p.cast.root.active&&p.cast.root.opacity>0,'caster missing at contact '+hero)
-                verifyHalo(p.cast,hero,unavailable)
+                assert(p.cast.pigment.contact,'missing impact '+hero)
                 assert.equal(actor.node.opacity,0,'caster visible twice '+hero)
                 if(actor.echo)assert.equal(actor.echo.node.opacity,0)
-                const flash=hero===boss?p.cast.marks.find(m=>m.node.active&&m.node.parent===p.cast.front&&
-                    m.spriteFrame===p.cast.paints[23])?.node:p.cast.flash
-                assert(flash?.active&&flash.opacity>0&&Math.hypot(flash.x-target.node.x,flash.y-target.node.y)<.5,
-                    'flash missed target '+hero+' at '+landed.at)
+                assert(p.cast.pose.frame>=5,'wind-up survived into the strike '+hero)
                 assert.equal(target.paper.clip,target.hp?'flinch':'fall','missing reaction '+hero)
             }
             const root=p.rift?.root
@@ -728,11 +1103,12 @@ async function replayUltimates(cc,box,paper,spirit){
         if(mode==='skip')assert(step(5000),'one dropped frame can cross the entire cut')
         else{
             step(100)
-            if(!compact&&kind==='ultimate'){
+            if(portraits&&!compact&&kind==='ultimate'){
                 const frozen=scene.time,pose=actor.paper.clip,index=actor.paper.index
                 assert(frozen>0&&frozen*1000<e.hits[0].at)
-                if(solo||hero===shen)assert(index>=8,'handoff must start past the drawn wind-up')
-                const duration=solo&&hero===boss?1050:solo||hero===shen?680:1150
+                if(solo&&hero!==shen)assert.deepEqual([pose,index],['breath',0],'cast must open on the reference pose')
+                else if(solo||hero===shen)assert(index>=8,'handoff must start past the drawn wind-up')
+                const duration=solo&&hero<0?1050:solo||hero===shen?680:1150
                 for(let ms=100;ms<80+duration;ms+=20){
                     if(ms>100)step(20)
                     assert(p.cutIn>=0&&overlay.root.active&&p.blackout===1)
@@ -748,11 +1124,11 @@ async function replayUltimates(cc,box,paper,spirit){
                     if(missingOpening)assert(!overlay.painting.node.active&&!frame,'missing portrait hid the stage')
                     else if((!solo&&hero!==shen)||u<.88)cels.add(frame)
                     else assert.equal(frame,overlay.frames.get(hero)[5],'lost final pose on handoff')
-                    if(solo&&hero===boss&&frame&&u<.88){
+                    if(solo&&hero<0&&frame&&u<.88){
                         const art=overlay.painting.node
                         assert([art.x,art.y,art.scale].every(Number.isFinite)&&art.scale>0,'invalid giant framing')
                         if(!shots.has(frame))shots.set(frame,new Set())
-                        shots.get(frame).add(art.scale)
+                        shots.get(frame).add([art.x,art.y,art.scale,art.angle].join(','))
                     }
                     step(0)
                     assert.equal(p.cutIn,u)
@@ -761,10 +1137,12 @@ async function replayUltimates(cc,box,paper,spirit){
                 assert.equal(cels.size,missingOpening?0:7,'six action cels and a key painting '+hero)
                 if(!missingOpening&&(solo||hero===shen)){
                     const sequence=[...cels].map(frame=>overlay.frames.get(hero).indexOf(frame))
-                    if(hero===boss){
-                        assert.deepEqual(sequence,[0,1,2,3,6,4,5],'boss cut must precede the axe drop')
+                    if(hero<0){
+                        assert.deepEqual(sequence,god(hero).order,'incorrect opening '+hero)
                         assert.equal(shots.size,7)
-                        for(const scales of shots.values())assert(scales.size>=2,'frozen boss illustration')
+                        // Kui uses still wide shots between drum strikes.
+                        const moving=[...shots.values()].flatMap((poses,i)=>poses.size>=2?[i]:[])
+                        assert.deepEqual(moving,hero===-6?[2,3,5,6]:[0,1,2,3,4,5,6],'camera motion '+hero)
                     }
                     assert.deepEqual(sequence.filter(i=>i!==6),[0,1,2,3,4,5],'portrait played out of sequence '+hero)
                     assert.equal(sequence[0],0)
@@ -795,9 +1173,10 @@ async function replayUltimates(cc,box,paper,spirit){
         if(hero===10002&&mode==='full')assert.deepEqual(scene.fm.ink.cues,[],'solo cast also played legacy effects')
         if(hero===10002&&mode==='normal')assert.deepEqual(scene.fm.ink.cues,['strike'])
         assert.equal(p.blackout,0)
+        assert.deepEqual([scene.canvas.x,scene.canvas.y,scene.canvas.scaleX,scene.canvas.scaleY],[0,0,1,1],'camera did not return')
         assert(!p.rift?.root.active,'the sword rain must leave the board after recovery')
         assert(!p.cast?.root.active,'the illustration must leave the board after recovery')
-        if(solo&&mode==='full'&&hero>0)assert(new Set(angles.values()).size>1,'static aura '+hero)
+        if(solo&&mode==='full'&&hero===shen)assert(new Set(angles.values()).size>1,'static aura '+hero)
         if(solo&&mode!=='skip'&&mode!=='silence'){
             assert([...trace.keys()].some(t=>t<hits[0].at/1000),'the attack must start before damage')
             assert(accents(e).every(h=>trace.has(h.at/1000)),'every hit stop must show the staged actor '+hero)
@@ -806,26 +1185,45 @@ async function replayUltimates(cc,box,paper,spirit){
             const first=trace.values().next().value,poses=new Set()
             let previous=-1
             for(const pose of trace.values()){
-                assert.equal(pose.angle,first.angle)
-                assert(Math.hypot(pose.seatX-first.seatX,pose.seatY-first.seatY)<.01,'paper actor drift '+hero)
+                if(hero===shen){
+                    assert.equal(pose.angle,first.angle)
+                    assert(Math.hypot(pose.seatX-first.seatX,pose.seatY-first.seatY)<.01,'paper actor drift '+hero)
+                }
                 assert(pose.frame>=previous,'casting motion restarted '+hero)
                 poses.add(pose.frame)
                 previous=pose.frame
             }
             const contact=trace.get(hits[0].at/1000)
-            assert(poses.size>=8,'not enough casting poses '+hero)
-            assert(first.frame<contact.frame&&contact.frame<previous,'missing anticipation or recovery '+hero)
-            if(hero===boss&&hits.length===3){
-                // This clock stops on each exact contact. The browser
-                // assertion allows a one-frame rounding difference.
-                assert.deepEqual(hits.map(h=>trace.get(h.at/1000).frame),[10,15,20],'axe motion out of sync')
-                assert.equal(previous,25,'missing axe recovery')
-            }
-            if(hero===boss){
-                const parts=[27,29]
-                if(n>=2)parts.push(28)
-                if(n>=3)parts.push(30)
-                assert.deepEqual(plates,new Set(unavailable===spirit.axe?[]:parts),'wrong shield / axe / mountain sequence')
+            assert(first.frame<contact.frame,'missing anticipation '+hero)
+            if(hero===shen){
+                assert(poses.size>=8,'not enough casting poses '+hero)
+                if(mode==='full')assert(contact.frame<previous,'missing follow through '+hero)
+            }else{
+                assert.equal(contact.frame,5,'first hit must show the sixth drawing '+hero)
+                const last=trace.get(hits.at(-1).at/1000).frame
+                const beats=strips[hero].beats
+                for(const h of accents(e)){
+                    const ordinal=times.indexOf(h.at)+1
+                    const expected=4+beats.filter(t=>t<=ordinal).length
+                    assert.equal(trace.get(h.at/1000).frame,expected,'mistimed painted contact '+hero+' #'+ordinal)
+                }
+                if(fields[hero].flight){
+                    const launch=[...trace.values()].find(p=>p.field.spell).field.spell.x
+                    assert(Math.abs(launch-actor.foot.x)<Math.abs(launch-target.foot.x),'projectile skipped launch '+hero)
+                    assert(Math.abs(contact.field.spell.x-target.foot.x)<.01,'projectile missed target '+hero)
+                }
+                if(n<row.beats){
+                    assert.equal(previous,last,'unreported closing blow '+hero)
+                    const stop=hits.at(-1).at/1000,key=trace.get(stop).field.spell.frame
+                    for(const [at,p] of trace)if(at>stop&&p.field.spell)
+                        assert.equal(p.field.spell.frame,key,'field advanced after interrupted blow '+hero)
+                }else{
+                    assert.equal(previous,11,'missing final recovery '+hero)
+                    assert(previous>last,'missing follow through '+hero)
+                    assert.notEqual(drawings.get(previous),drawings.get(contact.frame),'frozen recovery '+hero)
+                }
+                if(hero<0)assert.deepEqual(accents(e),hits,'missing boss beat '+hero)
+                if(hero===boss&&n===3)assert.deepEqual(hits.map(h=>trace.get(h.at/1000).frame),[5,7,9],'axe out of sync')
             }
             assert.equal(contact.cel,3,'first impact must complete the action '+hero)
         }
@@ -862,37 +1260,32 @@ async function replayUltimates(cc,box,paper,spirit){
                     assert.equal(Number(x+w/2>=tex.width/2)+2*Number(y+h/2>=tex.height/2),i,'wrong FX quadrant')
                 })
             }
-        }
-        if((p.rift||p.cast)&&hero>0){
-            const halo=(p.rift||p.cast).halo
+            const halo=p.rift.halo
             assert.equal(spirit.refs.get(haloPath)||0,unavailable===haloPath?0:1,'halo lifetime')
             assert.equal(halo.ready,unavailable!==haloPath)
         }
         if(late)assert.equal(spirit.pending.length,1)
         if(mode==='normal'||mode==='disabled')assert.equal(spirit.requests.length,0)
         if(p.cast){
-            const fx=new Set(['inkPortrait/castFx2','inkPortrait/castFx'+Math.floor(score[hero].motif/9)])
-            if(hero===boss)fx.add(spirit.axe)
-            const want=[...fx]
-            if(hero>0)want.push(haloPath)
-            assert.deepEqual(spirit.requests.slice().sort(),want.sort(),'load only required pages once '+hero)
-            for(const path of fx){
-                const frames=spirit.frames.filter(f=>f.path===path&&!f.disposed)
-                assert.equal(spirit.refs.get(path)||0,path===unavailable?0:1,path)
-                assert.equal(frames.length,path===unavailable?0:path===spirit.axe?4:9,path)
-                if(path===spirit.axe&&frames.length){
-                    assert.deepEqual(p.cast.paints.slice(27,31),frames)
-                    assert.deepEqual(frames.map(f=>f.rect),[
-                        [50,40,520,528],[618,160,626,330],[0,642,616,560],[624,679,620,534]
-                    ],'wrong giant FX crops')
+            assert.deepEqual(spirit.requests,[],'unexpected stage textures '+hero)
+            assertOffstage(p.cast.pigment)
+            if(mode==='full'){
+                assert.deepEqual([...drawings.keys()],Array.from({length:12},(_,i)=>i),'skipped drawing '+hero)
+                for(const layer of hero===10002?['spell','guardian']:['spell']){
+                    const frames=[...trace.values()].map(p=>p.field[layer]?.frame).filter(Number.isInteger)
+                    assert.deepEqual(frames.filter((v,i)=>!i||v!==frames[i-1]),[0,1,2,3,4,5,6,7],'skipped '+layer+' frame '+hero)
                 }
             }
-            assert(!p.cast.front.active&&!p.cast.flash.active,'stage survived recovery')
+        }
+        if(!portraits){
+            const portraitsLoaded=spirit.calls.slice(loads).filter(path=>/^inkPortrait\/-?\d+$/.test(path))
+            assert.deepEqual(portraitsLoaded,[],'hidden portrait requested '+hero)
+            assert.equal(overlay.frames.size,0)
         }
         assert.deepEqual(battle,before)
         overlay.dispose()
         p.dispose()
-        const halo=(p.rift||p.cast)?.halo
+        const halo=p.rift?.halo
         if(halo)assert(halo.root.disposed&&!halo.ready&&!halo.ring?.spriteFrame,'aura survived its owner')
         if(p.rift){
             assert(p.rift.root.disposed&&p.rift.flare.disposed)
@@ -902,10 +1295,18 @@ async function replayUltimates(cc,box,paper,spirit){
             assert(!p.rift.tip.spriteFrame&&p.rift.plates.every(s=>!s||!s.spriteFrame),'FX sprites kept the atlas')
         }
         if(p.cast){
-            assert(p.cast.root.disposed&&p.cast.front.disposed,'the illustration outlived its scene')
-            assert(p.cast.soft.disposed&&p.cast.soft.getTexture().disposed)
-            assert(!p.cast.ready(hero)&&p.cast.marks.every(s=>!s.spriteFrame))
-            for(const mini of p.cast.miniatures.values())assert(mini.node.disposed)
+            assert(!p.cast.ready(hero)&&!p.cast.pigment.ready)
+            assert(p.cast.root.disposed&&!p.cast.root.sprite.spriteFrame,'painted action survived disposal')
+            const {front,back,spirit:guardian}=p.cast.pigment.field
+            for(const sprite of [front,back,guardian])
+                assert(sprite.node.disposed&&!sprite.spriteFrame,'field survived disposal')
+            assert([...drawings.values()].every(frame=>frame.disposed),'retained cels '+hero)
+        }
+        for(const id of [...battle.team,enemy]){
+            assert.equal(paper.originalSheet(id),undefined,'retained original sheet '+id)
+            assert.equal(spirit.refs.get('inkOriginals/'+id)||0,0,'retained original texture '+id)
+            assert.equal(paper.fieldSheet(id),undefined,'retained field sheet '+id)
+            if(id!==shen)assert.equal(spirit.refs.get(fieldPath(id))||0,0,'retained field texture '+id)
         }
         const beforeLate=spirit.frames.length
         for(const complete of spirit.pending)complete()
@@ -913,40 +1314,54 @@ async function replayUltimates(cc,box,paper,spirit){
         for(const path of spirit.requests)assert.equal(spirit.refs.get(path)||0,0,path)
         assert(spirit.frames.every(f=>f.disposed),'a sprite frame outlived its scene')
     }
-    for(const mode of ['full','short','disabled','silence','hidden','skip','echo','cancelledEcho','partialEcho'])await run(mode)
+    const prefs=new Map(),portraitKey='modu.hunt.portraits.1',modeKey='modu.hunt.theatre.1'
+    cc.sys={localStorage:{getItem:k=>prefs.get(k)??null,setItem:(k,v)=>prefs.set(k,v)}}
+    await run('full',4,shen,null,false)
+    prefs.set(portraitKey,'on')
+    for(const mode of ['full','disabled','silence','hidden','skip','echo','cancelledEcho','partialEcho'])await run(mode)
     for(const path of spirit.paths){
         await run('missing',4,shen,path)
         await run('late',4,shen,path)
     }
     await run('normal',1)
     for(const count of [1,2,3])await run('lethal',count)
-    // Drive the real hit counts of all 18 other heroes and the single boss.
+    // Drive the real hit counts of all 18 other heroes and all five regional gods.
     for(const {id} of castRows){
         const row=(id<0?data.tables.enemies:data.tables.units).find(r=>r.id===Math.abs(id))
         await run('full',row.beats,id)
     }
-    for(const mode of ['short','disabled','silence','hidden','echo','skip'])await run(mode,4,10002)
+    assert.equal(firstDrawings.size,castRows.length,'every cast must have its own contact drawing')
+    for(const mode of ['disabled','silence','hidden','echo','skip'])await run(mode,4,10002)
     await run('legacy',3,boss)
     for(const count of [1,2])await run('lethal',count,boss)
     await run('normal',1,boss)
-    for(const mode of ['short','disabled','silence','skip'])await run(mode,3,boss)
-    for(const mode of ['missing','late']){
-        await run(mode,3,boss,spirit.axe)
-        await run(mode,3,boss,'inkPortrait/'+boss)
+    for(const mode of ['disabled','silence','skip'])await run(mode,3,boss)
+    for(const mode of ['missing','late'])await run(mode,3,boss,'inkPortrait/'+boss)
+    for(const {id,beats} of gods)if(id!==boss){
+        prefs.delete(portraitKey)
+        await run('full',4,10002,null,false,id)
+        prefs.set(portraitKey,'on')
+        await run('lethal',2,10002,null,true,id)
+        await run('normal',1,id)
+        for(let n=1;n<beats;n++)await run('lethal',n,id)
+        for(const mode of ['disabled','silence','skip'])await run(mode,beats,id)
+        for(const mode of ['missing','late']){
+            await run(mode,beats,id,'inkPortrait/'+id)
+        }
     }
     await run('normal',1,10002)
     await run('lethal',2,10002)
     for(const mode of ['missing','late'])for(const id of [shen,10002]){
-        await run(mode,4,id,haloPath)
+        if(id===shen)await run(mode,4,id,haloPath)
         await run(mode,4,id,'inkPortrait/'+id)
     }
-    for(const path of spirit.effects){
-        const hero=path.endsWith('1')?10004:10002
-        for(const mode of ['missing','late'])await run(mode,4,hero,path)
+    for(const {id} of castRows.filter(r=>r.id>0)){
+        const row=data.tables.units.find(u=>u.id===id)
+        if(row.beats>1)await run('lethal',1,id)
     }
 
-    // Change actors in one replay, sharing a sheet, crossing the aisle and
-    // returning after Shen's separate stage. No stale miniature may survive.
+    // Change actors in one replay, cross the aisle and return after Shen's
+    // separate stage. A reused sprite must always show the current attack.
     Object.assign(spirit,{requests:[],frames:[],pending:[],missing:null,late:null})
     const battle=structuredClone(b)
     battle.team[2]=10002
@@ -959,29 +1374,70 @@ async function replayUltimates(cc,box,paper,spirit){
     })
     Object.assign(battle,{reason:'limit',win:false,roundLimit:1,durationMs:battle.events.at(-1).end})
     await paper.preparePaper(battle.team)
-    const scene=stageFor(battle),p=new Playback(scene,checkBattle(battle))
-    let seen=0,done=false
+    prefs.delete(portraitKey)
+    prefs.set(modeKey,'short')
+    const scene=stageFor(battle),p=new Playback(scene,checkBattle(battle)),overlay=new Portrait(scene.canvas,battle)
+    assert(!p.portraitsEnabled&&!p.compact,'a retired stage preference must not affect playback')
+    p.togglePortraits()
+    assert.equal(prefs.get(portraitKey),'on')
+    let seen=0,done=false,cancelled=false,resumed=false
     for(let i=0;i<400&&!done;i++){
         scene.time=p.advance(.04)
         done=p.tick()
+        overlay.tick(p)
+        if(p.cutIn>=.2&&!cancelled){
+            assert(!p.hits&&overlay.root.active&&p.current===battle.events[0])
+            const held=scene.time
+            p.togglePortraits()
+            assert.equal(p.cutIn,-1,'turning off a running portrait must release the hold immediately')
+            overlay.tick(p)
+            assert(!overlay.root.active&&!p.portraitsEnabled&&!p.compact&&!p.planted)
+            assert.equal(prefs.get(portraitKey),'off')
+            assert.equal(prefs.get(modeKey),'short')
+            assert.equal(p.advance(0),held,'cancellation skipped part of the attack')
+            p.togglePortraits()
+            assert.equal(prefs.get(portraitKey),'on')
+            assert(p.portraitsEnabled&&!p.compact)
+            cancelled=true
+        }else if(cancelled&&p.cutIn>=0){
+            assert.notEqual(p.current,battle.events[0],'cancelled portrait restarted')
+            if(p.current===battle.events[1]&&overlay.root.active&&overlay.painting.spriteFrame?.path==='inkPortrait/10007')
+                resumed=true
+        }
         if(seen===p.hits)continue
         const id=battle.events[seen++].hero
         assert.equal(p.rift.root.active,id===shen)
         assert.equal(p.cast.root.active,id!==shen)
-        verifyHalo(id===shen?p.rift:p.cast,id)
-        if(id===shen)continue
-        verifyCast(p.cast,id,scene.canvas,p.fighters[battle.events[seen-1].target])
-        for(const [other,mini] of p.cast.miniatures)assert.equal(mini.node.active,id===other,'stale miniature')
+        if(id===shen)verifyHalo(p.rift,id)
+        if(id===shen){
+            assertOffstage(p.cast.pigment)
+            continue
+        }
+        verifyCast(p.cast,id,scene.canvas,p.fighters[battle.events[seen-1].target],p.fighters[id])
+        assert.equal(p.cast.scene.id,id)
+        assert.equal(p.cast.root.scaleX,1,'boss and hero drawings already face their opponents')
+        assert(p.cast.pigment.contact)
     }
     assert(done&&seen===battle.events.length)
+    assert(cancelled&&resumed,'next turn did not restore its own opening')
+    p.togglePortraits()
+    assert(!p.compact&&!p.portraitsEnabled)
+    assert.equal(prefs.get(portraitKey),'off')
     const shared=spirit.requests.filter(path=>path!==haloPath)
     assert.equal(new Set(shared).size,shared.length,'reloaded a shared FX atlas')
-    // Shen and the rest of the party own separate views of the cached halo texture.
-    assert.equal(spirit.requests.length-shared.length,2)
-    assert.equal(spirit.refs.get(haloPath),2)
-    assert.equal(spirit.frames.filter(f=>f.path===haloPath).length,7,'repeated turn duplicated halo crops')
+    assert.deepEqual(shared.sort(),[...spirit.paths].sort(),'wrong effect sheets in combined battle')
+    assert.equal(spirit.requests.length-shared.length,1)
+    assert.equal(spirit.refs.get(haloPath),1)
+    const haloCrops=spirit.frames.filter(f=>f.path===haloPath).map(f=>f.rect[2]).sort((a,b)=>a-b)
+    assert.deepEqual(haloCrops,[84,300,384],'expected only the glint, filament and Shen’s ring')
+    overlay.dispose()
     p.dispose()
     assert(spirit.frames.every(f=>f.disposed),'multi-turn scene retained an illustration')
+
+    // Reopen with the persisted preference. Run the very same full-stage
+    // assertions for all gods, the shared cast and Shen's separate stage.
+    for(const {id,beats} of gods)await run('full',beats,id,null,false)
+    for(const id of [10002,shen])await run('full',data.tables.units.find(u=>u.id===id).beats,id,null,false)
 }
-replayResources().then(()=>console.log('Jade turns passed: serial contacts, migration, 20 seven-frame openings, 19 planted casting gestures and halos, '+frameCount+' sprite frames, retry and release'))
+replayResources().then(()=>console.log('Jade turns passed: serial contacts, migration, 24 seven-frame openings, independent portrait switch, 5 gods, 23 painted casts (276 action and 192 field cels), sword rain and halo, '+frameCount+' sprite frames, retry and release'))
     .catch(error=>{console.error(error);process.exitCode=1})

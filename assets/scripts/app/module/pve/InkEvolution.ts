@@ -2,10 +2,6 @@ import {onTables,tables} from "./ModuTables"
 
 export type Jade={uid:number,set:number,slot:number,grade:number,level:number,owner:number,sub:number[],roll:number[]}
 export type Ledger={next:number,dust:number,bag:Jade[],plans:Record<string,number[]>,best:Record<number,number>}
-const key="modu.jade.1"
-let cache:Ledger
-let source:string
-let invalid=false
 export type Boost={stats:{attack:number,skill:number,proc:number},counts:number[],effects:typeof tables.jade.sets[0]["effects"]}
 type Remote={profile:Ledger,bonuses:Record<number,Boost>}
 let remote:Remote
@@ -14,7 +10,6 @@ export function setRemote(value:Remote){
     remote=value
 }
 export function onlineJade(){return !!remote}
-export function damaged(){return !remote&&invalid}
 function valid(d:Ledger){
     const j=tables.jade
     const whole=(v:number)=>Number.isSafeInteger(v)&&v>=0
@@ -31,139 +26,21 @@ function valid(d:Ledger){
     return typeof d.best==="object"&&typeof d.plans==="object"&&Object.values(d.plans).every(Array.isArray)
 }
 onTables(()=>{
-    cache=undefined
     remote=undefined
-    invalid=false
     // The retired ledger held only ink, first-drop state and old ranks.
     try{cc.sys.localStorage.removeItem("modu.ink.1")}catch(_){}
 })
 
-export function evolutionOf(id:number){return tables.roster[id]?.evolution}
-// Legacy combat hooks read this capability level, never a saved progression.
-export function rankOf(id:number){return evolutionOf(id)?tables.jade.baseKit:0}
-export function pathOf(id:number){return 0}
-export function heroStory(id:number,old:string){
-    const kit=evolutionOf(id)
-    return kit?[old.split("\n")[0],kit.base,kit.first,kit.second].join("\n"):old
+// The tower and login screens may render without a connected account.
+// Never mint starter gear or hydrate a balance from browser storage.
+export function ledger():Ledger{
+    return remote?.profile||{next:1,dust:0,bag:[],plans:{},best:{}}
 }
-export function sample<T>(list:T[]){return list[Math.floor(Math.random()*list.length)]}
-export function draw<T>(list:T[],size:number){
-    const pool=list.slice(),out:T[]=[]
-    while(pool.length&&out.length<size)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
-    return out
-}
-export function roll(set:number,slot:number,grade:number):Jade{
-    const j=tables.jade
-    const sub=draw(j.stats.map((_,i)=>i),j.grades[grade].sub)
-    return {uid:0,set,slot,grade,level:0,owner:0,sub,roll:sub.map(()=>j.boost)}
-}
-function fresh():Ledger{
-    const d:Ledger={next:1,dust:0,bag:[],plans:{},best:{}}
-    for(let i=0;i<tables.jade.starter;i++)d.bag.push({...roll(tables.jade.starterSet,i,0),uid:d.next++})
-    return d
-}
-export function ledger(){
-    if(remote)return remote.profile
-    if(cache)return cache
-    invalid=false
-    try{
-        source=cc.sys.localStorage.getItem(key)
-        if(source!=null){
-            const d:Ledger=JSON.parse(source)
-            if(valid(d))return cache=d
-            invalid=true
-        }
-    }catch(_){invalid=true}
-    const d=cache=fresh()
-    if(!invalid)try{
-        const raw=JSON.stringify(d)
-        cc.sys.localStorage.setItem(key,raw)
-        source=raw
-    }catch(_){}
-    return d
-}
-function commit(fn:(d:Ledger)=>boolean){
-    if(remote)return false
-    const d:Ledger=JSON.parse(JSON.stringify(ledger()))
-    if(invalid||!fn(d))return false
-    try{
-        if(cc.sys.localStorage.getItem(key)!==source){cache=undefined;return false}
-        const raw=JSON.stringify(d)
-        cc.sys.localStorage.setItem(key,raw)
-        source=raw
-    }catch(_){return false}
-    cache=d
-    return true
-}
-export function deposit(items:Jade[],dust:number,region?:number,depth=0){
-    return commit(d=>{
-        d.dust+=dust
-        for(const x of items)d.bag.push({...x,uid:d.next++})
-        if(region!==undefined)d.best[region]=Math.max(d.best[region]||0,depth)
-        return true
-    })
-}
-export function manage(uid:number,id:number,op:"equip"|"remove"|"upgrade"|"recycle"){
-    return commit(d=>{
-        const j=tables.jade,x=d.bag.find(v=>v.uid===uid)
-        if(!x||!tables.roster[id]?.ultimate)return false
-        if(op==="recycle"){
-            if(x.owner)return false
-            d.dust+=j.grades[x.grade].dust
-            d.bag=d.bag.filter(v=>v!==x)
-        }else if(op==="upgrade"){
-            const fee=j.cost[x.level]
-            if(!fee||d.dust<fee)return false
-            d.dust-=fee
-            x.level++
-            if(x.level%j.boostEvery===0)x.roll[sample(x.sub.map((_,i)=>i))]+=j.boost
-        }else if(op==="remove"){
-            if(x.owner!==id)return false
-            x.owner=0
-        }else{
-            for(const v of d.bag)if(v.owner===id&&v.slot===x.slot)v.owner=0
-            x.owner=id
-        }
-        return true
-    })
-}
-export function craft(set:number,slot:number,grade:number){
-    const j=tables.jade
-    return commit(d=>{
-        const fee=j.grades[grade]?.price
-        if(!fee||d.dust<fee||!j.sets[set]||!j.slots[slot])return false
-        d.dust-=fee
-        d.bag.push({...roll(set,slot,grade),uid:d.next++})
-        return true
-    })
-}
-export function outfit(id:number,mode:"auto"|"save"|"load",index=0){
-    return commit(d=>{
-        if(!tables.roster[id]?.ultimate||index<0||index>=tables.jade.profiles)return false
-        const k=id+"-"+index
-        if(mode==="save"){
-            d.plans[k]=d.bag.filter(x=>x.owner===id).map(x=>x.uid)
-            return true
-        }
-        if(mode==="load"){
-            const plan=d.plans[k]
-            if(!plan||plan.some(uid=>!d.bag.some(x=>x.uid===uid&&(!x.owner||x.owner===id))))return false
-            for(const x of d.bag)if(x.owner===id||plan.includes(x.uid))x.owner=plan.includes(x.uid)?id:0
-            return true
-        }
-        tables.jade.slots.forEach((_,slot)=>{
-            const list=d.bag.filter(x=>x.slot===slot&&(!x.owner||x.owner===id))
-            list.sort((a,b)=>b.grade-a.grade||b.level-a.level||b.owner-a.owner)
-            list.forEach((x,i)=>x.owner=i?0:id)
-        })
-        return true
-    })
-}
-export function bonuses(id:number):Boost{
+
+function estimate(items:Jade[]):Boost{
     const j=tables.jade,counts=j.sets.map(()=>0),stats={attack:0,skill:0,proc:0}
     const effects:typeof j.sets[0]["effects"]=[]
-    if(remote)return remote.bonuses[id]||{stats,counts,effects}
-    for(const x of ledger().bag)if(x.owner===id){
+    for(const x of items){
         counts[x.set]++
         stats.attack+=(j.grades[x.grade].main+x.level*j.boost)/100
         x.sub.forEach((v,i)=>stats[j.stats[v].id]+=x.roll[i]/100)
@@ -173,4 +50,67 @@ export function bonuses(id:number):Boost{
         j.sets[i].effects.forEach((v,k)=>{if(n>=j.thresholds[k+1])effects.push(v)})
     })
     return {stats,counts,effects}
+}
+export function bonuses(id:number):Boost{
+    // The server owns the active stats. Only a try-on uses the local estimate.
+    return remote?.bonuses[id]||estimate([])
+}
+
+/** Turn damage bonuses, before defenses and situational multipliers. A proc
+ * roll lies dormant without an actual chase. Echo copies the base hit. */
+export function turnBonuses(id:number,preview?:Jade){
+    const kit=preview?estimate(ledger().bag.filter(x=>x.owner===id&&x.slot!==preview.slot).concat(preview)):bonuses(id)
+    const {attack,skill,proc}=kit.stats
+    const chases=kit.effects.filter(e=>e.mode!=="echo").length
+    return {basic:Math.round(attack*100),ultimate:Math.round((attack+skill)*100),
+        bonus:chases?Math.round(proc*100):0,potential:Math.round(proc*100),
+        chases,echo:kit.effects.some(e=>e.mode==="echo"),counts:kit.counts}
+}
+
+// Start from the most complete outfit. Break ties by distinct available
+// slots, never by counting duplicate copies or borrowing another hero's jade.
+export function growthSet(id:number){
+    const j=tables.jade,bag=ledger().bag
+    let best=j.starterSet,score=0
+    j.sets.forEach((_,set)=>{
+        const usable=bag.filter(x=>x.set===set&&(!x.owner||x.owner===id))
+        const points=usable.filter(x=>x.owner===id).length*j.slots.length+new Set(usable.map(x=>x.slot)).size
+        if(points>score){score=points;best=set}
+    })
+    return best
+}
+
+export function growthGoal(id:number,set:number){
+    const j=tables.jade,bag=ledger().bag
+    const equipped=j.slots.map((_,slot)=>bag.find(x=>x.owner===id&&x.slot===slot))
+    const missing=equipped.map((_,i)=>i).filter(i=>equipped[i]?.set!==set)
+    const available=bag.filter(x=>!x.owner&&x.set===set&&missing.includes(x.slot))
+    // Fill open sockets first. Replacing an item always requires a separate tap.
+    const item=available.sort((a,b)=>Number(!!equipped[a.slot])-Number(!!equipped[b.slot])||
+        b.grade-a.grade||b.level-a.level||a.uid-b.uid)[0]
+    if(item)return {op:"wear",slot:item.slot,item,prior:equipped[item.slot]} as const
+    if(missing.length){
+        const slot=missing.find(i=>!equipped[i])??missing[0]
+        return {op:"shop",slot,prior:equipped[slot]} as const
+    }
+    const upgrade=equipped.filter(x=>j.cost[x.level]).sort((a,b)=>a.level-b.level||b.grade-a.grade)[0]
+    if(upgrade)return {op:"upgrade",slot:upgrade.slot,item:upgrade} as const
+    return {op:"finished"} as const
+}
+
+// Ownership determines the first-win replacement. Only the selected hero's
+// worn pieces enable a set. Duplicates never reduce the exchange cost twice.
+export function setProgress(hero:number,set:number,grade:number){
+    const {bag,dust}=ledger(),j=tables.jade
+    const slots=j.slots.map((name,slot)=>{
+        const copies=bag.filter(x=>x.slot===slot&&x.set===set)
+        const worn=copies.find(x=>x.owner===hero)
+        const free=copies.filter(x=>!x.owner).sort((a,b)=>b.grade-a.grade||b.level-a.level||a.uid-b.uid)[0]
+        const item=worn||free||copies[0]
+        const blocked=bag.some(x=>x.owner===hero&&x.slot===slot)
+        return {name,slot,item,worn:!!worn,fit:!!free&&!blocked}
+    })
+    const missing=slots.filter(x=>!x.item)
+    return {slots,missing,worn:slots.filter(x=>x.worn).length,fit:slots.filter(x=>x.fit).length,
+        needed:Math.max(0,missing.length*j.grades[grade].price-dust)}
 }

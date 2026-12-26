@@ -1,10 +1,14 @@
 # 墨渡 · 沉江夜戏
 
+先读 [双仓接手手册](../HANDOFF.md)。本目录保留历史设计材料。旧演示录像与 ZIP 已清理，最新录像仅供本地预览。现行战斗规则和资源路径按接手手册查找。
+
+[回合制新手与首周开发总纲](journey/README.md) · [新手战斗与首周成长策划](journey/plan.md)
+
 [当前 Web 版](brush/direct/README.md) · [玩法与实测](brush/README.md) · [技能美术工作流](技能美术工作流.md) · [声音设计](sound-design/README.md) · [配置表](tables/README.md)
 
 下方画册和[融合版实测](fusion/README.md)记录早期版本。当前玩法和界面以 Web 版为准。
 
-**白天渡人，入夜渡影。**　[六渡影谱](index.html) · [九卷战场](scroll/index.html) · [实战录像](scroll/nine-scrolls.mp4) · [三十二身段](cast/motion.html)
+**白天渡人，入夜渡影。**　[六渡影谱](index.html) · [九卷战场](scroll/index.html) · 实战录像 · [三十二身段](cast/motion.html)
 
 [画卷与出怪路线](scroll/README.md)和[技能与命中](ink-strike/README.md)记录了早期战场、动作时序和伤害对照。现行技能见[写意手绘制作手册](hand-runtime/README.md)。
 

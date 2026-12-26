@@ -1,0 +1,80 @@
+// Generated from internal/pvp by node scripts/shanhai-pvp.cjs. Do not edit by hand.
+import type {Rules,Skill} from "../../../assets/scripts/app/module/pve/DuelService"
+export const formation={"team":[10001,10010,10006,10007,10002],"cells":[2,3,6,8,5],"spirit":1}
+export const clocks={"normalHitMs":280,"normalMs":620,"recoverMs":250,"ultimateHitMs":510,"ultimateMs":1050}
+export const art:Record<number,{beats:number,fx:string}>={
+    10001:{"beats":4,"fx":"cross"},
+    10002:{"beats":4,"fx":"cross"},
+    10003:{"beats":10,"fx":"venom"},
+    10004:{"beats":5,"fx":"river"},
+    10006:{"beats":3,"fx":"wildfire"},
+    10007:{"beats":5,"fx":"cross"},
+    10009:{"beats":1,"fx":"echo"},
+    10010:{"beats":10,"fx":"shatter"},
+    10011:{"beats":1,"fx":"wildfire"},
+    10017:{"beats":6,"fx":"cross"},
+    10018:{"beats":4,"fx":"storm"},
+    10019:{"beats":15,"fx":"chord"},
+    10021:{"beats":3,"fx":"echo"},
+    10023:{"beats":1,"fx":"cross"},
+    10024:{"beats":4,"fx":"venom"},
+    10025:{"beats":6,"fx":"wildfire"},
+    10027:{"beats":8,"fx":"echo"},
+    10029:{"beats":1,"fx":"storm"},
+    10030:{"beats":1,"fx":"chord"}
+}
+export const config:Omit<Rules,"skills">&{skills:(Skill&{value:number})[],roomSeconds:number}={
+    blockReductionPct:40,
+    critDamagePct:150,
+    defaultSpirit:1,
+    firstSeconds:55,
+    guardHits:2,
+    guardPct:30,
+    guardSeat:1,
+    heroes:[
+        {"id":10001,"name":"沈照红","ultimate":"血雨万剑","cell":0,"ranged":false,"guard":false,"speed":160,"maxHp":1800,"hp":1800,"rage":20,"shield":0,"passive":{"name":"血锋","effect":"crit","condition":"castUltimate","hint":"施放绝招","initial":25,"gain":55,"threshold":0},"meter":25,"normalDamage":216,"ultimateDamage":766},
+        {"id":10002,"name":"陆横舟","ultimate":"八面佛","cell":0,"ranged":false,"guard":true,"speed":141,"maxHp":2000,"hp":2000,"rage":20,"shield":0,"passive":{"name":"铁壁","effect":"block","condition":"guard","hint":"护卫拦截","initial":35,"gain":45,"threshold":0},"meter":35,"normalDamage":182,"ultimateDamage":668},
+        {"id":10003,"name":"秦听雨","ultimate":"十针落雨","cell":0,"ranged":true,"guard":false,"speed":169,"maxHp":1600,"hp":1600,"rage":20,"shield":0,"passive":{"name":"穿云","effect":"crit","condition":"faster","hint":"快于目标时攻击","initial":20,"gain":30,"threshold":0},"meter":20,"normalDamage":175,"ultimateDamage":854},
+        {"id":10004,"name":"迟星野","ultimate":"五更潮","cell":0,"ranged":true,"guard":false,"speed":146,"maxHp":1850,"hp":1850,"rage":20,"shield":0,"passive":{"name":"逆潮","effect":"dodge","condition":"afterUltimate","hint":"上次出手为绝招时受击","initial":35,"gain":45,"threshold":0},"meter":35,"normalDamage":224,"ultimateDamage":804},
+        {"id":10006,"name":"祝飞焰","ultimate":"三轮流火","cell":0,"ranged":true,"guard":false,"speed":140,"maxHp":1650,"hp":1650,"rage":20,"shield":0,"passive":{"name":"焚心","effect":"crit","condition":"targetHp","hint":"攻击气血≤50%的目标","initial":40,"gain":40,"threshold":50},"meter":40,"normalDamage":233,"ultimateDamage":884},
+        {"id":10007,"name":"顾雁行","ultimate":"风卷千重","cell":0,"ranged":true,"guard":false,"speed":170,"maxHp":1750,"hp":1750,"rage":20,"shield":0,"passive":{"name":"掠影","effect":"dodge","condition":"incomingNormal","hint":"受到普攻","initial":30,"gain":35,"threshold":0},"meter":30,"normalDamage":196,"ultimateDamage":770},
+        {"id":10009,"name":"巫青篆","ultimate":"百川同印","cell":0,"ranged":true,"guard":false,"speed":142,"maxHp":1800,"hp":1800,"rage":20,"shield":0,"passive":{"name":"归元","effect":"immune","condition":"selfHp","hint":"气血≤50%时受击","initial":30,"gain":30,"threshold":50},"meter":30,"normalDamage":246,"ultimateDamage":799},
+        {"id":10010,"name":"白凝霜","ultimate":"寒梅十落","cell":0,"ranged":true,"guard":false,"speed":150,"maxHp":1700,"hp":1700,"rage":20,"shield":0,"passive":{"name":"冰魄","effect":"immune","condition":"incomingUltimate","hint":"受到绝招","initial":25,"gain":55,"threshold":0},"meter":25,"normalDamage":197,"ultimateDamage":898},
+        {"id":10011,"name":"晏无咎","ultimate":"朱砂破","cell":0,"ranged":true,"guard":false,"speed":132,"maxHp":1900,"hp":1900,"rage":20,"shield":0,"passive":{"name":"凝朱","effect":"block","condition":"beforeTurnUltimate","hint":"本轮出手前受绝招","initial":35,"gain":50,"threshold":0},"meter":35,"normalDamage":249,"ultimateDamage":836},
+        {"id":10017,"name":"燕北川","ultimate":"六雁齐飞","cell":0,"ranged":true,"guard":false,"speed":159,"maxHp":1650,"hp":1650,"rage":20,"shield":0,"passive":{"name":"定羽","effect":"crit","condition":"sameLane","hint":"命中同路目标","initial":10,"gain":24,"threshold":0},"meter":10,"normalDamage":227,"ultimateDamage":842},
+        {"id":10018,"name":"骆乘风","ultimate":"白驹过隙","cell":0,"ranged":false,"guard":false,"speed":166,"maxHp":1900,"hp":1900,"rage":20,"shield":0,"passive":{"name":"追风","effect":"dodge","condition":"incomingRanged","hint":"受到远攻","initial":20,"gain":25,"threshold":0},"meter":20,"normalDamage":175,"ultimateDamage":743},
+        {"id":10019,"name":"闻九章","ultimate":"金甲镇渡","cell":0,"ranged":false,"guard":true,"speed":135,"maxHp":2000,"hp":2000,"rage":20,"shield":0,"passive":{"name":"金身","effect":"block","condition":"incomingNormal","hint":"受到普攻","initial":25,"gain":38,"threshold":0},"meter":25,"normalDamage":199,"ultimateDamage":653},
+        {"id":10021,"name":"墨连丝","ultimate":"千丝照夜","cell":0,"ranged":true,"guard":false,"speed":149,"maxHp":1750,"hp":1750,"rage":20,"shield":0,"passive":{"name":"牵影","effect":"crit","condition":"allyUltimate","hint":"命中近两轮被队友绝招打伤的目标","initial":60,"gain":50,"threshold":0},"meter":60,"normalDamage":232,"ultimateDamage":835},
+        {"id":10023,"name":"裴止戈","ultimate":"藏锋式","cell":0,"ranged":false,"guard":true,"speed":144,"maxHp":1980,"hp":1980,"rage":20,"shield":0,"passive":{"name":"守拙","effect":"block","condition":"selfHp","hint":"气血≤60%时受击","initial":40,"gain":45,"threshold":60},"meter":40,"normalDamage":179,"ultimateDamage":659},
+        {"id":10024,"name":"温含烟","ultimate":"四叠瘴","cell":0,"ranged":true,"guard":false,"speed":155,"maxHp":1720,"hp":1720,"rage":20,"shield":0,"passive":{"name":"留瘴","effect":"crit","condition":"repeatTarget","hint":"再次命中上轮命中的目标","initial":15,"gain":34,"threshold":0},"meter":15,"normalDamage":224,"ultimateDamage":810},
+        {"id":10025,"name":"唐小满","ultimate":"彼岸花海","cell":0,"ranged":true,"guard":false,"speed":148,"maxHp":1870,"hp":1870,"rage":20,"shield":0,"passive":{"name":"花界","effect":"immune","condition":"afterBloom","hint":"绝招命中后至下轮末首次受击","initial":40,"gain":60,"threshold":0},"meter":40,"normalDamage":216,"ultimateDamage":759},
+        {"id":10027,"name":"桑寄舟","ultimate":"八影同行","cell":0,"ranged":true,"guard":false,"speed":164,"maxHp":1750,"hp":1750,"rage":20,"shield":0,"passive":{"name":"残影","effect":"dodge","condition":"incomingMelee","hint":"受到近战攻击","initial":25,"gain":42,"threshold":0},"meter":25,"normalDamage":202,"ultimateDamage":774},
+        {"id":10029,"name":"棠惊蛰","ultimate":"惊蛰","cell":0,"ranged":false,"guard":false,"speed":153,"maxHp":1900,"hp":1900,"rage":20,"shield":0,"passive":{"name":"镇岸","effect":"block","condition":"frontOrLane","hint":"站前排受击或受到同路攻击","initial":25,"gain":25,"threshold":0},"meter":25,"normalDamage":200,"ultimateDamage":771},
+        {"id":10030,"name":"柳十音","ultimate":"十面回声","cell":0,"ranged":true,"guard":false,"speed":146,"maxHp":1650,"hp":1650,"rage":20,"shield":0,"passive":{"name":"余音","effect":"immune","condition":"selfRage","hint":"怒气≥75时受击","initial":40,"gain":40,"threshold":75},"meter":40,"normalDamage":226,"ultimateDamage":872}
+    ],
+    manaGain:1,
+    manaMax:5,
+    missLimit:2,
+    numbers:[8,5,2,7,4,1,9,6,3],
+    rageAttack:40,
+    rageHit:5,
+    rageMax:100,
+    roomSeconds:600,
+    roundLimit:20,
+    skills:[
+        {"id":1,"name":"点杀","cost":2,"mode":"focus","aim":"enemy","value":2,"hint":"前2次出手绕过护卫集火目标"},
+        {"id":2,"name":"金钟","cost":2,"mode":"ward","aim":"ally","value":500,"hint":"本回合吸收500伤害并抵消点杀或镇魂"},
+        {"id":3,"name":"镇魂","cost":1,"mode":"drain","aim":"enemy","value":60,"hint":"行动前削减目标60怒气"},
+        {"id":4,"name":"传功","cost":2,"mode":"charge","aim":"ally","value":45,"hint":"行动前为目标增加45怒气"}
+    ],
+    spiritMax:100,
+    spirits:[
+        {"id":1,"name":"镇岳龟","effect":"block","bonus":20},
+        {"id":2,"name":"逐风燕","effect":"dodge","bonus":20},
+        {"id":3,"name":"净心莲","effect":"immune","bonus":20},
+        {"id":4,"name":"裂甲隼","effect":"crit","bonus":20}
+    ],
+    startMana:3,
+    turnSeconds:35,
+    ultimateHoldMs:530
+}

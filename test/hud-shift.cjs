@@ -51,7 +51,7 @@ async function check(browser,width,height){
             }
             window.scene=()=>__require('GameManager').default.getFM()?.brush
         })
-        for(const k of ['lineBtn','okBtn','chapterBtn','brushStart','brushSuggest','brushGo']){
+        for(const k of ['lineBtn','okBtn','towerMenu','chapterBtn','brushStart','brushSuggest','brushGo']){
             await page.waitForFunction(k=>!!find(k),k)
             await page.waitForTimeout(310)
             await tap(k)
@@ -124,7 +124,7 @@ async function check(browser,width,height){
         await touch('touchStart',[landing[0]+8,landing[1]])
         await touch('touchMove',landing)
         await page.waitForTimeout(160)
-        const stun=await page.evaluate(()=>__require('InkEvolution').rankOf(+scene().heroes[0].pid)>=2)
+        const stun=await page.evaluate(()=>__require('MartialKit').rankOf(+scene().heroes[0].pid)>=2)
         assert.match(await labels(),stun?/松手震晕圈内敌人/:/松手打击圈内敌人/)
         await shot('aim')
         await touch('touchEnd')

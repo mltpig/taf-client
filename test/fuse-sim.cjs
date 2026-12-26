@@ -36,7 +36,7 @@ function fixture(root) {
     if (current) {
         load('model/SmithRoster')
         load('model/hero/NativeArts')
-        load('module/pve/InkEvolution')
+        load('module/pve/MartialKit')
         load('module/pve/InkCombat')
         load('model/states/SkillMg')
     }

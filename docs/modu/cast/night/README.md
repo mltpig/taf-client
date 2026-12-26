@@ -1,10 +1,12 @@
 # 墨渡 · 夜渡小祟
 
-[芦灯渡实战](pve.mp4) · [26 种动作序列](sequence.mp4) · [逐帧查看](../motion.html#night) · [312 张透明 PNG](night-frames.zip) · [图集帧序和锚点](frames/index.json)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+芦灯渡实战 · 26 种动作序列 · [逐帧查看](../motion.html#night) · 312 张透明 PNG · [图集帧序和锚点](frames/index.json)
 
 ## 九尾狐与恶灵
 
-[双人动作谱](spirits.mp4) · [实战测试波次](spiritWave.mp4) · [格内原尺寸](spiritWave.png) · [布阵场景放大检查](spiritStage.png)
+双人动作谱 · 实战测试波次 · [格内原尺寸](spiritWave.png) · [布阵场景放大检查](spiritStage.png)
 
 ![九尾狐与恶灵的三面、受击和八帧行进](spirits.png)
 

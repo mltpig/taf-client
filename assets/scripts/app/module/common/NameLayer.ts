@@ -1,3 +1,4 @@
+import { confirmation, inputField } from "../main/PaperMenu"
 import {uiCopy} from "../pve/ModuTables"
 import PlayerManager from "../../manager/PlayerManager";
 import GameUtils from "../../other/GameUtils";
@@ -19,8 +20,12 @@ export default class NameLayer extends GameView {
 
     onLoad () {
         super.onLoad()
+        confirmation(this.node)
+        this.getNode("changeBox").setContentSize(375,55)
+        this.getNode("changeBox").y=5
 
         this.changeBox = this.getCpByType("changeBox", cc.EditBox)
+        inputField(this.changeBox)
         this.changeBox.node.on("editing-did-ended", this.editEnd, this);
     }
 

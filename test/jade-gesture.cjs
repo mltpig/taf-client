@@ -179,7 +179,8 @@ console.log('Verified distance-based walk and stop on',Object.keys(inkFoes).leng
 // Switch across all six paper meshes, including cuts sharing one mesh.
 // Seeking backwards and revisiting a clip must reproduce the same grip.
 const stances={breath:0,stride:1,ready:1,coil:2,drive:3,cut:4,recover:1,settle:0,reverse:4,flinch:5,fall:5}
-for(const {skin:kind} of require('../assets/resources/json/modu_enemies.json')){
+// The regional gods use original painted frames, covered in jade-edges.
+for(const {skin:kind} of require('../assets/resources/json/modu_enemies.json').filter(e=>e.id===1)){
     const rig=require('../assets/resources/inkFoes/'+kind+'_ske.json')
     const atlas=require('../assets/resources/inkFoes/'+kind+'_tex.json')
     factory.parseDragonBonesData(rig)

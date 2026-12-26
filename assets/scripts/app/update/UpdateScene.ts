@@ -1,5 +1,6 @@
 import GameManager from "../manager/GameManager";
 import GameView from "../module/GameView";
+import {surface,theme} from "../module/pve/BrushUi";
 import { TIPSTYPE } from "../other/Enum";
 import { SCENETYPE } from "../other/FightEnum";
 import GameUtils from "../other/GameUtils";
@@ -32,6 +33,9 @@ export default class UpdateScene extends GameView {
 
         this.clearBtn = this.getNode("clearBtn")
         this.healthy = this.getNode("healthy")
+        surface(this.node,0,0,6000,4000,theme.deep,0).setSiblingIndex(0)
+        this.healthy.color = new cc.Color().fromHEX(theme.deep)
+        this.getNode("notice").color = new cc.Color().fromHEX(theme.white)
 
         this.initView();
 

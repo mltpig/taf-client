@@ -1,6 +1,7 @@
 import DisUtils from "../../../framework/utils/DisUtils";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
+import { lettering, ink, paperDialog, rust } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -18,6 +19,11 @@ export default class BookMonsterDetail extends GameView {
         this.headIcon = this.getNode("headIcon")
         this.nameTxt = this.getCpByType("nameTxt", cc.Label)
         this.desTxt = this.getCpByType("desTxt", cc.Label)
+        this.node.setContentSize(730,394)
+        paperDialog(this.node,()=>this.close_())
+        lettering(this.nameTxt.node,-211,91,207,31,rust)
+        this.headIcon.setPosition(-211,-26)
+        lettering(this.desTxt.node,109,0,413,25,ink,8).horizontalAlign=cc.Label.HorizontalAlign.LEFT
     }
 
     showComplete_ () {

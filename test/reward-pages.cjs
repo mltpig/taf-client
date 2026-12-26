@@ -33,7 +33,7 @@ async function check(browser,width,height,trial,win){
         const status=()=>page.evaluate(()=>{
             const s=scene()
             return [s.wave,s.time,s.fm.isPause,s.workshop.silver,s.life,s.shield,
-                s.prize.gifts,s.prize.chase,s.inkEarned,s.schools.branches]
+                s.prize.gifts,s.prize.chase,s.voyage.mastery,s.schools.branches]
         })
         const before=await status()
         await tap(key)
@@ -80,7 +80,7 @@ async function check(browser,width,height,trial,win){
         const s=scene(),w=s.workshop
         let seed=innerWidth
         Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
-        window.rewards=()=>__require('InkEvolution').ledger().bag.length-__require('ModuTables').tables.jade.starter
+        window.rewards=()=>__require('InkEvolution').ledger().bag.length
         window.labels=()=>find('brushModal').getComponentsInChildren(cc.Label).map(l=>l.string).join(' ')
         window.advance=(key,board=false)=>{
             for(let i=0;i<1100;i++){
@@ -120,6 +120,7 @@ async function check(browser,width,height,trial,win){
         }
         await tap('learn0')
         assert.equal(await count(),before+1)
+        assert(await page.evaluate(()=>scene().voyage.talents.length>0))
         assert.equal(await page.evaluate(()=>!!find('study0')),false)
     }
     await study(3)
@@ -168,26 +169,9 @@ async function check(browser,width,height,trial,win){
                 m.earned===(stamps[i].name==='sealRed')),!!find('brushNext')]
     })
     assert.deepEqual(result,[win,true,true,true,win])
-    const amount=await page.evaluate(()=>__require('ModuTables').tables.jade.dropWaves.filter(w=>w<=scene().wave).length)
-    assert.deepEqual(await page.evaluate(()=>[scene().inkEarned,rewards()]),[amount,amount])
-    assert((await page.evaluate(()=>labels())).includes('魂玉 +'+amount))
-    await tap('brushEvolution')
-    assert(await page.evaluate(()=>!!find('inkPanel')&&scene().ended&&scene().fm.isPause))
-    await tap('inkBack')
-    assert(await page.evaluate(()=>!find('inkPanel')&&!!find('brushRetry')&&scene().ended))
-    assert.equal(await page.evaluate(()=>rewards()),amount)
+    assert.equal(await page.evaluate(()=>rewards()),0)
+    assert(!await page.evaluate(()=>labels().includes('魂玉')||!!find('brushEvolution')))
     if(!win){
-        const state=()=>page.evaluate(()=>{
-            const ink=__require('InkEvolution')
-            return ink.ledger().bag.filter(x=>x.owner===10010).map(x=>x.uid)
-        })
-        assert.match(await page.evaluate(()=>scene().inkHint),/获得 .*位/)
-        await tap('brushEvolution')
-        await tap('inkHero10010')
-        await tap('jadeAuto')
-        const equipped=await state()
-        assert(equipped.length>0)
-        await tap('inkBack')
         await tap('brushRetry')
         await page.waitForFunction(()=>scene()?.workshop?.open)
         assert.equal(await page.evaluate(()=>scene().wave),0)
@@ -202,9 +186,8 @@ async function check(browser,width,height,trial,win){
         })
         assert.deepEqual(status,[.25,150,true])
         assert.deepEqual(await page.evaluate(()=>scene().voyage.study),{})
-        await page.reload()
-        await page.waitForFunction(()=>window.__require&&window.cc&&cc.director.getScene()?.name==='login'&&__require('ModuTables').tables?.jade)
-        assert.deepEqual(await state(),equipped)
+        assert.deepEqual(await page.evaluate(()=>scene().voyage.talents),[])
+        assert.equal(await page.evaluate(()=>rewards()),0)
     }
     assert.deepEqual(errors,[])
     console.log('Reward pages passed',width,height,trial||'campaign',win?'win':'loss and retry')

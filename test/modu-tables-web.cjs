@@ -60,7 +60,7 @@ async function run() {
             },key)
             await page.touchscreen.tap(...xy)
         }
-        for(const key of ['lineBtn','okBtn','chapterBtn','brushStart'])await tap(key)
+        for(const key of ['lineBtn','okBtn','towerMenu','chapterBtn','brushStart'])await tap(key)
         await page.waitForFunction(()=>!!find('BrushAtelier'))
         assert.deepEqual([...changes].sort(),Object.keys(edit).sort())
         const state=()=>page.evaluate(()=>{

@@ -50,7 +50,12 @@
           "beats": 1,
           "interval": 0.32
         }
-      ]
+      ],
+      "mastery": {
+        "stat": "attack",
+        "value": 5,
+        "desc": "全队伤害 +{0}%"
+      }
     },
     {
       "id": "snow",
@@ -93,7 +98,12 @@
           "beats": 1,
           "interval": 0.32
         }
-      ]
+      ],
+      "mastery": {
+        "stat": "control",
+        "value": 12,
+        "desc": "武学冻结时长 +{0}%"
+      }
     },
     {
       "id": "thunder",
@@ -136,7 +146,12 @@
           "beats": 1,
           "interval": 0.32
         }
-      ]
+      ],
+      "mastery": {
+        "stat": "haste",
+        "value": 6,
+        "desc": "武学冷却 -{0}%"
+      }
     },
     {
       "id": "flame",
@@ -179,7 +194,12 @@
           "beats": 4,
           "interval": 0.32
         }
-      ]
+      ],
+      "mastery": {
+        "stat": "proc",
+        "value": 9,
+        "desc": "武学伤害 +{0}%"
+      }
     },
     {
       "id": "echo",
@@ -190,7 +210,12 @@
           "name": "墨影双身",
           "mode": "echo"
         }
-      ]
+      ],
+      "mastery": {
+        "stat": "skill",
+        "value": 18,
+        "desc": "全队绝技伤害 +{0}%"
+      }
     }
   ],
   "fusions": [
@@ -324,5 +349,6 @@
     }
   ],
   "fxSeconds": 0.45,
-  "fusionLevel": 2
+  "fusionLevel": 2,
+  "baseKit": 2
 }

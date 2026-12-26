@@ -32,17 +32,18 @@ load('module/pve/BrushTypes')
 const Field=load('module/pve/BrushField').default
 load('module/pve/BrushBalance')
 load('module/pve/BrushGrowth')
-load('module/pve/InkEvolution')
+load('module/pve/MartialKit')
 load('module/pve/InkCombat')
 load('module/pve/MartialBattle')
 const Chapter=load('module/pve/BrushChapter').default
 const Harbor=load('module/pve/BrushHarbor').default
 const Workshop=load('module/pve/BrushWorkshop').default
+const {Voyage}=load('module/pve/Voyage')
 const Scene=load('module/pve/BrushScene').default
 function battle(){
     const s=new Scene(),notes=[],speeds=[]
     const points=[point(-510,66),point(-70,66),point(215,-180),point(256,-40)]
-    Object.assign(s,{plan:{chapter:1},pveState:PVESTATE.battle,
+    Object.assign(s,{voyage:new Voyage(),plan:{chapter:1},pveState:PVESTATE.battle,
         paths:[1,2],monsters:[],life:6,
         fm:{getCacheMap:id=>({data:id==='1'?'[0,1]':'[2,3]'}),
             getCachPos:i=>points[i],setTimeScale:v=>speeds.push(v)},

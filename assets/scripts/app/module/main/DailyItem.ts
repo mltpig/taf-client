@@ -5,6 +5,7 @@ import PlayerManager from "../../manager/PlayerManager";
 import StaticManager from "../../manager/StaticManager";
 import GameUtils from "../../other/GameUtils";
 import { DS } from "../../other/Global";
+import { claimState,taskRow,rewardIcons } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -31,6 +32,7 @@ export default class DailyItem extends ListItem {
         this.numTxt = this.getCpByType("numTxt", cc.Label)
         this.clickTxt = this.getCpByType("clickTxt", cc.Label)
         this.clickBtn = this.getCpByType("clickBtn", cc.Button)
+        taskRow(this.node,this.clickBtn.node)
     }
 
     setData (data: DAILYLOCALDATA) {
@@ -45,7 +47,7 @@ export default class DailyItem extends ListItem {
         this.numTxt.string = nowNum + "/" + maxNum
 
         this.canGet = !data.get && nowNum >= maxNum
-        this.clickBtn.interactable = this.canGet
+        claimState(this.clickBtn,this.canGet)
 
         let str = ""
         if (data.get) {
@@ -60,6 +62,7 @@ export default class DailyItem extends ListItem {
         this.clickTxt.string = str
         this.awardNode.destroyAllChildren()
         GameUtils.addAward(JSON.parse(this.dailyData.prop), this.awardNode)
+        rewardIcons(this.awardNode)
     }
 
     onTouchEnd (name: string) {

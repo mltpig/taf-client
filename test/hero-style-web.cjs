@@ -30,7 +30,7 @@ async function run(browser){
             }
             window.s=()=>__require('GameManager').default.getFM()?.brush
         })
-        for(const k of ['lineBtn','okBtn','chapterBtn','brushStart','brushSuggest','brushGo']){
+        for(const k of ['lineBtn','okBtn','towerMenu','chapterBtn','brushStart','brushSuggest','brushGo']){
             await page.waitForFunction(key=>!!find(key),k)
             await page.waitForTimeout(310)
             await page.touchscreen.tap(...await page.evaluate(key=>{

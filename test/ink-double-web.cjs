@@ -122,17 +122,18 @@ async function run(browser){
 
     await page.evaluate(()=>{
         const jade=__require('InkEvolution'),sets=__require('ModuTables').tables.jade.sets
-        const kit=sets.findIndex(x=>x.effects[0].mode==='echo'),first=jade.ledger().next
-        check(jade.deposit(Array.from({length:4},(_,i)=>jade.roll(kit,i,0)),0),'cannot create test kit')
-        for(let i=0;i<4;i++)check(jade.manage(first+i,10001,'equip'),'cannot equip test kit')
+        const kit=sets.findIndex(x=>x.effects[0].mode==='echo')
+        const bag=Array.from({length:4},(_,slot)=>({uid:slot+1,set:kit,slot,owner:10001,grade:0,level:0,sub:[0],roll:[1]}))
+        jade.setRemote({profile:{next:5,dust:0,bag,plans:{},best:{}},bonuses:{
+            10001:{stats:{attack:0,skill:0,proc:0},counts:sets.map((_,i)=>i===kit?4:0),effects:[sets[kit].effects[0]]}
+        }})
     })
     await enter(6,[10001,10010,10006,10007])
     await page.evaluate(()=>{
         const s=battle()
         s.startFight()
         window.wearer=s.heroes.find(h=>+h.pid===10001)
-        window.firstDouble=s.doubleOf(wearer)
-        check(firstDouble&&s.martial.doubles.size===1,'only the wearer should start with a double')
+        check(!s.doubleOf(wearer)&&!s.martial.doubles.size,'turn-based gear leaked into tower defense')
     })
     async function advance(wave){
         for(let i=0;i<50;i++)if(await page.evaluate(n=>{
@@ -150,7 +151,7 @@ async function run(browser){
     await page.evaluate(()=>{
         const s=battle()
         s.hud.sheet.getChildByName('paper').getChildByName('study0').emit('click')
-        check(s.heroes.length===3&&s.martial.doubles.size===3&&s.doubleOf(wearer)===firstDouble,'gear and study stacked')
+        check(s.heroes.length===3&&s.martial.doubles.size===3&&s.doubleOf(wearer),'study should grant a double to every hero')
     })
     await advance(6)
     await page.evaluate(()=>{
@@ -160,7 +161,7 @@ async function run(browser){
     await page.waitForFunction(()=>battle().wave===6&&battle().enemies.length>1,null,{timeout:9000})
     await page.screenshot({path:path.join(out,'ink-party.png')})
     assert.deepEqual(errors,[])
-    console.log('Verified gear, wave 3 study and four persistent doubles')
+    console.log('Verified gear isolation, wave 3 study and four persistent doubles')
 
 }
 ;(async()=>{

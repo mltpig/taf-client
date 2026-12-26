@@ -30,30 +30,18 @@ function paper(kind,height){
     return source(file,file,'abyss_'+kind,height)
 }
 
-function build(style){
-    const id=style.id,hero=id>0,height=style.filmHeight,stage=data.stage[0]
+function classic(style,stage,animate){
+    const id=style.id,hero=id>0,height=style.filmHeight
     const costume=hero&&(data.roster[id].costume||id),idx=costume-(costume>10014?10002:10001)
     const book=hero?'inkCast/paperPlayers'+['','B','C','D'][Math.floor(idx/8)]:''
     const actor=hero?source('inkCast/riverPlayers'+(manifest[costume].group+1),book,'h'+costume,height,inkEdges['h'+costume]):
         paper(data.enemies.find(e=>-e.id===id).skin,height)
     const featured=style.folio&&paper(style.folio,height)
-    const frames=[],clips={},unique=new Map()
-    function animate(key,n,sample){
-        const list=clips[key]=[]
-        for(let i=0;i<n;i++){
-            const cel=sample(i/(n-1))
-            const hash=crypto.createHash('sha256').update(cel.pixels).update(JSON.stringify([cel.width,...cel.marks])).digest('hex')
-            if(!unique.has(hash)){
-                cel.index=frames.length
-                unique.set(hash,cel.index)
-                frames.push(cel)
-            }
-            list.push(unique.get(hash))
-        }
-    }
     animate('breath',stage.restFrames[0],t=>actor.frame(hero?'idle':'breath',t))
-    animate('flinch',stage.restFrames[1],t=>actor.frame(hero?'hurt':'flinch',t))
-    animate('fall',stage.restFrames[2],t=>actor.frame(hero?'depart':'fall',t))
+    if(hero){
+        animate('flinch',stage.restFrames[1],t=>actor.frame('hurt',t))
+        animate('fall',stage.restFrames[2],t=>actor.frame('depart',t))
+    }else require('./jade-reactions.cjs')(style,stage,animate)
     const recover=data.stage[0].recoverPose
     for(const clip of [...style.routine,style.finisher]){
         const big=clip===style.finisher,back=clip.endsWith('Return')||clip==='lordTurn'
@@ -76,8 +64,6 @@ function build(style){
                 return actor.frame(k===2?'settle':'breath',k===2?f.ratio:0)
             })
         }
-        const strike=frames[clips[clip+1][0]]
-        assert(strike.marks.every(Number.isFinite),'missing contact pin '+clip)
     }
 
     if(hero){
@@ -96,6 +82,30 @@ function build(style){
             const [start,pose]=cuts[k-1],length=cuts[k][0]-start
             return featured.frame('pose'+pose,(frame-start)/(length-1)*(k===5?.15:1))
         })
+    }
+}
+
+function build(style){
+    const id=style.id,hero=id>0,height=style.filmHeight,stage=data.stage[0]
+    const frames=[],clips={},unique=new Map()
+    function animate(key,n,sample){
+        const list=clips[key]=[]
+        for(let i=0;i<n;i++){
+            const cel=sample(i/(n-1))
+            const hash=crypto.createHash('sha256').update(cel.pixels).update(JSON.stringify([cel.width,...cel.marks])).digest('hex')
+            if(!unique.has(hash)){
+                cel.index=frames.length
+                unique.set(hash,cel.index)
+                frames.push(cel)
+            }
+            list.push(unique.get(hash))
+        }
+    }
+    if(id<=-4)require('./jade-deities.cjs')(style,stage,animate,source.draw)
+    else classic(style,stage,animate)
+    for(const clip of [...style.routine,style.finisher]){
+        const strike=frames[clips[clip+1][0]]
+        assert(strike.marks.every(Number.isFinite),'missing contact pin '+clip)
     }
 
     // Sort into shelves, keep two clear pixels around every frame.

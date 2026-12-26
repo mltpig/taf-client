@@ -11,10 +11,10 @@ function load(file){
 }
 const {ATTRTYPE}=load('other/FightEnum')
 const {released}=load('model/SmithRoster')
-const live=load('module/pve/InkEvolution')
-const {jade,effects}=modules.ModuTables.tables
+const live=load('module/pve/MartialKit')
+const {martial,effects}=modules.ModuTables.tables
 for(const id of released){
-    assert.equal(live.rankOf(id),jade.baseKit)
+    assert.equal(live.rankOf(id),martial.baseKit)
     assert(live.rankOf(id)>=effects.combos.rank,'combos are available before any grinding')
     assert.equal(live.pathOf(id),0)
     const art=live.evolutionOf(id)
@@ -25,7 +25,7 @@ assert.equal(live.rankOf(12345),0)
 function simulate(rank,route=0){
     // Keep fault and branch coverage for the internal combat gates, without
     // restoring a rank currency or mutating players' save data.
-    modules.InkEvolution={...live,rankOf:()=>rank,pathOf:()=>route}
+    modules.MartialKit={...live,rankOf:()=>rank,pathOf:()=>route}
     const combat=load('module/pve/InkCombat')
     const log=[]
     const s={heros:[],monsters:[],workshop:{silver:0},power:()=>100,

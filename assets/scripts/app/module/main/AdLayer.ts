@@ -8,6 +8,8 @@ import { DS } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
 import AdHeroItem from "./AdHeroItem";
+import { hideArt, lettering, paperButton, paperMenu, rust, muted } from "./PaperMenu"
+import { plaque } from "../pve/BrushUi"
 
 const {ccclass, property} = cc._decorator;
 
@@ -33,6 +35,16 @@ export default class AdLayer extends GameView {
         this.getCpByType("lookTxt", cc.Label).string = uiCopy.AdLayer.onLoad
         this.getNode("tips4Txt").active = false
         this.lookBtn.interactable = true
+        paperMenu(this.node)
+        this.adList.y=107
+        this.heroList.node.y=-58
+        this.heroList.content.getComponent(cc.Layout).spacingX=11
+        lettering(this.getNode("tips3Txt"),-433,238,232,28,rust).horizontalAlign=cc.Label.HorizontalAlign.LEFT
+        lettering(this.getNode("tips2Txt"),-433,-23,232,28,rust).horizontalAlign=cc.Label.HorizontalAlign.LEFT
+        lettering(this.getNode("tipsTxt"),-155,-294,785,25,muted).horizontalAlign=cc.Label.HorizontalAlign.LEFT
+        this.lookBtn.node.setContentSize(238,86)
+        this.lookBtn.node.setPosition(431,-294)
+        paperButton(this.lookBtn.node,"red",30)
 
         this.addTitleLayer_({
             name: uiCopy.AdLayer.onLoad2,
@@ -60,12 +72,25 @@ export default class AdLayer extends GameView {
             
             node.name = "adItem_" + i
             node.on(cc.Node.EventType.TOUCH_END, this.clickAd, this)
-            this.selections.push(node.getChildByName("selectImage"))
+            const mark=node.getChildByName("selectImage")
+            this.selections.push(mark)
             node.getChildByName("proTxt").active = false
 
             DisUtils.replaceSprite(PATHS.prop + "/" + v.res, node.getChildByName("adIcon"))
-            node.getChildByName("nameTxt").getComponent(cc.Label).string = v.name
-            node.getChildByName("awardTxt").getComponent(cc.Label).string = v.des
+            lettering(node.getChildByName("nameTxt"),0,80,192,29).string=v.name
+            const icon=node.getChildByName("adIcon")
+            icon.setPosition(0,16)
+            icon.getComponent(cc.Sprite).sizeMode=cc.Sprite.SizeMode.CUSTOM
+            icon.setContentSize(72,80)
+            lettering(node.getChildByName("awardTxt"),0,-59,207,23,muted,2).string=v.des.replace(/\*/g," × ")
+        }
+        // Add the highlight after cloning, so the template has no extra children.
+        for(const mark of this.selections){
+            const n=mark.parent
+            n.getChildByName("biankuang").active=false
+            n.getChildByName("biankuangBg").active=false
+            hideArt(mark)
+            plaque(mark,0,-103,160,7,"red")
         }
 
         // 英雄

@@ -1,4 +1,4 @@
-import {heroStory} from "../pve/InkEvolution"
+import {heroStory} from "../pve/MartialKit"
 import DisUtils from "../../../framework/utils/DisUtils";
 import LayerManager from "../../manager/LayerManager";
 import StaticManager from "../../manager/StaticManager";

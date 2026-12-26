@@ -1,6 +1,8 @@
 # 墨渡 · 看图开战
 
-[看 17 秒实机演示](play.mp4) · [选关](map.png) · [点睛](point.png) · [布阵](setup.png) · [守船](battle.png) · [选技能](skills.png)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+看 17 秒实机演示 · [选关](map.png) · [点睛](point.png) · [布阵](setup.png) · [守船](battle.png) · [选技能](skills.png)
 
 ### 从地图到第一波
 

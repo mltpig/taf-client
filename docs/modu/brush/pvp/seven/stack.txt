@@ -1,0 +1,23 @@
+current: all 19 passives
+stack: fixed team vs one guard and four random non-guards. All four spirits face identical opponents, formations, plans and initiative.
+win, fasterWin and otherWin are %. fasterN uses strictly higher total speed. normalCrit and ultCrit are team means per game. shiftToNormal is % of games where changing to crit spirit moves a crit from an ultimate to the preceding normal hit.
+five 镇岳龟 n=2000 win=23.20 fasterN=1734 fasterWin=24.63 otherWin=13.91 normalCrit=1.384 ultCrit=1.385 shiftToNormal=61.80
+five 逐风燕 n=2000 win=23.20 fasterN=1734 fasterWin=24.63 otherWin=13.91 normalCrit=1.384 ultCrit=1.385 shiftToNormal=61.80
+five 净心莲 n=2000 win=23.20 fasterN=1734 fasterWin=24.63 otherWin=13.91 normalCrit=1.384 ultCrit=1.385 shiftToNormal=61.80
+five 裂甲隼 n=2000 win=33.60 fasterN=1734 fasterWin=35.29 otherWin=22.56 normalCrit=3.091 ultCrit=2.067 shiftToNormal=-
+fourGuard 镇岳龟 n=2000 win=51.20 fasterN=1272 fasterWin=53.30 otherWin=47.53 normalCrit=1.740 ultCrit=1.408 shiftToNormal=54.55
+fourGuard 逐风燕 n=2000 win=44.20 fasterN=1272 fasterWin=46.38 otherWin=40.38 normalCrit=1.691 ultCrit=1.371 shiftToNormal=54.50
+fourGuard 净心莲 n=2000 win=44.20 fasterN=1272 fasterWin=46.38 otherWin=40.38 normalCrit=1.691 ultCrit=1.371 shiftToNormal=54.50
+fourGuard 裂甲隼 n=2000 win=53.95 fasterN=1272 fasterWin=56.84 otherWin=48.90 normalCrit=3.345 ultCrit=1.929 shiftToNormal=-
+old3Guard 镇岳龟 n=2000 win=51.75 fasterN=1301 fasterWin=52.50 otherWin=50.36 normalCrit=1.403 ultCrit=1.661 shiftToNormal=75.85
+old3Guard 逐风燕 n=2000 win=48.35 fasterN=1301 fasterWin=49.65 otherWin=45.92 normalCrit=1.373 ultCrit=1.643 shiftToNormal=76.10
+old3Guard 净心莲 n=2000 win=50.10 fasterN=1301 fasterWin=49.96 otherWin=50.36 normalCrit=1.367 ultCrit=1.653 shiftToNormal=76.05
+old3Guard 裂甲隼 n=2000 win=52.20 fasterN=1301 fasterWin=53.11 otherWin=50.50 normalCrit=3.443 ultCrit=1.752 shiftToNormal=-
+new3Guard 镇岳龟 n=2000 win=48.35 fasterN=1117 fasterWin=50.04 otherWin=46.21 normalCrit=1.129 ultCrit=0.447 shiftToNormal=9.00
+new3Guard 逐风燕 n=2000 win=44.55 fasterN=1117 fasterWin=47.36 otherWin=41.00 normalCrit=1.109 ultCrit=0.429 shiftToNormal=9.60
+new3Guard 净心莲 n=2000 win=45.40 fasterN=1117 fasterWin=46.20 otherWin=44.39 normalCrit=1.119 ultCrit=0.430 shiftToNormal=9.30
+new3Guard 裂甲隼 n=2000 win=49.00 fasterN=1117 fasterWin=52.64 otherWin=44.39 normalCrit=1.514 ultCrit=1.091 shiftToNormal=-
+twoBalanced 镇岳龟 n=2000 win=50.15 fasterN=1175 fasterWin=53.02 otherWin=46.06 normalCrit=0.915 ultCrit=0.729 shiftToNormal=28.85
+twoBalanced 逐风燕 n=2000 win=50.20 fasterN=1175 fasterWin=53.70 otherWin=45.21 normalCrit=0.908 ultCrit=0.719 shiftToNormal=29.20
+twoBalanced 净心莲 n=2000 win=50.75 fasterN=1175 fasterWin=52.34 otherWin=48.48 normalCrit=0.916 ultCrit=0.720 shiftToNormal=28.95
+twoBalanced 裂甲隼 n=2000 win=50.65 fasterN=1175 fasterWin=53.36 otherWin=46.79 normalCrit=1.738 ultCrit=1.069 shiftToNormal=-

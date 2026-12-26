@@ -14,11 +14,11 @@ async function run(browser,team,hasHaste){
             __require('HeroManager').default.heroData.length===19&&__require('AssetManager').default.getPrefab('awardPanel'))
         await page.evaluate(team=>{
             window.mod=id=>__require(id).default
-            const player=mod('PlayerManager'),progress=__require('InkEvolution')
+            const player=mod('PlayerManager'),progress=__require('MartialKit')
             player.initOutLine()
             for(const id of team){
                 if(!player.getHeroData(id))player._heroData.push({...player.getHeroData('10001'),id:String(id)})
-                if(progress.rankOf(id)!==__require('ModuTables').tables.jade.baseKit)throw Error('base kit mismatch '+id)
+                if(progress.rankOf(id)!==__require('ModuTables').tables.martial.baseKit)throw Error('base kit mismatch '+id)
             }
             window.scene=()=>mod('GameManager').getFM()?.pveScene
             mod('GameUtils').loadScene({name:'pve',type:1,mapId:'100001',waveId:'60101'})

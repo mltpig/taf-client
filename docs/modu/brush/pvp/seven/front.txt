@@ -1,0 +1,5 @@
+new / old12 = left win % with a newcomer / incumbent in the same slot. gap = new minus old12, in percentage points.
+disabled and matched = new win % without its passive or with its matching team spirit. gains and triggers = mean per battle. active = % of battles with at least one trigger.
+current: all 19 passives
+front 10029 棠惊蛰 n=4500 new=51.36 old12=51.60 gap=-0.24 disabled=44.36 matched=55.16 gains=6.436 triggers=1.739 active=97.36 matchedGains=6.547 matchedTriggers=2.568 matchedActive=98.60
+back 10029 棠惊蛰 n=4500 new=47.13 old12=52.00 gap=-4.87 disabled=42.93 matched=50.00 gains=3.846 triggers=1.011 active=64.00 matchedGains=3.846 matchedTriggers=1.498 matchedActive=67.42

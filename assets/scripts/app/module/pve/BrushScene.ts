@@ -1,5 +1,5 @@
 import {tables,contract,startLife,onTables,uiCopy,formatCopy} from "./ModuTables"
-import {rankOf} from "./InkEvolution"
+import {rankOf} from "./MartialKit"
 import {Voyage} from "./Voyage"
 import HuntPlayback from "./HuntPlayback"
 import {spawnPoint} from "./HuntMotion"
@@ -124,7 +124,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
     get note(){return this.prize.note}
     get riskHint(){return this.prize.hint}
     get objective(){
-        if(this.plan.hunt)return formatCopy(uiCopy.Hunt.start,tables.enemies[0].name,this.plan.hunt.roundLimit)
+        if(this.plan.hunt)return formatCopy(uiCopy.Hunt.start,this.plan.hunt.units.find(u=>u.id===-1).name,this.plan.hunt.roundLimit)
         if(this.practice)return uiCopy.BrushScene.objective
         if(!this.started||this.wave<=1)return formatCopy(uiCopy.BrushScene.objective2, this.victim)
         if(this.wave===WAVES){
@@ -180,12 +180,6 @@ export default class BrushScene extends PveScene implements BrushWorld {
     playback:HuntPlayback
     voyage:Voyage
     private martial=new MartialBattle(this)
-    get inkEarned(){return this.voyage.earned}
-    get inkPick(){return this.inkEarned?this.plan.team[0]:0}
-    get inkHint(){
-        const bag=this.voyage.loot,x=bag[bag.length-1],j=tables.jade
-        return x?formatCopy(uiCopy.Jade.result,j.grades[x.grade].name,j.sets[x.set].name,j.slots[x.slot]):""
-    }
     get advice(){
         if(this.practice)return uiCopy.BrushScene.advice
         if(this.won){
@@ -194,7 +188,6 @@ export default class BrushScene extends PveScene implements BrushWorld {
                 formatCopy(uiCopy.BrushScene.advice3, task.name)
             if(!this.harbor.hits.length)return uiCopy.BrushScene.advice4
         }
-        if(!this.won&&this.inkPick)return this.inkHint
         const hits=this.harbor.hits,last=hits[hits.length-1]
         if(!last)return uiCopy.BrushScene.advice5
         if(this.wave===WAVES&&!this.won&&!this.bossDefeated&&last.source===this.boss?.data?.name)return uiCopy.BrushScene.advice6
@@ -512,7 +505,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
         this.hud.refresh()
     }
     get canRush(){
-        return !tables.martial.waves.includes(this.wave)&&!tables.jade.dropWaves.includes(this.wave)&&!!this.workshop?.rushable&&this.remaining>0&&this.since>=tables.balance.rushWait&&this.countdown===0&&!this.fm.isPause&&
+        return !tables.martial.waves.includes(this.wave)&&!!this.workshop?.rushable&&this.remaining>0&&this.since>=tables.balance.rushWait&&this.countdown===0&&!this.fm.isPause&&
             !this.chooseRisk&&!this.harbor.active
     }
     rush(){
@@ -584,7 +577,6 @@ export default class BrushScene extends PveScene implements BrushWorld {
         if(this.life<=0){this.finish(false);return}
         const clear=!this.monsters.some(m=>!m.isDead)
         if(clear&&!this.queue.length&&this.countdown<=0){
-            if(!this.practice&&(this.wave!==WAVES||this.bossDefeated)&&this.voyage.clear(this.wave)===false)this.notice(uiCopy.Jade.error)
             if(this.wave===WAVES||this.practice){
                 if(this.wave!==WAVES||this.bossDefeated)this.finish(true)
                 return
@@ -617,7 +609,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
             const before=this.time
             this.time=this.playback.advance(delta)
             this.effects.tick(this.time-before)
-            if(this.playback.tick())this.finish(this.plan.hunt.win)
+            if(this.playback.tick()&&!this.plan.hunt.decision)this.finish(this.plan.hunt.win)
             this.hud.tick(delta)
             return
         }
@@ -873,12 +865,12 @@ export default class BrushScene extends PveScene implements BrushWorld {
             if(cc.isValid(this,true)&&!this.entering)this.hud.result(this.won)
         }
     }
-    async again(formation:{team:number[],cells:number[]}=this.plan.hunt){
+    async again(){
         if(this.sending||this.entering||!this.voyage.saved)return
         this.sending=true
         try{
             const old=this.plan.hunt
-            const battle=await startHunt(formation.team,old.region,old.tier,formation.cells)
+            const battle=await startHunt(old.region,old.tier)
             if(!cc.isValid(this,true)||this.entering)return
             this.entering=true
             const brush=huntPlan(battle),book=books[brush.chapter-1]

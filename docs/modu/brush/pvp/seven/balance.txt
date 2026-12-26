@@ -1,0 +1,52 @@
+new / old12 = left win % with a newcomer / incumbent in the same slot. gap = new minus old12, in percentage points.
+disabled and matched = new win % without its passive or with its matching team spirit. gains and triggers = mean per battle. active = % of battles with at least one trigger.
+current: all 19 passives
+mixed 10004 迟星野 n=4800 new=49.73 old12=48.96 gap=+0.77 disabled=45.81 matched=52.60 gains=1.158 triggers=0.457 active=38.65 matchedGains=1.263 matchedTriggers=0.797 matchedActive=62.08
+mixed 10011 晏无咎 n=4800 new=49.33 old12=50.35 gap=-1.02 disabled=45.67 matched=50.88 gains=1.367 triggers=0.542 active=53.35 matchedGains=1.490 matchedTriggers=0.924 matchedActive=88.71
+mixed 10017 燕北川 n=4800 new=50.10 old12=50.25 gap=-0.15 disabled=47.60 matched=53.46 gains=3.191 triggers=0.493 active=41.58 matchedGains=3.122 matchedTriggers=0.892 matchedActive=64.81
+mixed 10021 墨连丝 n=4800 new=49.69 old12=50.15 gap=-0.46 disabled=47.88 matched=50.35 gains=0.665 triggers=0.520 active=43.83 matchedGains=0.642 matchedTriggers=0.596 matchedActive=42.90
+mixed 10024 温含烟 n=4800 new=49.25 old12=47.88 gap=+1.38 disabled=45.90 matched=51.94 gains=2.607 triggers=0.667 active=50.83 matchedGains=2.575 matchedTriggers=1.058 matchedActive=69.96
+mixed 10025 唐小满 n=4800 new=51.21 old12=49.35 gap=+1.85 disabled=44.19 matched=53.81 gains=2.420 triggers=0.836 active=64.33 matchedGains=2.522 matchedTriggers=1.076 matchedActive=64.21
+mixed 10029 棠惊蛰 n=4800 new=51.44 old12=51.48 gap=-0.04 disabled=46.77 matched=50.38 gains=4.436 triggers=1.158 active=70.60 matchedGains=4.558 matchedTriggers=1.754 matchedActive=75.56
+mixed total n=33600 new=50.11 old12=49.77 gap=+0.33 disabled=46.26 matched=51.92 gains=2.264 triggers=0.668 active=51.88 matchedGains=2.310 matchedTriggers=1.014 matchedActive=66.89
+guarded 10004 迟星野 n=4500 new=50.49 old12=51.49 gap=-1.00 disabled=45.58 matched=52.22 gains=1.423 triggers=0.579 active=48.67 matchedGains=1.537 matchedTriggers=0.967 matchedActive=73.49
+guarded 10011 晏无咎 n=4500 new=51.38 old12=50.71 gap=+0.67 disabled=47.58 matched=56.76 gains=1.246 triggers=0.487 active=47.62 matchedGains=1.306 matchedTriggers=0.857 matchedActive=82.00
+guarded 10017 燕北川 n=4500 new=48.80 old12=51.24 gap=-2.44 disabled=46.31 matched=49.07 gains=2.895 triggers=0.502 active=42.67 matchedGains=2.848 matchedTriggers=0.805 matchedActive=56.13
+guarded 10021 墨连丝 n=4500 new=51.76 old12=51.44 gap=+0.31 disabled=48.07 matched=50.29 gains=0.975 triggers=0.732 active=60.60 matchedGains=0.938 matchedTriggers=0.865 matchedActive=59.13
+guarded 10024 温含烟 n=4500 new=48.42 old12=49.31 gap=-0.89 disabled=44.89 matched=48.40 gains=3.102 triggers=0.853 active=65.31 matchedGains=3.049 matchedTriggers=1.292 matchedActive=82.76
+guarded 10025 唐小满 n=4500 new=48.09 old12=51.40 gap=-3.31 disabled=43.51 matched=48.80 gains=1.897 triggers=0.617 active=49.29 matchedGains=1.972 matchedTriggers=0.780 matchedActive=49.80
+guarded 10029 棠惊蛰 n=4500 new=47.87 old12=50.40 gap=-2.53 disabled=43.71 matched=51.49 gains=3.932 triggers=1.012 active=64.69 matchedGains=3.956 matchedTriggers=1.542 matchedActive=70.02
+guarded total n=31500 new=49.54 old12=50.86 gap=-1.31 disabled=45.66 matched=51.00 gains=2.210 triggers=0.683 active=54.12 matchedGains=2.229 matchedTriggers=1.016 matchedActive=67.62
+pass 10004 迟星野 n=2400 new=50.17 old12=50.46 gap=-0.29 disabled=46.04 matched=52.83 gains=1.178 triggers=0.460 active=39.46 matchedGains=1.318 matchedTriggers=0.827 matchedActive=64.00
+pass 10011 晏无咎 n=2400 new=47.42 old12=50.92 gap=-3.50 disabled=44.33 matched=49.25 gains=1.379 triggers=0.548 active=53.92 matchedGains=1.511 matchedTriggers=0.936 matchedActive=90.38
+pass 10017 燕北川 n=2400 new=51.25 old12=49.83 gap=+1.42 disabled=47.67 matched=57.08 gains=3.332 triggers=0.496 active=41.17 matchedGains=3.260 matchedTriggers=0.980 matchedActive=71.62
+pass 10021 墨连丝 n=2400 new=50.33 old12=51.42 gap=-1.08 disabled=49.21 matched=52.00 gains=0.620 triggers=0.495 active=42.96 matchedGains=0.588 matchedTriggers=0.553 matchedActive=41.21
+pass 10024 温含烟 n=2400 new=50.92 old12=49.58 gap=+1.33 disabled=46.00 matched=56.25 gains=2.998 triggers=0.798 active=58.88 matchedGains=2.980 matchedTriggers=1.258 matchedActive=78.75
+pass 10025 唐小满 n=2400 new=50.79 old12=50.17 gap=+0.62 disabled=44.96 matched=53.25 gains=2.165 triggers=0.754 active=62.21 matchedGains=2.204 matchedTriggers=0.893 matchedActive=61.88
+pass 10029 棠惊蛰 n=2400 new=51.00 old12=49.00 gap=+2.00 disabled=45.54 matched=50.29 gains=4.455 triggers=1.134 active=72.50 matchedGains=4.545 matchedTriggers=1.710 matchedActive=76.21
+pass total n=16800 new=50.27 old12=50.20 gap=+0.07 disabled=46.25 matched=52.99 gains=2.304 triggers=0.669 active=53.01 matchedGains=2.344 matchedTriggers=1.022 matchedActive=69.15
+before: 7 heroes without passives, 110% HP and previous damage
+mixed 10004 迟星野 n=4800 new=50.00 old12=49.54 gap=+0.46
+mixed 10011 晏无咎 n=4800 new=48.44 old12=50.38 gap=-1.94
+mixed 10017 燕北川 n=4800 new=50.00 old12=50.19 gap=-0.19
+mixed 10021 墨连丝 n=4800 new=50.00 old12=49.42 gap=+0.58
+mixed 10024 温含烟 n=4800 new=49.54 old12=49.08 gap=+0.46
+mixed 10025 唐小满 n=4800 new=50.17 old12=50.25 gap=-0.08
+mixed 10029 棠惊蛰 n=4800 new=51.69 old12=51.12 gap=+0.56
+mixed total n=33600 new=49.98 old12=50.00 gap=-0.02
+guarded 10004 迟星野 n=4500 new=49.11 old12=51.96 gap=-2.84
+guarded 10011 晏无咎 n=4500 new=51.22 old12=51.29 gap=-0.07
+guarded 10017 燕北川 n=4500 new=48.00 old12=51.49 gap=-3.49
+guarded 10021 墨连丝 n=4500 new=50.20 old12=51.89 gap=-1.69
+guarded 10024 温含烟 n=4500 new=48.53 old12=49.38 gap=-0.84
+guarded 10025 唐小满 n=4500 new=48.73 old12=50.53 gap=-1.80
+guarded 10029 棠惊蛰 n=4500 new=49.31 old12=50.96 gap=-1.64
+guarded total n=31500 new=49.30 old12=51.07 gap=-1.77
+pass 10004 迟星野 n=2400 new=49.71 old12=50.67 gap=-0.96
+pass 10011 晏无咎 n=2400 new=47.29 old12=51.00 gap=-3.71
+pass 10017 燕北川 n=2400 new=50.62 old12=49.75 gap=+0.88
+pass 10021 墨连丝 n=2400 new=50.42 old12=49.96 gap=+0.46
+pass 10024 温含烟 n=2400 new=50.33 old12=48.83 gap=+1.50
+pass 10025 唐小满 n=2400 new=49.42 old12=51.12 gap=-1.71
+pass 10029 棠惊蛰 n=2400 new=50.29 old12=49.17 gap=+1.12
+pass total n=16800 new=49.73 old12=50.07 gap=-0.35

@@ -1,0 +1,142 @@
+{
+  "defaultFormation": {
+    "team": [
+      10001,
+      10010,
+      10006,
+      10007,
+      10002
+    ],
+    "cells": [
+      2,
+      3,
+      6,
+      8,
+      5
+    ]
+  },
+  "heroes": 19,
+  "first": {
+    "team": [
+      10002,
+      10029,
+      10004,
+      10024,
+      10003
+    ],
+    "cells": [
+      5,
+      8,
+      4,
+      2,
+      6
+    ],
+    "region": 3,
+    "tier": 0,
+    "rounds": 6,
+    "actions": 29,
+    "hits": 56,
+    "effects": {
+      "guard": 4,
+      "block": 2,
+      "dodge": 0,
+      "immune": 0,
+      "crit": 3
+    },
+    "impact": "套装追击伤害 0　墨影伤害 0",
+    "win": true,
+    "reason": "kill",
+    "ultimates": 7
+  },
+  "replayHits": 56,
+  "loot": 1,
+  "duplicateFinishPreserved": true,
+  "second": {
+    "team": [
+      10002,
+      10029,
+      10004,
+      10024,
+      10003
+    ],
+    "cells": [
+      5,
+      0,
+      4,
+      2,
+      6
+    ],
+    "region": 3,
+    "tier": 0,
+    "rounds": 6,
+    "actions": 29,
+    "hits": 56,
+    "effects": {
+      "guard": 4,
+      "block": 2,
+      "dodge": 0,
+      "immune": 0,
+      "crit": 3
+    },
+    "impact": "套装追击伤害 0　墨影伤害 0",
+    "win": true,
+    "reason": "kill",
+    "ultimates": 7
+  },
+  "resumedSameReport": true,
+  "upgradeAndLoadoutRestored": true,
+  "requests": [
+    {
+      "op": "profile",
+      "status": 200
+    },
+    {
+      "op": "action",
+      "status": 200
+    },
+    {
+      "op": "loadout",
+      "status": 200
+    },
+    {
+      "op": "loadout",
+      "status": 200
+    },
+    {
+      "op": "loadout",
+      "status": 200
+    },
+    {
+      "op": "start",
+      "status": 200
+    },
+    {
+      "op": "finish",
+      "status": 200
+    },
+    {
+      "op": "finish",
+      "status": 200
+    },
+    {
+      "op": "action",
+      "status": 200
+    },
+    {
+      "op": "loadout",
+      "status": 200
+    },
+    {
+      "op": "start",
+      "status": 200
+    },
+    {
+      "op": "finish",
+      "status": 200
+    },
+    {
+      "op": "profile",
+      "status": 200
+    }
+  ]
+}

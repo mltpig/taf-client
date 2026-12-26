@@ -1,5 +1,5 @@
 import {tables,uiCopy} from "./ModuTables"
-import { box, button, picture, text } from "./BrushUi"
+import { box, button, picture, plaque, text } from "./BrushUi"
 import { glyph, brushWash } from "./BrushGlyph"
 import { costumeId } from "../../model/SmithRoster"
 
@@ -65,24 +65,25 @@ export function detailPage(p:cc.Node,title:string,desc:string[],diagram?:Diagram
     const layer=box(p,"brushCardInfo",0,0,6000,4000)
     layer.addComponent(cc.BlockInputEvents)
     const wash=layer.addComponent(cc.Graphics)
-    wash.fillColor=cc.color(5,24,27,235)
+    wash.fillColor=cc.color(8,14,31,237)
     wash.rect(-3000,-2000,6000,4000)
     wash.fill()
-    const frame=picture(layer,"plainXuan",0,0,1020,536)
+    const frame=plaque(layer,0,0,1090,550,"paper")
     const close=()=>{layer.removeFromParent();layer.destroy()}
-    text(frame,title,0,191,798,42,"#882C15",true)
+    text(frame,title,0,204,886,43,"#962E27",true)
     const lines=Array.from(new Set(desc.filter(Boolean)))
     if(diagram){
-        draw(frame,diagram,-248,33,461,185)
-        text(frame,lines.shift(),-238,-87,408,30,"#952D1D",true)
+        draw(frame,diagram,-269,32,461,185)
+        text(frame,lines.shift(),-269,-88,408,30,"#962E27",true)
     }else{
         const kind=choice?.icon||"shield"
-        glyph(frame,kind,-239,0,141,kind==="boss"?"#952D1D":"#193D53")
+        glyph(frame,kind,-269,0,141,kind==="boss"?"#962E27":"#1B534B")
     }
-    lines.forEach((line,i)=>text(frame,line,216,5+(lines.length-1-2*i)*25,
-        456,i===0?33:29,i===0?"#952D1D":"#152646",i===0))
+    lines.forEach((line,i)=>text(frame,line,240,8+(lines.length-1-2*i)*25,
+        505,i===0?32:28,i===0?"#962E27":"#182640",i===0,true))
     const action=(id:string,label:string,x:number,kind:string,act:()=>void)=>{
-        const b=sweep(button(frame,id,x,-184,268,85,act),kind==="check"?"#B63721":"#112F33")
+        const b=button(frame,id,x,-196,268,83,act)
+        plaque(b,0,0,268,83,kind==="check"?"red":"ink")
         glyph(b,kind,-78,0,39,"#FFE29D")
         text(b,label,28,0,161,32,"#FFF1C6",true)
     }

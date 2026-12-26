@@ -1,5 +1,6 @@
 import SelectButton from "../../../framework/creator/SelectButton";
 import GameView from "../GameView";
+import { paperTab } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -15,6 +16,7 @@ export default class RankTab extends GameView {
         this.tabTxt = this.getCpByType("tabTxt", cc.Label)
         this.selectBtn = this.getCpByType("tabBtn", SelectButton)
         this.selectBtn.showSelect(false)
+        paperTab(this.selectBtn)
     }
 
     showSelect (select: boolean) {

@@ -75,7 +75,7 @@ async function run(page){
         await tap('brushGo')
         await page.waitForFunction(()=>scene()?.started&&scene().heroes.length&&scene().enemies.length)
     }
-    for(const k of ['lineBtn','okBtn','chapterBtn','brushStart'])await tap(k)
+    for(const k of ['lineBtn','okBtn','towerMenu','chapterBtn','brushStart'])await tap(k)
     assert.deepEqual(await page.evaluate(()=>playback),[],'unexpected sound before battle')
     await start()
     await page.waitForFunction(()=>scene().kills>0)
@@ -139,6 +139,7 @@ async function run(page){
         await page.evaluate(()=>{window.oldBank=fm().ink.impacts})
         await tap(win?'brushLeave':'brushRetry')
     }
+    await tap('towerMenu')
     await wait('chapterBtn')
     if(!await page.evaluate(()=>!!find('setBtn')))await tap('moreBtn')
     await tap('setBtn')

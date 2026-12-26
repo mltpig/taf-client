@@ -1,0 +1,61 @@
+{
+  "clients": [
+    {
+      "port": 18252,
+      "guestSuffix": "b511c5",
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10009,
+          10007,
+          10002
+        ],
+        "cells": [
+          2,
+          3,
+          0,
+          8,
+          5
+        ],
+        "spirit": 1
+      }
+    },
+    {
+      "port": 18253,
+      "guestSuffix": "876c12",
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10006,
+          10003,
+          10002
+        ],
+        "cells": [
+          2,
+          3,
+          6,
+          7,
+          5
+        ],
+        "spirit": 4
+      }
+    }
+  ],
+  "rounds": [],
+  "timeout": {
+    "expectedMs": 96200,
+    "elapsedMs": 96811,
+    "misses": [
+      0,
+      2
+    ],
+    "auto": [
+      false,
+      true
+    ],
+    "winner": 0,
+    "reason": "timeout"
+  }
+}

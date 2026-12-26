@@ -1,144 +1,255 @@
-import {tables,uiCopy,formatCopy as fmt} from "./ModuTables"
-import {plate,portrait} from "./AtlasUi"
-import {box,button,picture,text} from "./BrushUi"
+import {bossForRegion,tables,uiCopy,formatCopy as fmt} from "./ModuTables"
+import {copyParty} from "./FormationCopy"
+import {portrait} from "./AtlasUi"
+import {deep,pale} from "../main/HomeUi"
+import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
-import {sweep} from "./BrushPreview"
 import {paperActor,preparePaper} from "./HuntPaper"
+import {huntRules,saveHunt,savedHunt} from "./JadeService"
 
-type Formation={team:number[],cells:number[]}
-const key="modu.hunt.formation.1"
-const ink="#112F33",red="#A53121",teal="#176550",gold="#F3CC81",ivory="#FFF0CB",paper="#FFF6DD"
-const unit=(id:number)=>tables.units.find(u=>u.id===id)
-const recommended=()=>tables.board[0].defaultCells.slice()
+const {ink,jade:teal,white:ivory,muted}=theme
 
-// Cells are indexed by team slot. Discard both arrays if a saved party is stale.
-export function loadFormation(main:number[]):Formation{
-    const count=tables.progression.starters.length
-    const unique=(a:number[])=>Array.isArray(a)&&a.length===count&&new Set(a).size===count
-    try{
-        const value=JSON.parse(cc.sys.localStorage.getItem(key)) as Formation
-        if(value&&unique(value.team)&&value.team.every(id=>unit(id))&&unique(value.cells)&&
-            value.cells.every(i=>Number.isInteger(i)&&i>=0&&i<9))return value
-    }catch(_){}
-    const team=Array.from(new Set(main.concat(tables.progression.starters))).filter(id=>unit(id)).slice(0,count)
-    return {team,cells:recommended()}
+export type Formation={team:number[],cells:number[],rev?:number}
+const hero=(id:number)=>huntRules().heroes.find(u=>u.id===id)
+const numberAt=(cell:number)=>tables.board[0].numbers[cell]
+const job=(id:number)=>hero(id).guard?uiCopy.Duel.shield:hero(id).ranged?uiCopy.Duel.ranged:uiCopy.Duel.close
+export function guardsFront({team,cells}:Formation){
+    const at=cells.findIndex(i=>numberAt(i)===huntRules().guardSeat)
+    return at>=0&&hero(team[at]).guard
+}
+
+// An unfinished report owns its immutable seats. New drafts always use the
+// account's last confirmed formation, including after a legacy settlement.
+export function loadFormation():Formation{
+    return savedHunt()||{team:[],cells:[]}
 }
 
 function remove(n:cc.Node){n.active=false;n.removeFromParent();n.destroy()}
-function sheet(parent:cc.Node,name:string,title:string,back:string,close:()=>void){
-    const p=plate(box(parent,name,0,0,6000,4000),ink,null,0)
+
+// Keep the backdrop alive when the selected area changes.
+export function huntSheet(parent:cc.Node,name:string){
+    const p=surface(parent,0,0,6000,4000,deep,0)
+    p.name=name
     p.addComponent(cc.BlockInputEvents)
-    picture(p,"plainXuan",0,0,3000,1500)
-    picture(p,"inkScroll/river5",0,0,1780,1010).opacity=49
-    glyph(button(p,back,-633,291,100,88,close),"back",0,0,51,ink)
-    text(p,title,-435,291,276,48,red,true)
+    surface(p,0,244,6000,2,"#365558",0).name="keyline"
     return p
 }
-function action(p:cc.Node,id:string,label:string,x:number,y:number,w:number,color:string,fn:()=>void){
-    const n=sweep(button(p,id,x,y,w,80,()=>{if(n.activeInHierarchy)fn()}),color)
-    text(n,label,0,0,w-32,30,color===ink?gold:ivory,true)
+export function huntHeading(p:cc.Node,title:string,back:string,close:()=>void){
+    const n=button(p,back,-639,293,96,92,close)
+    glyph(n,"back",0,0,45,pale)
+    text(p,title,-462,293,235,44,ivory,true)
+    surface(p,-328,293,2,47,"#365558",0).name="divider"
+}
+function sheet(parent:cc.Node,name:string,title:string,back:string,close:()=>void){
+    const p=huntSheet(parent,name)
+    huntHeading(p,title,back,close)
+    return p
+}
+function action(p:cc.Node,id:string,label:string,x:number,y:number,w:number,kind:"ink"|"jade"|"red",fn:()=>void){
+    const n=button(p,id,x,y,w,80,()=>{if(n.activeInHierarchy)fn()})
+    surface(n,0,0,w,76,kind==="red"?theme.red:kind==="jade"?teal:"#24494B")
+    text(n,label,0,0,w-32,kind==="red"?31:28,ivory,true)
     return n
 }
 
-function roster(p:cc.Node,team:number[],index:number,pick:(id:number)=>void){
-    const c=uiCopy.Formation
+function wrapped(p:cc.Node,value:string,x:number,y:number,w:number,size:number,color:string){
+    const label=text(p,value,x,y,w,size,color,true)
+    label.enableWrapText=true
+    label.node.height=2*(size+6)+4
+    return label
+}
+
+export function openHuntRules(parent:cc.Node){
+    const r=huntRules(),c=uiCopy.Hunt
+    if(!r||parent.getChildByName("huntRulesPanel"))return
+    const p=sheet(parent,"huntRulesPanel",c.rules,"huntRulesBack",()=>remove(p))
+    text(p,fmt(c.goal,r.team.length,r.roundLimit),166,293,950,31,pale,true)
+    const hints=[
+        fmt(c.rageRule,r.rageAttack,r.rageHit,r.rageMax),
+        fmt(c.guardRule,r.guardSeat,r.guardHits,r.guardPct),
+        fmt(c.meterRule,r.spiritMax)
+    ]
+    hints.forEach((hint,i)=>text(p,hint,0,196-i*57,1300,29,i===2?pale:ivory,true))
+    const effects=[
+        ["shield",uiCopy.Duel.block,fmt(c.blockRule,r.blockReductionPct)],
+        ["wind",uiCopy.Duel.dodge,c.dodgeRule],
+        ["plum",uiCopy.Duel.immune,c.immuneRule],
+        ["sword",uiCopy.Duel.crit,fmt(c.critRule,r.critDamagePct)]
+    ]
+    effects.forEach(([icon,title,desc],i)=>{
+        const card=plaque(p,(i-1.5)*328,-39,313,151,"paper")
+        glyph(card,icon,-49,37,35,teal)
+        text(card,title,23,37,120,32,ink,true)
+        wrapped(card,desc,0,-26,288,24,muted)
+    })
+    text(p,c.flowerRule,0,-160,1294,26,pale,true)
+    text(p,c.growth,0,-211,1260,26,ivory,true)
+    action(p,"huntRulesDone",uiCopy.Duel.ok,0,-291,255,"red",()=>remove(p))
+}
+
+function roster(p:cc.Node,team:number[],index:number,position:number,pick:(id:number)=>void){
+    const c=uiCopy.Formation,r=huntRules()
     const page=sheet(p,"formationRoster",c.roster,"formationRosterBack",()=>remove(page))
-    const target=unit(team[index])
-    text(page,fmt(c.replace,target.name),-14,291,521,30,ink,true)
-    text(page,c.hint,460,291,373,25,teal,true)
-    tables.units.forEach((u,i)=>{
+    text(page,fmt(c.inspectSlot,position,hero(team[index]).name),-22,293,526,30,ivory,true)
+    text(page,position===r.guardSeat?fmt(c.frontHint,position):c.hint,460,293,413,25,pale,true)
+    plaque(page,0,-50,1348,562,"paper")
+    r.heroes.forEach((u,i)=>{
         const active=team.includes(u.id),current=team[index]===u.id
-        const pair=tables.progression.pairs.find(([a,b])=>u.id===a||u.id===b)
-        const partner=pair&&unit(pair[0]===u.id?pair[1]:pair[0])
-        const canPair=partner&&team.some((id,k)=>id===partner.id&&k!==index)
-        const x=(i%5-2)*262,y=155-Math.floor(i/5)*132
-        const tile=button(page,"formationHero"+u.id,x,y,251,120,()=>{
+        const row=Math.floor(i/5),cols=Math.min(5,r.heroes.length-row*5)
+        const x=(i%5-(cols-1)/2)*266,y=158-row*139
+        const tile=button(page,"formationHero"+u.id,x,y,255,132,()=>{
             if(active||!page.activeInHierarchy)return
             remove(page)
             pick(u.id)
         })
-        plate(tile,current?teal:active?ink:paper,active?gold:canPair?teal:"#AD9568",7,238)
-        portrait(tile,u.id,-73,14,76)
-        text(tile,u.name,44,30,137,31,active?ivory:ink,true)
-        text(tile,fmt(c.speed,c[u.role],u.speed),44,-3,145,22,active?gold:u.role==="melee"?red:teal,true)
-        const sub=current?c.current:active?c.active:canPair?fmt(c.next,pair[2]):
-            partner?fmt(c.link,partner.name):u.ultimate
-        text(tile,sub,0,-37,224,22,active?gold:canPair?teal:ink,true)
+        if(active)plaque(tile,0,0,255,132,current?"jade":"ink")
+        portrait(tile,u.id,-77,24,70)
+        if(u.guard)glyph(tile,"shield",-106,47,24,active?pale:teal)
+        if(active)glyph(tile,"check",-49,42,27,pale)
+        text(tile,fmt(c.speed,u.name,u.speed),43,41,158,24,active?ivory:ink,true)
+        text(tile,fmt(c.skill,u.passive.name,uiCopy.Duel[u.passive.effect]),43,7,157,23,active?pale:teal,true)
+        wrapped(tile,u.passive.hint,0,-34,244,21,active?ivory:ink)
+    })
+}
+
+function bonds(team:number[]){
+    const c=uiCopy.Formation,pairs=tables.progression.pairs.filter(([a,b])=>team.includes(a)&&team.includes(b))
+    return pairs.length?fmt(c.bonds,pairs.map(pair=>pair[2]).join(c.join)):c.alone
+}
+
+// Applying only copies the configured lineup into the draft.
+function strategy(p:cc.Node,region:number,apply:()=>void){
+    const c=uiCopy.Formation,foe=bossForRegion(region),r=huntRules(),plan=r.regions[region]
+    const page=sheet(p,"formationPreview",c.plan,"formationStrategyBack",()=>remove(page))
+    text(page,fmt(c.foeTitle,tables.abyss.regions[region].name,foe.name),146,293,837,32,pale,true)
+    text(page,plan.advice,0,202,1280,31,ivory,true)
+    const step=1300/plan.team.length
+    plan.team.forEach((id,i)=>{
+        const pos=numberAt(plan.cells[i]),u=hero(id),passive=u.passive
+        const card=box(page,"previewHero"+id,(i-(plan.team.length-1)/2)*step,1,step-20,326)
+        plaque(card,0,0,card.width,card.height,"paper")
+        const head=plaque(card,0,131,step-48,54,pos===r.guardSeat?"jade":"ink")
+        text(head,fmt(c.squad,pos,u.name),0,0,step-72,26,ivory,true)
+        portrait(card,id,0,49,92)
+        text(card,fmt(c.actorType,job(id),u.speed),0,-24,step-48,25,ink,true)
+        text(card,fmt(c.skill,passive.name,uiCopy.Duel[passive.effect]),0,-63,step-48,25,teal,true)
+        wrapped(card,passive.hint,0,-117,step-44,22,teal)
+    })
+    text(page,bonds(plan.team),0,-202,1120,29,pale,true)
+    text(page,c.draft,-190,-284,826,28,ivory,true)
+    action(page,"formationApply",c.apply,430,-284,294,"red",()=>{
+        remove(page)
+        apply()
     })
 }
 
 type Finger={id:number,cell:number,start:cc.Vec2,ghost?:cc.Node}
-export function openFormation(parent:cc.Node,source:Formation,locked:boolean,
+export function openFormation(parent:cc.Node,source:Formation,locked:boolean,region:number,
         done:(value:Formation,play:boolean,saved:boolean)=>void){
     if(parent.getChildByName("formationPanel"))return
-    const c=uiCopy.Formation,team=source.team.slice()
-    let cells=source.cells.slice(),selected=-1,finger:Finger
+    const c=uiCopy.Formation,r=huntRules(),plan=r.regions[region]
+    const legacy=locked&&source.team.length<r.team.length
+    let team=source.team.slice(),cells=source.cells.slice(),rev=source.rev
+    let selected=-1,finger:Finger
     const p=sheet(parent,"formationPanel",c.title,"formationBack",()=>remove(p))
-    const help=text(p,locked?c.locked:c.guide,70,291,694,26,ink,true)
-    const bonds=text(p,"",-350,-212,590,27,teal,true)
-    bonds.node.name="formationBonds"
-    text(p,c.tip,350,-212,597,24,ink,true)
+    const help=text(p,locked?c.locked:c.guide,70,293,732,27,pale,true)
+    const links=text(p,"",-350,-209,602,27,ivory,true)
+    links.node.name="formationBonds"
     const pitchX=199,pitchY=113
     const x=(i:number)=>-350+(i%3-1)*pitchX
-    const y=(i:number)=>105-Math.floor(i/3)*pitchY
+    const y=(i:number)=>106-Math.floor(i/3)*pitchY
     const slots:cc.Node[]=[]
-    const role=(n:cc.Node,name:string,kind:string,speed:number,highlight=false)=>{
-        text(n,name,42,17,91,26,highlight?ivory:ink,true)
-        text(n,fmt(c.speed,c[kind],speed),42,-18,103,20,highlight?gold:kind==="melee"?red:teal,true)
-    }
-    const allies=sweep(box(p,"allies",-350,204,566,60),teal)
-    text(allies,c.self,0,0,239,29,ivory,true)
-    text(allies,c.back,-197,0,116,22,ivory)
-    text(allies,c.front,197,0,116,22,ivory)
+    const allies=plaque(p,-350,199,594,62,"jade")
+    allies.name="allies"
+    const guard=text(allies,"",0,0,342,26,pale,true)
+    guard.node.name="formationGuard"
+    text(allies,c.back,-220,0,87,22,ivory)
+    text(allies,c.front,220,0,87,22,ivory)
     const markers=[c.upper,c.center,c.lower]
-    markers.forEach((name,row)=>text(p,name,0,y(row*3),93,27,ink,true))
+    markers.forEach((name,row)=>text(p,name,0,y(row*3),81,25,pale,true))
     for(let i=0;i<9;i++){
         const cell=box(p,"formationCell"+i,x(i),y(i),191,104)
         slots.push(cell)
         if(!locked)wire(cell,i)
     }
-    // The boss owns the whole opposite bank. Its lane still determines
-    // which ally takes the opening blow, so show it beside the speed.
-    const foe=tables.enemies[0]
-    const banner=sweep(box(p,"enemies",350,204,566,60),red)
-    text(banner,fmt(uiCopy.Hunt.boss,foe.name),0,0,239,29,ivory,true)
-    text(banner,markers[Math.floor(foe.cell/3)],-197,0,116,22,ivory)
-    text(banner,fmt(c.speed,c[foe.role],foe.speed),197,0,126,22,ivory)
-    const stand=box(p,"formationEnemy"+foe.cell,350,23,566,260)
-    const base=sweep(box(p,"foeSkill",350,-146,337,52),ink)
-    text(base,foe.ultimate,0,0,289,27,gold,true)
-    preparePaper().then(()=>{
+    const foe=bossForRegion(region)
+    plaque(p,350,58,596,205,"paper")
+    const banner=surface(p,350,199,594,62,"#24494B")
+    banner.name="enemies"
+    text(banner,fmt(uiCopy.Hunt.boss,foe.name),0,0,229,29,ivory,true)
+    text(banner,fmt(c.foeTitle,markers[Math.floor(foe.cell/3)],c[foe.role]),-208,0,135,22,ivory)
+    text(banner,fmt(c.pace,foe.speed),204,0,136,23,ivory)
+    const stand=box(p,"formationEnemy"+foe.cell,163,88,196,125)
+    const base=surface(p,163,-5,190,48,theme.tint)
+    base.name="foeSkill"
+    text(base,foe.ultimate,0,0,164,25,teal,true)
+    text(p,legacy?c.locked:fmt(c.limit,r.roundLimit),455,111,350,27,ink,true)
+    const advice=text(p,legacy?uiCopy.Hunt.rejoin:plan.advice,455,38,344,24,teal,true)
+    advice.enableWrapText=true
+    advice.node.height=102
+    preparePaper([],[-foe.id]).then(()=>{
         if(cc.isValid(stand,true)&&stand.activeInHierarchy)paperActor(stand,foe.skin,stand.height)
     }).catch(()=>{
-        if(cc.isValid(stand,true))glyph(stand,"boss",0,0,100,red)
+        if(cc.isValid(stand,true))glyph(stand,"boss",0,0,100,teal)
     })
-    const change=action(p,"formationChange",c.change,551,291,181,teal,()=>{
-        if(selected<0||finger||locked||p.getChildByName("formationRoster"))return
-        roster(p,team,selected,id=>{
+    const editing=()=>!locked&&!finger&&!p.getChildByName("copyParty")&&!p.getChildByName("formationRoster")&&!p.getChildByName("formationPreview")&&!p.getChildByName("huntRulesPanel")
+    surface(p,350,-146,596,174,"#1D4144")
+    const stats=text(p,"",350,-87,573,25,ivory,true)
+    const passive=text(p,"",350,-145,573,25,pale)
+    passive.node.name="formationPassive"
+    const condition=text(p,"",350,-204,573,24,pale)
+    condition.node.name="formationCondition"
+    const rules=action(p,"formationRules",uiCopy.Hunt.rules,563,293,208,"jade",()=>{
+        if(!finger)openHuntRules(p)
+    })
+    const change=action(p,"formationChange",c.change,563,293,188,"jade",()=>{
+        if(selected<0||!editing())return
+        roster(p,team,selected,numberAt(cells[selected]),id=>{
             team[selected]=id
             refresh()
         })
     })
     function refresh(message?:string){
-        const chosen=unit(team[selected])
+        const chosen=hero(team[selected])
         change.active=!locked&&!!chosen
-        help.string=message||(locked?c.locked:chosen?fmt(c.selected,chosen.name,c[chosen.role],chosen.speed):c.guide)
-        const pairs=tables.progression.pairs.filter(([a,b])=>team.includes(a)&&team.includes(b))
-        bonds.string=pairs.length?fmt(c.bonds,pairs.map(pair=>pair[2]).join(c.join)):c.alone
+        rules.active=!legacy&&!change.active
+        help.string=message||(locked?c.locked:chosen?fmt(c.selected,chosen.name,job(chosen.id),chosen.speed):c.guide)
+        guard.string=legacy?c.self:fmt(guardsFront({team,cells})?c.guard:c.needGuard,r.guardSeat)
+        links.string=bonds(team)
+        if(legacy){
+            stats.string=c.legacy
+            passive.string=uiCopy.Hunt.rejoin
+        }else if(chosen){
+            const a=chosen.passive
+            stats.string=fmt(c.inspect,chosen.name,chosen.maxHp,chosen.ultimate)
+            passive.string=fmt(c.meter,a.name,uiCopy.Duel[a.effect],a.initial,r.spiritMax,a.gain)
+            condition.string=a.hint
+        }else{
+            stats.string=fmt(c.guardIntro,r.guardSeat,r.guardHits,r.guardPct)
+            passive.string=fmt(c.meterIntro,r.spiritMax)
+            condition.string=locked?c.locked:c.tip
+        }
         slots.forEach((tile,i)=>{
             const old=tile.getChildByName("piece")
             if(old)remove(old)
             const n=box(tile,"piece",0,0,191,104)
-            const k=cells.indexOf(i)
+            const k=cells.indexOf(i),position=numberAt(i),front=position===r.guardSeat
             if(k===-1){
-                plate(n,"#C4D8BE",teal,6,chosen?161:70)
-                if(!locked)glyph(n,"plus",0,0,chosen?31:21,teal).opacity=chosen?215:90
-                return
+                surface(n,0,0,n.width,n.height,"#1D4144",10,chosen?pale:undefined)
+                if(!locked)glyph(n,"plus",0,0,chosen?32:25,front?pale:ivory).opacity=chosen?226:113
+            }else{
+                const u=hero(team[k]),active=k===selected
+                surface(n,0,0,n.width,n.height,active?teal:ivory,10,active?pale:undefined)
+                portrait(n,u.id,-44,-5,72)
+                text(n,u.name,40,26,87,26,active?ivory:ink,true)
+                const role=legacy?c[tables.units.find(v=>v.id===u.id).role]:uiCopy.Duel[u.passive.effect]
+                text(n,role,40,-3,92,22,active?pale:teal,true)
+                if(!legacy&&u.guard)glyph(n,"shield",-14,29,23,active?pale:teal)
+                text(n,fmt(c.pace,u.speed),40,-29,92,21,active?ivory:ink,true)
             }
-            const u=unit(team[k]),active=k===selected
-            plate(n,active?teal:paper,active?gold:teal,6,244)
-            portrait(n,u.id,-47,0,79)
-            role(n,u.name,u.role,u.speed,active)
+            const badge=surface(n,-76,32,31,31,front?teal:ink,8)
+            badge.name="position"+position
+            text(badge,String(position),0,0,30,21,ivory,true)
         })
     }
     function place(from:number,to:number){
@@ -192,26 +303,54 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,
         tile.on(event.TOUCH_END,end)
         tile.on(event.TOUCH_CANCEL,end)
     }
-    function commit(play:boolean){
-        if(locked||finger||p.getChildByName("formationRoster"))return
-        const value={team,cells}
-        let saved=true
-        try{cc.sys.localStorage.setItem(key,JSON.stringify(value))}catch(_){saved=false}
-        remove(p)
-        done(value,play,saved)
+    async function commit(play:boolean){
+        if(!editing()||p.getChildByName("saving"))return
+        const busy=box(p,"saving",0,0,5000,4000)
+        busy.addComponent(cc.BlockInputEvents)
+        help.string=c.saving
+        try{
+            const value=await saveHunt({team,cells,rev})
+            if(!cc.isValid(p,true))return
+            remove(p)
+            done(value,play,true)
+        }catch(err){
+            if(!cc.isValid(p,true))return
+            remove(busy)
+            if(err.status===409){
+                remove(p)
+                done(loadFormation(),false,false)
+            }else help.string=c.failed
+        }
     }
     if(locked){
-        action(p,"formationReturn",c.backAction,0,-290,220,ink,()=>remove(p))
+        action(p,"formationReturn",c.backAction,0,-290,220,"ink",()=>remove(p))
     }else{
-        text(p,c.scope,-425,-290,446,24,ink,true)
-        action(p,"formationReset",c.reset,-48,-290,232,ink,()=>{
-            if(finger)return
-            cells=recommended()
-            selected=-1
-            refresh(c.restore)
+        action(p,"formationStrategy",c.example,-512,-290,275,"ink",()=>{
+            if(!editing())return
+            strategy(p,region,()=>{
+                team=plan.team.slice()
+                cells=plan.cells.slice()
+                selected=-1
+                refresh(c.applied)
+            })
         })
-        action(p,"formationSave",c.save,215,-290,236,teal,()=>commit(false))
-        action(p,"formationGo",c.ready,510,-290,277,red,()=>commit(true))
+        action(p,"formationReset",c.restoreCells,-246,-290,220,"ink",()=>{
+            if(!editing())return
+            cells=r.cells.slice()
+            selected=-1
+            refresh(c.restoredCells)
+        })
+        action(p,"formationCopy",uiCopy.FormationCopy.open,-12,-290,206,"ink",()=>{
+            if(!editing())return
+            copyParty(p,"jade",team.length,{heroes:r.heroes,numbers:tables.board[0].numbers},party=>{
+                team=party.team
+                cells=party.cells
+                selected=-1
+                refresh()
+            })
+        })
+        action(p,"formationSave",c.save,222,-290,210,"jade",()=>commit(false))
+        action(p,"formationGo",c.ready,499,-290,296,"red",()=>commit(true))
     }
     refresh()
 }

@@ -4,7 +4,7 @@ const url=process.env.BRUSH_URL||'http://127.0.0.1:18473/'
 const names=['fight/defend','fight/fight','fight/machineSelect','fight/runeSelect','main/achieve','main/ad','main/book','main/daily','main/exchange','main/map','main/rank'].map(k=>'prefab/'+k+'Layer')
 const assets=['assets/res/scene/pve.fire',...names.map(n=>'assets/resources/'+n+'.prefab')]
 const layouts=assets.flatMap(f=>JSON.parse(fs.readFileSync(f)).filter(n=>n.templateType&&n._virtual!=null))
-assert.equal(layouts.length,19)
+assert.equal(layouts.length,17)
 for(const n of layouts)assert(n.templateType===2&&n._slideMode===1&&n._virtual&&!n.cyclic&&!n.lackCenter&&!n.frameByFrameRenderNum)
 async function main(){
  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -33,16 +33,32 @@ async function main(){
   }
   await tap('bookBtn')
   await page.waitForFunction(()=>cc.find('Canvas').getComponentInChildren(__require('BookLayer').default)?.haveList1?.numItems)
+  const book=await page.evaluate(()=>{
+    const root=cc.find('Canvas').getComponentInChildren(__require('BookLayer').default).node
+    const tabs=root.getChildByName('btnBg').children
+    return {
+      tabs:tabs.map(n=>n.name),
+      lists:root.children.filter(n=>n.getComponent(cc.ScrollView)).map(n=>n.name),
+      labels:root.getComponentsInChildren(cc.Label).map(l=>l.string).join(' '),
+      centered:tabs[0].y===-tabs[1].y&&tabs[0].getBoundingBox().yMin>tabs[1].getBoundingBox().yMax
+    }
+  })
+  assert.deepEqual(book.tabs,['heroBtn','monsterBtn'])
+  assert.deepEqual(book.lists,['haveList1','haveList3'])
+  assert.doesNotMatch(book.labels,/秘籍|至宝/)
+  assert(book.centered)
   if(process.env.BRUSH_OUT){
     fs.mkdirSync(process.env.BRUSH_OUT,{recursive:true})
     await page.screenshot({path:process.env.BRUSH_OUT+'/collection.png'})
   }
-  for(const tab of ['heroBtn','runeBtn','monsterBtn','rune2Btn','heroBtn']){
+  for(const tab of ['heroBtn','monsterBtn','heroBtn']){
     await tap(tab)
     await page.evaluate(async tab=>{
         const layer=cc.find('Canvas').getComponentInChildren(__require('BookLayer').default)
-        const list=layer['haveList'+({heroBtn:1,runeBtn:2,monsterBtn:3,rune2Btn:4}[tab])]
+        const heroes=tab==='heroBtn'
+        const list=heroes?layer.haveList1:layer.haveList3
         if(!list.node.activeInHierarchy||!list.numItems)throw Error(tab+' not loaded')
+        if(!layer[tab].selected||layer.exchangeBtn.activeInHierarchy!==heroes)throw Error(tab+' incorrect selection')
         for(const to of ['scrollToBottom','scrollToTop']){
            list.scrollView[to](0)
            list.node.emit('scrolling')
@@ -113,9 +129,9 @@ async function main(){
     }
     return stats
   },names)
-  assert.equal(result.length,18)
+  assert.equal(result.length,16)
   assert.deepEqual(errors,[])
-  console.log('List regression passed: classic lineup and 18 scrolling lists',JSON.stringify(result))
+  console.log('List regression passed: classic lineup and 16 scrolling lists',JSON.stringify(result))
  }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

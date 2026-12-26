@@ -47,14 +47,26 @@ export function medallion(p:cc.Node,name:string,sprite:string,x:number,y:number,
     return n
 }
 
+// Reserve the display face for titles. Screen controls, stats and timers use
+// system glyphs so numerals and live player names remain easy to distinguish.
+export const theme={
+    ink:"#193837",muted:"#516965",jade:"#17675E",red:"#B84230",
+    paper:"#F0F4F1",white:"#FFFEFA",tint:"#DCEFE8",line:"#D5E2DD",
+    deep:"#102C30",pale:"#BCD5CE"
+}
+export function bodyFont(label:cc.Label){
+    label.useSystemFont=true
+    label.fontFamily="PingFang SC, Microsoft YaHei, sans-serif"
+}
 let typeface:cc.Font
 export function text(p:cc.Node, value:string, x:number, y:number, w:number, size:number,
-              color="#30251B", bold=false, left=false) {
+              color=theme.ink, bold=false, left=false) {
     const node=box(p,"text",x,y,w,size+10)
     const label=node.addComponent(cc.Label)
     // Both main.fire and pve.fire have a direct reference, even for a cold start.
     if(!cc.isValid(typeface))typeface=cc.resources.get("inkStage/FerryKai",cc.Font) as cc.Font
-    if(typeface)label.font=typeface
+    if(size<=32)bodyFont(label)
+    else if(typeface)label.font=typeface
     else label.fontFamily="Kaiti SC, KaiTi, serif"
     label.fontSize=size
     label.enableBold=bold
@@ -74,4 +86,39 @@ export function button(p:cc.Node,key:string,x:number,y:number,w:number,h:number,
     n.addComponent(cc.Button)
     n.on("click",action)
     return n
+}
+
+function paintSurface(n:cc.Node,w:number,h:number,fill:string,radius:number,border?:string){
+    const g=n.addComponent(cc.Graphics)
+    const r=Math.max(0,Math.min(radius,w/2,h/2))
+    g.fillColor=new cc.Color().fromHEX(fill)
+    if(r)g.roundRect(-w/2,-h/2,w,h,r)
+    else g.rect(-w/2,-h/2,w,h)
+    g.fill()
+    if(border){
+        g.lineWidth=2
+        g.strokeColor=new cc.Color().fromHEX(border)
+        g.roundRect(1-w/2,1-h/2,w-2,h-2,Math.max(0,r-1))
+        g.stroke()
+    }
+}
+
+export function surface(parent:cc.Node,x:number,y:number,w:number,h:number,fill:string,radius=12,border?:string,opacity=255){
+    const n=box(parent,"plaque",x,y,w,h)
+    paintSurface(n,w,h,fill,radius,border)
+    n.opacity=opacity
+    return n
+}
+
+// All primary actions fill the same shape as their hit area.
+export function paperCut(parent:cc.Node){
+    return surface(parent,0,0,parent.width,parent.height,theme.red)
+}
+
+export function inkStroke(n:cc.Node,w:number,h:number,paint:string){
+    paintSurface(n,w,h,paint,h<15?0:Math.min(10,h*.16))
+}
+
+export function plaque(parent:cc.Node,x:number,y:number,w:number,h:number,kind:"ink"|"red"|"paper"|"jade"="ink"){
+    return surface(parent,x,y,w,h,theme[kind],w>1600||h<12?0:kind==="paper"?16:10)
 }

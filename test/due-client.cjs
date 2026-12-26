@@ -50,7 +50,13 @@ function load(file) {
 }
 const ok = data => [200,data]
 const login = token => ok({uid:'guest',guestKey:'key',token,expiresAt:1700003600000})
-const flush = () => new Promise(resolve => setTimeout(resolve,25))
+// A timeout and its retry can span multiple timer turns under build load.
+async function flush() {
+    const deadline = Date.now()+2500
+    do { await new Promise(resolve => setTimeout(resolve,5)) }
+    while (loading && Date.now()<deadline)
+    assert.equal(loading,0,'mock request did not settle')
+}
 async function run() {
     load('app/manager/CloundKey')
     const api = load('app/net/CloudCommand')

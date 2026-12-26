@@ -12,6 +12,8 @@ dest = Path('assets/resources/inkStage/FerryKai.ttf')
 uid = '7d85f48e-1dbb-4693-8d89-a0402ec070e9'
 # Static client copy only. Player names and chat remain in device fonts.
 paths = list(Path('assets/scripts/app/module').rglob('*.ts'))
+# Preserve the glyphs for the server-provided encounter names and hints.
+paths += list(Path('test/fixtures/shanhai').glob('*.ts'))
 paths += list(Path('assets/resources/prefab').rglob('*.prefab'))
 paths += list(Path('assets/res/scene').glob('*.fire'))
 paths += list(Path('assets/resources/json').glob('*.json'))

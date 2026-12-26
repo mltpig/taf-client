@@ -1,5 +1,5 @@
 import {uiCopy,formatCopy} from "../pve/ModuTables"
-import {heroStory} from "../pve/InkEvolution"
+import {heroStory} from "../pve/MartialKit"
 import SelectButton from "../../../framework/creator/SelectButton";
 import DisUtils from "../../../framework/utils/DisUtils";
 import EventDispatcher from "../../../framework/utils/EventDispatcher";
@@ -14,6 +14,7 @@ import { DS, mergeArray } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
 import AttrItem from "./AttrItem";
+import { ink, lettering, muted, paperButton, paperDialog, paperTab, rewardIcons, rust } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -65,6 +66,35 @@ export default class BookHeroDetail extends GameView {
         this.lvBtn = this.getCpByType("lvBtn", SelectButton) 
         this.stageBtn.selectCallback = this.clickType.bind(this)
         this.lvBtn.selectCallback = this.clickType.bind(this)
+        this.node.setContentSize(966,604)
+        paperDialog(this.node,()=>this.close_())
+        for(const key of ["bg1","bg2","bg3"])this.getNode(key).active=false
+        lettering(this.nameTxt.node,-295,226,224,35,rust)
+        this.heroIcon.setPosition(-295,133)
+        this.heroIcon.setContentSize(118,118)
+        this.getNode("ruleBtn").setPosition(-186,226)
+        this.attrNode.setPosition(-295,-119)
+        this.stageTxt.node.setPosition(-407,44)
+        this.stageTxt.node.color=new cc.Color().fromHEX(ink)
+        this.expTxt.node.color=new cc.Color().fromHEX(rust)
+        lettering(this.patchTxt.node,-236,44,135,24,rust)
+        this.heroBar.node.setPosition(-295,14)
+        this.heroBar.node.color=cc.color(214,202,179)
+        this.heroBar.barSprite.node.color=new cc.Color().fromHEX(rust)
+        this.desTxt.node.setPosition(-114,211)
+        this.desTxt.node.color=new cc.Color().fromHEX(ink)
+        this.desTxt.maxWidth=522
+        this.desTxt.fontSize=24
+        this.desTxt.lineHeight=35
+        this.costNode.x=145
+        this.lvBtn.node.setPosition(-57,-174)
+        this.stageBtn.node.setPosition(-57,-240)
+        paperTab(this.lvBtn)
+        paperTab(this.stageBtn)
+        this.upBtn.node.setPosition(350,-210)
+        this.upBtn.node.setContentSize(164,76)
+        paperButton(this.upBtn.node,"red",29)
+        lettering(this.maxTxt.node,173,-210,252,32,rust)
     }
 
     showComplete_ () {
@@ -87,7 +117,7 @@ export default class BookHeroDetail extends GameView {
         DisUtils.replaceSprite(PATHS.hero + "/" + this.heroData.res, this.heroIcon)
 
         this.nameTxt.string = this.heroData.name
-        this.desTxt.string = heroStory(+this.heroData.id,this.heroData.des)
+        this.desTxt.string = heroStory(+this.heroData.id,this.heroData.des).replace(/<color=#[\da-f]+>/gi,"<color="+rust+">")
         this.upBtn.node.active = false
     }
 
@@ -97,6 +127,8 @@ export default class BookHeroDetail extends GameView {
         // 未解锁
         if (this.lock) { return }
         this.selectType = type
+        const tab=type===SELECTBTNTYPE.hero_stage?this.stageBtn:this.lvBtn
+        this.getCpByType("upTxt",cc.Label).string=tab.node.getComponentInChildren(cc.Label).string
         this.canUp = false
         if (type == SELECTBTNTYPE.hero_stage) {
             this.showStageUp()
@@ -136,6 +168,7 @@ export default class BookHeroDetail extends GameView {
 
         this.cost = mergeArray(cost1, cost2)
         GameUtils.addAward(this.cost, this.costNode, true)
+        rewardIcons(this.costNode)
 
         // 检测升阶
         let can1 = DS(this.heroLocalData.patch) >= cost1[0].num
@@ -160,6 +193,9 @@ export default class BookHeroDetail extends GameView {
 
             let script = item.getComponent(AttrItem)
             script.setData(key, curData[key], addNum)
+            for(const label of item.getComponentsInChildren(cc.Label)){
+                label.node.color=new cc.Color().fromHEX(label.node.name==="newTxt"?rust:muted)
+            }
         }
     }
 
@@ -194,6 +230,7 @@ export default class BookHeroDetail extends GameView {
         this.upBtn.node.active = true
         this.cost = JSON.parse(heroExpData.cost_gold)
         GameUtils.addAward(this.cost, this.costNode, true)
+        rewardIcons(this.costNode)
 
         // 检测升级
         let can = DS(PlayerManager.playerData.gold) >= this.cost[0].num

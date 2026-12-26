@@ -5,22 +5,17 @@ import BrushScene from "./BrushScene"
 import { trials, WAVES } from "./BrushTypes"
 import {stops} from "./BrushWorkshop"
 import { school } from "./BrushSchools"
-import { glyph, brushWash } from "./BrushGlyph"
+import { glyph } from "./BrushGlyph"
+import { chapterStrip, sealIcon } from "./BrushHud"
 import { hearts, waveTrail, gateArrow } from "./BrushSignals"
 import { formation } from "./BrushBalance"
 import {caption, chooseTeam, plate, portrait, rememberSelection, tone} from "./AtlasUi"
-import { box, button, picture, text } from "./BrushUi"
+import { box, button, picture, plaque, text } from "./BrushUi"
 import { key, lines } from "./BrushSheets"
 import HeroManager from "../../manager/HeroManager"
-const cream="#FFF0CB",pink="#FFAB89",ink="#112F33",red="#B63721",green="#297864",sand="#FFDA87"
-function disc(p:cc.Node,name:string,x:number,y:number,size:number,color:string){
-    const n=box(p,name,x,y,size,size)
-    const g=n.addComponent(cc.Graphics)
-    g.fillColor=tone(color,236);g.circle(0,0,size/2);g.fill()
-    return n
-}
-function panel(n:cc.Node,color=ink){
-    brushWash(n,n.width,n.height,color)
+const cream="#FFF0CB",pink="#FFAB89",ink="#182640",red="#A7352F",green="#21635E",sand="#FFDA87"
+function panel(n:cc.Node,kind:"paper"|"ink"|"red"|"jade"="ink"){
+    plaque(n,0,0,n.width,n.height,kind)
     return n
 }
 const onPaper=(p:cc.Vec2)=>p.x>=-711&&p.x<=275&&p.y>=-229&&p.y<=277
@@ -76,21 +71,19 @@ export default class BrushAtelier {
         this.choices=box(this.guide,"hireTargets",0,0,1,1)
         const top=this.top=box(this.root,"handHeader",0,0,1440,78)
         this.pad=box(this.root,"hand",0,0,1440,144)
-        const hull=panel(box(top,"hull",-517,0,385,70))
-        picture(hull,"inkScroll/pixelLamp",-151,0,29,49)
+        const hull=panel(box(top,"hull",-507,0,385,74))
+        picture(hull,"lamp",-152,-2,34,68)
         this.life=hearts(hull,-56,0,true)
         glyph(hull,"coin",55,0,36,sand)
         this.silver=caption(hull,"",117,0,84,31,sand,true)
-        const waves=panel(box(top,"tide",0,0,386,71))
-        text(waves,this.trial?this.trial.name:s.title,-81,11,151,30,cream,true)
-        caption(waves,formatCopy(uiCopy.BrushAtelier.create, this.w.next, WAVES),53,11,130,26,cream,true)
-        waveTrail(waves,-22,-16)(this.w.next)
-        glyph(waves,"boss",137,7,40,sand)
+        const {wave,trail}=chapterStrip(top,"tide",this.trial?this.trial.name:s.title)
+        wave.string=formatCopy(uiCopy.BrushAtelier.create,this.w.next,WAVES)
+        trail(this.w.next)
         const exit=button(top,"brushWorkExit",646,0,97,89,()=>this.modal(true))
-        disc(exit,"rim",0,0,71,ink)
+        sealIcon(exit,"rim",0,0,74,ink)
         glyph(exit,"back",0,0,40,cream)
         const tools=button(top,"brushWorkHelp",556,0,83,84,()=>this.modal(false))
-        disc(tools,"rim",0,0,71,ink)
+        sealIcon(tools,"rim",0,0,74,ink)
         glyph(tools,"info",0,0,44,cream)
         this.change=panel(button(top,"brushWorkTeam",402,0,190,78,()=>{
             if(this.panel||this.finger||s.started)return
@@ -107,14 +100,15 @@ export default class BrushAtelier {
             const err=this.w.repair()
             if(err)this.warn(err)
             else this.reset(uiCopy.BrushAtelier.create3)
-        }),green)
+        }),"jade")
         glyph(this.repair,"heart",-52,0,41,pink)
         caption(this.repair,uiCopy.BrushAtelier.create4,27,16,100,26,cream,true)
         caption(this.repair,formatCopy(uiCopy.BrushAtelier.cost, tables.progression.repair),27,-16,101,25,sand)
         this.goalFlag=box(this.root,"guardBoat",0,0,42,48)
         glyph(this.goalFlag,"shield",0,0,42,green)
         glyph(this.goalFlag,"check",0,0,26,cream)
-        this.note=caption(this.root,"",0,0,745,27,ink,true)
+        const slip=plaque(this.root,0,0,772,46,"paper")
+        this.note=text(slip,"",0,0,735,26,ink,true)
         this.resize()
         this.refresh()
     }
@@ -127,7 +121,7 @@ export default class BrushAtelier {
         world.setPosition(canvas.x/scale,canvas.y/scale)
         this.top.y=half-46
         this.pad.y=78-half
-        this.note.node.y=167-half
+        this.note.node.parent.y=167-half
         const p=this.s.boat
         this.goalFlag.active=!this.s.started
         this.goalFlag.setPosition(world.x+p.x*world.scaleX-86,Math.min(half-111,world.y+(p.y+57)*world.scaleY))
@@ -139,6 +133,7 @@ export default class BrushAtelier {
         this.say(message,green)
     }
     private say(message:string,tint:string){
+        this.note.node.parent.active=!!message
         this.note.string=message
         this.note.node.color=tone(tint)
     }
@@ -158,20 +153,20 @@ export default class BrushAtelier {
         const row=this.side=box(this.pad,"deck",0,0,1440,138)
         this.silver.string=String(w.silver)
         this.heroes()
-        const suggest=panel(button(row,"brushSuggest",291,0,225,81,()=>{
+        const suggest=panel(button(row,"brushSuggest",285,0,232,87,()=>{
             if(this.finger)return
             const err=w.recommend()
             if(err)this.warn(err)
             else this.reset(uiCopy.BrushAtelier.refresh)
-        }),cream)
+        }),"paper")
         glyph(suggest,"team",-69,1,39,ink)
         text(suggest,uiCopy.BrushAtelier.autoArrange,21,1,133,30,ink,true)
         suggest.active=!full&&w.silver>=w.fee(0)
-        const go=panel(button(row,"brushGo",571,0,263,99,()=>{
+        const go=panel(button(row,"brushGo",561,0,278,99,()=>{
             if(this.finger)return
             const err=(!s.heroes.length&&w.recommend())||w.go()
             if(err)this.warn(err)
-        }),red)
+        }),"red")
         glyph(go,"play",-78,0,46,sand)
         text(go,n?formatCopy(uiCopy.BrushAtelier.refresh2, w.next):uiCopy.BrushAtelier.autoStart,22,1,163,36,cream,true)
         const undo=button(row,"brushUndo",94,0,99,102,()=>{
@@ -180,7 +175,7 @@ export default class BrushAtelier {
             w.undo()
             this.reset(uiCopy.BrushAtelier.refresh4)
         })
-        disc(undo,"rim",0,0,84,ink)
+        sealIcon(undo,"rim",0,0,84,ink)
         glyph(undo,"reset",0,0,50,sand)
         undo.active=n>0
         undo.opacity=w.undoable?255:115
@@ -216,7 +211,7 @@ export default class BrushAtelier {
             if(!this.spots.length&&seats.length)this.spots.push(seats[0])
         }
         this.spots.forEach((p,i)=>{
-            const n=disc(this.choices,"brushSpot"+i,p.x,p.y+6,45,this.slot==null?ink:green)
+            const n=sealIcon(this.choices,"brushSpot"+i,p.x,p.y+6,45,this.slot==null?ink:green)
             n.scaleY=world.scaleX/world.scaleY
             glyph(n,"plus",0,0,32,cream)
         })
@@ -228,7 +223,7 @@ export default class BrushAtelier {
         const close=()=>{mask.active=false;mask.destroy();this.panel=null}
         plate(button(mask,"spotBack",0,0,5000,4000,close),"#0C2827",null,0,110)
         const cancel=button(mask,"spotCancel",x,y,83,83,close)
-        disc(cancel,"spot",0,0,65,red)
+        sealIcon(cancel,"spot",0,0,65,red)
         glyph(cancel,"close",0,0,41,cream)
         const ids=this.s.plan.team.map((_,i)=>i).filter(i=>this.actor(i)<0)
         const dir=y>=40?-1:1,span=ids.length*116+13
@@ -269,11 +264,14 @@ export default class BrushAtelier {
             const card=box(this.side,"brushHire"+slot,x,0,132,139)
             this.wire(card,slot)
             const branch=ready&&s.schools.branches[index]
-            if(selected)disc(card,"portraitBase",0,10,125,red)
-            const face=portrait(card,id,0,selected?10:0,112)
+            const lift=selected?18:14
+            sealIcon(card,"portraitBase",0,lift,106,selected?red:ink)
+            const face=portrait(card,id,0,lift,94)
+            plaque(card,0,-43,118,41,selected?"red":"ink")
+            text(card,hero(id).name,0,-43,96,24,selected?sand:cream,true)
             if(!ready&&price>w.silver)face.opacity=142
             if(ready){
-                const mark=disc(card,"status",39,-37,43,green)
+                const mark=sealIcon(card,"status",40,40,39,green)
                 glyph(mark,branch?"star":"check",0,0,28,branch?sand:cream)
             }
         })
@@ -281,12 +279,14 @@ export default class BrushAtelier {
     private details(slot:number){
         const s=this.s,index=this.actor(slot),id=s.plan.team[slot],h=hero(id),role=school(id)
         const branch=s.schools.branches[index],price=this.w.trainCost(index)
-        const mask=this.panel=plate(box(this.root,"upgradeSheet",0,0,5000,4000),"#101F25",null,0,141)
+        this.note.node.parent.active=false
+        const mask=this.panel=plate(box(this.root,"upgradeSheet",0,0,5000,4000),"#10162D",null,0,213)
         mask.addComponent(cc.BlockInputEvents)
         const close=()=>{mask.active=false;mask.destroy();this.panel=null;this.slot=null}
-        const page=plate(box(mask,"paper",0,0,897,465),"#F7F1E3")
-        text(page,h.name+" · "+role.name,-217,165,387,42,ink,true)
-        caption(button(page,"brushHeroes",381,167,94,88,()=>{close();this.refresh()}),"×",0,0,84,47,ink)
+        const page=panel(box(mask,"paper",0,0,904,464),"paper")
+        picture(page,"moonAction",0,166,564,100)
+        text(page,h.name+" · "+role.name,0,166,374,40,cream,true)
+        glyph(button(page,"brushHeroes",381,167,94,88,()=>{close();this.refresh()}),"close",0,0,54,red)
         portrait(page,id,-361,72,77)
         caption(page,role.desc,-46,71,516,24,ink)
         caption(page,formatCopy(uiCopy.BrushAtelier.details, this.w.silver),296,72,204,26,red,true)
@@ -300,10 +300,10 @@ export default class BrushAtelier {
                 close()
                 this.reset(formatCopy(uiCopy.BrushAtelier.details4, h.name, b.name))
             })
-            plate(n,selected?green:"#EAE5D5",selected?cream:"#A29679")
-            text(n,b.name,0,44,309,30,selected?cream:ink,true)
-            caption(n,selected?uiCopy.BrushAtelier.details5:branch?uiCopy.BrushAtelier.details6:formatCopy(uiCopy.BrushAtelier.details7, cost(price)),0,-44,303,24,selected?sand:red,true)
-            lines(n,b.desc,0,0,350,22,46,selected?cream:ink)
+            panel(n,selected?"jade":"ink")
+            text(n,b.name,0,44,309,30,sand,true)
+            text(n,selected?uiCopy.BrushAtelier.details5:branch?uiCopy.BrushAtelier.details6:formatCopy(uiCopy.BrushAtelier.details7,cost(price)),0,-44,303,24,selected?sand:pink,true)
+            lines(n,b.desc,0,0,350,22,46,cream)
             if(branch&&!selected)n.opacity=166
         })
     }
@@ -415,10 +415,10 @@ export default class BrushAtelier {
         const n=this.panel=box(this.root,"brushWorkModal",0,0,6000,4000)
         n.addComponent(cc.BlockInputEvents)
         const g=n.addComponent(cc.Graphics)
-        g.fillColor=cc.color(4,12,12,183);g.rect(-3000,-2000,6000,4000);g.fill()
+        g.fillColor=cc.color(10,16,35,200);g.rect(-3000,-2000,6000,4000);g.fill()
         const close=()=>{n.active=false;n.destroy();this.panel=null}
         if(quit){
-            const page=picture(n,"plainXuan",0,0,753,344)
+            const page=plaque(n,0,0,766,344,"paper")
             text(page,this.s.started?uiCopy.BrushAtelier.modal:uiCopy.BrushAtelier.modal2,0,93,650,41,red,true)
             text(page,this.s.started?uiCopy.BrushAtelier.modal3:uiCopy.BrushAtelier.modal4,0,12,662,30,ink)
             key(page,"brushWorkLeave",this.s.started?uiCopy.BrushAtelier.modal5:uiCopy.BrushAtelier.modal6,-154,-92,262,88,()=>{
@@ -429,9 +429,10 @@ export default class BrushAtelier {
             key(page,"brushWorkClose",uiCopy.BrushAtelier.modal7,154,-92,262,88,close,true)
             return
         }
-        const page=picture(n,"plainXuan",0,0,1130,601)
-        text(page,uiCopy.BrushAtelier.modal8,0,224,322,43,red,true)
+        const page=plaque(n,0,0,1130,601,"paper")
+        text(page,uiCopy.BrushAtelier.modal8,0,224,300,41,red,true)
         hearts(page,-360,224)(this.s.life)
+        plaque(page,347,224,290,49)
         waveTrail(page,347,224)(this.w.next)
         text(page,formatCopy(uiCopy.BrushAtelier.modal9, WAVES),0,163,1050,29,ink,true)
         const tips=[
@@ -442,8 +443,10 @@ export default class BrushAtelier {
             [uiCopy.BrushAtelier.modal17,formatCopy(uiCopy.BrushAtelier.modal18, stops.join("、"))]
         ]
         tips.forEach(([name,desc],i)=>{
-            text(page,name,-431,99-i*51,137,30,green,true)
-            text(page,desc,74,99-i*51,875,27,ink,false,true)
+            const y=99-i*51
+            glyph(page,["team","map","shield","up","move"][i],-487,y,34,red)
+            text(page,name,-399,y,121,29,red,true)
+            text(page,desc,93,y,825,27,ink,false,true)
         })
         text(page,this.trial?this.trial.name+" · "+this.trial.hint:formatCopy(uiCopy.BrushAtelier.modal19, tables.progression.repair),0,-154,1044,26,red,true)
         key(page,"brushWorkClose",uiCopy.BrushAtelier.modal7,0,-223,267,80,close,true)

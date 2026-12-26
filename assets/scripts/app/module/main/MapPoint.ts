@@ -1,3 +1,4 @@
+import { hideArt, ink, lettering, muted } from "./PaperMenu"
 import {uiCopy,formatCopy} from "../pve/ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameView from "../GameView";
@@ -22,6 +23,10 @@ export default class MapPoint extends GameView {
         this.bossImage = this.getNode("bossImage")
         this.mapName = this.getCpByType("mapName", cc.Label)
         this.mapDes = this.getCpByType("mapDes", cc.Label)
+        hideArt(this.getNode("bg"))
+        this.getNode("heading").active=false
+        lettering(this.mapName.node,0,198,276,32,ink)
+        lettering(this.mapDes.node,0,-123,277,24,muted,5)
     }
 
     setData (data: MAPDATA) {

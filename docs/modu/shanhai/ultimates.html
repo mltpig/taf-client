@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海破阵 · 异兽绝招</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#953826;--ink:#222f2a;--muted:#746853;--line:#cfc4aa;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+body{margin:0;background:#f5f0e2;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(96%,1430px);margin:auto;padding:18px 0}
+header,.row,footer,.controls,#hits{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{border-bottom:2px solid var(--ink);padding-bottom:11px}
+h1,h2{margin:0;font-family:var(--song);line-height:1.2}
+h1{font-size:25px;letter-spacing:.1em}h1 span{padding:4px 5px;background:var(--red);font-size:16px;color:#fcf2d8;display:inline-block;vertical-align:3px}
+a{color:var(--red);text-decoration:underline;text-decoration-color:#b99778;text-underline-offset:5px}
+small,footer,.row{font-size:14px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:24px;margin:16px 0}
+section{min-width:0}
+.row{padding:3px 0 10px;gap:14px}
+.row a{margin-left:auto}
+h2{font-size:28px;color:var(--ink)}h2 span{color:var(--red);margin-right:.45em}
+p{margin:0 0 15px;font-family:var(--song);font-size:18px}
+video{display:block;width:100%;background:#272e2b;aspect-ratio:16/9;cursor:pointer}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:3px;padding:5px 10px}
+button:hover,select:hover{background:#e6dbc4}
+button:focus-visible,select:focus-visible{outline:2px solid #407c7a}
+.controls{gap:8px;margin:11px 0 13px}
+.controls button{min-width:58px}
+#play{background:var(--ink);color:white;border-color:var(--ink)}
+#bar{flex:1;min-width:110px;cursor:pointer;accent-color:var(--red)}
+label{display:flex;gap:4px;align-items:center}
+input{accent-color:var(--red)}
+#hits{gap:6px;min-height:36px}
+#hits button{padding:3px 10px;font-size:14px}
+#hits button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+#hits small{margin-right:5px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-content:start}
+nav button{height:clamp(52px,4.6vw,67px);padding:5px 3px;display:flex;align-items:center;gap:5px;font-family:var(--song);font-weight:bold;text-align:left}
+nav i{display:block;width:46px;height:46px;background-repeat:no-repeat;flex-shrink:0}
+nav em{display:block;font:11px/1.2 Georgia;color:var(--muted);letter-spacing:.09em}
+nav button[aria-current=true]{background:#eedcc5;border-color:var(--red);color:var(--red);box-shadow:inset 0 -2px var(--red)}
+footer{border-top:1px solid var(--line);padding-top:13px;font-size:13px}
+@media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr) 295px;gap:16px}nav i{width:40px;height:40px}nav button{font-size:14px;gap:3px;padding:3px 1px}p{font-size:16px}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}nav{grid-template-columns:repeat(5,1fr)}nav button{justify-content:center;gap:6px}.row{gap:7px}}
+@media(max-width:610px){main{padding:12px 0}h1{font-size:20px}h1 span{display:none}h2{font-size:22px}p{font-size:16px;line-height:1.45;min-height:2.9em;margin-bottom:9px}.row,small,button,select,label{font-size:13px}.row{gap:6px}.controls{gap:5px}.controls button,select{padding:4px}#hits button{padding:3px 7px;font-size:13px}nav{grid-template-columns:repeat(4,1fr)}nav button{height:66px;position:relative;flex-direction:column;gap:0;font-size:13px;line-height:1.3}nav em{position:absolute;top:4px;left:4px;font-size:10px}#bar{min-width:82px}.layout{margin:10px 0 16px}}
+@media(max-width:610px){
+ #hits{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:3px}
+ #hits button{padding:6px 0;font-size:12px}
+ #hits small{margin-right:1px}
+}
+@media(max-width:365px){
+ #hits small{display:none}
+ #hits{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+</style>
+<main>
+<header><h1><span>墨渡</span> 山海破阵 · 异兽绝招</h1><a href="ultimates.mp4">完整录像 ↗</a></header>
+<div class="layout">
+<section>
+<div class="row"><h2><span id="name"></span><b id="skill"></b></h2><span id="level"></span><a id="art" target="_blank" rel="noopener">查看原画 ↗</a></div>
+<p id="note"></p>
+<video id="film" src="ultimates.mp4" muted playsinline preload="auto" aria-label="异兽绝招战斗录像"></video>
+<div class="controls">
+<button id="play">播放</button>
+<input type="range" id="bar" aria-label="逐帧查看" min="0" max="100" value="0" step="1">
+<select id="speed" aria-label="播放速度"><option value=".25">¼ 倍速</option><option value=".5">½ 倍速</option><option value="1" selected>原速</option></select>
+<label><input id="next" type="checkbox">连播</label>
+</div>
+<div id="hits" aria-label="暂停在命中帧"></div>
+</section>
+<nav id="list" aria-label="按关卡选择异兽"></nav>
+</div>
+<footer><span>30 只异兽 · 107 次命中　选招后循环播放，点击击数暂停。方向键可逐帧查看。</span><span>测试战报 · 游戏内录制 · 60 帧 / 秒</span></footer>
+</main>
+<script>
+const items=[
+{"id":1,"name":"九尾狐","stage":"青丘迷阵","skill":"九尾夺魄","start":0,"length":114,"hits":[48,61,77],"note":"狐尾向两侧散开，紫红狐影从背后扑合。","art":-7,"idle":"idle-7","rect":[0,0,256,260,256,260]},
+{"id":2,"name":"毕方","stage":"丹火阵","skill":"焚羽燎原","start":114,"length":120,"hits":[48,60,71,85],"note":"引颈抬翼，炽羽落地，丹火沿着羽尖向上卷起。","art":-5,"idle":"idle-5","rect":[0,0,217,261,217,261]},
+{"id":3,"name":"当康","stage":"丰年阵","skill":"五谷丰登","start":234,"length":109,"hits":[48,69],"note":"四獠贴地犁出土沟，猛一抬头，把谷穗连根挑起。","art":"shanhaiCast/3","idle":"shanhai","rect":[27,51,587,538,1254,1254]},
+{"id":4,"name":"旋龟","stage":"玄甲阵","skill":"玄甲震地","start":343,"length":108,"hits":[48,68],"note":"缩首入甲，旋身弹起。甲背重落，震出龟甲状裂纹。","art":"shanhaiCast/4","idle":"shanhai","rect":[637,52,600,542,1254,1254]},
+{"id":5,"name":"刑天","stage":"裂岳阵","skill":"干戚裂岳","start":451,"length":118,"hits":[48,62,79],"note":"举盾压进，巨斧带着山脊般的赤黑刃光斜劈而下。","art":-1,"idle":"idle-1","rect":[0,0,367,258,367,258]},
+{"id":6,"name":"夔牛","stage":"流波雷阵","skill":"震鼓崩霄","start":569,"length":109,"hits":[48,70],"note":"独足踏下第一声雷鼓，第二声引来蓝白霹雳。","art":-6,"idle":"idle-6","rect":[0,0,352,262,352,262]},
+{"id":7,"name":"穷奇","stage":"逆风阵","skill":"穷追噬影","start":678,"length":126,"hits":[48,61,72,88],"note":"振翅扑近，以前爪倒钩猎物，最后一击撕开黑羽。","art":"shanhaiCast/7","idle":"shanhai","rect":[11,644,614,595,1254,1254]},
+{"id":8,"name":"共工","stage":"天河阵","skill":"怒决天河","start":804,"length":126,"hits":[48,60,72,88],"note":"翻身掀起逆流，碧浪反卷，水柱从脚下破开。","art":-4,"idle":"idle-4","rect":[0,0,214,261,214,261]},
+{"id":9,"name":"烛龙","stage":"钟山夜阵","skill":"昼夜轮转","start":930,"length":116,"hits":[48,60,77],"note":"合眼时乌云吞光，睁眼时赤日从黑云中绽开。","art":"shanhaiCast/9","idle":"shanhai","rect":[643,632,599,606,1254,1254]},
+{"id":10,"name":"朱厌","stage":"赤足阵","skill":"赤足撼山","start":1046,"length":116,"hits":[48,61,77],"note":"白首低伏，以拳开路，腾身后双足一起砸地。","art":"shanhaiCast/10","idle":"shanhai2","rect":[15,26,481,462,1536,1024]},
+{"id":11,"name":"狰","stage":"章莪阵","skill":"五尾裂石","start":1162,"length":123,"hits":[48,60,66,71,86],"note":"侧身绷紧五尾，接连鞭落，将山岩一层层劈开。","art":"shanhaiCast/11","idle":"shanhai2","rect":[513,28,493,457,1536,1024]},
+{"id":12,"name":"蛊雕","stage":"鹿吴阵","skill":"啼血穿云","start":1285,"length":123,"hits":[48,60,71,86],"note":"收翼拔高，俯首尖啸。声浪穿云，最后一声直压地面。","art":"shanhaiCast/12","idle":"shanhai2","rect":[1040,18,484,485,1536,1024]},
+{"id":13,"name":"驳","stage":"辟兵阵","skill":"虎踞金戈","start":1408,"length":117,"hits":[48,61,78],"note":"虎爪踏住兵刃，独角挑碎交叉的金戈，顺势掀起对手。","art":"shanhaiCast/13","idle":"shanhai2","rect":[11,526,501,482,1536,1024]},
+{"id":14,"name":"猰貐","stage":"弱水阵","skill":"食魂咆哮","start":1525,"length":108,"hits":[48,68],"note":"张口吼出一道魂烟，再把游魂吸回双獠之间。","art":"shanhaiCast/14","idle":"shanhai2","rect":[525,534,481,465,1536,1024]},
+{"id":15,"name":"蠃鱼","stage":"飞鳍阵","skill":"振鳍翻潮","start":1633,"length":125,"hits":[48,60,72,87],"note":"鱼身跃上浪脊，双鳍扇开的水墙如一对蓝翼。","art":"shanhaiCast/15","idle":"shanhai2","rect":[1022,528,500,474,1536,1024]},
+{"id":16,"name":"赤鱬","stage":"赤鳞阵","skill":"赤鳞分浪","start":1758,"length":114,"hits":[48,61,75],"note":"翻身露出赤鳞，借着鳞光破水，两道尾浪向外分开。","art":"shanhaiCast/16","idle":"shanhai3","rect":[1,18,497,486,1536,1024]},
+{"id":17,"name":"巴蛇","stage":"吞象阵","skill":"吞象","start":1872,"length":109,"hits":[48,69],"note":"盘身蓄势，先把对手吸近，随即收紧蛇身，巨口咬合。","art":"shanhaiCast/17","idle":"shanhai3","rect":[519,38,483,458,1536,1024]},
+{"id":18,"name":"相柳","stage":"九首阵","skill":"九首蚀骨","start":1981,"length":123,"hits":[48,54,60,71,79,86],"note":"群首分向吐毒，毒雨接连落地，骨刺最后从两侧合拢。","art":"shanhaiCast/18","idle":"shanhai3","rect":[1023,5,510,492,1536,1024]},
+{"id":19,"name":"狌狌","stage":"招摇阵","skill":"疾步惊林","start":2104,"length":122,"hits":[48,59,66,71,85],"note":"一跃越过对手，折身反手回击，竹枝应声断落。","art":"shanhaiCast/19","idle":"shanhai3","rect":[10,527,483,489,1536,1024]},
+{"id":20,"name":"鹿蜀","stage":"杻阳阵","skill":"长歌入云","start":2226,"length":114,"hits":[48,60,75],"note":"昂首三唱，绛红长帛随歌声起伏，末音托起如意云。","art":"shanhaiCast/20","idle":"shanhai3","rect":[510,527,499,470,1536,1024]},
+{"id":21,"name":"天狗","stage":"吞月阵","skill":"吞月","start":2340,"length":108,"hits":[48,68],"note":"翻身追上落月，一口咬出黑蚀，金色月光碎落。","art":"shanhaiCast/21","idle":"shanhai3","rect":[1032,534,499,474,1536,1024]},
+{"id":22,"name":"讙","stage":"翼望阵","skill":"百声齐鸣","start":2448,"length":124,"hits":[48,60,66,72,86],"note":"三尾震起回声，声浪掠出再折返，尖端回撞对手。","art":"shanhaiCast/22","idle":"shanhai4","rect":[15,26,384,375,1254,1254]},
+{"id":23,"name":"肥遗","stage":"太华阵","skill":"赤地千里","start":2572,"length":116,"hits":[48,61,77],"note":"振翅抽干水气，旱土从脚下龟裂，热流冲出裂缝。","art":"shanhaiCast/23","idle":"shanhai4","rect":[421,19,407,385,1254,1254]},
+{"id":24,"name":"长右","stage":"四耳阵","skill":"四耳听潮","start":2688,"length":126,"hits":[48,60,72,88],"note":"扯动锁链兜起潮水，两臂兜转，双掌一合，两股浪头相撞。","art":"shanhaiCast/24","idle":"shanhai4","rect":[843,12,402,397,1254,1254]},
+{"id":25,"name":"酸与","stage":"六目阵","skill":"六目凶光","start":2814,"length":125,"hits":[48,55,60,71,80,86],"note":"六目依次睁开，眼羽悬成一轮，旋即向中心齐刺。","art":"shanhaiCast/25","idle":"shanhai4","rect":[8,432,399,378,1254,1254]},
+{"id":26,"name":"狍鸮","stage":"钩吾阵","skill":"巨口吞山","start":2939,"length":110,"hits":[48,70],"note":"腋下怪目张开，山影被吸向巨口，两排钩牙合拢。","art":"shanhaiCast/26","idle":"shanhai4","rect":[422,429,401,380,1254,1254]},
+{"id":27,"name":"帝江","stage":"天山阵","skill":"六足踏歌","start":3049,"length":124,"hits":[48,55,60,72,79,86],"note":"六足交错踏舞，金印随每一步跳动，末步沉身镇下。","art":"shanhaiCast/27","idle":"shanhai4","rect":[838,428,409,387,1254,1254]},
+{"id":28,"name":"陆吾","stage":"昆仑阵","skill":"九尾巡天","start":3173,"length":128,"hits":[48,61,73,89],"note":"虎掌按地，九尾排开，虎纹山峰从脚下依次耸起。","art":"shanhaiCast/28","idle":"shanhai4","rect":[12,840,397,398,1254,1254]},
+{"id":29,"name":"开明兽","stage":"九门阵","skill":"九首照幽","start":3301,"length":116,"hits":[48,61,77],"note":"面具分列，金锁迸裂，九门打开的一刻亮光贯穿对手。","art":"shanhaiCast/29","idle":"shanhai4","rect":[424,851,397,384,1254,1254]},
+{"id":30,"name":"应龙","stage":"云雨阵","skill":"行云布雨","start":3417,"length":126,"hits":[48,60,66,71,87],"note":"展翼乘风，斜雨落成利刃。海浪翻起，金雷劈入浪心。","art":"shanhaiCast/30","idle":"shanhai4","rect":[822,836,430,402,1254,1254]}
+]
+const $=id=>document.getElementById(id)
+const film=$('film'),bar=$('bar'),list=$('list'),play=$('play'),hits=$('hits')
+const fps=60,assets='../../../assets/resources/inkOriginals/'
+let current,buttons=[],running=false
+for(const item of items){
+    const btn=document.createElement('button')
+    btn.title=item.stage+' · '+item.skill
+    btn.innerHTML='<i></i><span><em>'+String(item.id).padStart(2,'0')+'</em>'+item.name+'</span>'
+    const icon=btn.firstElementChild,[x,y,w,h,W,H]=item.rect
+    icon.style.backgroundImage='url('+assets+item.idle+'.png)'
+    icon.style.backgroundSize=100*W/w+'% '+100*H/h+'%'
+    icon.style.backgroundPosition=(x?100*x/(W-w):0)+'% '+(y?100*y/(H-h):0)+'%'
+    icon.style.aspectRatio=w+'/'+h
+    icon.style.height='auto'
+    icon.style.maxHeight='100%'
+    btn.onclick=()=>{
+        select(item,true)
+        if(document.querySelector('section').getBoundingClientRect().top<0)window.scrollTo(0,0)
+    }
+    list.append(btn)
+}
+function mark(frame){
+    bar.value=frame
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(current.hits[i]===frame)))
+}
+function jump(frame){
+    frame=Math.max(0,Math.min(current.length-1,frame))
+    film.currentTime=(current.start+frame+.34)/fps
+    mark(frame)
+}
+function toggle(on){
+    running=on
+    play.textContent=on?'暂停':'播放'
+    if(on)film.play().catch(err=>{if(err.name!=='AbortError')toggle(false)})
+    else film.pause()
+}
+function stopAt(frame){toggle(false);jump(frame)}
+function select(item,start){
+    current=item
+    const {id,name,stage,skill,note,art}=item
+    $('name').textContent=name
+    $('skill').textContent=skill
+    $('note').textContent=note
+    $('level').textContent=String(id).padStart(2,'0')+' · '+stage
+    $('art').href=assets+art+'.png'
+    Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===id-1)))
+    bar.max=item.length-1
+    hits.innerHTML='<small>命中定格</small>'
+    buttons=item.hits.map((f,i)=>{
+        const b=document.createElement('button')
+        b.textContent='第'+(i+1)+'击'
+        b.onclick=()=>stopAt(f)
+        hits.append(b)
+        return b
+    })
+    history.replaceState(null,'','#'+id)
+    jump(0)
+    toggle(start)
+}
+function tick(){
+    if(current&&running&&!film.seeking){
+        const f=Math.floor(film.currentTime*fps)-current.start
+        if(f>=current.length-1||film.ended){
+            if($('next').checked)select(items[current.id%items.length],true)
+            else{jump(0);if(film.paused)toggle(true)}
+        }else if(f>=0&&Number(bar.value)!==f)mark(f)
+    }
+    requestAnimationFrame(tick)
+}
+play.onclick=film.onclick=()=>toggle(!running)
+bar.oninput=()=>stopAt(Number(bar.value))
+$('speed').onchange=e=>film.playbackRate=Number(e.target.value)
+document.addEventListener('keydown',e=>{
+    if(e.target.matches('input,select')||!current)return
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault()
+        stopAt(Number(bar.value)+(e.key==='ArrowRight'?1:-1))
+    }
+})
+function init(){
+    select(items[Number(location.hash.slice(1))-1]||items[8],true)
+    tick()
+}
+if(film.readyState>=1)init()
+else film.addEventListener('loadedmetadata',init,{once:true})
+</script>
+</html>

@@ -75,6 +75,98 @@ export function signature(g:cc.Graphics,art:string,from:cc.Vec2,to:cc.Vec2,u:num
     const p=pen
     p.place(g,x,y,angle,size,alpha)
     switch(art){
+        case "flood":{
+            // A hooked wave rolls over its own tip. Its high fringe breaks
+            // off in droplets when the leading edge reaches the opponent.
+            const curl=side*(14+5*Math.sin(t*6)),len=24+42*t
+            p.stroke(-len,-curl*.62,len,curl*.62,curl*2,16,teal)
+            p.stroke(-len*.84,-curl*.74,len*.84,curl*.74,curl*1.7,8,mint)
+            p.stroke(-len*.63,-curl*.44,len*.63,curl*.44,curl*1.87,3,ice)
+            p.stroke(0,0,-13,-curl,curl*1.6,8,blue)
+            p.stroke(-1,0,-13,-curl,curl*1.3,4,ice)
+            for(let i=0;i<5;i++){
+                const a=(i-2)*.68+.2*side
+                const r=6+4*(i%2)+open*(26+3*i)
+                p.dot(Math.cos(a)*r-11,Math.sin(a)*r+curl*.65,3-i*.29,i%2?mint:ice)
+            }
+            break
+        }
+        case "cinder":{
+            // A single primary feather sheds the vanes into the updraft.
+            const length=53+10*t
+            p.facet(-length,0,length,0,2.8,wine)
+            for(let i=1;i<=5;i++){
+                const wave=side*3*Math.sin(i*.5+8*u)
+                for(let j=-1;j<=1;j+=2){
+                    const x0=-7*i+open*(39-5*i),y0=j*open*(9+3*i)
+                    const h=j*(10+6*Math.sin(i*.8))+wave
+                    p.stroke(x0,y0,-23,h,-j*6,8.5,i%2?red:wine)
+                    p.stroke(x0,y0,-22,h,-j*8,3,amber)
+                }
+            }
+            p.facet(-length,0,length,0,1.3,paper)
+            if(hit){
+                p.place(g,x,y,0,size,alpha)
+                for(let i=-1;i<=1;i++){
+                    const h=12+open*(i?26:46)
+                    p.stroke(8*i,-4,i*10,h,9-8*i,12,red)
+                    p.stroke(8*i,-4,i*6,h*.87,6-7*i,5,amber)
+                }
+            }
+            break
+        }
+        case "thunder":{
+            if(side>0){
+                // The shoulder charge starts at the horn and forks wide
+                // behind the victim. The other move lands on one hoof.
+                for(let j=-1;j<=1;j+=2){
+                    const d=j*(15+18*open)
+                    p.stroke(-32,0,34,d,1.8*d,12,black)
+                    p.stroke(-32,0,34,d,1.93*d,6,amber)
+                    p.facet(0,d,14*open,-d*.83,2,ice)
+                    p.facet(-21,d*.89,-27,d*.42,2.4,0x5b5d98)
+                }
+                p.facet(-39,0,41+22*open,0,4,paper)
+                break
+            }
+            // A blunt hoof print. The split lightning changes direction
+            // exactly once at the knee, then runs along the ground.
+            p.place(g,x,y,side*.21,size,alpha)
+            for(let j=-1;j<=1;j+=2){
+                const a=j*(8+22*open)
+                p.move(j*3,19);p.line(a*1.72,10);p.line(a,-10)
+                p.line(j*3,-12);p.finish(black)
+                p.facet(a,13,-j*2,-21,3.5,amber)
+                if(!hit)continue
+                p.move(0,-11);p.line(a,-16);p.line(a*.83,-9)
+                p.line(2.2*a,-14);p.line(a*1.15,-16);p.line(1.31*a,-25)
+                p.finish(0x5b5d98)
+                p.facet(0,-12,a,-6,2.4,ice)
+                p.facet(a,-13,1.2*a,-1,1.8,paper)
+            }
+            const h=14+27*t
+            p.move(8,h);p.line(-8,3);p.line(0,5);p.line(-4,-16)
+            p.line(9,11);p.line(1,9);p.finish(paper)
+            break
+        }
+        case "phantom":{
+            // Three tapering wisps turn inwards, closing like a fox's eye.
+            const close=1-open
+            for(let i=-1;i<=1;i++){
+                const a=side*(i*.79+.39*Math.sin(6*t)+open*2.3)
+                p.place(g,x,y,angle+a,size,alpha)
+                const len=(i?43:63)*close
+                p.stroke(0,0,-len,14*i,20*side,13,plum,.89)
+                p.stroke(-3,0,-len,14*i,17*side,6,0xf6b4ff)
+                p.dot(-len*.9,14*i+6*side,2.2,paper)
+            }
+            p.place(g,x,y,side*.23,size,alpha)
+            p.stroke(-17,0,34,0,0,23*close,plum)
+            p.stroke(-13,0,26,0,0,17*close,0xffccea)
+            p.facet(0,-8*close,0,16*close,2.6,black)
+            p.dot(3,3,1.6,paper)
+            break
+        }
         case "hammer":{
             // Staggered corners of an octagonal brass boss.
             const r=8+4*t+16*open

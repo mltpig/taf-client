@@ -172,6 +172,7 @@ async function run(browser) {
         await page.waitForTimeout(105)
     }
     // Swap, replace, reselect in a different slot, undo a hire, then deploy in reverse order.
+    await tap('towerMenu')
     await tap('chapterBtn')
     await tap('brushTeam')
     await faces('hero',roster)

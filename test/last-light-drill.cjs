@@ -55,6 +55,7 @@ async function defend(page){
         await page.waitForFunction(()=>!!find('okBtn'))
         await page.waitForTimeout(360)
         await tap('okBtn')
+        await tap('towerMenu')
         await page.waitForFunction(()=>!!find('brushBtn'))
         await page.waitForTimeout(350)
         await tap('brushBtn')
@@ -131,6 +132,7 @@ async function defend(page){
             assert.deepEqual(await page.evaluate(()=>historyOfRuns()),failed,'practice or replay changed scores')
         }
         await tap('brushLeave')
+        await tap('towerMenu')
         await page.waitForFunction(()=>!!find('brushBtn'))
         assert.deepEqual(errors.slice(0,4),[])
         console.log('Lamp passed: autonomous hero attack, no follow-up, fatal boarding, wave retry, replay and score isolation.')

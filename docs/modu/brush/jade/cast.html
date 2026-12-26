@@ -87,7 +87,7 @@ figure:fullscreen figcaption{background:var(--panel)}
 #hits button[aria-pressed=true]{background:#7f3725;color:#ffe9d5}
 #hits span{color:var(--red)}
 #opening{display:grid;grid-template-columns:48px repeat(7,minmax(0,1fr));padding-bottom:8px}
-#opening button{padding:0;aspect-ratio:2/1;min-height:0;min-width:0;background-image:url('cast/opening.jpg?v=mountain');background-size:700% 2000%;opacity:.79}
+#opening button{padding:0;aspect-ratio:2/1;min-height:0;min-width:0;background-image:url('cast/opening.jpg?v=deities');background-size:700% 2400%;opacity:.79}
 #opening button:hover,#opening button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 2px var(--gold)}
 #keys button.halo{font:600 14px var(--song);color:var(--gold);border:1px solid #806744;background:#312820}
 #keys button.halo:hover,#keys button.halo[aria-pressed=true]{background:#5a412c}
@@ -100,7 +100,10 @@ aside{min-width:0}
 h3{font:600 20px var(--song);color:var(--gold);letter-spacing:.1em;margin:20px 0 12px}
 h3:after{height:1px;background:var(--edge);flex:1}
 h3 small{font:13px var(--mono);letter-spacing:.05em;color:var(--quiet)}
-h3.enemy{color:#ffab83}
+h3.enemy{color:#ffab83;gap:9px}
+#abyssCycle{order:1;font:600 13px var(--sans);letter-spacing:.05em;color:#f1c68d;padding:0 10px;border:1px solid #885f41}
+#abyssCycle[aria-pressed=true]{background:#66331d;color:#ffe7b0}
+#abyssCycle:hover{border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.7vw,10px)}
 .grid button{position:relative;display:flex;flex-direction:column;height:100%;background:#22241e}
 .portrait{aspect-ratio:1;display:block;width:100%;overflow:hidden;position:relative;background:#080908}
@@ -112,9 +115,10 @@ h3.enemy{color:#ffab83}
 .grid button[aria-pressed=true]:after{border:2px solid var(--gold)}
 .grid button[aria-pressed=true] b{color:#ffe1ac;background:#793925}
 .grid button[aria-pressed=true]:before{content:"";position:absolute;z-index:1;inset:0 auto auto 0;border:8px solid transparent;border-top-color:var(--gold);border-left-color:var(--gold)}
-#foes button{grid-column:1/-1;display:flex;align-items:center;flex-direction:row;overflow:hidden;background:linear-gradient(105deg,#231d19,#3d201b)}
-#foes .portrait{width:45%;max-width:180px;aspect-ratio:2/1}
-#foes b{flex:1;letter-spacing:.08em}
+#foes{grid-template-columns:repeat(5,minmax(0,1fr))}
+#foes button{background:#30201c}
+#foes img{object-position:var(--subject,55%) center}
+#foes small{display:block;font:12px/1.7 var(--song);letter-spacing:.13em;color:#dca77d}
 #foes button:after{border-color:#98533f}
 #foes button:hover:after,#foes button[aria-pressed=true]:after{border-color:#f08a6d}
 #foes b{font-size:clamp(12px,1vw,15px)}
@@ -232,7 +236,9 @@ footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--edge);justify
     <span>连播</span>
    </button>
   </div>
-  <h3 class="enemy">深渊首领 <small id="foeCount"></small></h3>
+  <h3 class="enemy">上古妖神 <small id="foeCount"></small>
+    <button id="abyssCycle" type="button" aria-pressed="false">五神连播</button>
+  </h3>
   <div class="grid" id="foes"></div>
  </aside>
 </div>
@@ -241,12 +247,13 @@ footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--edge);justify
  <span class="hint">空格 播放与暂停　← → 逐帧　切换特效可对照同一帧</span>
 </footer>
 </main>
-<script src="cast/takes.js?v=mountain"></script>
+<script src="cast/takes.js?v=deities"></script>
 <script>
 const $=id=>document.getElementById(id),film=$('film'),line=$('line'),speed=$('speed'),fps=60
 const takes=window.TAKES||[],params=new URLSearchParams(location.search)
 const pad=n=>String(n).padStart(3,'0')
-let take,clean=false,frame=0,buttons=[],cues=[],pending=null
+const foes=takes.filter(t=>t.id<0)
+let foesOnly=false,take,clean=false,frame=0,buttons=[],cues=[],pending=null
 let near=params.get('focus')==='1',entry,exit
 
 function press(button,value){button.setAttribute('aria-pressed',String(value))}
@@ -258,7 +265,7 @@ function address(still=film.paused){
  if(near)url.searchParams.set('focus','1')
  if(still)url.searchParams.set('frame',frame)
  if(speed.value!=='1')url.searchParams.set('speed',speed.value)
- if(!film.loop)url.searchParams.set('cycle','1')
+ if(!film.loop)url.searchParams.set('cycle',foesOnly?'foes':'1')
  if(url.href!==location.href)history.replaceState(null,'',url)
 }
 function portrait(t){
@@ -270,8 +277,14 @@ function portrait(t){
    img.onerror=()=>img.hidden=true
    img.src='../../../../assets/resources/inkPortrait/'+t.id+'.jpg'
  }
- img.src='cast/'+t.id+'.jpg?v=mountain'
- button.querySelector('b').textContent=t.id<0?t.name+' · '+t.title:t.name
+ img.src='cast/'+t.id+'.jpg?v=deities'
+ button.querySelector('b').textContent=t.name
+ if(t.region){
+   img.style.setProperty('--subject',({'-4':'76%','-5':'36%','-6':'56%','-7':'63%'})[t.id]||'50%')
+   const place=document.createElement('small')
+   place.textContent=t.region
+   button.append(place)
+ }
  button.title=t.name+' · '+t.title
  button.onclick=()=>{
    show(t,clean)
@@ -295,13 +308,13 @@ function drawCues(group,label){
    const button=document.createElement('button')
    if(group==='opening'){
      button.style.backgroundPosition=(100*i/6)+'% '+(100*takes.indexOf(take)/(takes.length-1))+'%'
-     button.title=(take.id===-1?['踏山','盾面','合目','睁眼','日蚀','握柄','举斧'][i]:'开场第 '+(i+1)+' 幅')+' · F'+pad(n)
+     button.title=(take.shots?take.shots[i]:'开场第 '+(i+1)+' 幅')+' · F'+pad(n)
    }else{
      const halo=group==='keys'&&i===0&&!clean&&take.halo
-     const phase=group==='keys'&&(take.id===-1?['沉身','推盾','盾震','斧落','地裂']:['起势','蓄力','出手','回腕','收势'])[i]
-     button.textContent=halo||phase||(hit&&take.id===-1?['盾震','斧落','地裂'][i]+' · F'+pad(n):'F'+pad(n))
+     const phase=group==='keys'&&(take.phases||['起势','蓄力','出手','回腕','收势'])[i]
+     button.textContent=halo||phase||(hit&&take.strikes?take.strikes[i]+' · F'+pad(n):'F'+pad(n))
      if(halo)button.className='halo'
-     button.title=hit?'第 '+(i+1)+' 击':(halo?'查看专属光环':phase||'出招')+' · F'+pad(n)
+     button.title=hit?'第 '+(i+1)+' 击 '+button.textContent:(halo?'查看专属光环':phase||'出招')+' · F'+pad(n)
    }
    button.setAttribute('aria-label',button.title)
    button.onclick=()=>seek(n)
@@ -344,6 +357,7 @@ function toggle(){
  else seek(frame)
 }
 function show(t,pass,at=null){
+ if(foesOnly&&t.id>0)cycle(false)
  take=t
  clean=pass
  // Only crop the casting shot, leaving the painted opening and return wide.
@@ -353,7 +367,7 @@ function show(t,pass,at=null){
  film.pause()
  pending=at
  $('missing').hidden=true
- $('name').textContent=t.name
+ $('name').textContent=t.region?t.region+' · '+t.name:t.name
  $('title').textContent=t.title
  document.title=t.name+' · '+t.title+' | 墨渡绝技图鉴'
  film.setAttribute('aria-label',t.name+' · '+t.title+(pass?' · 无特效动作':' · 成片'))
@@ -370,25 +384,37 @@ function show(t,pass,at=null){
  drawCues('keys','出招')
  drawCues('hits','命中')
  paint(Math.min(+line.max,at??0))
- film.src='cast/'+t.id+(pass?'-clean':'')+'.mp4?v=mountain'
+ film.src='cast/'+t.id+(pass?'-clean':'')+'.mp4?v=deities'
  film.defaultPlaybackRate=film.playbackRate=Number(speed.value)
  if(at===null)play()
  else address(true)
 }
-function cycle(active){
+function cycle(active,only=false){
+ foesOnly=active&&only
  film.loop=!active
- press($('cycle'),active)
- $('cycle').querySelector('span').textContent=active?'连播中':'连播'
+ press($('cycle'),active&&!foesOnly)
+ press($('abyssCycle'),foesOnly)
+ $('cycle').querySelector('span').textContent=active&&!foesOnly?'连播中':'连播'
+ $('abyssCycle').textContent=foesOnly?'停止连播':'五神连播'
 }
 film.onloadedmetadata=()=>{if(pending!==null)seek(pending)}
-film.onended=()=>{if(!film.loop)show(takes[(takes.indexOf(take)+1)%takes.length],clean)}
+film.onended=()=>{
+ const playlist=foesOnly?foes:takes
+ if(!film.loop)show(playlist[(playlist.indexOf(take)+1)%playlist.length],clean)
+}
 film.onerror=()=>$('missing').hidden=false
 film.onpause=film.onplay=playState
 $('retry').onclick=()=>show(take,clean)
 $('cycle').onclick=()=>{
- cycle(film.loop)
+ cycle(film.loop||foesOnly)
  if(!film.loop)play()
  else address()
+}
+$('abyssCycle').onclick=()=>{
+ cycle(!foesOnly,true)
+ if(!foesOnly)address()
+ else if(take.id>0)show(foes[0],clean)
+ else play()
 }
 $('final').onclick=()=>{if(clean)show(take,false,frame)}
 $('clean').onclick=()=>{if(!clean)show(take,true,frame)}
@@ -444,10 +470,10 @@ if(takes.length){
  press($('near'),near)
  $('heroCount').textContent=takes.filter(t=>t.id>0).length
  $('foeCount').textContent=takes.filter(t=>t.id<0).length
- const initial=takes.find(t=>String(t.id)===params.get('id'))||takes[0]
+ const initial=takes.find(t=>String(t.id)===params.get('id'))||(params.get('cycle')==='foes'?foes[0]:takes[0])
  const at=params.get('frame'),hit=Number(params.get('hit'))
  if(['1','0.5','0.25'].includes(params.get('speed')))speed.value=params.get('speed')
- cycle(params.get('cycle')==='1')
+ cycle(['1','foes'].includes(params.get('cycle')),params.get('cycle')==='foes')
  show(initial,params.get('view')==='clean',/^\d+$/.test(at)?Number(at):params.has('halo')?initial.keys[0]:initial.hits?.[hit-1]??null)
  sync()
 }else $('notice').textContent='未能读取演出目录，请确认 cast/takes.js 与本页一同保存。'

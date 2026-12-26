@@ -1,0 +1,1030 @@
+{
+  "runs": [
+    {
+      "formation": {
+        "team": [
+          10019,
+          10002,
+          10030,
+          10011,
+          10017
+        ],
+        "cells": [
+          2,
+          5,
+          3,
+          6,
+          0
+        ]
+      },
+      "region": 0,
+      "win": true,
+      "reason": "kill",
+      "frames": 1578,
+      "contacts": 56,
+      "damage": 9000,
+      "casts": 0,
+      "absorbed": 0,
+      "actors": {
+        "10002": {
+          "id": 10002,
+          "artId": 10002,
+          "name": "陆横舟",
+          "ultimate": "八面佛",
+          "art": "hammer",
+          "beats": 4,
+          "animations": [
+            "hammerDrop0",
+            "hammerDrop1",
+            "hammerDrop2",
+            "hammerReturn0",
+            "hammerReturn1",
+            "hammerReturn2",
+            "breath"
+          ],
+          "clips": [
+            "hammerDrop",
+            "hammerReturn",
+            "hammerIdol"
+          ],
+          "normal": 2,
+          "major": 1,
+          "portraits": 1,
+          "grips": 35,
+          "tips": 35,
+          "stagedHits": 1
+        },
+        "10011": {
+          "id": 10011,
+          "artId": 10011,
+          "name": "晏无咎",
+          "ultimate": "朱砂破",
+          "art": "brush",
+          "beats": 1,
+          "animations": [
+            "brushDot0",
+            "brushDot1",
+            "brushDot2",
+            "brushReturn0",
+            "brushReturn1",
+            "brushReturn2",
+            "breath"
+          ],
+          "clips": [
+            "brushDot",
+            "brushReturn",
+            "brushVermilion"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 61,
+          "tips": 61,
+          "stagedHits": 1
+        },
+        "10017": {
+          "id": 10017,
+          "artId": 10017,
+          "name": "燕北川",
+          "ultimate": "六雁齐飞",
+          "art": "arrow",
+          "beats": 6,
+          "animations": [
+            "arrowLoose0",
+            "arrowLoose1",
+            "arrowLoose2",
+            "arrowReturn0",
+            "arrowReturn1",
+            "arrowReturn2",
+            "breath"
+          ],
+          "clips": [
+            "arrowLoose",
+            "arrowReturn",
+            "arrowGeese"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 63,
+          "tips": 63,
+          "stagedHits": 1
+        },
+        "10019": {
+          "id": 10019,
+          "artId": 10019,
+          "name": "闻九章",
+          "ultimate": "金甲镇渡",
+          "art": "halberd",
+          "beats": 15,
+          "animations": [
+            "halberdHack0",
+            "halberdHack1",
+            "halberdHack2",
+            "halberdReturn0",
+            "halberdReturn1",
+            "halberdReturn2",
+            "breath"
+          ],
+          "clips": [
+            "halberdHack",
+            "halberdReturn",
+            "halberdWard"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 72,
+          "tips": 72,
+          "stagedHits": 1
+        },
+        "10030": {
+          "id": 10030,
+          "artId": 10030,
+          "name": "柳十音",
+          "ultimate": "十面回声",
+          "art": "lute",
+          "beats": 1,
+          "animations": [
+            "lutePluck0",
+            "lutePluck1",
+            "lutePluck2",
+            "luteReturn0",
+            "luteReturn1",
+            "luteReturn2",
+            "breath"
+          ],
+          "clips": [
+            "lutePluck",
+            "luteReturn",
+            "luteEcho"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 62,
+          "tips": 62,
+          "stagedHits": 1
+        },
+        "-1": {
+          "id": -1,
+          "artId": -4,
+          "name": "共工",
+          "ultimate": "怒决天河",
+          "art": "flood",
+          "beats": 4,
+          "animations": [
+            "floodCoil0",
+            "floodCoil1",
+            "floodCoil2",
+            "floodRush0",
+            "floodRush1",
+            "floodRush2",
+            "breath"
+          ],
+          "clips": [
+            "floodCoil",
+            "floodRush",
+            "floodDeluge"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 301,
+          "tips": 301,
+          "stagedHits": 1
+        }
+      },
+      "time": 19940,
+      "round": 5,
+      "awayFrames": 578,
+      "columns": 3,
+      "lanes": 3,
+      "picture": {
+        "id": 10017,
+        "ms": 7703.1,
+        "major": true
+      }
+    },
+    {
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10003,
+          10024,
+          10019
+        ],
+        "cells": [
+          1,
+          3,
+          0,
+          6,
+          5
+        ]
+      },
+      "region": 3,
+      "win": false,
+      "reason": "wipe",
+      "frames": 2065,
+      "contacts": 81,
+      "damage": 11031,
+      "casts": 0,
+      "absorbed": 0,
+      "actors": {
+        "10001": {
+          "id": 10001,
+          "artId": 10001,
+          "name": "沈照红",
+          "ultimate": "血雨万剑",
+          "art": "rain",
+          "beats": 4,
+          "animations": [
+            "shenRise0",
+            "shenRise1",
+            "shenRise2",
+            "shenWheel0",
+            "shenWheel1",
+            "shenWheel2",
+            "shenRain0",
+            "shenPierce0",
+            "shenPierce1",
+            "shenPierce2"
+          ],
+          "clips": [
+            "shenRise",
+            "shenWheel",
+            "shenRain",
+            "shenPierce"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 261,
+          "tips": 261,
+          "stagedHits": 1
+        },
+        "10003": {
+          "id": 10003,
+          "artId": 10003,
+          "name": "秦听雨",
+          "ultimate": "十针落雨",
+          "art": "needle",
+          "beats": 10,
+          "animations": [
+            "needlePierce0",
+            "needlePierce1",
+            "needlePierce2",
+            "needleReturn0",
+            "needleReturn1",
+            "needleReturn2",
+            "breath"
+          ],
+          "clips": [
+            "needlePierce",
+            "needleReturn",
+            "needleRain"
+          ],
+          "normal": 5,
+          "major": 2,
+          "portraits": 2,
+          "grips": 79,
+          "tips": 79,
+          "stagedHits": 2
+        },
+        "10010": {
+          "id": 10010,
+          "artId": 10010,
+          "name": "白凝霜",
+          "ultimate": "寒梅十落",
+          "art": "frost",
+          "beats": 10,
+          "animations": [
+            "frostFan0",
+            "frostFan1",
+            "frostFan2",
+            "frostReturn0",
+            "frostReturn1",
+            "frostReturn2",
+            "breath"
+          ],
+          "clips": [
+            "frostFan",
+            "frostReturn",
+            "frostPlum"
+          ],
+          "normal": 2,
+          "major": 1,
+          "portraits": 1,
+          "grips": 30,
+          "tips": 30,
+          "stagedHits": 1
+        },
+        "10019": {
+          "id": 10019,
+          "artId": 10019,
+          "name": "闻九章",
+          "ultimate": "金甲镇渡",
+          "art": "halberd",
+          "beats": 15,
+          "animations": [
+            "halberdHack0",
+            "halberdHack1",
+            "halberdHack2"
+          ],
+          "clips": [
+            "halberdHack"
+          ],
+          "normal": 1,
+          "major": 0,
+          "portraits": 0,
+          "grips": 18,
+          "tips": 18,
+          "stagedHits": 0
+        },
+        "10024": {
+          "id": 10024,
+          "artId": 10024,
+          "name": "温含烟",
+          "ultimate": "四叠瘴",
+          "art": "smoke",
+          "beats": 4,
+          "animations": [
+            "smokeSwing0",
+            "smokeSwing1",
+            "smokeSwing2",
+            "smokeReturn0",
+            "smokeReturn1",
+            "smokeReturn2",
+            "breath"
+          ],
+          "clips": [
+            "smokeSwing",
+            "smokeReturn",
+            "smokeVeil"
+          ],
+          "normal": 6,
+          "major": 2,
+          "portraits": 2,
+          "grips": 102,
+          "tips": 102,
+          "stagedHits": 2
+        },
+        "-1": {
+          "id": -1,
+          "artId": -1,
+          "name": "刑天",
+          "ultimate": "干戚裂岳",
+          "art": "tide",
+          "beats": 3,
+          "animations": [
+            "lordReap0",
+            "lordReap1",
+            "lordReap2",
+            "breath",
+            "lordTurn0",
+            "lordTurn1",
+            "lordTurn2",
+            "lordBreak0",
+            "lordBreak1",
+            "lordBreak2"
+          ],
+          "clips": [
+            "lordReap",
+            "lordTide",
+            "lordTurn",
+            "lordBreak"
+          ],
+          "normal": 5,
+          "major": 3,
+          "portraits": 3,
+          "grips": 622,
+          "tips": 622,
+          "stagedHits": 3
+        }
+      },
+      "time": 23710,
+      "round": 8,
+      "awayFrames": 613,
+      "columns": 3,
+      "lanes": 3,
+      "picture": {
+        "id": 10003,
+        "ms": 7508.6,
+        "major": true
+      }
+    },
+    {
+      "formation": {
+        "team": [
+          10018,
+          10004,
+          10006,
+          10007,
+          10023
+        ],
+        "cells": [
+          3,
+          4,
+          1,
+          8,
+          5
+        ]
+      },
+      "region": 1,
+      "win": false,
+      "reason": "wipe",
+      "frames": 3246,
+      "contacts": 95,
+      "damage": 15877,
+      "casts": 0,
+      "absorbed": 0,
+      "actors": {
+        "10004": {
+          "id": 10004,
+          "artId": 10004,
+          "name": "迟星野",
+          "ultimate": "五更潮",
+          "art": "moon",
+          "beats": 5,
+          "animations": [
+            "moonArc0",
+            "moonArc1",
+            "moonArc2",
+            "moonReturn0",
+            "moonReturn1",
+            "moonReturn2",
+            "breath"
+          ],
+          "clips": [
+            "moonArc",
+            "moonReturn",
+            "moonTide"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 76,
+          "tips": 76,
+          "stagedHits": 1
+        },
+        "10006": {
+          "id": 10006,
+          "artId": 10006,
+          "name": "祝飞焰",
+          "ultimate": "三轮流火",
+          "art": "wheel",
+          "beats": 3,
+          "animations": [
+            "wheelSpin0",
+            "wheelSpin1",
+            "wheelSpin2",
+            "wheelReturn0",
+            "wheelReturn1",
+            "wheelReturn2",
+            "breath"
+          ],
+          "clips": [
+            "wheelSpin",
+            "wheelReturn",
+            "wheelBlaze"
+          ],
+          "normal": 10,
+          "major": 3,
+          "portraits": 3,
+          "grips": 155,
+          "tips": 155,
+          "stagedHits": 3
+        },
+        "10007": {
+          "id": 10007,
+          "artId": 10007,
+          "name": "顾雁行",
+          "ultimate": "风卷千重",
+          "art": "spear",
+          "beats": 5,
+          "animations": [
+            "spearSweep0",
+            "spearSweep1",
+            "spearSweep2",
+            "spearReturn0",
+            "spearReturn1",
+            "spearReturn2",
+            "breath"
+          ],
+          "clips": [
+            "spearSweep",
+            "spearReturn",
+            "spearGale"
+          ],
+          "normal": 9,
+          "major": 3,
+          "portraits": 3,
+          "grips": 139,
+          "tips": 139,
+          "stagedHits": 3
+        },
+        "10018": {
+          "id": 10018,
+          "artId": 10018,
+          "name": "骆乘风",
+          "ultimate": "白驹过隙",
+          "art": "lance",
+          "beats": 4,
+          "animations": [
+            "lancePierce0",
+            "lancePierce1",
+            "lancePierce2",
+            "lanceReturn0",
+            "lanceReturn1",
+            "lanceReturn2",
+            "breath"
+          ],
+          "clips": [
+            "lancePierce",
+            "lanceReturn",
+            "lanceFlash"
+          ],
+          "normal": 7,
+          "major": 2,
+          "portraits": 2,
+          "grips": 91,
+          "tips": 91,
+          "stagedHits": 2
+        },
+        "10023": {
+          "id": 10023,
+          "artId": 10023,
+          "name": "裴止戈",
+          "ultimate": "藏锋式",
+          "art": "sheath",
+          "beats": 1,
+          "animations": [
+            "sheathPierce0",
+            "sheathPierce1",
+            "sheathPierce2",
+            "sheathReturn0",
+            "sheathReturn1",
+            "sheathReturn2"
+          ],
+          "clips": [
+            "sheathPierce",
+            "sheathReturn"
+          ],
+          "normal": 2,
+          "major": 0,
+          "portraits": 0,
+          "grips": 27,
+          "tips": 27,
+          "stagedHits": 0
+        },
+        "-1": {
+          "id": -1,
+          "artId": -5,
+          "name": "毕方",
+          "ultimate": "焚羽燎原",
+          "art": "cinder",
+          "beats": 5,
+          "animations": [
+            "cinderPeck0",
+            "cinderPeck1",
+            "cinderPeck2",
+            "cinderDive0",
+            "cinderDive1",
+            "cinderDive2",
+            "breath"
+          ],
+          "clips": [
+            "cinderPeck",
+            "cinderDive",
+            "cinderSun"
+          ],
+          "normal": 10,
+          "major": 4,
+          "portraits": 4,
+          "grips": 907,
+          "tips": 907,
+          "stagedHits": 4
+        }
+      },
+      "time": 39690,
+      "round": 14,
+      "awayFrames": 1250,
+      "columns": 3,
+      "lanes": 3,
+      "picture": {
+        "id": 10007,
+        "ms": 7702.999999999999,
+        "major": true
+      }
+    },
+    {
+      "formation": {
+        "team": [
+          10023,
+          10009,
+          10021,
+          10017,
+          10002
+        ],
+        "cells": [
+          0,
+          4,
+          1,
+          7,
+          5
+        ]
+      },
+      "region": 2,
+      "win": false,
+      "reason": "wipe",
+      "frames": 2105,
+      "contacts": 51,
+      "damage": 9520,
+      "casts": 0,
+      "absorbed": 0,
+      "actors": {
+        "10002": {
+          "id": 10002,
+          "artId": 10002,
+          "name": "陆横舟",
+          "ultimate": "八面佛",
+          "art": "hammer",
+          "beats": 4,
+          "animations": [
+            "hammerDrop0",
+            "hammerDrop1",
+            "hammerDrop2",
+            "hammerReturn0",
+            "hammerReturn1",
+            "hammerReturn2"
+          ],
+          "clips": [
+            "hammerDrop",
+            "hammerReturn"
+          ],
+          "normal": 2,
+          "major": 0,
+          "portraits": 0,
+          "grips": 36,
+          "tips": 36,
+          "stagedHits": 0
+        },
+        "10009": {
+          "id": 10009,
+          "artId": 10009,
+          "name": "巫青篆",
+          "ultimate": "百川同印",
+          "art": "seal",
+          "beats": 1,
+          "animations": [
+            "sealPress0",
+            "sealPress1",
+            "sealPress2",
+            "sealReturn0",
+            "sealReturn1",
+            "sealReturn2",
+            "breath"
+          ],
+          "clips": [
+            "sealPress",
+            "sealReturn",
+            "sealRivers"
+          ],
+          "normal": 3,
+          "major": 1,
+          "portraits": 1,
+          "grips": 48,
+          "tips": 48,
+          "stagedHits": 1
+        },
+        "10017": {
+          "id": 10017,
+          "artId": 10017,
+          "name": "燕北川",
+          "ultimate": "六雁齐飞",
+          "art": "arrow",
+          "beats": 6,
+          "animations": [
+            "arrowLoose0",
+            "arrowLoose1",
+            "arrowLoose2",
+            "arrowReturn0",
+            "arrowReturn1",
+            "arrowReturn2",
+            "breath"
+          ],
+          "clips": [
+            "arrowLoose",
+            "arrowReturn",
+            "arrowGeese"
+          ],
+          "normal": 6,
+          "major": 2,
+          "portraits": 2,
+          "grips": 95,
+          "tips": 95,
+          "stagedHits": 2
+        },
+        "10021": {
+          "id": 10021,
+          "artId": 10021,
+          "name": "墨连丝",
+          "ultimate": "千丝照夜",
+          "art": "mirror",
+          "beats": 3,
+          "animations": [
+            "mirrorTilt0",
+            "mirrorTilt1",
+            "mirrorTilt2",
+            "mirrorReturn0",
+            "mirrorReturn1",
+            "mirrorReturn2",
+            "breath"
+          ],
+          "clips": [
+            "mirrorTilt",
+            "mirrorReturn",
+            "mirrorNight"
+          ],
+          "normal": 4,
+          "major": 1,
+          "portraits": 1,
+          "grips": 90,
+          "tips": 90,
+          "stagedHits": 1
+        },
+        "10023": {
+          "id": 10023,
+          "artId": 10023,
+          "name": "裴止戈",
+          "ultimate": "藏锋式",
+          "art": "sheath",
+          "beats": 1,
+          "animations": [
+            "sheathPierce0",
+            "sheathPierce1",
+            "sheathPierce2",
+            "sheathReturn0",
+            "sheathReturn1",
+            "sheathReturn2",
+            "breath"
+          ],
+          "clips": [
+            "sheathPierce",
+            "sheathReturn",
+            "sheathHidden"
+          ],
+          "normal": 6,
+          "major": 2,
+          "portraits": 2,
+          "grips": 78,
+          "tips": 78,
+          "stagedHits": 2
+        },
+        "-1": {
+          "id": -1,
+          "artId": -6,
+          "name": "夔牛",
+          "ultimate": "震鼓崩霄",
+          "art": "thunder",
+          "beats": 2,
+          "animations": [
+            "thunderStamp0",
+            "thunderStamp1",
+            "thunderStamp2",
+            "thunderRam0",
+            "thunderRam1",
+            "thunderRam2",
+            "breath"
+          ],
+          "clips": [
+            "thunderStamp",
+            "thunderRam",
+            "thunderDrum"
+          ],
+          "normal": 6,
+          "major": 3,
+          "portraits": 3,
+          "grips": 630,
+          "tips": 630,
+          "stagedHits": 3
+        }
+      },
+      "time": 26190,
+      "round": 9,
+      "awayFrames": 777,
+      "columns": 3,
+      "lanes": 3,
+      "picture": {
+        "id": 10017,
+        "ms": 7703,
+        "major": true
+      }
+    },
+    {
+      "formation": {
+        "team": [
+          10029,
+          10025,
+          10027,
+          10030,
+          10002
+        ],
+        "cells": [
+          3,
+          1,
+          2,
+          6,
+          5
+        ]
+      },
+      "region": 4,
+      "win": false,
+      "reason": "wipe",
+      "frames": 2685,
+      "contacts": 74,
+      "damage": 12133,
+      "casts": 0,
+      "absorbed": 0,
+      "actors": {
+        "10002": {
+          "id": 10002,
+          "artId": 10002,
+          "name": "陆横舟",
+          "ultimate": "八面佛",
+          "art": "hammer",
+          "beats": 4,
+          "animations": [
+            "hammerDrop0",
+            "hammerDrop1",
+            "hammerDrop2",
+            "hammerReturn0",
+            "hammerReturn1",
+            "hammerReturn2"
+          ],
+          "clips": [
+            "hammerDrop",
+            "hammerReturn"
+          ],
+          "normal": 2,
+          "major": 0,
+          "portraits": 0,
+          "grips": 36,
+          "tips": 36,
+          "stagedHits": 0
+        },
+        "10025": {
+          "id": 10025,
+          "artId": 10025,
+          "name": "唐小满",
+          "ultimate": "彼岸花海",
+          "art": "lotus",
+          "beats": 6,
+          "animations": [
+            "lotusFloat0",
+            "lotusFloat1",
+            "lotusFloat2",
+            "lotusReturn0",
+            "lotusReturn1",
+            "lotusReturn2",
+            "breath"
+          ],
+          "clips": [
+            "lotusFloat",
+            "lotusReturn",
+            "lotusBloom"
+          ],
+          "normal": 6,
+          "major": 2,
+          "portraits": 2,
+          "grips": 132,
+          "tips": 132,
+          "stagedHits": 2
+        },
+        "10027": {
+          "id": 10027,
+          "artId": 10027,
+          "name": "桑寄舟",
+          "ultimate": "八影同行",
+          "art": "string",
+          "beats": 8,
+          "animations": [
+            "stringTug0",
+            "stringTug1",
+            "stringTug2",
+            "stringReturn0",
+            "stringReturn1",
+            "stringReturn2",
+            "breath"
+          ],
+          "clips": [
+            "stringTug",
+            "stringReturn",
+            "stringShadows"
+          ],
+          "normal": 6,
+          "major": 2,
+          "portraits": 2,
+          "grips": 91,
+          "tips": 91,
+          "stagedHits": 2
+        },
+        "10029": {
+          "id": 10029,
+          "artId": 10029,
+          "name": "棠惊蛰",
+          "ultimate": "惊蛰",
+          "art": "fist",
+          "beats": 1,
+          "animations": [
+            "fistPierce0",
+            "fistPierce1",
+            "fistPierce2",
+            "fistReturn0",
+            "fistReturn1",
+            "fistReturn2",
+            "breath"
+          ],
+          "clips": [
+            "fistPierce",
+            "fistReturn",
+            "fistThunder"
+          ],
+          "normal": 5,
+          "major": 1,
+          "portraits": 1,
+          "grips": 50,
+          "tips": 50,
+          "stagedHits": 1
+        },
+        "10030": {
+          "id": 10030,
+          "artId": 10030,
+          "name": "柳十音",
+          "ultimate": "十面回声",
+          "art": "lute",
+          "beats": 1,
+          "animations": [
+            "lutePluck0",
+            "lutePluck1",
+            "lutePluck2",
+            "luteReturn0",
+            "luteReturn1",
+            "luteReturn2",
+            "breath"
+          ],
+          "clips": [
+            "lutePluck",
+            "luteReturn",
+            "luteEcho"
+          ],
+          "normal": 8,
+          "major": 3,
+          "portraits": 3,
+          "grips": 122,
+          "tips": 122,
+          "stagedHits": 3
+        },
+        "-1": {
+          "id": -1,
+          "artId": -7,
+          "name": "九尾狐",
+          "ultimate": "九尾夺魄",
+          "art": "phantom",
+          "beats": 3,
+          "animations": [
+            "phantomClaw0",
+            "phantomClaw1",
+            "phantomClaw2",
+            "phantomWisp0",
+            "phantomWisp1",
+            "phantomWisp2",
+            "breath"
+          ],
+          "clips": [
+            "phantomClaw",
+            "phantomWisp",
+            "phantomVeil"
+          ],
+          "normal": 9,
+          "major": 3,
+          "portraits": 3,
+          "grips": 738,
+          "tips": 738,
+          "stagedHits": 3
+        }
+      },
+      "time": 33870,
+      "round": 12,
+      "awayFrames": 964,
+      "columns": 3,
+      "lanes": 3,
+      "picture": {
+        "id": 10027,
+        "ms": 7702.999999999999,
+        "major": true
+      }
+    }
+  ]
+}

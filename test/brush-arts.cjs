@@ -10,7 +10,7 @@ const ranks=new Map()
 const evolution={rankOf:id=>ranks.get(id)??2,pathOf:()=>0}
 new Function('exports','cc','require',compiled.outputText)(mod,{v2},id=>{
     if(id==='./ModuTables')return require('../scripts/load-modu.cjs')
-    assert.equal(id,'./InkEvolution')
+    assert.equal(id,'./MartialKit')
     return evolution
 })
 const Arts=mod.default

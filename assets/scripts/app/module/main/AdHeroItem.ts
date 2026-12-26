@@ -1,6 +1,7 @@
 import ListItem from "../../../framework/creator/ListItem";
 import DisUtils from "../../../framework/utils/DisUtils";
 import { PATHS } from "../../other/Paths";
+import { portraitChoice } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -12,6 +13,7 @@ export default class AdHeroItem extends ListItem {
         super.onLoad()
 
         this.headIcon = this.getNode("headIcon")
+        portraitChoice(this.node)
     }
 
     setData (data: HEROINFO) {

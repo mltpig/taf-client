@@ -1,6 +1,8 @@
 # 沉江夜戏 · 守渡人与墨祟
 
-[芦灯渡实战录像](verification/facets/pve.mp4) · [绝招手部特写](hands.mp4) · [交互动作谱](motion.html) · [侠客合演](motion.mp4) · [墨祟行卷](monsters.mp4) · [逐人对照](steps.md) · [图标总览](avatars.png)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+芦灯渡实战录像 · 绝招手部特写 · [交互动作谱](motion.html) · 侠客合演 · 墨祟行卷 · [逐人对照](steps.md) · [图标总览](avatars.png)
 
 ## 丹青皮影
 
@@ -19,7 +21,7 @@
 
 ## 夜渡小祟
 
-[小怪造型和动作](night/README.md) · [九尾狐和恶灵](night/spirits.mp4) · [伏苇爪与踏浪伥](night/leads.png) · [26 种行进演示](night/sequence.mp4) · [逐帧看](motion.html#night) · [312 张透明分帧](night/night-frames.zip) · [当前实战](night/pve.mp4)
+[小怪造型和动作](night/README.md) · 九尾狐和恶灵 · [伏苇爪与踏浪伥](night/leads.png) · 26 种行进演示 · [逐帧看](motion.html#night) · 312 张透明分帧 · 当前实战
 
 22 种小兵和 4 种元素影改为暖黑纸身、朱红眼和极少量浅金刻线。单个角色有正面、侧面、回身、受击和八格行进，共十二幅。原生龙骨按角色自有的步序切换蒙皮并持续驱动头、腰、尾、足、兵器或翅膀。操作方法、逐项素材映射和本轮测试见 [小怪交付](night/README.md)，早期验证记录反映当时版本。
 
@@ -51,7 +53,7 @@
 
 - [全员手势表](steps.md) 逐人列出真实技能及动作。每位侠客的原身段有两组从肩、肘、腕到指尖和拇指的关节链，共 320 条手部动画轨道。三面各自沿用该人的手势曲线，另设肩肘的运弧方向。指尖控制一组并拢的手指，拇指另行控制。部分手掌藏在长袖或道具后，按遮挡关系驱动袖口。
 - [手势数据](handwork.txt) 逐人设定起势、发力、跟随、辅助手角度与演出帧数。[动作计算](handwork.py) 让两臂依次发力，在弹针、提线、按孔、拨弦等动作处增加短促的指腕变化。晏无咎、苏长明、机衡、唐小满、汐问潮双手执物，副手按另一侧握点的移动解算肩肘角度，并限制可达范围。按 30 帧每秒烘焙到原生 cast 片段。原技能系统决定效果，无新增攻击或伤害判定。
-- [手部特写视频](hands.mp4) 每卷四人，依次显示原画和骨骼版。交互谱的手部特写会半速循环当前侠客的绝招，可同时选中骨骼。[白凝霜](verification/facets/fingerBones.png) · [柳十音](verification/facets/pipa.png) · [首领白纹](verification/facets/boss.png)。
+- 手部特写视频 每卷四人，依次显示原画和骨骼版。交互谱的手部特写会半速循环当前侠客的绝招，可同时选中骨骼。[白凝霜](verification/facets/fingerBones.png) · [柳十音](verification/facets/pipa.png) · [首领白纹](verification/facets/boss.png)。
 - 分件例图可查看 [沈照红](verification/facets/split10001.png) · [白凝霜](verification/facets/split10010.png) · [燕北川](verification/facets/split10017.png)。
 
 ## 原生接入与可编辑源

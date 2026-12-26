@@ -3,7 +3,6 @@
  */
 const ANDROID_NATIVE = {
     SET_CLIP_FUNC_NAME: "setClipText",
-    ADD_QQ_FUNC_NAME: "addQQ",
 }
 
 /**

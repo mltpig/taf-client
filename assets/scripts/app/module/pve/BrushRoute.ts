@@ -1,16 +1,16 @@
-import {tables,onTables} from "./ModuTables"
-import {box,button,picture,text} from "./BrushUi"
-import {glyph,brushWash} from "./BrushGlyph"
+import {tables,uiCopy,formatCopy} from "./ModuTables"
+import {box,button,paperCut,picture,surface,text,theme} from "./BrushUi"
+import {glyph} from "./BrushGlyph"
 
-const ink="#142F32",red="#AA3020",ivory="#FFF0CC",teal="#116358"
+const {ink,red,white:ivory,jade:teal,muted,tint,line}=theme
 export function routeKey(parent:cc.Node,key:string,symbol:string,caption:string,x:number,y:number,w:number,h:number,
-    act:()=>void,skin="moonTab",size=29){
+    act:()=>void,primary=false){
     const n=button(parent,key,x,y,w,h,act)
-    const color=skin==="moonSeal"?ivory:ink
-    if(skin==="moonSeal")wash(n,0,0,w,h,red)
-    const icon=Math.min(h*.61,caption?w*.27:w*.62)
-    glyph(n,symbol,caption?-w*.5+icon*.5+16:0,0,icon,color)
-    if(caption)text(n,caption,icon*.5+4,0,w-icon-32,size,color,true)
+    const color=primary?ivory:teal
+    surface(n,0,0,w,h,primary?red:tint)
+    const icon=Math.min(h*.45,w*.21)
+    glyph(n,symbol,-w*.5+icon*.5+22,0,icon,color)
+    text(n,caption,icon*.5+4,0,w-icon-36,28,color,true)
     return n
 }
 export function round(p:cc.Node,x:number,y:number,r:number,color:string,outline?:string){
@@ -22,107 +22,117 @@ export function round(p:cc.Node,x:number,y:number,r:number,color:string,outline?
 }
 
 
-// One continuous river painting. Each dot belongs to a landmark, including
-// in trials (their menu order and story chapter are deliberately different).
-let landings:number[][]
-onTables(t=>landings=t.chapters.map(c=>c.landing))
-export type RouteView={select:(i:number)=>void,resize:(w:number,h:number)=>void}
-
-export function wash(p:cc.Node,x:number,y:number,w:number,h:number,paint=ink){
-    const n=box(p,"swash",x,y,w,h)
-    brushWash(n,w,h,paint)
-    return n
-}
-
 export function embark(n:cc.Node,word:string){
-    wash(n,0,0,n.width,n.height,red)
-    const tri=glyph(n,"play",-91,0,43,ivory)
-    text(n,word,24,1,169,43,ivory,true)
-    cc.tween(tri).repeatForever(cc.tween().by(.8,{x:7},{easing:"sineInOut"}).by(.8,{x:-7},{easing:"sineInOut"})).start()
+    paperCut(n)
+    const play=glyph(n,"play",-n.width*.26,0,30,ivory)
+    const label=text(n,word,19,0,n.width-80,32,ivory,true)
+    let lock:cc.Node
+    return (offline:boolean)=>{
+        if(offline&&!lock)lock=glyph(n,"lock",play.x,0,32,ivory)
+        if(lock)lock.active=offline
+        play.active=!offline
+        label.string=offline?uiCopy.MainScene.arrangeStage:word
+        n.opacity=offline?145:255
+    }
 }
 
-// Slightly uneven arcs and a dry taper make the stops look brushed onto the
-// page. Draw only on selection changes. The touch target stays stationary.
-function seal(parent:cc.Node,selected:boolean,won:boolean){
-    const n=box(parent,selected?"moonSeal":"rest",0,0,78,78)
-    const g=n.addComponent(cc.Graphics)
-    const color=selected?red:won?teal:ink
-    const r=selected?35:27
-    g.fillColor=new cc.Color().fromHEX("#FFF5E0")
-    g.circle(0,0,r+3);g.fill()
-    if(!selected&&!won){
-        g.strokeColor=new cc.Color().fromHEX(ink)
-        for(let j=0;j<16;j++){
-            g.lineWidth=2+(16-j)*.21
-            const t=.75+j*.397
-            g.arc(0,0,r+Math.sin(2*t),t,t+.41,false);g.stroke()
-        }
-        return n
-    }
-    g.fillColor=new cc.Color().fromHEX(color)
-    g.ellipse(0,0,r,r*.98);g.fill()
-    if(selected){
-        g.strokeColor=g.fillColor
-        for(let i=0;i<13;i++){
-            g.lineWidth=5-i*.33
-            g.arc(0,0,r+7+i*.28,-.4+i*.45,.06+i*.45,false)
-            g.stroke()
-        }
-        g.moveTo(-9,50);g.lineTo(0,40);g.lineTo(10,52);g.close();g.fill()
-    }
-    return n
-}
+interface RouteCard {id:number; chapter:number; name:string; hint:string; cleared:boolean; offline?:boolean}
 
-export function route(parent:cc.Node,dream:boolean,items:{id:number,chapter:number,name:string}[],
-                      cleared:boolean[],current:number,choose:(index:number)=>void,landing=false):RouteView{
-    const road=box(parent,"riverPath",0,0,1440,720)
-    const tiles=items.map(({id,chapter},i)=>{
-        const key=landing?"ferryPin":dream?"trial":"chapter"
-        const n=button(road,key+id,0,0,118,109,()=>{select(i);choose(i)})
-        const off=seal(n,false,cleared[i]),on=seal(n,true,cleared[i])
-        const num=text(n,String(i+1),0,1,55,34,ivory,true)
-        if(cleared[i]){
-            const won=round(n,27,21,15,teal,ivory)
-            glyph(won,"check",0,0,22,ivory)
-        }
-        return {n,off,on,num,xy:landings[chapter-1]}
-    })
-    let active=-1
-    function select(index:number){
-        if(index===active)return
-        active=index
-        tiles.forEach(({off,on,num},i)=>{
-            off.active=i!==index
-            on.active=i===index
-            num.node.color=new cc.Color().fromHEX(i===index||cleared[i]?ivory:ink)
-            num.fontSize=i===index?43:34
+// All three catalogues use the same selection gesture, preview and progress
+// counter. Only the contents below the landscape depend on the battle rules.
+export function route(parent:cc.Node,bar:cc.Node,prefix:string,items:RouteCard[],current:number,
+                      info:()=>void,choose:(index:number,paper:cc.Node)=>void){
+    const record=button(bar,"brushRecord",578,0,196,85,info)
+    glyph(record,"trophy",-73,0,32,teal)
+    text(record,uiCopy.BrushBook.home4+" "+items.filter(t=>t.cleared).length+"/"+items.length,21,0,139,27,ink,false,true)
+    const preview=box(parent,"chapterPreview",-337,0,666,456)
+    surface(preview,0,0,666,456,ivory,16)
+    // The whole description is tappable, including the boss and the hint.
+    const more=button(preview,"brushInfo",0,-72,634,134,info)
+    glyph(more,"info",284,28,35,teal)
+    const title=text(more,"",-154,28,290,46,ink,true,true)
+    const objective=text(more,"",0,-37,596,27,muted,false,true)
+    let paper:cc.Node
+    function update(){
+        const card=items[current]
+        title.string=card.name
+        objective.string=card.hint
+        if(paper){paper.removeFromParent();paper.destroy()}
+        paper=box(preview,"voyage",0,0,610,450)
+        const scene=box(paper,"riverScene",0,105,634,214)
+        scene.addComponent(cc.Mask).type=cc.Mask.Type.RECT
+        picture(scene,tables.chapters[card.chapter-1].river,0,-104,634,423)
+        skiff(scene)
+        choose(current,paper)
+    }
+    const road=box(parent,"riverPath",344,0,652,456)
+    const rows=Math.ceil(items.length/3)
+    const pitch=rows===2?182:156
+    const h=pitch-12
+    // Show the landscape once, on the selected chapter. The buttons remain
+    // legible even on small displays and have no asynchronous atlas loads.
+    const tiles=items.map(({id,name,cleared,offline},i)=>{
+        const n=button(road,prefix+id,(i%3-1)*222,((rows-1)/2-Math.floor(i/3))*pitch,208,h,()=>{
+            if(current===i)return
+            mark(current,false)
+            mark(i,true)
+            current=i
+            update()
         })
+        surface(n,0,0,208,h,ivory)
+        const seal=surface(n,0,0,208,h,teal)
+        seal.name="moonSeal"
+        const check=offline||cleared?glyph(n,offline?"lock":"check",72,29,26,"#FFFFFF"):null
+        const number=text(n,"0"+(i+1),-54,28,52,26,muted,false,true)
+        const title=text(n,name,0,-23,158,31,ink,true,true)
+        return {seal,number,title,check}
+    })
+    function mark(i:number,active:boolean){
+        const {seal,number,title,check}=tiles[i]
+        seal.active=active
+        if(check)check.color=new cc.Color().fromHEX(active?ivory:teal)
+        number.node.color=new cc.Color().fromHEX(active?ivory:muted)
+        title.node.color=new cc.Color().fromHEX(active?ivory:ink)
     }
-    function resize(w:number,h:number){
-        for(const {n,xy} of tiles)n.setPosition((xy[0]/1440-.5)*w,(.5-xy[1]/720)*h)
-    }
-    select(current)
-    resize(1440,720)
-    return {select,resize}
+    tiles.forEach((_,i)=>mark(i,i===current))
+    update()
 }
 
-// In the expanded route view, show the objective in the same space as the
-// compact encampment strip. Leave the mountains, docks and sky uncovered.
-export function voyage(p:cc.Node,chapter:number,life:number){
-    const paper=box(p,"voyage",0,0,342,124)
-    paper.addComponent(cc.Mask).type=cc.Mask.Type.RECT
-    picture(paper,tables.chapters[chapter-1].river,0,-35,345,212).opacity=95
-    const hull=picture(paper,"boat",86,-14,124,50)
-    cc.tween(hull).repeatForever(cc.tween().by(1.45,{y:5},{easing:"sineInOut"}).by(1.45,{y:-5},{easing:"sineInOut"})).start()
-    const enemy=tables.chapters[chapter-1].enemyPortrait
-    const incoming=box(paper,"incoming",-121,-8,94,66)
-    picture(incoming,"icon/monster/monster"+enemy,-11,9,55,55).scaleX=-1
-    picture(incoming,"icon/monster/monster"+enemy,19,-14,57,57).scaleX=-1
-    cc.tween(incoming).repeatForever(cc.tween().by(1.6,{x:24}).delay(.25).by(.2,{x:-24})).start()
-    glyph(paper,"speed",-31,-11,36,red)
-    glyph(paper,"shield",9,-11,42,teal)
-    glyph(paper,"check",9,-10,25,ivory)
-    wash(paper,76,37,life*23+25,33)
-    for(let i=0;i<life;i++)glyph(paper,"heart",76+(i-(life-1)/2)*23,37,20,"#FF947A")
+// At phone scale the full battle boat is only 70 pixels wide. Use a single
+// silhouette and a red pennant so the canopy stays legible on the water.
+function skiff(p:cc.Node){
+    const g=box(p,"boat",135,-58,160,84).addComponent(cc.Graphics)
+    g.fillColor=new cc.Color().fromHEX(ink)
+    g.moveTo(-73,-9);g.bezierCurveTo(-40,-18,42,-15,71,-6)
+    g.lineTo(51,-23);g.lineTo(-51,-23);g.close();g.fill()
+    g.rect(-27,-15,5,22);g.rect(20,-15,5,22);g.rect(44,-15,4,53);g.fill()
+    g.moveTo(-37,0);g.bezierCurveTo(-33,28,27,30,34,0);g.close();g.fill()
+    g.fillColor=new cc.Color().fromHEX(red)
+    g.moveTo(47,38);g.bezierCurveTo(58,42,67,32,81,34)
+    g.bezierCurveTo(69,21,60,31,47,25);g.close();g.fill()
+    g.ellipse(-18,-5,5,7);g.fill()
+    g.fillColor=cc.color(35,54,54,104)
+    g.ellipse(4,-28,65,2);g.ellipse(16,-34,31,1.5);g.fill()
 }
 
+export function voyage(paper:cc.Node,chapter:number,life:number,waves:number){
+    const data=tables.chapters[chapter-1]
+    const incoming=box(paper,"incoming",128,-44,246,54)
+    text(incoming,formatCopy(uiCopy.Hunt.boss,data.boss),0,0,246,26,teal,true)
+    surface(paper,0,-140,598,2,line,0)
+    glyph(paper,"shield",-282,-182,32,teal)
+    text(paper,formatCopy(uiCopy.FerryMap.choose,waves),-130,-182,231,27,ink,false,true)
+    for(let i=0;i<life;i++)glyph(paper,"heart",283-(life-1-i)*36,-182,28,teal)
+}
+
+export function routeDialog(parent:cc.Node,key:string,back:string,title:string,height=570){
+    const layer=box(parent,key,0,0,6000,4000)
+    layer.addComponent(cc.BlockInputEvents)
+    surface(layer,0,0,6000,4000,ink,0,null,169)
+    const page=surface(layer,0,0,1070,height,ivory,16)
+    const close=()=>{layer.active=false;layer.removeFromParent(false);layer.destroy()}
+    text(page,title,-44,height/2-68,864,42,ink,true,true)
+    const quit=button(page,back,465,height/2-66,94,92,close)
+    glyph(quit,"close",0,0,39,muted)
+    return {page,close}
+}

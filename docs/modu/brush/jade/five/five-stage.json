@@ -1,0 +1,14 @@
+{
+  "reports": 18,
+  "events": 669,
+  "hits": 1230,
+  "meters": 291,
+  "zero": 9,
+  "guard": 43,
+  "block": 10,
+  "dodge": 5,
+  "immune": 2,
+  "crit": 65,
+  "actors": 19,
+  "bosses": 5
+}

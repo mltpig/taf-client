@@ -44,11 +44,16 @@ async function start(id,trial){
     await tap('brushGo')
     await page.waitForFunction(()=>scene()?.started)
 }
+async function openTower(){
+    await wait('ferryDeploy')
+    await tap('towerMenu')
+    await wait('chapterBtn')
+}
 async function leave(){
     await tap('brushPause')
     await wait('brushLeave')
     await tap('brushLeave')
-    await wait('chapterBtn')
+    await openTower()
     await delay(400)
 }
 // Here the outcome is forced only to test progression. brush-runs.cjs
@@ -62,8 +67,12 @@ await tap("lineBtn")
 await wait("okBtn")
 await delay(360)
 await tap('okBtn')
-await wait('chapterBtn')
+await openTower()
 await shot("foyer")
+await tap('towerManuals')
+await shot('manuals')
+await tap('manualBack')
+assert(await page.evaluate(()=>!find('BrushBook')&&!!find('ferryDeploy')))
 await tap('chapterBtn')
 await wait('brushStart')
 await tap('brushBack')
@@ -130,16 +139,13 @@ await tap('chapterBtn')
 await start(2)
 assert.equal(await page.evaluate(()=>scene().plan.pact),'solo')
 await leave()
-for(const [btn,item,target] of [['mapBtn','chapter1','mapNode'],['worldBtn','trial10002','mapList2']]){
-    await tap(btn)
-    await wait(item)
-    await tap('brushClassic')
-    await wait(target)
-    await shot('classic-'+btn)
-    await tap('backBtn')
-    await page.waitForFunction(()=>!find('backBtn'))
-    await delay(300)
-}
+await tap('worldBtn')
+await wait('trial10002')
+await tap('brushClassic')
+await wait('classicMap10002')
+await shot('classic-worldBtn')
+await tap('brushBack')
+await page.waitForFunction(()=>!find('BrushBook'))
 // Old campaign saves keep their four heroes after the retired pact is removed.
 const migrated={team:[10004,10029,10006,10007],pact:'none'}
 assert.deepEqual(await page.evaluate(team=>{
@@ -147,8 +153,68 @@ assert.deepEqual(await page.evaluate(team=>{
     cc.sys.localStorage.setItem(key,JSON.stringify({team,pact:'book'}))
     return [B.loadout(),JSON.parse(cc.sys.localStorage.getItem(key)),B.loadout()]
 },migrated.team),[migrated,migrated,migrated])
+// A manual selection goes to the classic maps. It does not award the
+// previewed item or change the live table before starting the map.
+await tap('towerManuals')
+await tap('manualVolume2')
+await tap('manualPrev')
+assert(await page.evaluate(()=>!!find('manualItem1')&&!find('manualItem2')))
+await tap('manualChoose')
+assert(await page.evaluate(()=>!!find('plaque',find('classicRune2'))&&mod('GameManager').runeType===1))
+await tap('classicMap100001')
+await shot('classic-mapBtn')
+await tap('brushStart')
+await page.waitForFunction(()=>mod('GameManager').getFM()?.pveScene?.towers?.length>=4)
+assert.deepEqual(await page.evaluate(()=>{
+    const game=mod('GameManager'),fm=game.getFM()
+    return [!!fm.brush,fm.pveType,fm.mapId,fm.waveId,game.runeType]
+}),[false,1,'100001','60101',2])
+await tap('battleManuals')
+assert(await page.evaluate(()=>!find('manualChoose')&&!find('manualVolume1')&&mod('GameManager').getFM().isPause))
+await tap('manualGroup0')
+assert(await page.evaluate(()=>!find('manualItem0')))
+await tap('manualReturn')
+const hero=await page.evaluate(()=>{
+    const fm=mod('GameManager').getFM(),s=fm.pveScene,t=s.towers[0]
+    if(fm.isPause||fm.equips.length||fm.artifacts.length)throw Error('Unexpected starting inventory or pause')
+    s.createHero(mod('HeroManager').getHeroDataById('10001'),t.pos,t.index)
+    s.startFight()
+    const hero=s.heros[0]
+    const reward=id=>{
+        const row=mod('StaticManager').getRuneById(id)
+        row.uid=String(fm.uniqueId)
+        fm.addEquip(row)
+        return row
+    }
+    fm.changeEquip({heroId:hero.uid,index:0,selectData:reward('81001')})
+    fm.machineEquip(hero.uid,0)
+    reward('115001')
+    reward('115001')
+    fm.addRandom()
+    return hero.data.name
+})
+await wait('eventBtn')
+await tap('eventBtn')
+await wait('runeSelectItem')
+await tap('runeSelectItem')
+assert.equal(await page.evaluate(()=>find('runeSelectLayer').getComponent(mod('RuneSelectLayer')).selectRunes[0].name),'牵潮线')
+await tap('runeBtn')
+await page.waitForFunction(()=>!find('runeSelectLayer'))
+await tap('pauseBtn')
+await tap('battleManuals')
+const detail=()=>page.evaluate(()=>find('manualDetail').getComponentsInChildren(cc.Label).map(l=>l.string).join('|'))
+assert.match(await detail(),/牵潮线.*待装备/)
+await tap('manualItem1')
+assert((await detail()).includes(hero+' · 已点睛'))
+await shot('manuals-owned')
+await tap('manualItem2')
+assert.match(await detail(),/镇江锤.*全队生效 × 2/)
+await tap('manualBack')
+assert(await page.evaluate(()=>mod('GameManager').getFM().isPause))
+await tap('pauseBtn')
+assert(await page.evaluate(()=>!mod('GameManager').getFM().isPause&&!find('battleManuals')))
 assert.deepEqual(errors,[])
-console.log("Product passed: home, nine chapters, chapter 9 to trials, trial seals, 3 lamps, next trial, saved party, classic maps and classic dream")
+console.log("Product passed: home, nine chapters, chapter 9 to trials, trial seals, 3 lamps, next trial, saved party, classic selection and deployment")
 }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

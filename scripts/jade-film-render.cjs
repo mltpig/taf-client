@@ -151,3 +151,4 @@ function source(skel,tex,name,height,edges){
     return {clips,frame,ritual}
 }
 module.exports=source
+module.exports.draw=draw

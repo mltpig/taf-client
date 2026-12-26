@@ -2,7 +2,7 @@ import {uiCopy} from "../pve/ModuTables"
 import StaticManager from "../../manager/StaticManager"
 import GameManager from "../../manager/GameManager"
 import { books, trials } from "../pve/BrushTypes"
-import { picture, text } from "../pve/BrushUi"
+import { bodyFont, surface, text, theme } from "../pve/BrushUi"
 
 const {ccclass} = cc._decorator
 
@@ -31,24 +31,18 @@ export default class NightPassage extends cc.Component {
         const hint=trial?.hint||(book?plan.chapter===1?
             (plan.rivers?uiCopy.NightPassage.start2:uiCopy.NightPassage.start3):book.hint:"")
         const chapter=plan?uiCopy.NightPassage.start4+"一二三四五六七八九"[plan.chapter-1]+uiCopy.NightPassage.start5:uiCopy.NightPassage.start6
-        text(this.node,chapter,0,158,246,28,"#80341D")
-        text(this.node,title,0,98,334,58,"#162342",true)
-        picture(this.node,"moonRule",0,48,244,38)
-        if(hint)text(this.node,hint,0,-278,1030,26,"#FFEED0")
+        const bg=this.node.getChildByName("gameBg")
+        surface(bg,0,0,6000,4000,theme.deep,0)
+        text(this.node,chapter,0,131,340,28,theme.pale)
+        text(this.node,title,0,42,910,66,theme.white,true)
+        if(hint)text(this.node,hint,0,-59,1030,27,theme.pale)
 
         this.status=this.node.getChildByName("desTxt").getComponent(cc.Label)
+        bodyFont(this.status)
+        this.status.node.color=new cc.Color().fromHEX(theme.pale)
         cc.tween(this.status.node).repeatForever(cc.tween().to(.62,{opacity:162}).to(.62,{opacity:255})).start()
         // Asset group sizes vary. Show the scene boundary, never a simulated percent.
         cc.director.on(cc.Director.EVENT_BEFORE_SCENE_LOADING,this.enter,this)
-        this.node.on(cc.Node.EventType.SIZE_CHANGED,this.fit,this)
-        this.fit()
-    }
-
-    private fit(){
-        const bg=this.node.getChildByName("gameBg")
-        bg.setScale(1)
-        const {width,height}=this.node
-        bg.setContentSize(Math.max(width,height*1.78),Math.max(height,width/2.16))
     }
 
     private enter(){
@@ -57,6 +51,5 @@ export default class NightPassage extends cc.Component {
 
     onDestroy(){
         cc.director.off(cc.Director.EVENT_BEFORE_SCENE_LOADING,this.enter,this)
-        this.node.off(cc.Node.EventType.SIZE_CHANGED,this.fit,this)
     }
 }

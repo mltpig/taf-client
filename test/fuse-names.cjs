@@ -62,8 +62,13 @@ async function checkDialog(url) {
             await page.touchscreen.tap(...xy)
             await page.waitForTimeout(550)
         }
-        await page.waitForFunction(() => find('txtLoad')?.getComponent(cc.Label).string === '点击重试')
-        for (const btn of ['lineBtn', 'okBtn', 'setBtn', 'nameBtn']) await tap(btn)
+        for (const btn of ['lineBtn', 'okBtn', 'moreBtn', 'setBtn']) await tap(btn)
+        assert(await page.evaluate(() => {
+            const panel = find('playLayer')
+            return ['nameBtn', 'uidBtn', 'codeBox', 'codeBtn', 'verTxt'].every(id => find(id, panel)) &&
+                ['qqBtn', 'qqBtn2', 'qqTxt', 'commentBtn'].every(id => !find(id, panel))
+        }))
+        await tap('nameBtn')
         const allowed = '渡影7甲'
         assert(!reference.has(allowed))
         const count = await page.evaluate(() => {

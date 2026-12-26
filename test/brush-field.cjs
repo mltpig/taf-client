@@ -28,7 +28,7 @@ const types=load("app/module/pve/BrushTypes")
 const Field=load("app/module/pve/BrushField").default
 load("app/module/pve/BrushBalance")
 load("app/module/pve/BrushGrowth")
-load("app/module/pve/InkEvolution")
+load("app/module/pve/MartialKit")
 load("app/module/pve/InkCombat")
 load("app/module/pve/MartialBattle")
 const Scene=load("app/module/pve/BrushScene").default

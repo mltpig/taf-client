@@ -2,6 +2,7 @@
 
 [当前玩法与联调](jade/README.md)涵盖武学进化、魂玉装配、深渊速刷和存档处理。此前版本的战斗实测保存在[旧版说明](direct/README.md)。
 
+- [5v5 渡口约战、双窗口实测与复跑](pvp/README.md)
 - [九渡行舟图与战场](crossings/README.md)
 - [侠客点睛与进阶](evolution/README.md)
 - [纸影守灯与伤害显示](watch/README.md)

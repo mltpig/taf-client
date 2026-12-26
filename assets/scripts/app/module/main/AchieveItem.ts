@@ -5,6 +5,7 @@ import StaticManager from "../../manager/StaticManager";
 import { ACHIEVETYPE } from "../../other/Enum";
 import GameUtils from "../../other/GameUtils";
 import { DS } from "../../other/Global";
+import { claimState,taskRow,rewardIcons } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -31,6 +32,7 @@ export default class AchieveItem extends ListItem {
         this.numTxt = this.getCpByType("numTxt", cc.Label)
         this.clickTxt = this.getCpByType("clickTxt", cc.Label)
         this.clickbtn = this.getCpByType("clickbtn", cc.Button)
+        taskRow(this.node,this.clickbtn.node)
     }
 
     setData (data: ACHIEVELOCALDATA) {
@@ -47,7 +49,7 @@ export default class AchieveItem extends ListItem {
         this.showWave()
 
         this.canGet = !data.get && nowNum >= maxNum
-        this.clickbtn.interactable = this.canGet
+        claimState(this.clickbtn,this.canGet)
 
         let str = ""
         if (data.get) {
@@ -62,6 +64,7 @@ export default class AchieveItem extends ListItem {
         this.clickTxt.string = str
         this.awardNode.destroyAllChildren()
         GameUtils.addAward(JSON.parse(this.achieveData.prop), this.awardNode)
+        rewardIcons(this.awardNode)
     }
 
     showWave () {

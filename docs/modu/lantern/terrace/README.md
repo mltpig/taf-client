@@ -1,6 +1,8 @@
 # 墨渡 · 青石渡台
 
-B 方案已在客户端实装。[实战录像](play.mp4)从离线 Web Mobile 游戏的画布采集，没有音轨。可查看[芦灯渡](1440-battle.png)、[寄书滩](4-river-story-battle.png)、[夜灯浦](7-river-story-battle.png)和[小屏布阵](667-formation.png)。早期 A/B/C 试映仅作选型记录。
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+B 方案已在客户端实装。实战录像从离线 Web Mobile 游戏的画布采集，没有音轨。可查看[芦灯渡](1440-battle.png)、[寄书滩](4-river-story-battle.png)、[夜灯浦](7-river-story-battle.png)和[小屏布阵](667-formation.png)。早期 A/B/C 试映仅作选型记录。
 
 ## 画面
 

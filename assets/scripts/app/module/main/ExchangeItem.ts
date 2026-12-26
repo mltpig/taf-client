@@ -6,6 +6,7 @@ import Contants from "../../other/Contants";
 import GameUtils from "../../other/GameUtils";
 import { DS } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
+import { portraitChoice, lettering, cream, rust } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -23,6 +24,16 @@ export default class ExchangeItem extends ListItem {
 
         this.headIcon = this.getNode("headIcon")
         this.selectNum = this.getCpByType("selectNum", cc.Label)
+        portraitChoice(this.node)
+        // The quantity map may contain several heroes. A single-list selection
+        // must not overwrite the count when cells are recycled.
+        this.selectedFlag=null
+        const count=this.getNode("selectNumBg")
+        count.color=new cc.Color().fromHEX(rust)
+        count.setContentSize(54,33)
+        count.setPosition(20,-29)
+        count.opacity=255
+        lettering(this.selectNum.node,20,-29,49,22,cream)
 
         this.node.on(cc.Node.EventType.TOUCH_END, this.onTouchEnded, this)
     }
@@ -38,13 +49,15 @@ export default class ExchangeItem extends ListItem {
         DisUtils.replaceSprite(PATHS.hero + "/" + data.res, this.headIcon)
         this.callback = callback
 
-        this.selectNum.node.active = !this.isMax
-        if (!this.isMax) {
-            this.selectNum.string = num.toString()
-        }
+        this.headIcon.opacity=this.isMax?117:255
+        this.setNum(num)
     }
 
     setNum (num: number) {
+        const visible=!this.isMax&&num>0
+        this.selectNum.node.active=visible
+        this.getNode("selectNumBg").active=visible
+        this.getNode("selectImage").active=visible
         this.selectNum.string = num.toString()
     }
 

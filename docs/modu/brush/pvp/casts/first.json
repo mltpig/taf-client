@@ -1,0 +1,548 @@
+{
+  "clients": [
+    {
+      "port": 18242,
+      "guestSuffix": "64a7dd",
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10009,
+          10007,
+          10002
+        ],
+        "cells": [
+          2,
+          3,
+          0,
+          8,
+          5
+        ]
+      },
+      "visible": [
+        "block",
+        "immune",
+        "crit",
+        "dodge",
+        "ink",
+        "rift"
+      ]
+    },
+    {
+      "port": 18243,
+      "guestSuffix": "01f877",
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10006,
+          10003,
+          10002
+        ],
+        "cells": [
+          2,
+          3,
+          6,
+          7,
+          5
+        ]
+      },
+      "visible": [
+        "block",
+        "immune",
+        "crit",
+        "ink",
+        "rift",
+        "dodge"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10010
+        },
+        {
+          "skill": 2,
+          "target": -10010
+        }
+      ],
+      "actions": 10,
+      "hits": 10,
+      "durationMs": 6200,
+      "playbackMs": 6200,
+      "casts": [],
+      "effects": [
+        {
+          "hero": 10007,
+          "target": -10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 82
+        },
+        {
+          "hero": -10003,
+          "target": 10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 74
+        },
+        {
+          "hero": 10001,
+          "target": -10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 91
+        },
+        {
+          "hero": -10010,
+          "target": 10002,
+          "flags": [
+            "immune"
+          ],
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 4,
+          "target": 10001
+        },
+        {
+          "skill": 3,
+          "target": 10001
+        }
+      ],
+      "actions": 10,
+      "hits": 13,
+      "durationMs": 6630,
+      "playbackMs": 7160,
+      "casts": [
+        -10002
+      ],
+      "effects": [
+        {
+          "hero": 10007,
+          "target": -10002,
+          "flags": [
+            "crit"
+          ],
+          "damage": 206
+        },
+        {
+          "hero": -10010,
+          "target": 10002,
+          "flags": [
+            "dodge"
+          ],
+          "damage": 0
+        },
+        {
+          "hero": 10009,
+          "target": -10001,
+          "flags": [
+            "crit"
+          ],
+          "damage": 369
+        },
+        {
+          "hero": -10002,
+          "target": 10002,
+          "flags": [
+            "crit",
+            "block"
+          ],
+          "damage": 601
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 8,
+      "hits": 32,
+      "durationMs": 7970,
+      "playbackMs": 11680,
+      "casts": [
+        10007,
+        -10003,
+        -10001,
+        -10010,
+        10010,
+        10009,
+        -10006
+      ],
+      "effects": [
+        {
+          "hero": 10010,
+          "target": -10002,
+          "flags": [
+            "crit"
+          ],
+          "damage": 22
+        },
+        {
+          "hero": 10009,
+          "target": -10001,
+          "flags": [
+            "crit"
+          ],
+          "damage": 1185
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10003
+        },
+        {
+          "skill": 1,
+          "target": 10007
+        }
+      ],
+      "actions": 7,
+      "hits": 10,
+      "durationMs": 4770,
+      "playbackMs": 5300,
+      "casts": [
+        10001
+      ],
+      "effects": [
+        {
+          "hero": 10007,
+          "target": -10003,
+          "flags": [
+            "crit"
+          ],
+          "damage": 294
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 3,
+          "target": -10010
+        },
+        {
+          "skill": 3,
+          "target": 10010
+        }
+      ],
+      "actions": 6,
+      "hits": 6,
+      "durationMs": 3720,
+      "playbackMs": 3720,
+      "casts": [],
+      "effects": [
+        {
+          "hero": -10003,
+          "target": 10010,
+          "flags": [
+            "immune"
+          ],
+          "damage": 0
+        },
+        {
+          "hero": 10009,
+          "target": -10010,
+          "flags": [
+            "crit"
+          ],
+          "damage": 369
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 6,
+      "hits": 6,
+      "durationMs": 3720,
+      "playbackMs": 3720,
+      "casts": [],
+      "effects": [
+        {
+          "hero": 10001,
+          "target": -10010,
+          "flags": [
+            "dodge"
+          ],
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10010
+        },
+        {
+          "skill": 1,
+          "target": 10001
+        }
+      ],
+      "actions": 4,
+      "hits": 15,
+      "durationMs": 3770,
+      "playbackMs": 5360,
+      "casts": [
+        -10003,
+        10009,
+        -10006
+      ],
+      "effects": []
+    },
+    {
+      "round": 8,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 3,
+          "target": -10006
+        },
+        {
+          "skill": 3,
+          "target": 10009
+        }
+      ],
+      "actions": 2,
+      "hits": 2,
+      "durationMs": 1240,
+      "playbackMs": 1240,
+      "casts": [],
+      "effects": [
+        {
+          "hero": -10006,
+          "target": 10009,
+          "flags": [
+            "crit"
+          ],
+          "damage": 350
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 2,
+      "hits": 2,
+      "durationMs": 1240,
+      "playbackMs": 1240,
+      "casts": [],
+      "effects": []
+    },
+    {
+      "round": 10,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10006
+        },
+        {
+          "skill": 1,
+          "target": 10009
+        }
+      ],
+      "actions": 2,
+      "hits": 2,
+      "durationMs": 1240,
+      "playbackMs": 1240,
+      "casts": [],
+      "effects": [
+        {
+          "hero": -10006,
+          "target": 10009,
+          "flags": [
+            "crit"
+          ],
+          "damage": 350
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 3,
+          "target": -10006
+        },
+        {
+          "skill": 3,
+          "target": 10009
+        }
+      ],
+      "actions": 2,
+      "hits": 2,
+      "durationMs": 1240,
+      "playbackMs": 1240,
+      "casts": [],
+      "effects": []
+    },
+    {
+      "round": 12,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 2,
+      "hits": 2,
+      "durationMs": 1240,
+      "playbackMs": 1240,
+      "casts": [],
+      "effects": []
+    },
+    {
+      "round": 13,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10006
+        },
+        {
+          "skill": 1,
+          "target": 10009
+        }
+      ],
+      "actions": 1,
+      "hits": 1,
+      "durationMs": 1050,
+      "playbackMs": 1580,
+      "casts": [
+        10009
+      ],
+      "effects": [
+        {
+          "hero": 10009,
+          "target": -10006,
+          "flags": [
+            "crit"
+          ],
+          "damage": 420
+        }
+      ]
+    }
+  ],
+  "result": {
+    "reason": "wipe",
+    "winner": 0,
+    "units": [
+      [
+        10001,
+        0,
+        100
+      ],
+      [
+        10010,
+        0,
+        100
+      ],
+      [
+        10009,
+        401,
+        0
+      ],
+      [
+        10007,
+        0,
+        60
+      ],
+      [
+        10002,
+        0,
+        100
+      ],
+      [
+        -10001,
+        0,
+        5
+      ],
+      [
+        -10010,
+        0,
+        100
+      ],
+      [
+        -10006,
+        0,
+        100
+      ],
+      [
+        -10003,
+        0,
+        5
+      ],
+      [
+        -10002,
+        0,
+        15
+      ]
+    ]
+  },
+  "counts": {
+    "immune": 2,
+    "dodge": 2,
+    "crit": 10,
+    "block": 4
+  }
+}

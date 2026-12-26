@@ -1,4 +1,6 @@
 import {uiCopy,formatCopy} from "./ModuTables"
+import {openManuals} from "./ClassicManuals"
+import {routeKey} from "./BrushRoute"
 import DisUtils from "../../../framework/utils/DisUtils";
 import GameManager from "../../manager/GameManager";
 import LayerManager from "../../manager/LayerManager";
@@ -27,6 +29,7 @@ export default class HandleLayer extends GameView {
     private skillDesTxt: cc.Label;
     private pauseTxt: cc.Label;
     private pauseIcon: cc.Node;
+    private manualBtn: cc.Node;
     private speedTxt: cc.Label;
     private autoTxt: cc.Label;
     private openTxt: cc.Label;
@@ -118,6 +121,8 @@ export default class HandleLayer extends GameView {
         }
         
         this.fm = GameManager.getFM()
+        this.manualBtn = routeKey(this.node,"battleManuals","fan",uiCopy.ClassicManuals.pause,
+            -455,293,220,72,()=>this.showManuals())
         if (this.fm.pveType === SCENETYPE.pveDefend) {
             // The shield inventory occupies the bottom 80 units in this mode.
             this.autoBar.y = -224
@@ -132,7 +137,20 @@ export default class HandleLayer extends GameView {
     startFight () {
         this.frontNode.active = false
         this.behindNode.active = true
+        this.manualBtn.active = false
+        this.manualBtn.setPosition(-579,202)
         this.initAutoList()
+    }
+
+    private showManuals () {
+        // The scene also captures touches for dragging heroes. Suspend those
+        // handlers during deployment and preserve a deliberate battle pause.
+        const paused = this.fm.isPause
+        if (!paused) this.fm.pauseGame()
+        openManuals(this.node.parent, GameManager.runeType, {
+            fight: this.fm,
+            back: () => { if (!paused) this.fm.resumeGame() }
+        })
     }
 
     showCancel (show: boolean) {
@@ -166,6 +184,7 @@ export default class HandleLayer extends GameView {
     
     // 继续战斗
     goFight () {
+        this.manualBtn.active = this.frontNode.active
         this.pauseTxt.string = uiCopy.HandleLayer.goFight
         this.pauseIcon.color = cc.Color.WHITE
         this.pauseTxt.node.color = cc.Color.WHITE
@@ -235,6 +254,7 @@ export default class HandleLayer extends GameView {
                     this.goFight()
                 } else {
                     this.pauseTxt.string = uiCopy.HandleLayer.onTouchEnd
+                    this.manualBtn.active = true
                     this.pauseIcon.color = cc.color(102, 195, 252, 255)
                     this.pauseTxt.node.color = cc.color(102, 195, 252, 255)
                     this.fm.pauseGame()

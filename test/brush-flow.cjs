@@ -46,11 +46,16 @@ await page.evaluate(()=>{
        return s?{wave:s.wave,time:+s.time.toFixed(2),life:s.life,kills:s.kills,live:s.enemies.length,casts:s.casts,combo:s.combos,paused:s.fm.isPause,ended:s.ended}:null
     }
 })
+async function openTower(){
+    await page.waitForFunction(()=>find('towerMenu'))
+    await tap('towerMenu')
+    await page.waitForFunction(()=>find('brushBtn'))
+}
 await tap("lineBtn")
 await page.waitForFunction(()=>find('okBtn'))
 await delay(360)
 await tap('okBtn')
-await page.waitForFunction(()=>find('brushBtn'))
+await openTower()
 await shot("home")
 await tap("brushBtn")
 await page.waitForFunction(()=>find('brushStart'))
@@ -131,7 +136,7 @@ await page.waitForFunction(()=>find('brushRetry'))
 assert.equal(await page.evaluate(()=>__require('BrushTypes').best(1).wins),1)
 await shot("won")
 await tap("brushLeave")
-await page.waitForFunction(()=>find('brushBtn'))
+await openTower()
 await tap('brushBtn')
 await page.waitForFunction(()=>find('brushStart'))
 await shot('saved')

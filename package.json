@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck && node test/due-client.cjs && node test/world-chat.cjs && node test/modu.cjs && node test/ink-cast.cjs && node test/modu-stage.cjs && node test/fuse-sim.cjs && node test/fuse-names.cjs && node test/fuse-art.cjs && node test/fuse-startup.cjs && npm run test:brush",
+    "test": "npm run typecheck && node test/due-client.cjs && node test/world-chat.cjs && node test/modu.cjs && node test/shanhai-rules.cjs && node test/shanhai-stages.cjs && node scripts/shanhai-cels.cjs --check && node test/shanhai-casts.cjs && node test/ink-cast.cjs && node test/modu-stage.cjs && node test/fuse-sim.cjs && node test/fuse-names.cjs && node test/fuse-art.cjs && node test/fuse-startup.cjs && npm run test:brush",
     "test:feedback:web": "node test/last-light-audio.cjs && node test/ink-damage-web.cjs && node test/ink-damage-mobile.cjs",
     "test:jade:roster": "node test/jade-roster.cjs",
+    "test:jade:commands": "node test/jade-command.cjs",
     "test:jade:web": "node test/jade-online.cjs",
     "test:icons:web": "node test/brush-icons-web.cjs",
     "test:ink:web": "node test/brush-book.cjs && node test/reward-pages.cjs && node test/last-light-retry.cjs && node test/ink-classic-web.cjs",

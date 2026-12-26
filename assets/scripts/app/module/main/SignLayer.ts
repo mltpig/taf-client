@@ -7,6 +7,7 @@ import Events from "../../other/Events";
 import GameUtils from "../../other/GameUtils";
 import { DS } from "../../other/Global";
 import GameView from "../GameView";
+import { claimState, hideArt, lettering, paperButton, rewardIcons } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -18,6 +19,17 @@ export default class SignLayer extends GameView {
 
     start () {
         this.signDatas = StaticManager.getStaticValues("static_sign_data")
+        this.signDatas.forEach((v,index)=>{
+            const i=index+1
+            const day=this.getNode("dailyBg_"+i)
+            hideArt(day)
+            lettering(this.getNode("dayTxt_"+i),0,86,182,28)
+            this.getNode("awardNode_"+i).y=12
+            const claim=this.getNode("dailyBtn_"+i)
+            claim.setPosition(0,-67)
+            claim.setContentSize(148,60)
+            paperButton(claim,"red",24)
+        })
         this.initView()
     }
 
@@ -40,7 +52,9 @@ export default class SignLayer extends GameView {
             nameTxt.getComponent(cc.Label).string = v.des
             
             // 奖励显示
+            propSp.destroyAllChildren()
             GameUtils.addAward(JSON.parse(v.prop), propSp)
+            rewardIcons(propSp)
 
             let str = ""
             let can = false
@@ -56,7 +70,7 @@ export default class SignLayer extends GameView {
                 can = false
             }
             dailyGet.getComponent(cc.Label).string = str
-            dailyBtn.getComponent(cc.Button).interactable = can
+            claimState(dailyBtn.getComponent(cc.Button),can)
         }
     }
 

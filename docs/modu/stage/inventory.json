@@ -2826,5 +2826,25 @@
       "BrushScene",
       "BrushUi"
     ]
+  },
+  "inkStage/courtyard.png": {
+    "source": "原创 · ImageGen · docs/modu/stage/courtyard.md",
+    "uuid": [
+      "f6c1bf16-15d7-458b-abc0-ca65622a5e88",
+      "577313ec-d83e-47a6-915a-7394f8ff84c2"
+    ],
+    "referencedBy": [
+      "login"
+    ]
+  },
+  "inkStage/ferryBridge.png": {
+    "source": "原创 · ImageGen · docs/modu/stage/courtyard.md",
+    "uuid": [
+      "e943a1c8-0d76-4f98-8647-2d42ba4378ce",
+      "37882238-76bd-4a9d-9d06-6e22b1d94e8b"
+    ],
+    "referencedBy": [
+      "main"
+    ]
   }
 }

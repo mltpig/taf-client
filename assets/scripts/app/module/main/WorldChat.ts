@@ -2,21 +2,15 @@ import {uiCopy,formatCopy} from "../pve/ModuTables"
 import PlayerManager from "../../manager/PlayerManager"
 import ChatSession, { ChatMessage } from "./ChatSession"
 
-const ink = "#FFF9D8", jade = "moonTab", paper = "moonTab"
+import { box as nodeBox, picture, plaque } from "../pve/BrushUi"
+import { plate } from "../pve/AtlasUi"
+
+const ink = "#FFFEFA", jade = "jade", paper = "ink"
 
 function box(parent: cc.Node, name: string, x: number, y: number, w: number, h: number, fill?: string) {
-    const node = new cc.Node(name)
-    parent.addChild(node)
-    node.setPosition(x, y)
-    node.setContentSize(w, h)
-    if (fill) {
-        const sprite = node.addComponent(cc.Sprite)
-        sprite.sizeMode = cc.Sprite.SizeMode.CUSTOM
-        sprite.type = cc.Sprite.Type.SLICED
-        cc.resources.load("inkStage/" + fill, cc.SpriteFrame, (err, frame) => {
-            if (!err && cc.isValid(sprite)) sprite.spriteFrame = frame as cc.SpriteFrame
-        })
-    }
+    const node = nodeBox(parent,name,x,y,w,h)
+    if (fill === "boat") picture(node,fill,0,0,w,h)
+    else if (fill) plaque(node,0,0,w,h,fill===jade?"jade":fill===paper?"ink":"red")
     return node
 }
 
@@ -24,7 +18,7 @@ function label(parent: cc.Node, text: string, x: number, y: number, w: number, s
     const node = box(parent, "label", x, y, w, size + 10)
     node.color = new cc.Color().fromHEX(color)
     const l = node.addComponent(cc.Label)
-    l.fontFamily = "Kaiti SC, KaiTi, serif"
+    l.fontFamily = "PingFang SC, Microsoft YaHei, sans-serif"
     l.fontSize = size
     l.lineHeight = size + 6
     l.overflow = cc.Label.Overflow.SHRINK
@@ -54,8 +48,6 @@ function timestamp(time: number) {
 export default class WorldChat {
     private chat = new ChatSession(() => this.render())
     private badge: cc.Label
-    private preview: cc.Label
-    private compact = false
     private empty: cc.Node
     private panel: cc.Node
     private status: cc.Label
@@ -71,14 +63,10 @@ export default class WorldChat {
 
     constructor(private root: cc.Node) {
         const strip = root.getChildByName("chatPanel")
-        const entry = box(strip, uiCopy.WorldChat.create, 0, 0, strip.width, strip.height)
+        const entry = box(strip,uiCopy.WorldChat.create,0,0,158,93)
         entry.addComponent(cc.Button)
         entry.on("click", () => this.open())
-        this.compact = strip.width < 220
-        this.preview = this.compact ? label(entry, uiCopy.WorldChat.chat, 0, -27, 96, 27, "#172341")
-            : label(entry, "", 42, 0, strip.width - 188, 26)
-        if (!this.compact) this.preview.horizontalAlign = cc.Label.HorizontalAlign.LEFT
-        this.badge = label(box(entry, "unread", this.compact ? 27 : -180, 31, 53, 36, "confirm"), "", 0, 0, 46, 22, "#FFFFFF")
+        this.badge = label(box(entry,"unread",46,25,48,30,"confirm"),"",0,0,44,20,"#FFFFFF")
         this.chat.connect()
     }
 
@@ -96,12 +84,12 @@ export default class WorldChat {
         const mask = this.panel = box(this.root, "WorldChat", 0, 0, 5000, 5000)
         mask.addComponent(cc.BlockInputEvents)
         const shade = mask.addComponent(cc.Graphics)
-        shade.fillColor = cc.color(8, 19, 18, 190)
+        shade.fillColor = cc.color(10, 28, 30, 184)
         shade.rect(-2500, -2500, 5000, 5000)
         shade.fill()
         const panel = box(mask, "panel", 0, 0, 1000, 672, paper)
         this.empty = box(panel, "empty", 0, -18, 613, 212, "boat")
-        this.empty.opacity = 90
+        this.empty.opacity = 58
         label(panel, uiCopy.WorldChat.create, -385, 286, 185, 38).enableBold = true
         this.status = label(panel, "", -53, 286, 450, 24, "#FFCF84")
         this.retry = button(panel, uiCopy.WorldChat.createPanel, 245, 286, 112, () => this.chat.connect())
@@ -127,7 +115,7 @@ export default class WorldChat {
             this.indicators()
         })
 
-        const field = box(panel, "input", -95, -280, 750, 70, jade)
+        const field = plate(box(panel,"input",-95,-280,750,70),"#102C30",null,6)
         const edit = box(field, "editor", 0, 0, 720, 58)
         this.input = edit.addComponent(cc.EditBox)
         this.input.inputMode = cc.EditBox.InputMode.SINGLE_LINE
@@ -175,18 +163,8 @@ export default class WorldChat {
     private render() {
         this.indicators()
         const c = this.chat
-        if (!this.compact) this.refreshPreview()
         if (!c.opened) return
         this.renderPanel(c)
-    }
-
-    private refreshPreview() {
-        const c = this.chat
-        const latest = c.messages[c.messages.length - 1]
-        const text = latest ? latest.name + "  " + latest.text.replace(/[\r\n]+/g, " ")
-            : PlayerManager.isOutLine ? uiCopy.WorldChat.refreshPreview : formatCopy(uiCopy.WorldChat.refreshPreview2, c.status)
-        const chars = Array.from(text)
-        this.preview.string = chars.length > 18 ? chars.slice(0, 17).join("") + "…" : text
     }
 
     private renderPanel(c: ChatSession) {

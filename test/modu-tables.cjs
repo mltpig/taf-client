@@ -8,7 +8,7 @@ const {readAssets,createRuntime,tables} = require('../scripts/load-modu.cjs')
 require('../scripts/check-modu.cjs')(tables)
 const raw=readAssets()
 const api=createRuntime(raw)
-const cache={ModuTables:api,InkEvolution:{rankOf:()=>2,pathOf:()=>0},FightEnum:{},BrushField:{}}
+const cache={ModuTables:api,MartialKit:{rankOf:()=>2,pathOf:()=>0},FightEnum:{},BrushField:{}}
 function load(name){
     if(cache[name])return cache[name]
     const src=fs.readFileSync('assets/scripts/app/module/pve/'+name+'.ts','utf8')
@@ -94,6 +94,10 @@ assert.equal(shop.silver,213)
 const installed=api.tables
 for(const edit of [
     data=>delete data.modu_balance,
+    data=>data.modu_jadeprocs[0].cooldownRounds=-1,
+    data=>data.modu_jadeprocs[0].mode="unknown",
+    data=>data.modu_martial.skills[0].mastery.value=-1,
+    data=>data.modu_martial.baseKit=0,
     data=>data.modu_jade.cost[0]=-1,
     data=>data.modu_jade.thresholds[1]=data.modu_jade.thresholds[0],
     data=>data.modu_martial.skills[0].steps[0].cooldown=0,

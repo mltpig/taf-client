@@ -168,24 +168,34 @@ interface TurnUnit {
     id:number; name:string; ultimate:string; fx:string; rage:number; speed:number
     normal:number; damage:number; beats:number; role:"melee"|"ranged"
 }
+export type Spell={id:number,name:string,effect:string,cost:number,cooldown:number,target:"ally"|"fallen"|"pair"|"none",value:number,turns:number,extra:number,rule:string,desc:string}
 interface Tables {
+    jadeprocs:{mode:string,hint:string,cooldownRounds:number}[]
+    spells:Spell[]
+    intents:{id:number,name:string,effect:string,value:number,turns:number,extra:number,desc:string,counter:string,skills:number[]}[]
+    presets:{id:number,name:string,skills:number[]}[]
+    conditions:{id:number,key:string,name:string,desc:string}[]
+    channels:{id:number,initial:number,gain:number,cap:number,slots:number,danger:number,wounded:number,rage:number,resist:number}[]
     units:(TurnUnit & {hp:number,combo:string})[]
-    enemies:(TurnUnit & {skin:"lord",cell:number,hpScale:number})[]
-    board:{id:number,defaultCells:number[],columns:number[],lanes:number[]}[]
+    enemies:(TurnUnit & {region:number,skin:string,cell:number,hpScale:number})[]
+    board:{id:number,defaultCells:number[],columns:number[],lanes:number[],numbers:number[],guardSeat:number}[]
+    disciplines:{id:number,job:string,school:"physical"|"arcane",passive:string,armor:number,resist:number,power:number,value:number,desc:string}[]
+    wards:{id:number,school:"physical"|"arcane",armor:number,resist:number,trait:string,threshold:number,desc:string,advice:string,team:number[],cells:number[],spirit:number,attackPct:number[],rampRounds:number,attackOnOpen:boolean}[]
+    spirits:{id:number,name:string,armorBreak:number,resistBreak:number,weaken:number,desc:string}[]
     poses:HuntPose[]
     styles:HuntStyle[]
     stage:{id:number,heroHeight:number,heroScale:number,lordHeight:number,hurtMs:number,fallMs:number,holdMs:number,shake:number,shakeMs:number,meleeStep:number,rangedStep:number,shotMs:number,depthShift:number,spanBoost:number,calloutMs:number,leap:number,recoil:number,advancePct:number,spacingPct:number,breathMs:number,recoverPose:number,returnPct:number,closeZoom:number,focusInk:number,normalFrames:number[],ultimateFrames:number[],restFrames:number[]}[]
     martial:{
-        waves:number[]; fusionLevel:number; choices:number; refresh:number; fxSeconds:number
-        skills:{id:string,name:string,hint:string,steps:(Technique & {name:string})[]}[]
+        baseKit:number; waves:number[]; fusionLevel:number; choices:number; refresh:number; fxSeconds:number
+        skills:{id:string,name:string,hint:string,mastery:{stat:"attack"|"skill"|"proc"|"haste"|"control",value:number,desc:string},steps:(Technique & {name:string})[]}[]
         fusions:(Technique & {name:string,needs:string[]})[]
     }
     jade:{
         slots:string[]; stats:{id:string,name:string}[]
         grades:{name:string,color:string,main:number,sub:number,dust:number,price:number}[]
-        sets:{name:string,bonus:number,effects:(Technique & {hint:string})[]}[]
+        sets:{name:string,bonus:number,effects:(Technique & {hint:string,cooldownRounds?:number})[]}[]
         thresholds:number[]; cost:number[]; boostEvery:number; boost:number; starter:number
-        profiles:number; dropWaves:number[]; baseKit:number; starterSet:number
+        profiles:number; baseKit:number; starterSet:number
     }
     abyss:{
         seconds:number; enemy:number[]; seats:number[][]
@@ -208,6 +218,9 @@ interface Tables {
     cues:{passives:Record<number,Clip>,basics:Record<number,Clip>,swift:Cue[],actions:(Omit<Cue,"key">&{key?:Clip})[]}
 }
 export let tables:Tables
+export function bossForRegion(region:number){
+    return tables.enemies.find(e=>e.region===region)
+}
 const subscriptions:((data:Tables)=>void)[]=[]
 export function onTables(fn:(data:Tables)=>void){
     subscriptions.push(fn)
@@ -226,27 +239,38 @@ function check(ok:unknown,key:string){
 const positive=(n:number)=>Number.isFinite(n)&&n>0
 const count=(n:number)=>Number.isSafeInteger(n)&&n>0
 const amount=(n:number)=>Number.isSafeInteger(n)&&n>=0
-function validateJade(t:Tables){
-    const {chapters,waves,progression:p}=t
-    const unique=(rows:{id:string}[])=>rows.length>0&&new Set(rows.map(r=>r.id)).size===rows.length
-    const {jade:j,abyss:a,martial:m}=t
+const unique=(rows:{id:number|string}[])=>rows.length>0&&new Set(rows.map(r=>r.id)).size===rows.length
+function validateMartial(t:Tables){
+    const {martial:m,waves}=t
     const milestones=(ns:number[])=>ns.every((v,i)=>count(v)&&v<=waves.length&&(!i||v>ns[i-1]))
     const technique=(v:Technique)=>v.mode==="echo"||["fan","burst","chain","field"].includes(v.mode)&&
         ["cross","shatter","storm","wildfire","chord","echo","venom","river"].includes(v.fx)&&
         count(v.targets)&&count(v.beats)&&[v.cooldown,v.radius,v.damage,v.interval].every(positive)&&Number.isFinite(v.freeze)&&v.freeze>=0
+    check(count(m.baseKit)&&m.baseKit>=t.effects.combos.rank&&milestones(m.waves)&&!m.waves.includes(waves.length)&&count(m.fusionLevel)&&count(m.choices)&&amount(m.refresh)&&positive(m.fxSeconds)&&
+        unique(m.skills)&&m.skills.every(s=>s.mastery&&["attack","skill","proc","haste","control"].includes(s.mastery.stat)&&
+            positive(s.mastery.value)&&(s.mastery.stat!=="haste"||s.mastery.value*s.steps.length<100)&&s.mastery.desc&&s.steps.length&&s.steps.every(technique))&&m.skills.reduce((n,s)=>n+s.steps.length,0)>=m.waves.length&&
+        m.fusions.every(f=>technique(f)&&f.needs.length>1&&f.needs.every(id=>m.skills.some(s=>s.id===id))),"modu_martial")
+}
+
+function validateJade(t:Tables){
+    const {chapters,progression:p,jade:j,abyss:a,jadeprocs}=t
+    const modes=new Set(jadeprocs.map(v=>v.mode))
+    check(modes.size===jadeprocs.length&&jadeprocs.every(v=>v.hint&&
+        (v.mode==="echo"?v.cooldownRounds===0:count(v.cooldownRounds))),"modu_jadeprocs")
+    const trigger=(v:Tables["jade"]["sets"][number]["effects"][number])=>modes.has(v.mode)&&
+        (v.mode==="echo"||count(v.beats)&&positive(v.damage)&&!!v.fx&&
+            (v.cooldownRounds===undefined||count(v.cooldownRounds)))
     check(j.stats.length&&unique(j.stats)&&j.stats.every(s=>["attack","skill","proc"].includes(s.id))&&j.slots.length===6&&j.grades.length===3&&
         j.grades.every(g=>count(g.sub)&&g.sub<=j.stats.length&&count(g.main)&&count(g.dust)&&count(g.price))&&
         j.thresholds.length===3&&j.thresholds.every((n,i)=>count(n)&&n<=j.slots.length&&(!i||n>j.thresholds[i-1]))&&
         count(j.profiles)&&count(j.boostEvery)&&count(j.boost)&&j.cost.length&&j.cost.every(count)&&amount(j.starter)&&
-        j.starter<=j.slots.length&&j.sets[j.starterSet]&&j.baseKit>=t.effects.combos.rank&&j.baseKit===2&&
-        milestones(j.dropWaves)&&j.sets.every(x=>positive(x.bonus)&&x.effects.length===j.thresholds.length-1&&x.effects.every(technique)),"modu_jade")
-    check(milestones(m.waves)&&!m.waves.includes(waves.length)&&count(m.fusionLevel)&&count(m.choices)&&amount(m.refresh)&&positive(m.fxSeconds)&&
-        unique(m.skills)&&m.skills.every(s=>s.steps.length&&s.steps.every(technique))&&m.skills.reduce((n,s)=>n+s.steps.length,0)>=m.waves.length&&
-        m.fusions.every(f=>technique(f)&&f.needs.length>1&&f.needs.every(id=>m.skills.some(s=>s.id===id))),"modu_martial")
+        j.starter<=j.slots.length&&j.sets[j.starterSet]&&count(j.baseKit)&&
+        j.sets.every(x=>positive(x.bonus)&&x.effects.length===j.thresholds.length-1&&x.effects.every(trigger)),"modu_jade")
     const point=(v:number[])=>v.length===2&&v.every(Number.isFinite)
     check(positive(a.seconds)&&point(a.enemy)&&a.seats.length>=p.starters.length&&a.seats.every(point)&&
         a.tiers.length&&a.tiers.every(r=>count(r.drops)&&count(r.hp)&&amount(r.dust)&&r.weights.length===j.grades.length&&r.weights.every(amount)&&r.weights.some(positive))&&
-        a.regions.length&&a.regions.every(r=>chapters[r.chapter-1]&&r.sets.length&&r.sets.every(i=>!!j.sets[i])),"modu_abyss")
+        a.regions.length&&a.regions.length===t.enemies.length&&
+        a.regions.every((r,i)=>t.enemies.some(e=>e.region===i)&&chapters[r.chapter-1]&&r.sets.length&&r.sets.every(i=>!!j.sets[i])),"modu_abyss")
 }
 export function installJade(jade:Tables["jade"],abyss:Tables["abyss"]){
     validateJade({...tables,jade,abyss})
@@ -255,7 +279,6 @@ export function installJade(jade:Tables["jade"],abyss:Tables["abyss"]){
 }
 function validate(t:Tables,raw:Record<string,any>){
     const {progression:p,balance:b,chapters,waves,trials,pacts,roster}=t
-    const unique=(rows:{id:number|string}[])=>rows.length>0&&new Set(rows.map(r=>r.id)).size===rows.length
     check(unique(trials)&&unique(pacts),"modu_trials / modu_pacts · id")
     check(waves.length>1&&chapters.length&&chapters[b.defaultChapter-1],"modu_chapters / modu_waves")
     check(t.text.LoginScene?.loading&&t.text.BrushBook?.label&&t.text.BrushWorkshop?.go,"modu_text")
@@ -271,6 +294,7 @@ function validate(t:Tables,raw:Record<string,any>){
         check(list.length&&list.every((n,i)=>count(n)&&n<=waves.length&&(!i||n>list[i-1]||key==="arrivals"&&n===list[i-1])),"modu_progression · "+key)
     }
     check(p.arrivals[0]===1&&p.stops[0]===1&&count(p.life)&&p.endlessGain>1&&p.trained>=1&&p.minGain>=0&&count(p.softCap),"modu_progression · 成长")
+    validateMartial(t)
     validateJade(t)
     const pactIds:Pact[]=["none","solo","blood","resolve","sky"]
     check(pacts.length===pactIds.length&&pacts.every(row=>pactIds.includes(row.id)),"modu_pacts · id")
@@ -297,13 +321,36 @@ function validate(t:Tables,raw:Record<string,any>){
     const board=t.board[0]
     check(t.board.length===1&&board?.columns.length===3&&board.lanes.length===3&&board.columns.concat(board.lanes).every(Number.isFinite)&&
         board.defaultCells.length===p.starters.length&&new Set(board.defaultCells).size===p.starters.length&&
-        board.defaultCells.every(c=>amount(c)&&c<9),"modu_board")
+        board.defaultCells.every(c=>amount(c)&&c<9)&&board.numbers?.length===9&&
+        new Set(board.numbers).size===9&&board.numbers.every(n=>count(n)&&n<=9)&&board.numbers.includes(board.guardSeat),"modu_board")
     const piece=(u:TurnUnit)=>["melee","ranged"].includes(u.role)&&positive(u.speed)
     const heroes=Object.keys(roster).map(Number).filter(id=>roster[id].ultimate)
     check(t.units.length===heroes.length&&heroes.every(id=>t.units.some(u=>u.id===id&&piece(u))),"modu_units")
-    const lord=t.enemies[0]
-    check(t.enemies.length===1&&lord?.id===1&&lord.skin==="lord"&&piece(lord)&&lord.name&&lord.ultimate&&
-        amount(lord.cell)&&lord.cell<9,"modu_enemies")
+    const school=(v:string)=>v==="physical"||v==="arcane"
+    const percent=(v:number)=>amount(v)&&v<=100
+    check(unique(t.disciplines)&&t.disciplines.length===heroes.length&&t.disciplines.every(d=>
+        heroes.includes(d.id)&&school(d.school)&&d.job&&d.desc&&d.passive&&count(d.power)&&percent(d.value)&&
+        amount(d.armor)&&amount(d.resist)),"modu_disciplines")
+    check(unique(t.spirits)&&t.spirits.every(s=>count(s.id)&&s.name&&s.desc&&
+        [s.armorBreak,s.resistBreak,s.weaken].every(percent)),"modu_spirits")
+    check(unique(t.wards)&&t.wards.length===t.abyss.regions.length&&t.wards.every(w=>
+        count(w.id)&&t.abyss.regions[w.id-1]&&school(w.school)&&amount(w.armor)&&amount(w.resist)&&
+        w.trait&&count(w.threshold)&&w.threshold<=100&&w.desc&&w.advice&&t.spirits.some(s=>s.id===w.spirit)&&
+        w.team.length===p.starters.length&&new Set(w.team).size===w.team.length&&w.team.every(h=>heroes.includes(h))&&
+        w.cells.length===w.team.length&&new Set(w.cells).size===w.cells.length&&w.cells.every(c=>amount(c)&&c<9)),"modu_wards")
+    const channel=t.channels[0]
+    check(t.channels.length===1&&count(channel.slots)&&count(channel.gain)&&count(channel.cap)&&amount(channel.initial)&&channel.initial<=channel.cap,"modu_channels")
+    const triggers=new Set(t.conditions.map(c=>c.key))
+    check(unique(t.conditions)&&triggers.size===t.conditions.length&&t.conditions.every(c=>c.key&&c.name&&c.desc),"modu_conditions")
+    check(unique(t.spells)&&t.spells.every(s=>count(s.id)&&s.name&&s.desc&&s.effect&&count(s.cost)&&s.cost<=channel.cap&&
+        ["ally","fallen","pair","none"].includes(s.target)&&triggers.has(s.rule)),"modu_spells")
+    const skillSet=(s:number[])=>s.length===channel.slots&&new Set(s).size===channel.slots&&s.every(id=>t.spells.some(v=>v.id===id))
+    check(unique(t.intents)&&t.intents.length===t.wards.length&&t.intents.every(i=>
+        count(i.id)&&i.id<=t.wards.length&&i.name&&i.desc&&i.counter&&skillSet(i.skills)),"modu_intents")
+    check(unique(t.presets)&&t.presets.every(x=>x.name&&skillSet(x.skills)),"modu_presets")
+    check(unique(t.enemies)&&new Set(t.enemies.map(e=>e.skin)).size===t.enemies.length&&
+        t.enemies.every(e=>count(e.id)&&piece(e)&&e.skin&&e.name&&e.ultimate&&count(e.beats)&&
+            amount(e.cell)&&e.cell<9),"modu_enemies")
     check(Array.isArray(t.poses)&&t.poses.every(p=>amount(p.frame)&&amount(p.pose)&&p.pose<=100&&amount(p.cel)&&p.cel<=11&&amount(p.joint)&&p.joint<=100&&positive(p.zoom)&&
         [p.travel,p.lift,p.tilt].every(Number.isFinite)),"modu_poses")
     const ids=heroes.concat(t.enemies.map(e=>-e.id))
@@ -365,7 +412,7 @@ function validate(t:Tables,raw:Record<string,any>){
 }
 export function installTables(raw:Record<string,any>){
     const next={} as Tables
-    for(const name of ["jade","martial","abyss","progression","balance","waves","chapters","trials","pacts","roster","schools","native","cues","poses","stage","styles","units","board","enemies","effects","combat","text"]){
+    for(const name of ["jade","jadeprocs","martial","abyss","progression","balance","waves","chapters","trials","pacts","roster","schools","native","cues","poses","stage","styles","units","board","enemies","disciplines","wards","spirits","channels","spells","intents","conditions","presets","effects","combat","text"]){
         check(raw["modu_"+name],"缺少 modu_"+name)
         next[name]=raw["modu_"+name]
     }

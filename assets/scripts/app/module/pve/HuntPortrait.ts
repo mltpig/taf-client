@@ -1,5 +1,6 @@
 import type HuntPlayback from "./HuntPlayback"
 import type {Battle, BattleUnit} from "./JadeService"
+import {bossForRegion} from "./ModuTables"
 import {box, text} from "./BrushUi"
 
 // Brush angle, pigment, debris, start of the large painting and its glint
@@ -26,6 +27,10 @@ const strokes:Record<string,Stroke>={
     string:  [-.42,0xffcc84,"silk",15,252,198],
     fist:    [.21,0xffac42,"fleck",15,1040,330],
     lute:    [.24,0xffb5cf,"petal",18,827,439],
+    flood:   [-.32,0x67d5ea,"silk",9,755,206],
+    cinder:  [.51,0xff8728,"fleck",18,418,263],
+    thunder: [-.1,0x83adff,"steel",9,932,306],
+    phantom: [.24,0xe694fe,"silk",12,192,337],
     tide:    [.18,0xf45121,"fleck",18,282,122]
 }
 // A large key drawing and six sequential action cels share one texture.
@@ -73,6 +78,14 @@ const revealAt=.88
 // gauntlet and raised blade. Leave the longest hold for the eclipse.
 const mountainCuts=[0,.108,.231,.358,.486,.767,.858,1]
 const mountainFrames=[0,1,2,3,6,4,5]
+// Cut times are fractions of the illustrated part of the frozen turn.
+// Frame 6 is the wide shot. Each sequence holds it at a different beat.
+const deities:Record<number,{cuts:number[],frames:number[]}>={
+    [-4]:{cuts:[0,.13,.234,.52,.62,.74,.87,1],frames:[0,1,6,2,3,4,5]},
+    [-5]:{cuts:[0,.169,.26,.36,.459,.568,.88,1],frames:[0,1,2,3,4,6,5]},
+    [-6]:{cuts:[0,.132,.438,.552,.637,.756,.9,1],frames:[0,6,1,2,3,4,5]},
+    [-7]:{cuts:[0,.147,.254,.366,.684,.79,.928,1],frames:[0,1,2,6,3,4,5]}
+}
 function stagedCel(beat:number,hold:number){
     if(beat>=hold){
         if(beat<hold+12)return 6
@@ -92,9 +105,9 @@ export default class HuntPortrait {
     private readonly stamp:cc.Node
     private readonly frames=new Map<number,cc.SpriteFrame[]>()
     private loaded=false
-    private subject:BattleUnit
+    private subject:Pick<BattleUnit,"name"|"ultimate">
 
-    constructor(screen:cc.Node,private battle:Battle){
+    constructor(screen:cc.Node,private battle?:Battle){
         const root=this.root=box(screen,"inkPortrait",0,0,1440,720)
         root.zIndex=26499
         root.active=false
@@ -123,9 +136,15 @@ export default class HuntPortrait {
     // Fetch only performers in this report. Missing art leaves the staged
     // actors and title visible. No image request gates server settlement.
     private prepare(){
+        const actors=this.battle.strategy?.mode==="manual"?this.battle.units.map(u=>u.id):
+            this.battle.events.filter(e=>e.kind==="ultimate").map(e=>e.hero)
+        this.load(actors.map(id=>id<0?-bossForRegion(this.battle.region).id:id))
+    }
+
+    load(ids:number[]){
+        if(this.loaded)return
         this.loaded=true
-        const ids=new Set(this.battle.events.filter(e=>e.kind==="ultimate").map(e=>e.hero))
-        ids.forEach(id=>{
+        new Set(ids).forEach(id=>{
             cc.resources.load<cc.Texture2D>("inkPortrait/"+id,cc.Texture2D,(error,tex)=>{
                 if(error||!tex||!cc.isValid(this.root,true))return
                 tex.addRef()
@@ -135,23 +154,30 @@ export default class HuntPortrait {
     }
 
     tick(p:HuntPlayback){
-        if(!this.loaded&&!p.compact)this.prepare()
+        if(!this.loaded&&p.portraitsEnabled&&!p.compact)this.prepare()
         const u=p.cutIn
-        if(u<0){
-            if(this.root.active)this.root.active=false
-            return
-        }
+        if(u<0)return this.hide()
         const f=p.fighters[p.current.hero],unit=f.unit
-        const shen=unit.id===10001
-        const staged=shen||f.illustrated
-        const stroke=strokes[f.style.art]||strokes.rain
+        this.draw(unit,f.artId,f.style.art,f.illustrated,u,unit.id>0?1:-1)
+    }
+
+    hide(){if(this.root.active)this.root.active=false}
+
+    // Hero art and the physical bank are independent in a mirror match.
+    draw(unit:Pick<BattleUnit,"name"|"ultimate">,id:number,style:string,illustrated:boolean,u:number,
+         dir:number,view?:{width:number,height:number}){
+        const shen=id===10001
+        const staged=shen||illustrated
+        const stroke=strokes[style]||strokes.rain
         const [angle,pigment,kind,hold]=stroke
         const beat=u*36/revealAt
-        const titan=unit.id===-1&&staged
-        const shot=titan&&u<revealAt?mountainCuts.findIndex(t=>t>u/revealAt)-1:6
-        const index=titan?mountainFrames[shot]:staged?stagedCel(beat,hold):cel(u,f.style.art)
-        const frame=this.frames.get(unit.id)?.[index]
-        const dir=unit.id>0?1:-1,tx=Math.cos(angle)*dir,ty=Math.sin(angle)
+        const titan=id===-1&&staged
+        const plan=staged&&deities[id],cuts=plan?plan.cuts:mountainCuts
+        const shot=(titan||plan)&&u<revealAt?cuts.findIndex(t=>t>u/revealAt)-1:6
+        const index=plan?plan.frames[shot]:titan?mountainFrames[shot]:staged?stagedCel(beat,hold):cel(u,style)
+        const frame=this.frames.get(id)?.[index]
+        if(view&&!frame)return this.hide()
+        const tx=Math.cos(angle)*dir,ty=Math.sin(angle)
         if(this.subject!==unit){
             this.subject=unit
             this.title.forEach((l,i)=>l.string=unit.ultimate[i]||"")
@@ -161,13 +187,15 @@ export default class HuntPortrait {
             })
         }
         this.root.active=true
-        this.root.scale=Math.min(cc.winSize.width/1440,cc.winSize.height/720)
+        const screen=view||cc.winSize
+        this.root.scale=Math.min(screen.width/1440,screen.height/720)
         const enter=ease(u/.24),exit=clamp((u-.80)/.20)**2
         const aperture=Math.min(enter,1-exit)
         // Reveal the paper actor at the end of the illustrated release.
         const alpha=staged?(u<revealAt?1:0):Math.min(1,(1-u)*14)
         this.root.opacity=Math.round(255*Math.min(alpha,u*14))
         const art=this.painting.node
+        art.angle=0
         art.active=!!frame
         // Graphics bake black into their vertices, independent of opacity.
         this.root.getChildByName("night").active=art.active&&(!staged||u<revealAt)
@@ -177,12 +205,17 @@ export default class HuntPortrait {
             this.painting.spriteFrame=frame
             art.setContentSize(1440,720)
         }
-        if(titan){
+        if(titan||plan){
             if(u<revealAt){
-                const v=clamp((u/revealAt-mountainCuts[shot])/(mountainCuts[shot+1]-mountainCuts[shot]))
-                this.mountain(g,art,shot,v)
-                // Title lands only with the wide view, after the red eyes.
-                this.inscribe(g,clamp((u/revealAt-.425)/.51),stroke,shot===4?Math.sin(v*Math.PI):0)
+                const progress=u/revealAt,v=clamp((progress-cuts[shot])/(cuts[shot+1]-cuts[shot]))
+                if(plan){
+                    this.deity(g,art,id,shot,v,progress)
+                    const wide=plan.frames.indexOf(6),start=cuts[wide]-.078
+                    this.inscribe(g,clamp((progress-start)/(cuts[wide+1]+.104-start)),stroke,index===6?Math.sin(v*Math.PI):0)
+                }else{
+                    this.mountain(g,art,shot,v)
+                    this.inscribe(g,clamp((progress-.425)/.51),stroke,shot===4?Math.sin(v*Math.PI):0)
+                }
             }else{
                 this.stamp.active=false
                 for(const label of this.title)label.node.opacity=0
@@ -196,6 +229,7 @@ export default class HuntPortrait {
                 const x=shen?-112+41*draw:-58+32*draw
                 art.setPosition(dir*(x+(closeup?26:0)+16*release),8*(draw-1))
                 art.scale=(shen?1.22-.085*draw:1.14-.056*draw)+(closeup?.058:0)
+                if(view&&dir<0)art.scaleX*=-1
                 if(u<revealAt)this.wipe(g,ease(u/.17),dir,angle,64)
             }
             if(u<revealAt)this.inscribe(g,u/revealAt,stroke,closeup?Math.sin(Math.PI*(beat-hold)/12):0)
@@ -238,6 +272,49 @@ export default class HuntPortrait {
             g.close();g.fill()
         }
         this.inscribe(g,u,stroke)
+    }
+
+    private deity(g:cc.Graphics,art:cc.Node,id:number,shot:number,t:number,progress:number){
+        const k=ease(t)
+        if(id===-4){
+            // From the skiff down the funnel, then follow the rain upwards.
+            art.scale=shot===0?1.04+.25*t:shot===2?1.23-.17*k:1.16
+            art.setPosition((shot===1?78:17)*Math.sin(t*Math.PI),shot>=3?45-90*k:0)
+            art.angle=shot===4?6*(1-k):0
+            for(let j=0;j<24;j++){
+                const x=(j*157)%1450-725,y=(820*(j*.618+progress*2.6))%820-425
+                g.fillColor=cc.color(175,243,255,105)
+                g.moveTo(x,y);g.lineTo(x+3,y+1);g.lineTo(x+14,y+48+j%4*13);g.close();g.fill()
+            }
+        }else if(id===-5){
+            // Follow the falling feather, then race the fire across the trees.
+            art.scale=shot===5?1.24-.2*k:1.14
+            art.setPosition(shot===5?0:shot<3?23*t:90-180*k,shot<3?79*k-40:0)
+            for(let j=0;j<29;j++){
+                const f=(j*.372+progress*1.76)%1,x=(j*239)%1670-750-212*f,y=-371+f*f*792
+                g.fillColor=cc.color(255,158+j%5*20,56,208)
+                g.moveTo(x,y);g.lineTo(x+6,y+9);g.lineTo(x-11,y+15+j%5*5);g.close();g.fill()
+            }
+        }else if(id===-6){
+            // The drum skin dents once. Follow the leap in a held wide shot.
+            const impact=shot===3||shot===6?1-k:0
+            art.scale=1.1+.24*impact+(shot===2?.17*t:0)
+            art.setPosition(0,impact*61*Math.cos(t*27)+(shot===5?34-68*k:0))
+            if(impact>0){
+                g.fillColor=cc.color(170,211,255,Math.round(189*impact))
+                g.rect(-720,-360,1440,720);g.fill()
+            }
+        }else{
+            // Breathing reflections. A hard-edged glint crosses the glass
+            // before the final cut scatters it towards the camera.
+            art.scale=shot===6?1.03+.39*t*t:1.085+.045*Math.cos(progress*12)
+            art.setPosition(shot===6?0:Math.sin(progress*15)*24,0)
+            if(shot===1||shot===4||shot===5){
+                const x=1940*t-850
+                g.fillColor=cc.color(251,214,255,52)
+                g.moveTo(x-220,-360);g.lineTo(x-112,-360);g.lineTo(x+219,360);g.lineTo(x+190,360);g.close();g.fill()
+            }
+        }
     }
 
     private mountain(g:cc.Graphics,art:cc.Node,shot:number,t:number){
@@ -305,7 +382,7 @@ export default class HuntPortrait {
         const [angle,colour,,,px,py]=stroke
         const pigment=stroke===strokes.rain?0xd52715:colour
         const r=pigment>>16,v=(pigment>>8)&255,b=pigment&255
-        if(stroke===strokes.tide&&(u===0||u===1)){
+        if(u===0||u===1){
             this.stamp.active=false
             for(const label of this.title)label.node.opacity=0
             return

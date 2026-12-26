@@ -1,0 +1,210 @@
+import {box,button,plaque,surface,text,theme} from "./BrushUi"
+import {lineup,secondary,startButton} from "../main/HomeUi"
+import {glyph} from "./BrushGlyph"
+import {uiCopy,formatCopy as fmt} from "./ModuTables"
+import {currentStory,StoryOp} from "./ShanhaiService"
+import {clear,guide,veil,key} from "./DuelPages"
+import {arrange} from "./ShanhaiFormation"
+import ShanhaiArt from "./ShanhaiArt"
+import ShanhaiBattle from "./ShanhaiBattle"
+import {openNotebook} from "./StoryNotebook"
+
+const {ink,muted,jade:teal,red,white:paper}=theme
+
+export default class ShanhaiCampaign {
+    private c=uiCopy.Shanhai
+    private readonly service=currentStory()
+    private get data(){return this.service.data}
+    private arena:ShanhaiBattle
+    private deployText:cc.Label
+    private skip:cc.Node
+    private page:cc.Node
+    private dock:cc.Node
+    private bar:cc.Node
+    private title:cc.Label
+    private number:cc.Label
+    private lord:cc.Label
+    private progress:cc.Label
+    private mechanic:cc.Label
+    private portrait:cc.Node
+    private boss=-1
+
+    constructor(private root:cc.Node,home:cc.Node,figure:cc.Node,private face:(id:number)=>void){
+        const c=this.c,p=this.page=box(home,"storyRoute",0,0,552,720)
+        this.dock=box(figure,"storyDock",0,0,1,1)
+        if(!this.service){
+            text(p,c.offline,0,0,552,31,ink,true)
+            return
+        }
+        const details=()=>guide(this.root,this.data.rules,this.data.stages[this.shownStage])
+        const milestone=button(p,"storyProgress",-163,278,226,76,()=>this.map())
+        this.progress=text(milestone,"",0,0,226,25,muted,false,true)
+        this.skip=button(p,"storySkip",34,278,148,68,()=>this.send("skip"))
+        text(this.skip,uiCopy.StoryGuide.skip,0,0,144,24,teal,true)
+        this.number=text(p,"",0,176,552,27,teal,true,true)
+        this.title=text(p,"",0,104,552,68,ink,true,true)
+        const inspect=button(p,"storyMechanic",0,2,552,112,details)
+        this.lord=text(inspect,"",0,31,552,29,ink,true,true)
+        glyph(inspect,"info",253,31,29,teal)
+        this.mechanic=text(inspect,"",0,-22,552,25,muted,false,true)
+        this.mechanic.node.height=65
+        this.bar=button(p,"storyTeam",0,-121,552,118,()=>this.edit())
+        const choose=button(p,"storyStages",-182,-259,188,88,()=>this.map())
+        secondary(choose,c.map,"map")
+        this.deployText=startButton(p,"storyDeploy",c.deploy,()=>this.fight())
+        this.deployText.node.width=260
+        this.deployText.node.parent.getChildByName("glyph-swords").x=-130
+        button(this.dock,"inspectBoss",0,0,404,388,details)
+    }
+
+    show(on:boolean){
+        this.page.active=this.dock.active=on
+        if(on&&this.service)this.refresh()
+    }
+
+    private get shownStage(){return this.data.room?.stage??this.data.stage}
+    get playing(){return this.service?.data.room?.phase==="playing"}
+    restore(){if(this.playing&&!this.arena)this.send("profile")}
+
+    private refresh(){
+        const stage=this.shownStage
+        const {formation:{team,spirit},best,rules,stages,beasts,room}=this.data,s=stages[stage],id=s.foes[0]
+        const c=uiCopy.StoryGuide,goal=this.data.goal?.copy
+        const guard=team.find((hero,i)=>rules.numbers[this.data.formation.cells[i]]===rules.guardSeat&&
+            rules.heroes.find(u=>u.id===hero)?.guard)
+        const name=rules.heroes.find(u=>u.id===guard)?.name
+        const subject=goal==="defend"?name:room?room.battle.round:goal==="lord"||goal==="restrain"?beasts[id]:s.name
+        this.deployText.string=goal==="defend"&&!name?c.noGuard:c[goal]?fmt(c[goal],subject):room?this.c.rejoin:this.c.deploy
+        this.skip.active=!!this.data.canSkip
+        this.number.string=fmt(c.fixed,stage+1)
+        this.title.string=s.name
+        this.lord.string=fmt(this.c.lord,beasts[id],s.mechanic)
+        // Fit short rules on one line so the final word never sits on its own.
+        this.mechanic.enableWrapText=s.hint.length>25
+        this.mechanic.string=s.hint
+        this.progress.string=fmt(this.c.progress,best.length,stages.length)
+        if(id!==this.boss){
+            this.portrait?.destroy()
+            this.boss=id
+            const p=this.portrait=box(this.dock,"storyBoss",id===0?-28:0,-145,1,1)
+            ShanhaiArt.draw(p,-id-1,id===4||id===5?249:302).catch(()=>{
+                if(this.portrait===p)this.boss=-1
+            })
+        }
+        lineup(this.bar,team,this.c.team,rules.spirits.find(s=>s.id===spirit).name)
+        this.face(team[0])
+    }
+
+    private edit(launch=false){
+        if(this.data.room)return this.fight()
+        const {rules,formation,danger,goal}=this.data
+        arrange(this.root,rules,formation,draft=>this.send("save",draft,false,launch?()=>this.start():undefined),
+            danger,goal?.copy==="defend",launch)
+    }
+
+    private map(){
+        if(this.data.room)return this.fight()
+        if(this.root.getChildByName("storyMap"))return
+        const {stage,best,stages,beasts}=this.data,c=this.c
+        const mask=veil(this.root,"storyMap",208)
+        mask.zIndex=100
+        const p=plaque(mask,0,0,1340,676,"paper")
+        const close=()=>clear(mask)
+        text(p,c.heading,-469,279,307,40,ink,true,true)
+        const hint=text(p,"",-51,279,501,26,teal)
+        key(p,"storyNotebook",uiCopy.StoryPractice.book,373,279,306,()=>openNotebook(mask,stages))
+        glyph(button(p,"storyMapClose",591,279,96,84,close),"close",0,0,40,ink)
+        const perPage=6,count=Math.ceil(stages.length/perPage)
+        let list:cc.Node
+        const draw=(page:number)=>{
+            clear(list)
+            list=box(p,"storyList",0,0,1,1)
+            hint.string=fmt(c.progress,best.length,stages.length)
+            const start=page*perPage
+            stages.slice(start,start+perPage).forEach((s,j)=>{
+                const i=start+j,id=s.foes[0],locked=i>best.length
+                const tile=button(list,"storyStage"+i,(j%3-1)*424,j<3?124:-85,412,199,()=>{
+                    if(locked){hint.string=fmt(c.sealed,i,s.mechanic,s.hint);return}
+                    close()
+                    this.send("select",{stage:i})
+                })
+                surface(tile,0,0,400,184,i===stage?theme.tint:paper,14,i===stage?teal:theme.line)
+                const color=locked?muted:ink,mark=locked?muted:teal
+                const image=box(tile,"beast",-105,-60,1,1)
+                ShanhaiArt.draw(image,-id-1,id===4||id===5?100:124,true).catch(()=>{if(cc.isValid(image,true))image.active=false})
+                if(locked)image.opacity=150
+                glyph(tile,locked?"lock":best[i]?"check":"flag",5,61,24,mark)
+                text(tile,fmt(c.level,i+1),83,61,124,24,mark,true)
+                text(tile,s.name,76,21,213,32,color,true)
+                text(tile,fmt(c.vs,beasts[id],s.mechanic),76,-21,215,23,color,true)
+                text(tile,best[i]?fmt(c.best,best[i]):locked?c.locked:c.open,76,-60,220,23,mark)
+            })
+            for(let i=0;i<count;i++){
+                const n=button(list,"storyPage"+i,(i-(count-1)/2)*118,-258,109,86,()=>draw(i))
+                if(i===page)plaque(n,0,0,91,67,"jade")
+                text(n,String(i+1),0,0,80,32,i===page?paper:ink,true)
+            }
+            for(const d of [-1,1]){
+                const next=page+d
+                const n=button(list,d<0?"storyPageBack":"storyPageNext",d*378,-258,126,91,()=>{
+                    if(next>=0&&next<count)draw(next)
+                })
+                glyph(n,d<0?"back":"arrow",0,0,48,teal)
+                if(next<0||next>=count){n.opacity=66;n.getComponent(cc.Button).interactable=false}
+            }
+        }
+        draw(Math.floor(stage/perPage))
+    }
+
+    private fight(){
+        if(this.arena)return
+        if(this.data.room)this.send("profile")
+        else if(this.data.danger)this.edit(true)
+        else this.start()
+    }
+    private start(){this.send("start",{stage:this.data.stage})}
+
+    // One controller owns all transitions, including a restored match, a
+    // changed account revision and a response lost after the SQL commit.
+    private send=async(op:StoryOp,body:object={},edit=false,onHome?:()=>void)=>{
+        if(this.service.writing||!cc.isValid(this.root,true))return
+        if(op==="start"&&this.data.arrangeNext&&(body as {stage:number}).stage===this.data.stage){
+            return this.send("leave",{id:this.data.room.id},false,()=>this.edit(true))
+        }
+        const wait=veil(this.root,"storySending",70)
+        wait.zIndex=150
+        const badge=plaque(wait,0,0,420,80,"ink")
+        text(badge,this.c.sync,0,0,377,28,paper,true)
+        const previous=this.data.room
+        try{
+            await this.service.send(op,body)
+        }catch(e){
+            if(!cc.isValid(this.root,true))return
+            clear(badge)
+            wait.name="storyInterrupted"
+            plaque(wait,0,0,812,255,"paper")
+            const message=e.status===409?this.c.changed:e.status===400?e.message:this.c.reconnect
+            text(wait,message,0,50,755,30,ink,true)
+            key(wait,"storyReconnect",this.c.refresh,0,-48,276,()=>{
+                clear(wait)
+                this.send("profile")
+            },"red")
+            return
+        }
+        if(!cc.isValid(this.root,true))return
+        clear(wait)
+        const room=this.data.room
+        if(room&&this.arena&&room.id===previous?.id){
+            this.arena.update()
+            return
+        }
+        this.arena?.close()
+        this.arena=undefined
+        if(room)this.arena=new ShanhaiBattle(this.root,this.service,this.send)
+        else{
+            this.refresh()
+            if(edit)this.edit()
+            else onHome?.()
+        }
+    }
+}

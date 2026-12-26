@@ -23,7 +23,7 @@ async function run(page){
             if(n.name===key)return n
             for(const child of n.children){const v=find(key,child);if(v)return v}
         }
-        window.rewards=()=>__require('InkEvolution').ledger().bag.length-__require('ModuTables').tables.jade.starter
+        window.rewards=()=>__require('InkEvolution').ledger().bag.length
         window.openRun=()=>{
             const brush={chapter:1,team:[10001,10010,10006,10007],pact:'none'}
             const book=__require('BrushTypes').books[0]
@@ -116,7 +116,7 @@ async function run(page){
     assert.deepEqual([main.six.guards,main.twelve.guards],[2,2])
     assert.deepEqual([main.six.giftsBefore,main.six.gifts,main.twelve.giftsBefore,main.twelve.gifts],[0,1,1,3])
     assert.equal(main.cp.wave,13)
-    assert.equal(await page.evaluate(()=>rewards()),2)
+    assert.equal(await page.evaluate(()=>rewards()),0)
     assert.equal(Object.values(main.cp.study).reduce((a,b)=>a+b,0),2)
     assert.equal(main.cp.gift,1)
     assert.equal(main.cp.life,4)
@@ -140,10 +140,12 @@ async function run(page){
         assert.deepEqual(replay.cp,main.cp,'Restored roster, tickets, enemy queue or resources differ')
         assert(replay.won&&replay.ended&&replay.wave===13,'Practice should end after the single restored wave')
         assert.equal(replay.prizes,3)
-        assert.deepEqual(await page.evaluate(()=>[scene().inkEarned,rewards(),!!find('brushEvolution')]),[0,2,false])
+        assert.deepEqual(await page.evaluate(()=>[rewards(),!!find('brushEvolution')]),[0,false])
+        assert(await page.evaluate(()=>scene().voyage.talents.length>0))
         assert.equal(replay.record,main.record,'Practice changed a previous score or issued a ticket')
     }
     await press('brushLeave')
+    await press('towerMenu')
     await page.waitForFunction(()=>!!find('brushBtn'))
     assert.equal(await page.evaluate(()=>record()),main.record)
     await page.evaluate(()=>openRun())

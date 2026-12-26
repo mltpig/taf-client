@@ -1,4 +1,4 @@
-import {box} from "./BrushUi"
+import {box,inkStroke} from "./BrushUi"
 
 // Draw on a 100-unit square so the same silhouette works on a menu, a badge
 // or a compact combat button. Icons never depend on Unicode font coverage.
@@ -11,7 +11,7 @@ export function heartShape(g:cc.Graphics,x:number,k:number){
     g.close();g.fill()
 }
 
-export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color="#182846"){
+export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color="#182846",background="#FFF9ED"){
     const n=box(p,"glyph-"+kind,x,y,size,size)
     const g=n.addComponent(cc.Graphics)
     const k=size/100
@@ -28,6 +28,8 @@ export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color=
     const line=(...a:number[])=>path(a,9)
     const dot=(a:number,b:number,r:number)=>{g.circle(a*k,b*k,r*k);g.fill()}
     const ring=(r:number,w=8)=>{g.lineWidth=Math.max(3,w*k);g.circle(0,0,r*k);g.stroke()}
+    // Broad cuts stay readable at the 18–24px sizes of the ferry dock.
+    const cut=()=>g.fillColor=g.strokeColor=new cc.Color().fromHEX(background)
     const triangle=(cx:number)=>path([cx-19,31,cx+22,0,cx-19,-31])
     const star=(r:number,small:number,tips=5)=>{
         const a:number[]=[]
@@ -49,6 +51,60 @@ export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color=
         path([a-w,h-r,a-w*.8,h-3,a-w*.4,h,a+w*.4,h,a+w*.8,h-3,a+w,h-r,a+w,h-r*1.4,a-w,h-r*1.4])
     }
     switch(kind){
+        case "pagoda":
+            line(0,43,0,28)
+            for(const [y,w] of [[31,36],[8,41],[-15,46]]){
+                path([-w,y-8,-17,y,0,y+11,17,y,w,y-8,w-10,y-14,10,y-12,0,y-6,-10,y-12,-w+10,y-14])
+            }
+            path([-24,-29,24,-29,28,-41,7,-41,5,-31,-5,-31,-7,-41,-28,-41])
+            break
+        case "fox":
+            path([-43,43,-14,28,0,21,14,28,43,43,37,7,42,-9,9,-41,0,-45,-9,-41,-42,-9,-37,7])
+            cut()
+            for(const s of [-1,1]){
+                path([s*32,7,s*12,0,s*6,-13,s*23,-8])
+                path([s*31,26,s*14,17,s*28,14])
+            }
+            path([0,21,6,12,0,1,-6,12])
+            path([-8,-27,8,-27,0,-34])
+            break
+        case "fan":
+            path([-47,19,-29,35,0,41,29,35,47,19,20,-21,6,-18,0,-29,-6,-18,-20,-21])
+            dot(0,-32,7)
+            cut()
+            path([-5,31,5,31,0,-7])
+            for(const s of [-1,1])path([s*34,16,s*25,22,s*10,-9])
+            break
+        case "lantern":
+            line(-14,36,14,36);line(-14,-26,14,-26)
+            g.roundRect(-36*k,-18*k,72*k,46*k,19*k);g.fill()
+            path([-6,-26,6,-26,10,-45,-10,-45])
+            cut()
+            path([-5,20,5,20,5,-10,-5,-10])
+            break
+        case "folio":
+            path([-38,25,0,30,38,25,38,-36,0,-32,-38,-36])
+            for(const s of [-1,1])line(30*s,34,30*s,-40)
+            cut()
+            path([-18,14,17,14,17,6,-18,6])
+            path([-18,-3,7,-3,7,-11,-18,-11])
+            break
+        case "chat":
+            g.roundRect(-41*k,-21*k,82*k,58*k,24*k);g.fill()
+            path([-22,-16,-27,-40,6,-18])
+            cut()
+            for(const i of [-1,0,1])dot(i*19,7,6)
+            break
+        case "more":for(const i of [-1,0,1])dot(i*30,0,9);break
+        case "plum":
+            for(let i=0;i<5;i++)dot(25*Math.sin(i*2*Math.PI/5),25*Math.cos(i*2*Math.PI/5),18)
+            dot(0,0,15)
+            cut();dot(0,0,11)
+            break
+        case "jade":
+            ring(31,19);dot(0,36,9)
+            path([-7,-28,7,-28,10,-47,0,-42,-10,-47])
+            break
         case "play":path([-28,40,40,0,-28,-40]);break
         case "pause":path([-31,35,-9,35,-9,-35,-31,-35]);path([9,35,31,35,31,-35,9,-35]);break
         case "speed":triangle(-21);triangle(22);break
@@ -132,26 +188,6 @@ export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color=
     return n
 }
 
-// Dark ink settles in the middle of a pass. The thinner, broken edges let
-// the river show through. Keep the dry tip short on wide status strips.
 export function brushWash(n:cc.Node,w:number,h:number,paint="#112F33"){
-    const g=n.addComponent(cc.Graphics)
-    const c=new cc.Color().fromHEX(paint)
-    function pass(points:number[],alpha:number){
-        c.a=alpha
-        g.fillColor=c
-        g.moveTo(points[0],points[1])
-        for(let i=2;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
-        g.close();g.fill()
-    }
-    const x=w/2,y=h/2,t=Math.min(w*.11,h*.48)
-    pass([-x-t*.32,-y*.6,-x+t*.18,y*.51,-x+t*.09,y*.77,-x+t*2,y*.94,x-t*1.4,y*1.05,
-        x+t*.28,y*.73,x-t*.1,y*.46,x+t*.17,-y*.57,x-t*.31,-y*.49,x-t*.1,-y*.84,
-        x*.12,-y*.94,-x+t,-y*1.05,-x+t*.26,-y*.82],87)
-    pass([-x,-y*.82,-x+t*.18,-y*.3,-x-t*.19,-y*.43,-x+t*.08,y*.16,-x-t*.12,y*.09,
-        -x+t*.23,y*.92,-x*.18,y*.87,x-t*.29,y*.96,x+t*.23,y*.78,x-t*.18,y*.68,
-        x+t*.09,y*.55,x-t*.04,y*.08,x+t*.13,-y*.31,x-t*.32,-y*.22,x+t*.21,-y*.51,
-        x-t*.23,-y*.55,x+t*.04,-y*.76,x-t*.95,-y*.85,x*.09,-y*.86,-x+t*.7,-y*.94],224)
-    pass([-x+t*.39,y*.96,-x+t*1.54,y*1.08,x*.38,y*.96,-x+t*2,y],157)
-    pass([x-t*2.6,-y*.94,x+t*.15,-y*.92,x-t*1.14,-y*1.04,-x*.22,-y*.97],148)
+    inkStroke(n,w,h,paint)
 }

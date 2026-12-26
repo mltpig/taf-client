@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨渡 · 侠客对决</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#242a26;--line:#d5cbb4;--red:#903322;--song:"Songti SC",STSong,serif}
+body{margin:0;color:var(--ink);background:#f4efdf;font:14px/1.5 "PingFang SC",sans-serif}
+main{width:min(96%,1280px);margin:0 auto 30px}
+header,.bar,footer,#hits{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding:14px 0 12px;margin-bottom:14px}
+h1{margin:0;font:700 26px var(--song);letter-spacing:.14em}
+.seal{font:700 13px var(--song);writing-mode:vertical-rl;letter-spacing:.09em;color:#fff6d9;background:var(--red);padding:5px 3px;outline:1px solid var(--red);outline-offset:1px;margin-left:2px}
+a{color:var(--red);text-underline-offset:.28em}
+#who,footer a:first-of-type{margin-left:auto}
+#who{font:700 19px var(--song)}
+article{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:22px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#1b282a;cursor:pointer}
+button{background:none;border:none;color:inherit;cursor:pointer;min-height:34px;padding:0 9px;font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #b57824;outline-offset:-2px}
+button:hover{background:#d3b78c3d}
+button[aria-pressed=true],#play{color:#fff7df;background:var(--red)}
+.bar{background:var(--ink);color:#fff7df;padding:6px;gap:4px}
+.bar #play{min-width:68px}
+output{margin-left:auto;font-variant-numeric:tabular-nums;padding-right:6px}
+#hits{gap:3px;padding:8px 0;border-bottom:1px solid var(--line)}
+#hits span{color:#675848;margin-right:9px}
+#hits button{font-variant-numeric:tabular-nums;min-width:32px}
+#plates{display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0}
+#plates button{padding:0 0 5px;border-right:1px solid var(--line);font:600 14px var(--song);letter-spacing:.14em}
+#plates button:last-child{border:0}
+.frame{display:flex;aspect-ratio:1.45;align-items:center;justify-content:center;margin-bottom:6px}
+.crop{display:block;position:relative;overflow:hidden}
+img{position:absolute;display:block;max-width:none}
+nav button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;height:clamp(36px,4.85vh,50px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav strong{font:700 17px var(--song);letter-spacing:.09em}
+nav span{font-size:13px;opacity:.85}
+footer{border-top:1px solid var(--line);padding:12px 0;color:#675848;font-size:13px}
+@media(min-width:941px){main{max-width:clamp(940px,calc(127vh + 24px),1280px)}}
+@media(max-width:940px){
+article{display:flex;flex-direction:column-reverse;gap:10px}
+nav{display:flex;overflow:auto;gap:3px}
+nav button{width:auto;gap:7px;flex-shrink:0}
+nav button:not([aria-pressed=true]) span{display:none}
+header{gap:8px;margin-bottom:6px}
+h1{font-size:19px}#who{font-size:16px}
+.bar button{padding:0 6px}.bar #play{min-width:50px}
+#hits{font-size:13px}footer span{width:100%}footer a:first-of-type{margin-left:0}
+}
+@media(max-width:540px){
+#who{width:100%;font-size:17px}.bar{font-size:13px}output{font-size:11px}
+#hits button{padding:0 4px;min-width:26px}
+}
+</style>
+<main>
+<header><b class="seal">墨渡</b><h1>侠客对决</h1><span id="who"></span></header>
+<article>
+<section>
+<video muted playsinline preload="auto" src="ink-mirrors.mp4" aria-label="当前侠客镜像对战回放"></video>
+<div class="bar"><button id="play">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><button id="slow" aria-pressed="false">半速</button><button id="repeat">重播</button><output></output></div>
+<div id="hits" aria-label="停在命中时刻"></div>
+<div id="plates" aria-label="按动作查看原画"></div>
+<footer><span>本地测试战报 · 60 帧 / 秒　点原画定位动作</span><a id="sheet" target="_blank" rel="noopener">本招原图</a><a href="ink-mirrors.mp4">全员连播</a><a href="ink-skills.html">对照塔防</a></footer>
+</section>
+<nav aria-label="选择侠客"></nav>
+</article>
+</main>
+<script>
+// Cast ID, name, skill, side, length, contacts, four pose times, four cells,
+// drawing height and the idle crop [height, page, left, top, width, height, texture width].
+const shots=[
+[10003,"秦听雨","十针落雨","右",156,[64,69,72,76,80,83,87,92,96,101],[54,64,76,106],[3,5,14,15],228,[174,0,801,2,83,175,2038]],
+[10002,"陆横舟","八面佛","左",124,[43,58,70,84],[33,43,43,53],[3,5,13,15],233,[174,0,218,2,106,175,2023]],
+[10004,"迟星野","五更潮","右",119,[43,55,62,67,81],[33,43,62,90],[3,5,14,15],228,[174,0,319,362,176,172,2048]],
+[10006,"祝飞焰","三轮流火","左",109,[43,56,70],[35,43,47,80],[3,5,14,15],225,[174,0,1297,545,115,174,2048]],
+[10007,"顾雁行","风卷千重","右",119,[43,56,62,67,81],[35,43,62,90],[3,5,14,15],230,[174,0,1214,2,124,176,2042]],
+[10009,"巫青篆","百川同印","左",100,[43],[32,43,43,51],[3,5,13,15],239,[174,0,1373,184,147,176,2036]],
+[10010,"白凝霜","寒梅十落","右",118,[43,48,51,54,59,62,66,71,76,80],[35,43,54,89],[3,5,14,15],229,[174,0,252,714,126,172,2048]],
+[10011,"晏无咎","朱砂破","左",100,[43],[33,43,49,54],[3,5,14,15],234,[174,0,608,718,122,174,2034]],
+[10017,"燕北川","六雁齐飞","右",118,[43,50,55,66,74,80],[31,43,55,89],[3,5,14,15],236,[174,0,1720,2,112,175,2048]],
+[10018,"骆乘风","白驹过隙","左",120,[43,55,67,81],[33,43,48,91],[3,5,14,15],239,[174,0,1485,545,114,174,2048]],
+[10019,"闻九章","金甲镇渡","右",123,[43,48,50,52,54,56,60,63,65,68,72,75,78,80,83],[33,43,56,91],[3,5,14,15],240,[174,0,1174,372,126,175,2048]],
+[10021,"墨连丝","千丝照夜","左",109,[43,55,71],[33,43,47,80],[3,5,14,15],238,[174,0,1372,2,109,175,2047]],
+[10023,"裴止戈","藏锋式","右",100,[43],[36,43,50,54],[3,5,14,15],238,[174,0,2,2,141,175,2037]],
+[10024,"温含烟","四叠瘴","左",118,[43,55,66,81],[33,43,47,89],[3,5,14,15],232,[174,0,476,719,107,174,2041]],
+[10025,"唐小满","彼岸花海","右",119,[43,49,55,66,74,80],[34,43,55,90],[3,5,14,15],240,[174,0,1596,1231,173,168,2036]],
+[10027,"桑寄舟","八影同行","左",120,[43,50,55,60,63,67,75,81],[34,43,60,91],[3,5,14,15],238,[174,0,145,2,129,175,2043]],
+[10029,"棠惊蛰","惊蛰","右",101,[43],[34,43,51,55],[3,5,14,15],239,[174,0,504,184,93,175,2045]],
+[10030,"柳十音","十面回声","左",99,[43],[34,43,49,53],[3,5,14,15],235,[174,0,1608,838,173,161,2040]]
+]
+const $=q=>document.querySelector(q),film=$('video'),assets='../../../../assets/resources/'
+let start=0,length=0,hits=[]
+const frame=()=>Math.max(0,Math.min(length-1,Math.floor(film.currentTime*60)-start))
+function paint(){
+  const n=frame()
+  $('output').textContent=(n+1)+' / '+length
+  $('#play').textContent=film.paused?'播放':'暂停'
+  const at=hits.filter(h=>h<=n).length
+  document.querySelectorAll('#hits button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===at))
+}
+function seek(n,resume=false){
+  if(!resume)film.pause()
+  film.currentTime=(start+Math.max(0,Math.min(length-1,n))+.2)/60
+  if(resume)film.play().catch(paint)
+  paint()
+}
+function tick(){
+  if(!film.paused&&film.currentTime*60>=start+length)seek(0,true)
+  if(!film.paused)paint()
+  requestAnimationFrame(tick)
+}
+function toggle(){if(film.paused)film.play().catch(paint);else film.pause()}
+function add(where,text,run){
+  const b=document.createElement('button')
+  b.textContent=text;b.onclick=run;$(where).append(b);return b
+}
+// Show the actual textures, all facing right for comparison.
+function pose(label,t,src,x,y,w,h,atlasWidth,scale){
+  const b=add('#plates',label,()=>seek(t))
+  const wrap=document.createElement('span'),box=document.createElement('span'),img=new Image()
+  wrap.className='frame';box.className='crop'
+  box.style.width=100*w/scale/1.78+'%';box.style.aspectRatio=w+'/'+h
+  img.style.width=100*atlasWidth/w+'%';img.style.left=-100*x/w+'%';img.style.top=-100*y/h+'%'
+  img.alt='';img.src=assets+src+'.png'
+  box.append(img);wrap.append(box);b.prepend(wrap)
+}
+function choose(i,auto=true){
+  const [id,name,skill,side,size,contacts,times,cells,height,[base,page,x,y,w,h,atlasWidth]]=shots[i]
+  start=shots.slice(0,i).reduce((sum,a)=>sum+a[4],0);length=size;hits=contacts
+  $('#who').textContent=name+' · '+skill+'　'+side+'方出招'
+  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  $('#hits').innerHTML='<span>命中</span>'
+  hits.forEach((n,k)=>add('#hits',k+1,()=>seek(n)))
+  $('#plates').replaceChildren()
+  pose('待机',0,'inkFilms/'+id+'_'+page,x,y,w,h,atlasWidth,base)
+  cells.forEach((cell,j)=>pose(['起势','出手','受击','回稳'][j],times[j],'inkOriginals/'+id,
+      cell%4*384+2,Math.floor(cell/4)*256+2,380,252,1536,height))
+  $('#sheet').href=assets+'inkOriginals/'+id+'.png'
+  seek(0,auto)
+}
+shots.forEach(([id,name,skill],i)=>{
+  const b=add('nav','',()=>choose(i))
+  b.innerHTML='<strong>'+name+'</strong><span>'+skill+'</span>'
+})
+film.onclick=$('#play').onclick=toggle
+film.onplay=film.onpause=film.onseeked=paint
+film.onended=()=>seek(0,true)
+$('#repeat').onclick=()=>seek(0,true)
+$('#prev').onclick=()=>seek(frame()-1)
+$('#next').onclick=()=>seek(frame()+1)
+$('#slow').onclick=function(){film.playbackRate=film.playbackRate===1?.5:1;this.setAttribute('aria-pressed',film.playbackRate<1)}
+onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(frame()+(e.key==='ArrowLeft'?-1:1))}
+  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+}
+choose(0);tick()
+</script>
+</html>

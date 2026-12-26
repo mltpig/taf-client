@@ -9,6 +9,8 @@ import GameUtils from "../../other/GameUtils";
 import { DS } from "../../other/Global";
 import GameView from "../GameView";
 import ExchangeItem from "./ExchangeItem";
+import { hideArt, lettering, paperButton, closeButton, ink, rust } from "./PaperMenu"
+import { plaque } from "../pve/BrushUi"
 
 const {ccclass, property} = cc._decorator;
 
@@ -25,6 +27,7 @@ export default class ExchangeLayer extends GameView {
     private heroExchange: Map<string, number> = new Map();
 
     private exNum: number = 1;
+    private marks:cc.Node[]=[]
 
     onLoad () {
         super.onLoad()
@@ -32,8 +35,28 @@ export default class ExchangeLayer extends GameView {
         this.heroList = this.getCpByType("heroList", List)
         this.numTxt = this.getCpByType("numTxt", cc.Label)
         this.costTxt = this.getCpByType("costTxt", cc.Label)
+        this.getNode("bgBlack").active=false
+        this.getNode("Bg").active=false
+        plaque(this.node,0,0,1050,620,"paper").setSiblingIndex(0)
+        closeButton(this.node,()=>this.close_())
+        lettering(this.getNode("tipsTxt"),-32,229,875,26,ink,2).horizontalAlign=cc.Label.HorizontalAlign.LEFT
+        lettering(this.numTxt.node,-144,-252,208,25,ink)
+        lettering(this.costTxt.node,114,-252,294,25,rust)
+        this.getNode("resolveBtn").setPosition(-375,-252)
+        this.getNode("exchangeBtn").setPosition(375,-252)
+        paperButton(this.getNode("resolveBtn"))
+        paperButton(this.getNode("exchangeBtn"),"red")
+        for(let i=1;i<=3;i++){
+            const n=this.getNode("num"+i+"Btn")
+            n.setContentSize(126,64)
+            n.setPosition((i-2)*148,-175)
+            hideArt(n.getChildByName("Background"))
+            lettering(this.getNode("num"+i+"Txt"),0,0,110,26)
+            this.marks.push(plaque(n,0,-25,106,6,"red"))
+        }
 
         this.heroData = HeroManager.heroData
+        this.heroList.content.getComponent(cc.Layout).spacingX=33
         this.heroList.numItems = this.heroData.length
         this.showSoul()
         this.selectQuantity(1)
@@ -49,7 +72,8 @@ export default class ExchangeLayer extends GameView {
             const label=this.getCpByType("num"+(i+1)+"Txt",cc.Label)
             label.string=n===count?formatCopy(uiCopy.ExchangeLayer.selectQuantity2, n):"×"+n
             label.enableBold=n===count
-            label.node.color=new cc.Color().fromHEX(n===count?"#FFE4A3":"#D1D9E5")
+            label.node.color=new cc.Color().fromHEX(n===count?rust:ink)
+            this.marks[i].active=n===count
         })
     }
 

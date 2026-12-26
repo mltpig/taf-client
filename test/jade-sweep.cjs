@@ -25,6 +25,7 @@ function lethalReport(){
 // Runs only in an isolated browser context. Keep the stage, portrait cels,
 // fighter reactions and gameplay clock identical between the two takes.
 function record({mode,fps}){
+    if(mode==='short')__require('PlayerManager').default.resetShowEffect(true)
     const proto=name=>__require(name).default.prototype
     const player=proto('HuntPlayback'),advance=player.advance
     if(mode==='clean'){
@@ -137,11 +138,11 @@ async function main(){
                 return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{status:0,data:{battle:lethalReport(),time:Date.now()}}})
             return route.continue()
         })
-        await page.addInitScript(({formation,mode})=>{
+        await page.addInitScript(formation=>{
             if(window!==top||!/^https?:$/.test(location.protocol))return
             localStorage.setItem('modu.hunt.formation.1',JSON.stringify(formation))
-            localStorage.setItem('modu.hunt.theatre.1',mode==='short'?'short':'full')
-        },{formation,mode})
+            localStorage.setItem('modu.hunt.portraits.1','on')
+        },formation)
         await page.goto(url)
         await page.waitForFunction(()=>window.__require&&window.cc&&cc.find&&cc.find('Canvas/lineBtn')?.activeInHierarchy&&__require('AssetManager').default.getPrefab('awardPanel'))
         await page.evaluate(()=>{
@@ -161,7 +162,7 @@ async function main(){
             await page.waitForTimeout(120)
         }
         await page.waitForFunction(()=>sweepButton('loginBtn')&&__require('InkEvolution').onlineJade())
-        for(const name of ['loginBtn','huntMenu','tier2'])await tap(name)
+        for(const name of ['loginBtn','turnHome','huntMenu','region3','tier2'])await tap(name)
         await page.evaluate(record,{mode,fps})
         await tap('huntStart')
         await page.waitForFunction(()=>film.ready)

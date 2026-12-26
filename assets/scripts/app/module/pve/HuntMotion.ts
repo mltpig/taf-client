@@ -70,15 +70,28 @@ export const curtainMs=(e:BattleAction)=>Math.min(80,(e.hits[0].at-e.at)*.4)
 export function accents(e:BattleAction){
     const own=e.hits.filter(h=>h.kind===e.kind)
     if(!own.length)return e.hits.slice(0,1)
-    if(own.length<=4)return own
+    if(own.length<=4||e.hero===-1&&own.length===5)return own
     // Use existing contacts, including the last, even on a truncated flurry.
     return [own[0],own[Math.round((own.length-1)/3)],own[Math.round(2*(own.length-1)/3)],own[own.length-1]]
+}
+
+// Milliseconds of stillness on each major contact. The hammer has
+// two heavy drops. Needles keep travelling between short wrist accents.
+// The final gap belongs to the drawing that actually landed, even on KO.
+const holds:Record<number,number[]>={
+    10002:[76,27,20,87],10003:[20,15,16,39],10004:[23,31,14,52],
+    10006:[35,27,71],10007:[44,16,18,46],10009:[78],10010:[17,19,21,52],
+    10011:[72],10017:[24,16,18,44],10018:[32,24,19,69],10019:[48,23,32,84],
+    10021:[32,42,54],10023:[83],10024:[19,22,28,41],10025:[18,20,26,63],
+    10027:[30,18,34,55],10029:[94],10030:[62],
+    [-1]:[53,78,86],[-4]:[27,34,55,64],[-5]:[25,18,23,17,72],[-6]:[69,94],[-7]:[36,54,61]
 }
 
 // Convert elapsed presentation time to the original report clock. The two
 // actors, hit queue, meters and brushwork always observe exactly the same time.
 // A short plateau holds an impact pose without delaying any one subsystem.
-export function stageClock(events:BattleAction[],duration:number){
+export function stageClock(events:BattleAction[],duration:number,enemyArt=-1,windowMs=Infinity,
+    pauses?:(id:number)=>number[]){
     const keys=[{screen:0,report:0}]
     let screen=0,report=0,index=1
     const point=(at:number,span=at-report)=>{
@@ -90,12 +103,13 @@ export function stageClock(events:BattleAction[],duration:number){
     for(const e of events){
         point(e.at)
         const beats=accents(e),major=e.kind==="ultimate"
+        const stops=pauses?.(e.hero)??holds[e.hero===-1?enemyArt:e.hero]
         for(let i=0;i<beats.length;i++){
             const at=beats[i].at,final=i===beats.length-1
             if(i&&at===report)continue
             const gap=at-report
             point(at,major&&i?Math.max(gap,(final?230:190)-18):gap)
-            if(at<e.end)point(at,major?(final?58:18):32)
+            if(at<e.end)point(at,major?stops?.[i]??(final?58:18):32)
         }
         // Borrow normal hit-stop from the long recovery. Leave the last
         // 250 ms of an ultimate intact for the target's fall and return.
@@ -103,7 +117,11 @@ export function stageClock(events:BattleAction[],duration:number){
         point(e.end,major?tail:tail-Math.min(32,Math.max(0,tail-250)))
     }
     point(duration)
+    // A run of early knockouts can leave long recovery tails in a timed
+    // duel. Fit the whole timeline, including its last attack, into the slot.
+    const rate=Math.max(1,screen/windowMs)
     return (elapsed:number)=>{
+        elapsed*=rate
         if(elapsed>=screen)return duration
         while(index<keys.length-1&&keys[index].screen<=elapsed)index++
         while(index>1&&keys[index-1].screen>elapsed)index--

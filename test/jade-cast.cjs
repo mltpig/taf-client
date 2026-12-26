@@ -2,16 +2,18 @@
 // Omit CAST_IDS for the entire cast. Each directory contains consecutive
 // 0.jpg ... N.jpg and samples.json. The shots are already trimmed.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const {gods,god,clipFor,posesFor}=require('./jade-gods.cjs')
 const {chromium}=require('./jade-roster.cjs')
 const load=name=>require('../assets/resources/json/modu_'+name+'.json')
 const heroes=load('units'),foes=load('enemies'),progress=load('progression')
+const abyss=load('abyss'),chapters=load('chapters')
 const cast=new Map([...heroes.map(u=>[u.id,u]),...foes.map(u=>[-u.id,u])])
 const url=process.env.BRUSH_URL||'http://127.0.0.1:18480/'
 const output=path.resolve(process.env.BRUSH_OUT||'build/jade-cast')
 const local=u=>['127.0.0.1','localhost','[::1]'].includes(new URL(u).hostname)
 const ids=process.env.CAST_IDS?process.env.CAST_IDS.split(',').map(Number):[...cast.keys()]
 const modes=(process.env.CAST_MODE||'clean,full').split(',').map(s=>s.trim())
-const fps=60,tier=2,region=0
+const fps=60,tier=2
 const table=(name,fallback)=>{
     const file=path.resolve(__dirname,'../../due-server/internal/jade/luban/tb'+name+'.json')
     return fs.existsSync(file)?require(file):fallback
@@ -23,32 +25,38 @@ const enemyScale=table('tier',[])[tier]?.enemyScale??1.5
 
 // One round per squad. Only the browser sees this report. The local
 // jade/start and jade/finish endpoints never receive these rehearsal turns.
-function report(actors,formation){
-    assert.deepEqual(foes.map(u=>u.id),[1])
+function report(actors,formation,opponent=actors.find(id=>id<0)??-1){
+    const lord=cast.get(opponent),{region}=god(opponent)
+    assert.equal(lord.region,region)
+    assert(actors.every(id=>id>0||id===opponent),'Only one god can occupy the enemy slot')
+    const portion=(total,i,n)=>Math.round(total*(i+1)/n)-Math.round(total*i/n)
     const team=formation?.team??[...new Set([...actors.filter(id=>id>0),...cast.keys()])].slice(0,4)
-    const cells=formation?.cells??[5,4,0,6],hp=load('abyss').tiers[tier].hp
+    const cells=formation?.cells??[5,4,0,6],hp=abyss.tiers[tier].hp
+    const bossId=chapters.find(c=>c.id===abyss.regions[region].chapter).cast[3]
     const units=[...team,-1].map((id,i)=>{
-        const u=cast.get(id)
+        const u=id>0?cast.get(id):lord
         return {id,name:u.name,skin:u.skin||'hero',hp:id===team[0]||id===-1?hp:u.hp,
             rage:rules.rageMax,speed:u.speed,cell:id>0?cells[i]:u.cell,ranged:u.role==='ranged',ultimate:u.ultimate}
     })
     const state=new Map(units.map(u=>[u.id,{...u}]))
     const base=Math.max(progress.attackFloor,progress.attackBase)*progress.ultimate*rules.attackScale
-    const events=actors.map((hero,index)=>{
-        const u=cast.get(hero),target=hero>0?-1:team[0],victim=state.get(target)
+    const events=actors.map((artId,index)=>{
+        const hero=artId>0?artId:-1,u=cast.get(artId),target=hero>0?-1:team[0],victim=state.get(target)
         const at=150+index*(rules.ultimateMs+200),end=at+rules.ultimateMs,kind='ultimate'
         const first=at+rules.ultimateHitMs,span=end-rules.recoverMs-first
-        const damage=Math.max(1,Math.round((hero>0?base:enemyScale)*u.damage))
+        const total=hero>0?Math.max(1,Math.round(base*u.damage)):Math.round(enemyScale*u.damage*u.beats)
         state.get(hero).rage=0
         const hits=Array.from({length:u.beats},(_,i)=>{
+            const damage=hero>0?total:portion(total,i,u.beats)
+            const gain=hero>0?rules.rageHit:portion(3*rules.rageHit,i,u.beats)
             victim.hp-=damage
             assert(victim.hp>0,'Rehearsal HP exhausted')
-            victim.rage=Math.min(rules.rageMax,victim.rage+rules.rageHit)
+            victim.rage=Math.min(rules.rageMax,victim.rage+gain)
             return {at:first+Math.floor(i*span/Math.max(1,u.beats-1)),target,damage,hp:victim.hp,rage:victim.rage,kind,fx:u.fx}
         })
         return {round:1,at,end,hero,target,kind,rage:0,hits}
     })
-    return {mode:'turn',id:'cast-'+actors.join('_'),team,cells,tier,region,bossId:progress.ship.id,
+    return {mode:'turn',id:'cast-'+actors.join('_'),team,cells,tier,region,bossId,
         hp,durationMs:events.at(-1).end+500,roundLimit:1,win:false,
         rageMax:rules.rageMax,reason:'limit',units,events}
 }
@@ -84,14 +92,13 @@ function record({mode,fps,actors}){
             const art=this.s.hud.portrait
             if(!actors.every(id=>art.frames.has(id)))film.wait='portraits'
             else if(actors.includes(10001)&&!(this.rift?.blade.ready&&this.rift.tip.spriteFrame&&this.rift.frames.length===4&&this.rift.halo.ready))film.wait='Shen effects'
-            else if(actors.some(id=>id>0&&id!==10001)&&!this.cast?.halo.ready)film.wait='hero halos'
-            else if(this.cast&&actors.some(id=>id!==10001&&(!this.cast.ready(id)||!this.cast.fxReady)))film.wait='cast sheets'
+            else if(this.cast&&actors.some(id=>id!==10001&&!this.cast.ready(id)))film.wait='cast stage'
             else{
-                if(mode==='clean'&&this.cast)this.cast.effects=()=>{}
+                // The gesture and effect are a single original. Both cuts retain it.
                 film.started=true
                 film.wait=''
                 film.size=[cc.game.canvas.width,cc.game.canvas.height]
-                film.takes=this.battle.events.map(e=>({e,samples:[],illustrated:e.hero===10001||!!this.cast}))
+                film.takes=this.battle.events.map(e=>({e,artId:this.fighters[e.hero].artId,samples:[],illustrated:e.hero===10001||!!this.cast}))
             }
         }
         return advance.call(this,film.started&&!film.done&&!film.error?1/fps:0)
@@ -99,55 +106,83 @@ function record({mode,fps,actors}){
     cc.director.on(cc.Director.EVENT_AFTER_DRAW,()=>{
         if(!film.started||film.error||film.done)return
         const s=__require('GameManager').default.getFM().brush,p=s.playback
-        const {e,samples}=film.takes[film.index],now=s.time*1000,delta=now-e.at
+        const {e,artId,samples}=film.takes[film.index],now=s.time*1000,delta=now-e.at
         if(delta< -2000/fps+1e-6)return
         const f=p.fighters[e.hero],v=p.fighters[e.target],n=samples.length
         const rain=e.hero===10001,stage=rain?p.rift:p.cast
-        const pose=stage?.root.active?(rain?stage.blade.pose:stage.pose.id===e.hero?stage.pose:null):null
-        const body=rain?stage?.blade.seated:stage?.miniatures.get(e.hero)
+        const pose=stage?.root.active?(rain?stage.blade.pose:stage.pose.id===artId?stage.pose:null):null
+        if(pose&&!rain&&mode==='full'){
+            const pig=stage.pigment
+            const page=pig.node.getComponent(cc.Sprite).spriteFrame
+            if(!pig.ready||!pig.node.activeInHierarchy||!page?.textureLoaded()||
+               page.getTexture()!==__require('HuntPaper').originalSheet(artId)||pig.frame!==pose.frame)
+                film.error='missing drawings '+artId
+            if(pig.revision>1)film.takes[film.index].animated=true
+            if(pig.contact&&stage.scene.dt<17){
+                const sheet=__require('HuntPaper').fieldSheet(artId)
+                if(![pig.field.front,pig.field.back].some(sp=>sp.node.activeInHierarchy&&sp.node.opacity&&
+                    sp.spriteFrame?.getTexture()===sheet))film.error='missing field at impact '+artId
+            }
+            if(![pose.x,pose.y,pose.tipX,pose.tipY].every(Number.isFinite))film.error='broken contact registration '+artId
+        }
+        const body=rain?stage?.blade.seated:null
         const ritual=pose&&body?.clip==='ritual'?body.index:-1
-        const quell=pose&&body?.clip==='quell'?body.index:-1
+        const attack=pose&&artId>0&&!rain?pose.frame:-1
+        const quell=pose&&artId===-1?pose.frame:-1
+        const summon=pose&&artId< -1?pose.frame:-1
         const art=s.hud.portrait
-        const opening=p.cutIn>=0&&art.root.opacity?art.frames.get(e.hero).indexOf(art.painting.spriteFrame):-1
-        const halo=stage?.halo.root.activeInHierarchy?stage.halo.id:0
+        const opening=p.cutIn>=0&&art.root.opacity?art.frames.get(artId).indexOf(art.painting.spriteFrame):-1
+        const halo=stage?.halo?.root.activeInHierarchy?stage.halo.id:0
         const t=Math.round(delta),cel=pose?.cel??-1
-        samples.push({n,t,cel,ritual,quell,opening,halo,ci:+p.cutIn.toFixed(3),black:p.blackout,clip:f.paper.clip,
+        const field=pose&&!rain?stage.pigment.field:null
+        const guardian=field?.spirit.node.active?field.spirit.spriteFrame.getRect():null
+        const palms=guardian?4*Math.floor(guardian.y/313)+Math.floor(guardian.x/313):-1
+        samples.push({n,t,cel,field:field?.frame??-1,palms,attack,ritual,quell,summon,opening,halo,ci:+p.cutIn.toFixed(3),black:p.blackout,clip:f.paper.clip,
             pose:f.paper.index,x:f.node.x,y:f.node.y,z:s.canvas.scaleX,vX:v.node.x,vY:v.node.y,
             angle:v.node.angle,hp:v.hp,hits:p.hits,label:v.tally.node.active?v.tally.string:'',
             tipX:pose?.tipX,tipY:pose?.tipY,actorX:pose?.x,actorY:pose?.y})
         const jpeg=cc.game.canvas.toDataURL('image/jpeg',.965).split(',')[1]
         film.pending++
-        saveFrame(e.hero,n,jpeg).catch(err=>film.error=String(err)).finally(()=>film.pending--)
+        saveFrame(artId,n,jpeg).catch(err=>film.error=String(err)).finally(()=>film.pending--)
         if(now>=e.end+30)film.done=++film.index===film.takes.length
     })
 }
 
-function verify({samples,e,illustrated},mode){
-    const id=e.hero
+function verify({samples,e,illustrated,artId:id,animated},mode){
+    if(mode==='full'&&illustrated&&id!==10001){
+        assert.deepEqual([...new Set(samples.filter(s=>s.field>=0).map(s=>s.field))],[0,1,2,3,4,5,6,7],id+' field exposures')
+        assert.deepEqual([...new Set(samples.filter(s=>s.palms>=0).map(s=>s.palms))],
+            id===10002?[0,1,2,3,4,5,6,7]:[],id+' guardian exposure mismatch')
+        assert(samples.every(s=>s.z<=samples[0].z*1.05),id+' close-up covered the board')
+        assert(animated,id+' missing cel changes in wide shot')
+    }
     const opening=samples.filter((s,i)=>s.opening>=0&&s.opening!==samples[i-1]?.opening).map(s=>s.opening)
     assert.equal(opening.length,7,id+' incomplete portrait')
     assert.deepEqual(opening.filter(i=>i!==6),[0,1,2,3,4,5],id+' portrait out of order')
-    if(id===-1){
-        assert.deepEqual(opening,[0,1,2,3,6,4,5],'missing axe closeup')
+    if(id<0){
+        assert.equal(e.hero,-1)
+        assert.deepEqual(opening,god(id).order,id+' incorrect closeup')
+        assert.equal(e.hits.length,god(id).beats)
         const hold=samples.filter(s=>s.ci>=0)
         assert(Math.abs(hold.length-fps*1.05)<=1,'incorrect giant opening length')
         assert(hold.every(s=>s.t===hold[0].t&&s.hp===hold[0].hp),'report advanced during the giant opening')
     }
-    const active=mode==='full'&&id>0
+    const active=mode==='full'&&id===10001
     assert(samples.every(s=>!s.halo||active&&s.halo===id),id+' stale halo')
     assert(samples.findIndex(s=>s.t>=0)<=2&&samples.filter(s=>s.t>=e.end-e.at).length<=6,id+' excess head or tail')
     if(mode==='clean')assert(samples.every(s=>!s.label),id+' damage overlay in clean take')
     const changed=samples.filter((s,i)=>i&&s.hp!==samples[i-1].hp)
     assert.equal(changed.length,e.hits.length,id+' missed a hit')
     if(illustrated){
-        const clip=id>0?'ritual':'quell',count=id>0?24:26
+        const mobile=id>0&&id!==10001,clip=mobile?'attack':clipFor(id),count=id===10001?posesFor(id):12
         const steps=samples.filter(s=>s[clip]>=0).map(s=>s[clip])
-        assert(samples.every(s=>s[id>0?'quell':'ritual']===-1),id+' wrong casting clip')
+        for(const other of ['ritual','quell','summon','attack'])if(other!==clip)assert(samples.every(s=>s[other]===-1),id+' wrong casting clip')
         assert(new Set(steps).size>=8&&steps.every((n,i)=>n<count&&(!i||n>=steps[i-1])),id+' stalled or reversed '+clip)
         assert(changed[0][clip]>steps[0]&&changed[0][clip]<steps.at(-1),id+' missing wind-up or recovery')
-        if(id===-1){
-            assert.equal(changed.length,3)
-            assert(changed.every((s,i)=>Math.abs(s.quell-[10,15,20][i])<=1),'wrong axe phase on hit')
+        if(id!==10001){
+            assert.deepEqual([...new Set(steps)],Array.from({length:12},(_,i)=>i),id+' missing painted exposure')
+            assert.equal(changed[0][clip],5,id+' incorrect first contact')
+            if(changed.length>1)assert.equal(changed.at(-1)[clip],9,id+' incorrect last contact')
         }
         const keys=samples.filter((s,i)=>s.cel>=0&&samples[i-1]?.cel!==s.cel)
         assert.deepEqual(keys.map(s=>s.cel),[0,1,2,3],id+' missing or repeated charge phase')
@@ -166,8 +201,8 @@ function verify({samples,e,illustrated},mode){
     })
 }
 
-async function shoot(browser,actors,mode){
-    const battle=report(actors),formation={team:battle.team,cells:battle.cells}
+async function shoot(browser,actors,opponent,mode){
+    const battle=report(actors,undefined,opponent),formation={team:battle.team,cells:battle.cells}
     const page=await browser.newPage({viewport:{width:1440,height:720},isMobile:true,hasTouch:true,serviceWorkers:'block'})
     const dirs=new Map(actors.map(id=>[id,path.join(output,String(id)+(mode==='clean'?'-clean':''))]))
     const errors=[]
@@ -188,7 +223,7 @@ async function shoot(browser,actors,mode){
         await page.addInitScript(formation=>{
             if(window!==top||!/^https?:$/.test(location.protocol))return
             localStorage.setItem('modu.hunt.formation.1',JSON.stringify(formation))
-            localStorage.setItem('modu.hunt.theatre.1','full')
+            localStorage.setItem('modu.hunt.portraits.1','on')
         },formation)
         await page.goto(url)
         await page.waitForFunction(()=>window.__require&&window.cc&&cc.find&&cc.find('Canvas/lineBtn')?.activeInHierarchy&&__require('AssetManager').default.getPrefab('awardPanel'))
@@ -200,7 +235,7 @@ async function shoot(browser,actors,mode){
             }
         })
         await page.waitForFunction(()=>castButton('loginBtn')&&__require('InkEvolution').onlineJade())
-        for(const name of ['loginBtn','huntMenu','tier2','huntStart']){
+        for(const name of ['loginBtn','turnHome','huntMenu','region'+battle.region,'tier2','huntStart']){
             await page.waitForFunction(k=>!!castButton(k),name)
             if(name==='huntStart')await page.evaluate(record,{mode,fps,actors})
             const [x,y]=await page.evaluate(k=>{
@@ -215,10 +250,11 @@ async function shoot(browser,actors,mode){
         assert.deepEqual(errors,[])
         const {error,takes,size}=await page.evaluate(()=>film)
         assert(!error,error)
-        for(const take of takes){
-            const contacts=verify(take,mode),id=take.e.hero,dir=dirs.get(id)
-            const actor=battle.units.find(u=>u.id===id)
-            fs.writeFileSync(path.join(dir,'samples.json'),JSON.stringify({...take,actor,size,mode,fps,trim:0,contacts}))
+        for(const [i,take] of takes.entries()){
+            const contacts=verify(take,mode),id=take.artId,dir=dirs.get(id)
+            assert.equal(id,actors[i])
+            const actor=battle.units.find(u=>u.id===take.e.hero)
+            fs.writeFileSync(path.join(dir,'samples.json'),JSON.stringify({...take,region:battle.region,actor,size,mode,fps,trim:0,contacts}))
             console.log(mode,id,actor.name,take.samples.length,'frames, contacts',contacts.map(h=>h.frame).join(','))
         }
         return takes
@@ -228,6 +264,17 @@ async function shoot(browser,actors,mode){
     }finally{await page.close()}
 }
 
+// One guest report per region. Keep Shen and the original axe duel in
+// Wanjian even when a subset is requested in a different order.
+function squads(ids){
+    const groups=new Map(),people=ids.filter(i=>i>0&&i!==10001)
+    if(ids.includes(10001))people.unshift(10001)
+    const opponents=[-1,...gods.filter(g=>g.id!==-1).map(g=>g.id)]
+    for(let i=0;i<people.length;i+=4)groups.set(opponents[i/4],people.slice(i,i+4))
+    for(const id of ids)if(id<0)groups.set(id,[...(groups.get(id)||[]),id])
+    return groups
+}
+
 async function main(){
     assert(local(url)&&/^https?:/.test(url),'Use a loopback BRUSH_URL')
     assert(ids.every(id=>cast.has(id))&&new Set(ids).size===ids.length,'Unknown or duplicate CAST_IDS')
@@ -235,11 +282,8 @@ async function main(){
     const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
     const start=Date.now()
     try{
-        const people=ids.filter(i=>i>0),enemies=ids.filter(i=>i<0)
-        for(let i=0;i<Math.max(1,people.length);i+=4){
-            const actors=people.slice(i,i+4)
-            if(!i)actors.push(...enemies)
-            const shots=await Promise.all(modes.map(mode=>shoot(browser,actors,mode)))
+        for(const [opponent,actors] of squads(ids)){
+            const shots=await Promise.all(modes.map(mode=>shoot(browser,actors,opponent,mode)))
             if(shots.length===2){
                 const motion=takes=>takes.map(t=>t.samples.map(({label,halo,...pose})=>pose))
                 assert.deepEqual(motion(shots[0]),motion(shots[1]),'Clean and full timings differ')
@@ -248,5 +292,5 @@ async function main(){
         console.log(ids.length*modes.length,'takes in',((Date.now()-start)/1000).toFixed(1),'s',output)
     }finally{await browser.close()}
 }
-module.exports={report}
+module.exports={report,squads}
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1})

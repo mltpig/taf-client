@@ -1,21 +1,23 @@
 import {tables,uiCopy,formatCopy} from "./ModuTables"
 import {glyph} from "./BrushGlyph"
-import {detailPage,sweep} from "./BrushPreview"
-import {onlineJade} from "./InkEvolution"
-import {openEvolution} from "./BrushEvolution"
-import {openFormation} from "./HuntFormation"
+import {detailPage} from "./BrushPreview"
+import {huntRules,turnImpact,huntReview,chaseSummary,firstReward,jadeMilestone} from "./JadeService"
+import {setProgress} from "./InkEvolution"
+import {openEvolution,openJadeJourney} from "./BrushEvolution"
+import {awardName} from "./JadeJourney"
+import {guardsFront,openFormation,loadFormation} from "./HuntFormation"
 import BrushReport from "./BrushReport"
 import BrushScene from "./BrushScene"
 import { WAVES, best, books, trials } from "./BrushTypes"
-import { box, button, picture, text } from "./BrushUi"
+import { box, button, picture, plaque, text } from "./BrushUi"
 
-const ivory="#FFF0CB", gold="#F4D48D", ink="#112F33", red="#B63721",pine="#1B4844"
+const ivory="#FFF0CB", gold="#F4D48D", ink="#182640", red="#962E27",pine="#1B534B"
 const num="一二三四五六七八九"
 
 export function key(p:cc.Node,id:string,title:string,x:number,y:number,w:number,h:number,act:()=>void,hot=false) {
     const n=button(p,id,x,y,w,h,act)
-    sweep(n,hot?red:ink)
-    return text(n,title,0,1,w-35,28,ivory,true)
+    plaque(n,0,0,w,h,hot?"red":"ink")
+    return text(n,title,0,1,w-35,29,hot?ivory:gold,true)
 }
 
 export function lines(p:cc.Node,title:string,x:number,y:number,w:number,size:number,h:number,tint=ink){
@@ -30,9 +32,9 @@ export default class BrushSheets {
     sheet:cc.Node
     private trial=trials.find(r=>r.id===this.s.plan.trial)
     constructor(private s:BrushScene,private root:cc.Node,private refresh:()=>void){
-        cc.resources.load(["inkStage/plainXuan","inkScroll/river4"],cc.SpriteFrame)
+        cc.resources.load("inkStage/moonAction",cc.SpriteFrame)
     }
-    private modal(title:string,subtitle:string,loose=false){
+    private modal(title:string,subtitle:string,layout:"paper"|"risk"|"study"="paper"){
         if(!this.s.fm.isPause)this.s.fm.pauseGame()
         if(this.sheet){
             // Retire the previous inputs synchronously, even on a double tap.
@@ -43,24 +45,21 @@ export default class BrushSheets {
             const n=this.sheet=box(this.root,"brushModal",0,0,6000,4000)
             n.addComponent(cc.BlockInputEvents)
             const g=n.addComponent(cc.Graphics)
-            g.fillColor=cc.color(5,24,27,243)
+            g.fillColor=cc.color(8,14,31,236)
             g.rect(-3000,-2000,6000,4000)
             g.fill()
         }
         const p=box(this.sheet,"paper",0,0,1208,638)
-        if(!loose){
-            picture(p,"plainXuan",0,0,1208,638)
-            picture(p,"inkScroll/river4",0,0,1208,638).opacity=41
-        }else{
-            const paper=box(p,"album",0,-21,2200,495)
-            const g=paper.addComponent(cc.Graphics)
-            g.fillColor=cc.color(251,241,219);g.rect(-1100,-247,2200,494);g.fill()
-            picture(paper,"plainXuan",0,0,2200,495)
-            picture(paper,"inkScroll/river4",0,0,1640,495).opacity=68
+        const loose=layout!=="paper"
+        if(!loose)plaque(p,0,0,1208,638,"paper")
+        if(title){
+            const y=loose?298:269
+            const w=Math.max(420,Math.min(876,title.length*60+216))
+            if(loose)picture(p,"moonAction",0,y,w,98)
+            text(p,title,0,y,w*.65,43,loose?ivory:red,true)
         }
-        if(title)text(p,title,0,loose?299:255,loose?590:1060,loose?47:51,loose?ivory:red,true)
-        if(subtitle)text(p,subtitle,0,loose?251:198,loose?570:1060,loose?26:28,loose?ivory:pine,true)
-        if(loose&&this.s.wave<WAVES){
+        if(subtitle)text(p,subtitle,0,loose?236:199,1090,27,loose?gold:pine,true)
+        if(layout==="risk"&&this.s.wave<WAVES){
             glyph(p,"wave",-370,-310,39,gold)
             text(p,formatCopy(uiCopy.BrushSheets.modal, (this.s.wave+1), this.s.chapter.preview(this.s.wave+1)),21,-310,725,27,ivory)
         }
@@ -74,20 +73,23 @@ export default class BrushSheets {
         this.refresh()
     }
     private choice(page:cc.Node,id:string,x:number,chase:boolean){
-        return button(page,id,x,-21,512,486,()=>{
+        const n=button(page,id,x,-31,518,474,()=>{
             if(!this.sheet||!page.activeInHierarchy||this.s.ended||page.getChildByName("brushCardInfo"))return
             page.active=false
             this.s.pickRisk(chase)
             this.resume()
         })
+        plaque(n,0,0,n.width,n.height,"paper")
+        return n
     }
     private describe(n:cc.Node,name:string,who:string,title:string,hint:string,desc:string[],label:string,icon:"shield"|"boss"){
-        text(n,name,-10,182,n.width-132,44,ink,true)
-        text(n,who,0,132,n.width-58,27,pine,true)
+        text(n,name,0,178,n.width-150,44,ink,true)
+        text(n,who,0,128,n.width-58,27,pine,true)
         text(n,title,0,-61,n.width-50,34,ink,true)
         text(n,hint,0,-104,n.width-42,26,red,true)
-        const action=sweep(box(n,"claim",0,-179,257,82),ink)
-        glyph(action,"check",-65,0,39,ivory)
+        const action=box(n,"claim",0,-175,257,78)
+        plaque(action,0,0,257,78,icon==="boss"?"red":"jade")
+        glyph(action,icon,-70,0,42,gold)
         text(action,label,25,0,132,34,ivory,true)
         const info=button(n,n.name+"Info",n.width/2-50,178,91,100,()=>{
             if(n.activeInHierarchy)detailPage(n.parent,name,[who,...desc],undefined,{label,icon,confirm:()=>n.emit("click")})
@@ -96,10 +98,9 @@ export default class BrushSheets {
     }
     risk(){
         const s=this.s,full=s.life>=tables.progression.life
-        const page=this.modal(uiCopy.BrushSheets.risk,formatCopy(uiCopy.BrushSheets.risk2, s.life, tables.progression.life),true)
-        const dock=this.choice(page,"brushRest",-269,false)
-        const hunt=this.choice(page,"brushChase",269,true)
-        sweep(box(page,"divider",0,-21,393,3),"#93866D").angle=90
+        const page=this.modal(uiCopy.BrushSheets.risk,formatCopy(uiCopy.BrushSheets.risk2, s.life, tables.progression.life),"risk")
+        const dock=this.choice(page,"brushRest",-282,false)
+        const hunt=this.choice(page,"brushChase",282,true)
         const action=full?(s.shield?uiCopy.BrushSheets.risk3:uiCopy.BrushSheets.risk4):uiCopy.BrushSheets.risk5
         for(let i=0;i<tables.progression.life;i++){
             const x=(i-(tables.progression.life-1)/2)*57
@@ -132,12 +133,13 @@ export default class BrushSheets {
     }
     study(risk:boolean){
         const s=this.s,v=s.voyage,c=uiCopy.Martial
-        const page=this.modal(c.title,formatCopy(c.sub,s.wave,tables.martial.fusionLevel))
+        const page=this.modal(c.title,formatCopy(c.sub,s.wave,tables.martial.fusionLevel),"study")
         const options=v.options()
-        const width=Math.min(348,1090/options.length)
+        const width=Math.min(382,1180/options.length)
+        const symbols:Record<string,string>={blade:"sword",snow:"snow",thunder:"bolt",flame:"fire",echo:"team"}
         options.forEach((k,i)=>{
             const level=v.study[k.id]||0,move=k.steps[level]
-            const card=button(page,"study"+i,(i-(options.length-1)/2)*width,0,width-10,335,()=>{
+            const card=button(page,"study"+i,(i-(options.length-1)/2)*width,-18,width-20,440,()=>{
                 if(!page.activeInHierarchy)return
                 page.active=false
                 s.studyArt(k.id)
@@ -147,19 +149,21 @@ export default class BrushSheets {
             const combos=v.fused({...v.study,[k.id]:level+1}).filter(f=>!v.fusions.includes(f))
             const next=tables.martial.fusions.find(f=>f.needs.includes(k.id)&&f.needs.some(id=>id!==k.id&&!v.study[id]))
             const other=next&&tables.martial.skills.find(a=>a.id!==k.id&&next.needs.includes(a.id))
-            const w=width-32
-            text(card,move.mode==="echo"?c.shadow:formatCopy(c.level,k.name,level+1),0,135,w,26,pine,true)
-            text(card,move.name,0,85,w,42,red,true)
-            text(card,k.hint,0,34,w,25,ink,true)
-            text(card,move.mode==="echo"?c.shadowCast:formatCopy(c.stats,move.cooldown,Math.round(move.damage*100)),0,-5,w,24,pine)
-            text(card,move.mode==="echo"?c.shadowCount:formatCopy(c.targets,move.targets,move.beats),0,-39,w,23,pine)
-            text(card,combos.length?formatCopy(c.fuse,combos.map(f=>f.name).join(" · ")):other?formatCopy(c.preview,other.name,next.name):formatCopy(c.unlock,tables.martial.fusionLevel),0,-78,w,25,red,true)
-            key(card,"learn"+i,c.choose,0,-137,w-52,71,()=>card.emit("click"),!!combos.length)
-            if(i)sweep(box(card,"line",-width/2,0,290,2),"#A68457").angle=90
+            plaque(card,0,0,card.width,card.height,"paper")
+            const w=card.width-46
+            glyph(card,symbols[k.id]||"burst",0,175,46,red)
+            text(card,move.mode==="echo"?c.shadow:formatCopy(c.level,k.name,level+1),0,130,w-55,26,pine,true)
+            text(card,move.name,0,86,w,40,ink,true)
+            text(card,k.hint,0,42,w,25,ink,true)
+            text(card,move.mode==="echo"?c.shadowCast:formatCopy(c.stats,move.cooldown,Math.round(move.damage*100)),0,8,w,24,pine)
+            text(card,move.mode==="echo"?c.shadowCount:formatCopy(c.targets,move.targets,move.beats),0,-24,w,23,pine)
+            text(card,v.bonus(k.id,level+1),0,-56,w,24,pine,true)
+            text(card,combos.length?formatCopy(c.fuse,combos.map(f=>f.name).join(" · ")):other?formatCopy(c.preview,other.name,next.name):formatCopy(c.unlock,tables.martial.fusionLevel),0,-91,w-22,25,red,true)
+            key(card,"learn"+i,c.choose,0,-158,Math.min(188,w),69,()=>card.emit("click"),!!combos.length)
         })
         const names=v.moves.map(x=>x.name)
-        text(page,names.length?formatCopy(c.owned,names.join(" · ")):c.empty,v.refresh?-130:0,-241,v.refresh?830:1050,25,pine,true)
-        if(v.refresh)key(page,"studyRefresh",formatCopy(c.replace,v.refresh),418,-239,243,78,()=>{
+        text(page,names.length?formatCopy(c.owned,names.join(" · ")):c.empty,v.refresh?-130:0,-293,v.refresh?840:1050,26,ivory,true)
+        if(v.refresh)key(page,"studyRefresh",formatCopy(c.replace,v.refresh),433,-293,248,76,()=>{
             if(!page.activeInHierarchy)return
             v.refresh--
             this.study(risk)
@@ -167,8 +171,42 @@ export default class BrushSheets {
     }
     private huntResult(win:boolean){
         const s=this.s,v=s.voyage,c=uiCopy.Hunt,j=tables.jade
-        const page=this.modal(!v.saved?c.failed:win?c.won:s.plan.hunt.reason==="wipe"?c.wiped:c.lost,formatCopy(c.result,v.area.name,v.tier.name,(Math.round(s.time*10)/10).toFixed(1),s.playback.kills,s.playback.round))
-        if(win&&v.saved){
+        const battle=s.plan.hunt,rules=huntRules(),legacy=battle.team.length<rules.team.length
+        const page=this.modal(!v.saved?c.failed:win?c.won:s.plan.hunt.reason==="wipe"?c.wiped:c.lost,formatCopy(c.result,v.area.name,v.tier.name,(battle.durationMs/1000).toFixed(2),s.playback.kills,s.playback.round))
+        const review=huntReview(battle),copy=uiCopy.JadeJourney,first=firstReward()
+        const deferred=review?.deferred&&first?.status==="available"
+        const rule=first?.rule
+        const canFit=rule&&setProgress(rule.hero,rule.set,rule.grade).fit>0
+        if(review&&v.saved){
+            const left=-286,right=276
+            if(win){
+                text(page,formatCopy(c.drop,v.loot.length,v.dust),left,131,506,28,pine,true)
+                v.loot.forEach((x,i)=>{
+                    const detail=x.sub.map((a,b)=>j.stats[a].name+"+"+x.roll[b]+"%").join(" ")
+                    text(page,awardName({item:x,dust:0})+"　"+detail,left,78-i*48,520,25,j.grades[x.grade].color,true)
+                })
+                if(review.extra){
+                    text(page,formatCopy(deferred?copy.reserved:copy.supplement,awardName(review.extra)),left,11,530,27,red,true).node.name="huntSupplement"
+                }
+            }else{
+                text(page,formatCopy(c.outcome,s.playback.hp,battle.hp),left,126,526,28,red,true)
+                text(page,formatCopy(c.counterHint,rules.regions[battle.region].advice),left,58,526,26,ink,true)
+                text(page,!guardsFront(battle)?formatCopy(c.guardHint,rules.guardSeat):c.upgrade,left,0,526,24,pine,true)
+            }
+            const delta=review.deltaMs,sec=(ms:number)=>(Math.abs(ms)/1000).toFixed(2)
+            const comparison=review.previousMs?formatCopy(copy.record,sec(review.previousMs))+
+                (win?"　"+(delta?formatCopy(delta<0?copy.faster:copy.slower,sec(delta)):copy.same):""):win?copy.new:""
+            text(page,comparison,right,131,541,28,pine,true).node.name="huntRecord"
+            const rows=chaseSummary(battle)
+            rows.slice(0,2).forEach((row,i)=>{
+                const name=battle.units.find(u=>u.id===row.hero).name
+                text(page,formatCopy(copy.recap,name,row.set,row.pieces,row.hits,row.damage),right,76-i*48,540,25,ink,true).node.name="huntChase"+i
+            })
+            if(!rows.length&&review.extra?.item)text(page,deferred?copy.ready:formatCopy(canFit?copy.prompt:copy.equipHint,j.thresholds[1]),right,62,510,24,ink,true)
+            if(rows.length>2)text(page,formatCopy(copy.total,rows.reduce((n,v)=>n+v.hits,0),turnImpact(battle).chase),right,-17,524,24,ink,true)
+            const changes=[review.formationChanged&&copy.team,review.gearChanged&&copy.gear,review.rulesChanged&&copy.rules].filter(Boolean)
+            if(review.previousMs)text(page,changes.length?formatCopy(copy.changed,changes.join("、")):copy.unchanged,0,-76,1065,24,ink).node.name="huntChanges"
+        }else if(win&&v.saved){
             text(page,formatCopy(c.drop,v.loot.length,v.dust),0,123,819,33,pine,true)
             const width=Math.min(328,1030/v.loot.length)
             v.loot.forEach((x,i)=>{
@@ -178,58 +216,67 @@ export default class BrushSheets {
                 text(page,x.sub.map((a,b)=>j.stats[a].name+"+"+x.roll[b]+"%").join(" "),at,-69,width-12,23,ink)
             })
         }else{
-            glyph(page,"boss",0,60,100,red)
-            text(page,!v.saved?c.error:c.hint,0,-54,935,32,ink,true)
+            glyph(page,"boss",0,92,85,red)
+            if(v.saved){
+                const hint=legacy?c.nextParty:!guardsFront(battle)?formatCopy(c.guardHint,rules.guardSeat):c.upgrade
+                text(page,formatCopy(c.outcome,s.playback.hp,battle.hp),0,12,991,30,red,true)
+                text(page,formatCopy(c.counterHint,rules.regions[battle.region].advice),0,-41,1020,29,ink,true)
+                text(page,hint,0,-87,987,27,pine,true)
+            }else text(page,c.error,0,-54,935,32,ink,true)
         }
-        let formation={team:s.plan.hunt.team,cells:s.plan.hunt.cells}
-        key(page,"huntExit",c.exit,-425,-210,220,90,()=>s.leave())
+        if(v.saved){
+            const totals=turnImpact(battle)
+            if(!legacy){
+                const counts=(["guard","block","dodge","immune","crit"] as const).map(key=>battle.events.filter(e=>e[key]).length)
+                text(page,formatCopy(c.traits,...counts),-226,-132,638,24,pine,true).node.name="huntTraits"
+            }
+            const recap=text(page,formatCopy(c.impact,totals.chase,totals.echo),legacy?0:324,-132,421,24,ink,true)
+            recap.node.name="turnImpact"
+        }
+        const journey=review&&v.saved&&first
+        key(page,"huntExit",c.exit,journey?-472:-425,journey?-222:-210,journey?176:220,journey?84:90,()=>s.leave())
         if(!v.saved){
             key(page,"huntSave",c.retry,363,-210,289,94,()=>s.settleHunt(),true)
             return
         }
-        key(page,"brushEvolution",uiCopy.Jade.title,-154,-210,244,90,()=>openEvolution(page,formation.team))
-        key(page,"huntReform",c.reform,128,-210,246,90,()=>{
-            openFormation(page,formation,false,(value,go)=>{
-                formation=value
-                if(go)s.again(formation)
+        if(journey){
+            const refresh=()=>this.huntResult(win)
+            const goal=first.status==="available"?copy.claim:canFit?formatCopy(copy.wearNow,j.sets[rule.set].name):copy.entry
+            key(page,"brushEvolution",uiCopy.Jade.title,-276,-222,186,84,()=>openEvolution(page,loadFormation().team,refresh))
+            key(page,"huntJourney",goal,-57,-222,229,84,()=>openJadeJourney(page,refresh))
+            if(!this.reviewedHunt){this.reviewedHunt=true;jadeMilestone("reviewed")}
+        }else key(page,"brushEvolution",uiCopy.Jade.title,-154,-210,244,90,()=>openEvolution(page,loadFormation().team))
+        key(page,"huntReform",c.reform,journey?182:128,journey?-222:-210,journey?216:246,journey?84:90,()=>{
+            openFormation(page,loadFormation(),false,s.plan.hunt.region,(_,go)=>{
+                if(go)s.again()
             })
         })
-        key(page,"huntAgain",c.again,421,-210,261,90,()=>s.again(formation),true)
+        key(page,"huntAgain",c.again,journey?435:421,journey?-222:-210,journey?250:261,journey?84:90,()=>s.again(),true)
     }
+    private reviewedHunt=false
     result(win:boolean) {
         if(this.s.plan.hunt)return this.huntResult(win)
         const s=this.s,practice=s.practice,trial=this.trial
         const chapter=(s.practice?uiCopy.BrushSheets.result:formatCopy(uiCopy.BrushSheets.result2, num[s.plan.chapter-1]||String(s.plan.chapter), s.title))+uiCopy.BrushSheets.result3+s.wave+uiCopy.BrushSheets.result4
         const heading=(trial?formatCopy(uiCopy.BrushSheets.result5, trial.name):"")+chapter+uiCopy.BrushSheets.result6+s.life+" / "+tables.progression.life
         const page=this.modal(win?uiCopy.BrushSheets.result7:uiCopy.BrushSheets.result8,heading)
-        glyph(page,win?"trophy":"crack",win?-242:-164,255,61,red)
-        const ticket=box(page,"ticket",-381,practice?0:65,229,229)
-        const window=box(ticket,"picture",0,0,222,222)
+        const ticket=box(page,"ticket",-392,practice?0:61,215,215)
+        const window=box(ticket,"picture",0,0,210,210)
         window.addComponent(cc.Mask).type=cc.Mask.Type.ELLIPSE
         const bank=picture(window,"inkStage/leaf"+s.plan.chapter,0,0,262,222)
         if(!win)bank.color=cc.color(154,173,163)
         const score=best(s.plan.trial||s.plan.chapter)
         const seal=win?formatCopy(uiCopy.BrushSheets.result9, score.wins):formatCopy(uiCopy.BrushSheets.result10, score.wave)
-        const caption=sweep(box(ticket,"caption",0,-87,231,54),ink)
+        const caption=box(ticket,"caption",0,-85,236,52)
+        plaque(caption,0,0,236,52)
         text(caption,practice?uiCopy.BrushSheets.result11:trial?seal:s.victim+(win?uiCopy.BrushSheets.result12:uiCopy.BrushSheets.result13),0,0,217,27,ivory,true)
-        let guidance:cc.Label
-        if(!practice){
-            const entry=button(page,"brushEvolution",-381,-88,365,78,()=>{
-                if(s.ended)openEvolution(page,s.plan.team,()=>{
-                    if(guidance)guidance.string=s.rivers?s.advice:(s.inkHint||detail)
-                },s.inkPick||s.plan.team[0])
-            })
-            glyph(entry,"drop",-148,0,36,pine)
-            text(entry,onlineJade()?uiCopy.Jade.source:formatCopy(uiCopy.BrushSheets.result14, s.inkEarned),-56,0,154,26,ink,true)
-            text(entry,uiCopy.BrushSheets.result15,78,0,113,28,red,true)
-            glyph(entry,"arrow",148,0,32,red)
-        }
+        if(!practice)lines(page,s.voyage.talents.slice(0,3).join(" · ")||formatCopy(uiCopy.Tower.study,tables.martial.waves[0]),-392,-87,356,23,78,pine)
         const cause=s.cause||(win?uiCopy.BrushSheets.result16:uiCopy.BrushSheets.result17)
         const stats=formatCopy(uiCopy.BrushSheets.result18, s.kills, s.casts, s.combos)
         const detail=s.workshop?formatCopy(uiCopy.BrushSheets.result19, s.schools.branches.filter(Boolean).length, s.workshop.rushes):s.note||formatCopy(uiCopy.BrushSheets.result20, s.heroes.length)
         if(s.rivers&&!practice){
             text(page,cause,165,127,790,35,win?ink:red,true)
-            guidance=text(page,s.advice,165,75,761,28,pine,true)
+            text(page,s.advice,165,75,761,28,pine,true)
             s.merits.forEach((m,i)=>{
                 const x=165+(i-1)*246
                 const mark=picture(page,m.earned?"sealRed":"dragonDisc",x,-6,91,86)
@@ -248,7 +295,7 @@ export default class BrushSheets {
         }else{
             lines(page,cause,165,76,746,34,119,win?ink:red)
             text(page,stats,165,-146,686,27,pine,true)
-            guidance=lines(page,s.inkHint||(trial?detail+"\n"+trial.hint:detail),165,-38,717,27,trial?102:87,pine)
+            lines(page,(trial?detail+"\n"+trial.hint:detail),165,-38,717,27,trial?102:87,pine)
         }
         const wave=!practice&&s.plan.pact==="none"
         const next=win&&!practice
@@ -256,10 +303,10 @@ export default class BrushSheets {
         let x=(1-count)*step/2
         const action=(id:string,label:string,run:()=>void,kind:string,hot=false)=>{
             const w=Math.min(246,step-17)
-            const b=button(page,id,x,-239,w,93,run)
-            if(hot)sweep(b,red)
-            glyph(b,kind,hot?33-w/2:-51,0,hot?40:35,hot?ivory:pine)
-            text(b,label,22,0,w-67,hot?33:30,hot?ivory:ink,true)
+            const b=button(page,id,x,-238,w,86,run)
+            if(hot)plaque(b,0,0,w,86,"red")
+            glyph(b,kind,-Math.min(w/2-34,18+label.length*15),0,hot?38:34,hot?gold:pine)
+            text(b,label,22,0,w-67,hot?32:29,hot?ivory:ink,true)
             x+=step
         }
         action("brushLeave",uiCopy.BrushSheets.result26,()=>s.leave(),"back")

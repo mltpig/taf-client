@@ -16,12 +16,12 @@ const preserved = new Map([
 ])
 const saves = new Map(preserved)
 saves.set(old, JSON.stringify({ink:999,first:true,heroes:{[hero]:4}}))
-let quota = false, seed = 97
+let seed = 97
 const rng = Object.create(Math)
 rng.random = () => (seed=seed*16807%2147483647)/2147483647
 const localStorage = {
     getItem:k=>saves.get(k)??null,
-    setItem(k,v){if(quota)throw Error('quota');saves.set(k,v)},
+    setItem(k,v){saves.set(k,v)},
     removeItem:k=>saves.delete(k)
 }
 const cc = {_decorator:{ccclass:t=>t},v2:(x,y)=>({x,y}),sys:{localStorage}}
@@ -35,113 +35,110 @@ function load(name,prefix='module/pve/'){
     new Function('cc','exports','require','Math',js)(cc,out,id=>loaded[id.split('/').pop()]||{},rng)
     return out
 }
-const ink=load('InkEvolution')
+const ink=load('InkEvolution'),kit=load('MartialKit')
 const {Voyage}=load('Voyage')
 load('BrushField')
 const MartialBattle=load('MartialBattle').default
 const sum=ns=>ns.reduce((a,b)=>a+b,0)
-const item=uid=>ink.ledger().bag.find(x=>x.uid===uid)
-const owned=id=>ink.ledger().bag.filter(x=>x.owner===id)
-const unchanged=()=>{for(const [k,v] of preserved)assert.equal(saves.get(k),v)}
+// A forged pre-migration ledger must never supply UI state or combat bonuses.
+// Actual crafting, ownership, upgrades and refunds run in Go (ledger_test.go).
+const forged=JSON.stringify({next:91,dust:99999,bag:[],plans:{},best:{0:3}})
+saves.set(key,forged)
+const unchanged=()=>{
+    for(const [k,v] of preserved)assert.equal(saves.get(k),v)
+    assert.equal(saves.get(key),forged)
+}
 assert(!saves.has(old))
 unchanged()
-assert.equal(ink.ledger().bag.length,j.starter)
-assert.equal(ink.ledger().bag.filter(x=>x.owner).length,0)
+assert(!ink.onlineJade())
+assert.equal(ink.ledger().bag.length,0)
 assert.equal(ink.ledger().dust,0)
-assert.equal(ink.rankOf(hero),j.baseKit)
-assert.equal(ink.pathOf(hero),0)
-assert.equal(ink.craft(0,0,0),false)
-assert.equal(ink.outfit(hero,'load'),false)
-assert.equal(ink.manage(-1,hero,'equip'),false)
+assert.equal(kit.rankOf(hero),m.baseKit)
+assert.equal(kit.pathOf(hero),0)
+for(const op of ['deposit','roll','manage','craft','outfit'])assert.equal(ink[op],undefined)
 
-// Per-slot ownership, free transfers, loadout isolation, set thresholds,
-// upgrade rolls, exact crafting costs, shelving and recycling.
+function serverProfile(owner=0,count=j.starter){
+    const bag=Array.from({length:count},(_,slot)=>({
+        uid:slot+1,set:j.starterSet,slot,owner,grade:0,level:0,sub:[0],roll:[j.boost]
+    }))
+    return {next:count+1,dust:0,plans:{},best:{},bag}
+}
+const starter=serverProfile()
+ink.setRemote({profile:starter,bonuses:{}})
+assert(ink.onlineJade())
+assert.equal(ink.ledger().bag.length,j.starter)
+assert.throws(()=>ink.setRemote({profile:{...starter,bag:[starter.bag[0],starter.bag[0]]},bonuses:{}}))
+assert.deepEqual(ink.ledger(),starter)
+
+// Turn bonuses distinguish base hits, ultimates, dormant chase rolls and
+// equal-damage echoes. A try-on never writes or transfers another hero's gear.
 {
-    const set=j.starterSet, grade=j.grades.length-1, g=j.grades[grade]
-    const full=j.slots.map((_,slot)=>ink.roll(set,slot,grade))
-    const first=ink.ledger().next
-    assert(ink.deposit(full,sum(j.cost)+g.price))
-    for(let i=0;i<full.length;i++){
-        assert(ink.manage(first+i,hero,'equip'))
-        assert.equal(owned(hero).length,i+1)
-        assert.equal(ink.bonuses(hero).effects.length,j.thresholds.slice(1).filter(n=>n<=i+1).length)
-        const attack=owned(hero).reduce((v,x)=>v+g.main+x.sub.reduce((n,s,k)=>n+(j.stats[s].id==='attack'?x.roll[k]:0),0),0)
-        const bonus=i+1>=j.thresholds[0]?j.sets[set].bonus:0
-        assert(Math.abs(ink.bonuses(hero).stats.attack-(attack/100+bonus))<1e-10)
-    }
-    assert(ink.outfit(hero,'save'))
-    assert(!ink.manage(first,hero,'recycle'))
-    assert(!ink.manage(first,other,'remove'))
-    assert(ink.manage(first,other,'equip'))
-    assert(ink.outfit(hero,'auto'))
-    assert.equal(item(first).owner,other)
-    assert(!ink.outfit(hero,'load'),'do not take items equipped by another hero')
-    assert(ink.manage(first,other,'remove'))
-    assert(ink.outfit(hero,'load'))
-    assert.equal(owned(hero).length,j.slots.length)
-    const sub=sum(item(first).roll)
-    for(let n=0;n<j.cost.length;n++){
-        const start=ink.ledger().dust
-        assert(ink.manage(first,hero,'upgrade'))
-        assert.equal(ink.ledger().dust,start-j.cost[n])
-        assert.equal(item(first).level,n+1)
-        assert.equal(sum(item(first).roll),sub+j.boost*Math.floor((n+1)/j.boostEvery))
-    }
-    assert(!ink.manage(first,hero,'upgrade'))
-    const uid=ink.ledger().next
-    assert(ink.craft(set,0,grade))
-    assert.equal(ink.ledger().dust,0)
-    assert.deepEqual([item(uid).set,item(uid).slot,item(uid).grade],[set,0,grade])
-    assert(ink.manage(uid,hero,'equip'))
-    assert.equal(item(first).owner,0)
-    assert.equal(owned(hero).length,j.slots.length)
-    assert(ink.outfit(hero,'load'))
-    assert(ink.manage(uid,hero,'recycle'))
-    assert.equal(ink.ledger().dust,g.dust)
-    assert(!item(uid))
-    // Replacing two slots keeps the four-piece effect and activates a second pair.
-    const alt=(set+1)%j.sets.length
-    const next=ink.ledger().next
-    assert(ink.deposit([ink.roll(alt,0,0),ink.roll(alt,1,0)],0))
-    assert(ink.manage(next,hero,'equip'))
-    assert(ink.manage(next+1,hero,'equip'))
-    const mixed=ink.bonuses(hero)
-    assert.deepEqual([mixed.counts[set],mixed.counts[alt]],[4,2])
-    assert.deepEqual(mixed.effects,[j.sets[set].effects[0]])
-    assert(ink.outfit(hero,'load'))
-    const saved=structuredClone(ink.ledger())
-    quota=true
-    assert(!ink.manage(first,hero,'remove'))
-    assert.deepEqual(ink.ledger(),saved)
-    quota=false
-    api.installTables(raw)
-    assert.deepEqual(ink.ledger(),saved)
-    assert.deepEqual(JSON.parse(saves.get(key)),saved)
+    const set=j.starterSet,base=saves.get(key)
+    const items=ink.ledger().bag
+    assert.equal(ink.growthSet(hero),set)
+    const first=ink.growthGoal(hero,set)
+    assert.equal(first.op,'wear')
+    assert(items.includes(first.item))
+    const trial=ink.turnBonuses(hero,first.item)
+    assert(trial.basic>0&&trial.ultimate>=trial.basic)
+    assert.equal(trial.bonus,0)
+    assert.equal(saves.get(key),base)
+    const profile={next:1,dust:0,plans:{},best:{},bag:[]}
+    const stats={attack:.11,skill:.07,proc:.04}
+    const effects=[{mode:'echo'}]
+    ink.setRemote({profile,bonuses:{[hero]:{stats,counts:j.sets.map(()=>0),effects}}})
+    assert.equal(ink.growthGoal(hero,set).op,'shop')
+    assert.equal(ink.turnBonuses(hero).basic,11)
+    assert.equal(ink.turnBonuses(hero).ultimate,18)
+    assert.equal(ink.turnBonuses(hero).echo,true)
+    assert.equal(ink.turnBonuses(hero).bonus,0)
+    assert.equal(ink.turnBonuses(hero).potential,4)
+    effects.push({mode:'burst'})
+    assert.equal(ink.turnBonuses(hero).bonus,4)
+    ink.setRemote(undefined)
+    assert.equal(saves.get(key),base)
 }
 
-// Confirm the actual attack pipeline uses both set and study effects. Run it
-// once against a single nearby target, then again in the same cooldown window.
+// Render a new server loadout without re-rolling it or inferring the live
+// attack from the item table. Even a full outfit only affects turn combat.
+{
+    const profile=serverProfile(hero,j.slots.length)
+    const stats={attack:.217,skill:.05,proc:.03}
+    const effects=j.sets[j.starterSet].effects
+    const counts=j.sets.map((_,index)=>index===j.starterSet?profile.bag.length:0)
+    ink.setRemote({profile,bonuses:{[hero]:{stats,counts,effects}}})
+    assert.equal(ink.bonuses(hero).stats.attack,.217)
+    assert.equal(ink.growthGoal(hero,j.starterSet).op,'upgrade')
+    assert.equal(ink.turnBonuses(hero).basic,22)
+    assert.equal(ink.turnBonuses(hero).ultimate,27)
+    unchanged()
+}
+
+// A full set must have no influence on tower damage, skills or cooldowns.
+// Only the current run's studies contribute to the party's mastery.
 function strike(id,v,moves){
     const h={pid:String(id),node:cc.v2(-1,0)}, target={node:cc.v2(0,0)}
     const hits=[],freeze=[]
     const s={heroes:[h],enemies:[target],voyage:v,time:0,power:()=>100,fx(){},
         status:(e,k,d)=>freeze.push([e,k,d]),
         hit:(src,e,power,kind)=>{assert.equal(kind,'martial');assert.equal(e,target);hits.push(power)}}
-    const battle=new MartialBattle(s), {stats}=ink.bonuses(id)
-    assert.equal(battle.factor(id),1+stats.attack)
-    assert.equal(battle.factor(id,true),1+stats.attack+stats.skill)
+    const battle=new MartialBattle(s),stats=v.mastery
+    assert.equal(battle.factor(id),1+stats.attack/100)
+    assert.equal(battle.factor(id,true),1+(stats.attack+stats.skill)/100)
     battle.contact(h,target)
     battle.contact(h,target)
     moves=moves.filter(x=>x.mode!=="echo")
     assert.equal(hits.length,moves.length)
     assert.equal(freeze.length,moves.filter(x=>x.freeze).length)
+    assert.deepEqual(freeze.map(x=>x[2]),moves.filter(x=>x.freeze).map(x=>x.freeze*(1+stats.control/100)))
     s.time=Math.max(0,...moves.map(x=>x.interval*x.beats))
     battle.tick()
     assert.equal(hits.length,sum(moves.map(x=>x.beats)))
-    const damage=sum(moves.map(x=>100*x.damage*(1+stats.proc)*x.beats))
+    const damage=sum(moves.map(x=>100*x.damage*(1+stats.proc/100)*x.beats))
     assert(Math.abs(sum(hits)-damage)<1e-7)
 }
-strike(hero,new Voyage(),j.sets[j.starterSet].effects)
+assert(ink.bonuses(hero).stats.attack>0&&ink.bonuses(hero).effects.length>0)
+strike(hero,new Voyage(),[])
 for(const skill of m.skills){
     const v=new Voyage()
     assert.equal(v.refresh,m.refresh)
@@ -149,6 +146,9 @@ for(const skill of m.skills){
     assert.equal(new Set(first.map(x=>x.id)).size,Math.min(m.choices,m.skills.length))
     for(let level=1;level<=skill.steps.length;level++){
         v.study[skill.id]=level
+        assert.equal(v.mastery[skill.mastery.stat],skill.mastery.value*level)
+        assert.deepEqual(v.talents,[v.bonus(skill.id,level)])
+        assert(v.talents[0].includes(String(skill.mastery.value*level)))
         assert.deepEqual(v.learned,[skill.steps[level-1]])
         assert.equal(v.options().includes(skill),level<skill.steps.length)
         strike(other,v,v.learned)
@@ -197,31 +197,43 @@ assert.equal(new Voyage().moves.length,0,'no martial carryover')
     assert(d.gone&&!battle.doubles.size)
 }
 {
-    const start=ink.ledger().bag.length, v=new Voyage()
-    for(let wave=1;wave<=api.tables.waves.length;wave++){
-        v.clear(wave)
-        v.clear(wave)
-    }
-    assert.equal(v.earned,j.dropWaves.length)
-    assert.equal(ink.ledger().bag.length,start+j.dropWaves.length)
-    assert(v.loot.every(x=>x.grade===0))
+    const before=saves.get(key),v=new Voyage()
+    for(const k of m.skills)v.study[k.id]=1
+    assert(Object.values(v.mastery).every(x=>x>0))
+    strike(hero,v,v.moves)
+    const retry=new Voyage()
+    retry.study=structuredClone(v.study)
+    assert.deepEqual(retry.mastery,v.mastery)
+    assert.deepEqual(new Voyage().talents,[])
+    assert(Object.values(new Voyage().mastery).every(x=>x===0))
+    const haste=m.skills.find(k=>k.mastery.stat==='haste')
+    const h={pid:String(hero),node:cc.v2(-1,0)},enemy={node:cc.v2(0,0)}
+    const s={heroes:[h],enemies:[enemy],time:0,voyage:new Voyage(),power:()=>100,fx(){},hits:0,
+        hit(){this.hits++}}
+    s.voyage.study[haste.id]=1
+    const battle=new MartialBattle(s)
+    battle.contact(h,enemy)
+    s.time=haste.steps[0].cooldown*(1-haste.mastery.value/100)-.001
+    battle.contact(h,enemy)
+    assert.equal(s.hits,1)
+    s.time+=.002
+    battle.contact(h,enemy)
+    assert.equal(s.hits,2,'the current run reduces the next cast time')
+    assert.equal(saves.get(key),before)
 }
 
-// Switching to an online profile cannot spend, earn or overwrite offline jade.
+// Logout clears the online profile without restoring a forged offline ledger.
 {
-    const local=structuredClone(ink.ledger()),before=saves.get(key)
+    const before=saves.get(key)
     const profile={next:1,dust:80,bag:[],plans:{},best:{}}
-    ink.setRemote({profile,bonuses:{}})
-    const online=new Voyage()
-    for(const wave of j.dropWaves)online.clear(wave)
-    assert.equal(online.earned,0)
+    ink.setRemote({profile,bonuses:{[other]:ink.bonuses(hero)}})
+    strike(other,new Voyage(),[])
     assert.equal(ink.ledger().bag.length,0)
     assert.equal(ink.ledger().dust,80)
     assert.equal(ink.bonuses(hero).stats.attack,0)
-    assert(!ink.deposit([],1))
-    assert(!ink.craft(0,0,0))
     ink.setRemote(undefined)
-    assert.deepEqual(ink.ledger(),local)
+    assert.equal(ink.ledger().dust,0)
+    assert.equal(ink.onlineJade(),false)
     assert.equal(saves.get(key),before)
 }
 
@@ -243,12 +255,12 @@ function stage(plan){
     const data=structuredClone(raw)
     data.modu_martial.waves=[2,4]
     data.modu_martial.fusionLevel=3
-    data.modu_jade.dropWaves=[4]
     api.installTables(data)
     checkFusion(data.modu_martial.fusions[0],data.modu_martial.fusionLevel)
     const trial=api.tables.trials[0]
     for(const plan of [{chapter:1,pact:'none'},{chapter:trial.chapter,pact:'none',trial:trial.id}]){
         const s=stage(plan), studied=[]
+        const before=saves.get(key)
         s.hud.study=()=>studied.push(s.wave)
         for(let wave=1;wave<=6;wave++){
             s.wave=wave
@@ -256,7 +268,8 @@ function stage(plan){
             s.progress(.05)
         }
         assert.deepEqual(studied,data.modu_martial.waves)
-        assert.equal(s.voyage.earned,1)
+        assert.deepEqual(s.voyage.loot,[])
+        assert.equal(saves.get(key),before,'tower waves never modify the jade ledger')
     }
     const practice=stage({chapter:1,pact:'none',checkpoint:{}})
     practice.wave=4
@@ -268,5 +281,5 @@ function stage(plan){
 }
 unchanged()
 assert.equal(new Set(ink.ledger().bag.map(x=>x.uid)).size,ink.ledger().bag.length)
-console.log('Jade and voyage passed: profile isolation, save migration, loadouts, crafting, upgrades,',
-    m.fusions.length,'gated fusions, chapter and trial drops, practice, failed writes and table overrides')
+console.log('Jade and voyage passed: server profile isolation, preview and logout,',
+    m.fusions.length,'gated fusions, tower mastery, turn bonuses, no tower jade, practice and table overrides')

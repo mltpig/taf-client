@@ -88,7 +88,7 @@ async function run(browser,width,height,trial=false){
             }
         })
         await tap('lineBtn')
-        for(const key of ['okBtn','brushBtn']){
+        for(const key of ['okBtn','towerMenu','brushBtn']){
             await page.waitForFunction(k=>!!find(k),key)
             await page.waitForTimeout(330)
             await tap(key)

@@ -4,7 +4,7 @@ import type HeroActor from "../../model/hero/HeroActor"
 import type MonsterActor from "../../model/monster/MonsterActor"
 import type PveScene from "./PveScene"
 import {ATTRTYPE,MONSTERTYPE} from "../../other/FightEnum"
-import {rankOf,pathOf} from "./InkEvolution"
+import {rankOf,pathOf} from "./MartialKit"
 
 let tuning:typeof tables.effects.common, kits:typeof tables.effects.skills
 onTables(({effects})=>{

@@ -5,6 +5,7 @@ import StaticManager from "../../manager/StaticManager";
 import { BOOKLOCKTYPE } from "../../other/Enum";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
+import {lettering} from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -25,6 +26,9 @@ export default class BookMonsterItem extends GameView {
 
         this.headIcon = this.getNode("headIcon")
         this.nameTxt = this.getCpByType("nameTxt", cc.Label)
+        this.getNode("bg").active=false
+        this.headIcon.setPosition(0,21)
+        lettering(this.nameTxt.node,0,-60,186,26)
     }
 
     setData (data: BOOKOPENDATA) {

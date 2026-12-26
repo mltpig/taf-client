@@ -39,12 +39,3 @@ export function initAdSdk() {
 export function showAd() {
     jsb.reflection.callStaticMethod("org/cocos2dx/javascript/AppActivity", AD_NATIVE.AD_INIT_FUNC_NAME, "()V");
 }
-
-/**
- * 一键加qq
- */
-export function addQQ (index: number) {
-    if (GameManager.isAndroid) {
-        jsb.reflection.callStaticMethod("org/cocos2dx/javascript/AppActivity", ANDROID_NATIVE.ADD_QQ_FUNC_NAME, "(I)V", index);
-    }
-}

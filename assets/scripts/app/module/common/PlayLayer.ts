@@ -1,9 +1,10 @@
+import { hideArt, ink, inputField, lettering, muted, paperButton } from "../main/PaperMenu"
 import {uiCopy} from "../pve/ModuTables"
+import { glyph } from "../pve/BrushGlyph"
 import { UIACT } from "../../../framework/utils/Enumer";
-import { addQQ, setClipText } from "../../../sdk/native/NativeUtils";
-import { text } from "../pve/BrushUi"
+import { setClipText } from "../../../sdk/native/NativeUtils";
+import { box, button, inkStroke, plaque, text } from "../pve/BrushUi"
 import { CLOUDFUN } from "../../manager/CloundKey";
-import GameManager from "../../manager/GameManager";
 import LayerManager from "../../manager/LayerManager";
 import PlayerManager from "../../manager/PlayerManager";
 import StaticManager from "../../manager/StaticManager";
@@ -15,7 +16,7 @@ import { checkArrayIn } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
 
-const {ccclass, property} = cc._decorator;
+const {ccclass} = cc._decorator;
 
 /**
  * 玩家数据
@@ -24,7 +25,6 @@ const {ccclass, property} = cc._decorator;
 export default class PlayLayer extends GameView {
     private nameTxt: cc.Label;
     private uidTxt: cc.Label;
-    private qqTxt: cc.Label;
     private verTxt: cc.Label;
     private codeBox: cc.EditBox;
 
@@ -33,23 +33,55 @@ export default class PlayLayer extends GameView {
 
         this.nameTxt = this.getCpByType("nameTxt", cc.Label)
         this.uidTxt = this.getCpByType("uidTxt", cc.Label)
-        this.qqTxt = this.getCpByType("qqTxt", cc.Label)
         this.verTxt = this.getCpByType("verTxt", cc.Label)
         this.codeBox = this.getCpByType("codeBox", cc.EditBox)
         
-        text(this.node,uiCopy.PlayLayer.onLoad,0,288,261,36,"#FFE9C9",true)
+        const bg=this.getNode("bg")
+        hideArt(bg)
+        bg.setContentSize(1050,496)
+        plaque(bg,0,0,bg.width,bg.height,"paper")
+        text(this.node,uiCopy.PlayLayer.onLoad,0,185,352,43,ink,true)
+        glyph(button(this.node,"dismissSettings",458,183,84,86,()=>this.close_()),"close",0,0,43,ink)
+        for(const y of [140,-26]){
+            const divider=box(this.node,"rule",0,y,911,2)
+            inkStroke(divider,911,2,muted)
+            divider.opacity=97
+        }
+        this.node.children.filter(n=>["uidImage","codeImage"].includes(n.name)).forEach(n=>n.active=false)
+        const place=(key:string,x:number,y:number,w:number,size=27,color=ink)=>{
+            const l=lettering(this.getNode(key),x,y,w,size,color)
+            l.horizontalAlign=cc.Label.HorizontalAlign.LEFT
+        }
+        const action=(id:string,y:number,primary=false)=>{
+            const n=this.getNode(id)
+            n.setPosition(363,y)
+            n.setContentSize(163,62)
+            paperButton(n,primary?"red":"ink",24)
+        }
+        place("nameDesTxt",-378,96,124)
+        place("nameTxt",-16,96,555,28,muted)
+        action("nameBtn",96)
+        place("uidDesTxt",-378,21,124)
+        place("uidTxt",-16,21,555,26,muted)
+        action("uidBtn",21)
+        place("codeTxt",-375,-80,132)
+        const field=this.codeBox.node
+        field.setPosition(-49,-80)
+        field.setContentSize(490,60)
+        inputField(this.codeBox)
+        action("codeBtn",-80,true)
+        place("verBgTxt",-62,-204,124,22,muted)
+        place("verTxt",65,-204,124,22,muted)
         const offline=PlayerManager.isOutLine
         const message=offline?uiCopy.PlayLayer.onLoad2:uiCopy.PlayLayer.onLoad3
-        text(this.node,message,0,-230,908,24,"#FFDA90")
-        text(this.node,uiCopy.PlayLayer.onLoad4,0,-296,477,23,"#DDDFEA")
+        text(this.node,message,0,-150,908,24,muted)
         if(offline){
-            for(const key of ["uidBtn","qqBtn","qqBtn2","commentBtn","codeBtn"]){
+            for(const key of ["uidBtn","codeBtn"]){
                 this.getNode(key).opacity=161
             }
         }
         this.nameTxt.string = PlayerManager.playerData.name
         this.uidTxt.string = PlayerManager.uid || uiCopy.PlayLayer.onLoad5
-        this.qqTxt.string = "1004630344"
         this.verTxt.string = VER.ver
     }
 
@@ -70,39 +102,10 @@ export default class PlayLayer extends GameView {
                     }
                 })   
                 break;
-            case "qqBtn":
-                if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
-                    return 
-                }
-
-                addQQ(0)
-                break;
-            case "qqBtn2":
-                if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
-                    return 
-                }
-                
-                addQQ(1)
-                break;
             case "uidBtn":
                 if (!PlayerManager.uid) return GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd2)
                 setClipText(this.uidTxt.string)
                 GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd3)
-                break;
-            case "commentBtn":
-                if (PlayerManager.isOutLine) {
-                    GameUtils.messageHint(uiCopy.PlayLayer.onTouchEnd)
-                    return 
-                }
-
-                // 评论
-                cc.sys.openURL("https://www.taptap.com/app/222245")
-
-                // 解决图鉴未记录问题(保留隐藏功能)
-                for (const hero of PlayerManager.heroData) PlayerManager.recordBookHero(hero.id)
-                PlayerManager.refreshLocalStorage(VER.LOCALSTORAGEKEY.bookData)
                 break;
             case "codeBtn":
                 // 离线模式

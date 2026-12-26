@@ -9,6 +9,7 @@ import GameUtils from "../../other/GameUtils";
 import GameView from "../GameView";
 import RankItem from "./RankItem";
 import RankTab from "./RankTab";
+import { hideArt, lettering, muted, paperMenu, paperTab, rust } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -54,6 +55,19 @@ export default class RankLayer extends GameView {
         this.specialBtn.selectCallback = this.showModel.bind(this)
         this.normal2Btn.selectCallback = this.showModel.bind(this)
         this.special2Btn.selectCallback = this.showModel.bind(this)
+        paperMenu(this.node)
+        const modes=[this.normalBtn,this.specialBtn,this.normal2Btn,this.special2Btn]
+        modes.forEach((mode,i)=>{
+            mode.node.setPosition(112+(i-1.5)*245,217)
+            mode.node.width=228
+            paperTab(mode)
+            this.getNode("sp_"+(i+1)).active=false
+            lettering(this.getNode("des_"+(i+1)),90+[-412,-146,122,389][i],136,185,27,rust)
+        })
+        lettering(this.noRankTxt,112,-54,514,34,muted)
+        const tip=this.getNode("New Label")
+        hideArt(tip.parent)
+        lettering(tip,367,20,1090,24,muted)
 
         this.normalData = StaticManager.getStaticValues("static_map_data")
         this.noRankTxt.active = false
@@ -101,7 +115,8 @@ export default class RankLayer extends GameView {
     initView () {
         let high = 10 + this.mapData.length * 65 + (this.mapData.length - 1) * 10
         this.mapNode.setContentSize(250, high)
-        this.mapNode.parent.parent.setContentSize(250, high)
+        // Only the content scrolls. Keep the viewport inside the page.
+        this.mapNode.parent.parent.setContentSize(250,450)
 
         for (let i = 0; i < this.mapData.length; i++) {
             const ele = this.mapData[i];
@@ -122,6 +137,7 @@ export default class RankLayer extends GameView {
         }
         
         this.mapIndex = tab
+        this.noRankTxt.active=false
         this.scrollView.stopAutoScroll();
         this.rankList.numItems = 0
         for (let i = 0; i < this.rankTabs.length; i++) {

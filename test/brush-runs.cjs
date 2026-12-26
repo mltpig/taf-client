@@ -111,7 +111,7 @@ async function run(browser,chapter){
             }
             window.summary=()=>({decisions,...(layout?{layout,camps,schools:s.schools.branches,
                 counters,medals:s.merits?.filter(m=>m.earned).length,silver:s.workshop.silver,rush:s.workshop.rushes}:{}),opening:window.opening,meter:s.readBalance(),waveTimes:s.waveTimes.map(t=>Math.round(t)),trial:s.plan.trial,wave:s.wave,seconds:Math.round(s.time),life:s.life,kills:s.kills,casts:s.casts,
-                studies,jade:s.inkEarned,combos:s.combos,bossSeen,phases,win:s.won,gifts:s.prize.gifts,board:s.harbor.hits.length,prevent:s.harbor.prevented,team:s.heroes.length,ended:s.ended})
+                studies,mastery:s.voyage.mastery,combos:s.combos,bossSeen,phases,win:s.won,gifts:s.prize.gifts,board:s.harbor.hits.length,prevent:s.harbor.prevented,team:s.heroes.length,ended:s.ended})
         },{chase,seed,layout,rush,rescue})
         let result
         for(let i=0;i<285;i++){
@@ -152,10 +152,10 @@ async function run(browser,chapter){
             return
         }
         assert(result.ended,'combat stalled')
-        const cfg=await page.evaluate(()=>{const t=__require('ModuTables').tables;return {drops:t.jade.dropWaves,study:t.martial.waves}})
-        assert.equal(result.jade,await page.evaluate(()=>__require('InkEvolution').ledger().bag.length-prior))
-        assert.equal(result.jade,cfg.drops.filter(w=>w<result.wave||w===result.wave&&result.win).length)
-        assert.deepEqual(result.studies,cfg.study.filter(w=>w<result.wave))
+        const study=await page.evaluate(()=>__require('ModuTables').tables.martial.waves)
+        assert.equal(await page.evaluate(()=>__require('InkEvolution').ledger().bag.length-prior),0)
+        assert.equal(Object.values(result.mastery).some(x=>x>0),result.studies.length>0)
+        assert.deepEqual(result.studies,study.filter(w=>w<result.wave))
         assert.equal(new Set(result.decisions).size,result.decisions.length,'multiple choices in one break')
         assert.deepEqual(await page.evaluate(()=>{
             const cp=scene().checkpoint

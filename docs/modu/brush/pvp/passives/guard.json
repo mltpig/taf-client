@@ -1,0 +1,709 @@
+{
+  "clients": [
+    {
+      "port": 18252,
+      "guestSuffix": "0dc0b7",
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10009,
+          10007,
+          10002
+        ],
+        "cells": [
+          2,
+          3,
+          0,
+          8,
+          5
+        ],
+        "spirit": 1
+      },
+      "visible": [
+        "bonus",
+        "block",
+        "crit",
+        "portrait",
+        "ink",
+        "dodge",
+        "rift",
+        "immune"
+      ]
+    },
+    {
+      "port": 18253,
+      "guestSuffix": "68e491",
+      "formation": {
+        "team": [
+          10001,
+          10010,
+          10006,
+          10003,
+          10002
+        ],
+        "cells": [
+          2,
+          3,
+          6,
+          7,
+          5
+        ],
+        "spirit": 4
+      },
+      "visible": [
+        "bonus",
+        "block",
+        "crit",
+        "ink",
+        "dodge",
+        "rift",
+        "immune"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10010
+        },
+        {
+          "skill": 2,
+          "target": -10010
+        }
+      ],
+      "actions": 10,
+      "updates": [
+        {
+          "hero": -10002,
+          "passive": "铁壁",
+          "before": 35,
+          "gain": 45,
+          "bonus": 0,
+          "after": 80
+        },
+        {
+          "hero": 10002,
+          "passive": "铁壁",
+          "before": 35,
+          "gain": 45,
+          "bonus": 20,
+          "after": 0,
+          "trigger": "block"
+        },
+        {
+          "hero": -10003,
+          "passive": "穿云",
+          "before": 20,
+          "gain": 30,
+          "bonus": 20,
+          "after": 70
+        },
+        {
+          "hero": -10002,
+          "passive": "铁壁",
+          "before": 80,
+          "gain": 45,
+          "bonus": 0,
+          "after": 25,
+          "trigger": "block"
+        },
+        {
+          "hero": 10002,
+          "passive": "铁壁",
+          "before": 0,
+          "gain": 45,
+          "bonus": 20,
+          "after": 65
+        },
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 30,
+          "gain": 35,
+          "bonus": 0,
+          "after": 65
+        }
+      ],
+      "hits": 10,
+      "durationMs": 6200,
+      "playbackMs": 6200,
+      "casts": [],
+      "effects": [
+        {
+          "hero": -10003,
+          "target": 10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 74
+        },
+        {
+          "hero": 10001,
+          "target": -10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 91
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 4,
+          "target": 10001
+        },
+        {
+          "skill": 3,
+          "target": 10001
+        }
+      ],
+      "actions": 10,
+      "updates": [
+        {
+          "hero": -10002,
+          "passive": "铁壁",
+          "before": 25,
+          "gain": 45,
+          "bonus": 0,
+          "after": 70
+        },
+        {
+          "hero": 10002,
+          "passive": "铁壁",
+          "before": 65,
+          "gain": 45,
+          "bonus": 20,
+          "after": 30,
+          "trigger": "block"
+        },
+        {
+          "hero": -10003,
+          "passive": "穿云",
+          "before": 70,
+          "gain": 30,
+          "bonus": 20,
+          "after": 20,
+          "trigger": "crit"
+        },
+        {
+          "hero": 10002,
+          "passive": "铁壁",
+          "before": 30,
+          "gain": 45,
+          "bonus": 20,
+          "after": 95
+        },
+        {
+          "hero": -10002,
+          "passive": "铁壁",
+          "before": 70,
+          "gain": 45,
+          "bonus": 0,
+          "after": 15,
+          "trigger": "block"
+        },
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 65,
+          "gain": 35,
+          "bonus": 0,
+          "after": 0,
+          "trigger": "dodge"
+        }
+      ],
+      "hits": 13,
+      "durationMs": 6630,
+      "playbackMs": 7160,
+      "casts": [
+        10002
+      ],
+      "effects": [
+        {
+          "hero": -10003,
+          "target": 10002,
+          "flags": [
+            "crit",
+            "block"
+          ],
+          "damage": 110
+        },
+        {
+          "hero": 10001,
+          "target": -10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 91
+        },
+        {
+          "hero": -10006,
+          "target": 10007,
+          "flags": [
+            "dodge"
+          ],
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 8,
+      "updates": [
+        {
+          "hero": -10002,
+          "passive": "铁壁",
+          "before": 15,
+          "gain": 45,
+          "bonus": 0,
+          "after": 60
+        },
+        {
+          "hero": 10002,
+          "passive": "铁壁",
+          "before": 95,
+          "gain": 45,
+          "bonus": 20,
+          "after": 60,
+          "trigger": "block"
+        },
+        {
+          "hero": -10003,
+          "passive": "穿云",
+          "before": 20,
+          "gain": 30,
+          "bonus": 20,
+          "after": 70
+        },
+        {
+          "hero": 10002,
+          "passive": "铁壁",
+          "before": 60,
+          "gain": 45,
+          "bonus": 20,
+          "after": 25,
+          "trigger": "block"
+        },
+        {
+          "hero": -10001,
+          "passive": "血锋",
+          "before": 25,
+          "gain": 55,
+          "bonus": 20,
+          "after": 0,
+          "trigger": "crit"
+        },
+        {
+          "hero": -10010,
+          "passive": "冰魄",
+          "before": 25,
+          "gain": 55,
+          "bonus": 0,
+          "after": 80
+        },
+        {
+          "hero": 10010,
+          "passive": "冰魄",
+          "before": 25,
+          "gain": 55,
+          "bonus": 0,
+          "after": 80
+        }
+      ],
+      "hits": 42,
+      "durationMs": 7970,
+      "playbackMs": 11680,
+      "casts": [
+        10007,
+        -10003,
+        -10001,
+        10010,
+        -10010,
+        10009,
+        -10006
+      ],
+      "effects": [
+        {
+          "hero": -10003,
+          "target": 10002,
+          "flags": [
+            "block"
+          ],
+          "damage": 359
+        },
+        {
+          "hero": -10001,
+          "target": 10002,
+          "flags": [
+            "crit",
+            "block"
+          ],
+          "damage": 397
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10001
+        },
+        {
+          "skill": 1,
+          "target": 10007
+        }
+      ],
+      "actions": 8,
+      "updates": [
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 0,
+          "gain": 35,
+          "bonus": 0,
+          "after": 35
+        },
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 35,
+          "gain": 35,
+          "bonus": 0,
+          "after": 70
+        },
+        {
+          "hero": 10001,
+          "passive": "血锋",
+          "before": 25,
+          "gain": 55,
+          "bonus": 0,
+          "after": 80
+        },
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 70,
+          "gain": 35,
+          "bonus": 0,
+          "after": 5,
+          "trigger": "dodge"
+        }
+      ],
+      "hits": 8,
+      "durationMs": 5390,
+      "playbackMs": 5920,
+      "casts": [
+        10001
+      ],
+      "effects": [
+        {
+          "hero": -10006,
+          "target": 10007,
+          "flags": [
+            "dodge"
+          ],
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 3,
+          "target": -10010
+        },
+        {
+          "skill": 3,
+          "target": 10007
+        }
+      ],
+      "actions": 6,
+      "updates": [
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 5,
+          "gain": 35,
+          "bonus": 0,
+          "after": 40
+        },
+        {
+          "hero": 10007,
+          "passive": "掠影",
+          "before": 40,
+          "gain": 35,
+          "bonus": 0,
+          "after": 75
+        },
+        {
+          "hero": -10006,
+          "passive": "焚心",
+          "before": 40,
+          "gain": 40,
+          "bonus": 20,
+          "after": 0,
+          "trigger": "crit"
+        }
+      ],
+      "hits": 6,
+      "durationMs": 3720,
+      "playbackMs": 3720,
+      "casts": [],
+      "effects": [
+        {
+          "hero": -10006,
+          "target": 10007,
+          "flags": [
+            "crit"
+          ],
+          "damage": 67
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 5,
+      "updates": [
+        {
+          "hero": -10003,
+          "passive": "穿云",
+          "before": 70,
+          "gain": 30,
+          "bonus": 20,
+          "after": 20,
+          "trigger": "crit"
+        },
+        {
+          "hero": -10006,
+          "passive": "焚心",
+          "before": 0,
+          "gain": 40,
+          "bonus": 20,
+          "after": 60
+        }
+      ],
+      "hits": 5,
+      "durationMs": 3100,
+      "playbackMs": 3100,
+      "casts": [],
+      "effects": [
+        {
+          "hero": -10003,
+          "target": 10010,
+          "flags": [
+            "crit"
+          ],
+          "damage": 263
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 1,
+          "target": -10003
+        },
+        {
+          "skill": 1,
+          "target": 10010
+        }
+      ],
+      "actions": 5,
+      "updates": [
+        {
+          "hero": 10010,
+          "passive": "冰魄",
+          "before": 80,
+          "gain": 55,
+          "bonus": 0,
+          "after": 35,
+          "trigger": "immune"
+        },
+        {
+          "hero": 10010,
+          "passive": "冰魄",
+          "before": 35,
+          "gain": 55,
+          "bonus": 0,
+          "after": 90
+        },
+        {
+          "hero": -10006,
+          "passive": "焚心",
+          "before": 60,
+          "gain": 40,
+          "bonus": 20,
+          "after": 20,
+          "trigger": "crit"
+        }
+      ],
+      "hits": 17,
+      "durationMs": 4820,
+      "playbackMs": 6940,
+      "casts": [
+        -10003,
+        10010,
+        10009,
+        -10006
+      ],
+      "effects": [
+        {
+          "hero": -10003,
+          "target": 10010,
+          "flags": [
+            "immune"
+          ],
+          "damage": 0
+        },
+        {
+          "hero": -10006,
+          "target": 10010,
+          "flags": [
+            "crit"
+          ],
+          "damage": 109
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "priority": 1,
+      "orders": [
+        {
+          "skill": 3,
+          "target": -10006
+        },
+        {
+          "skill": 3,
+          "target": 10001
+        }
+      ],
+      "actions": 3,
+      "updates": [],
+      "hits": 3,
+      "durationMs": 1860,
+      "playbackMs": 1860,
+      "casts": [],
+      "effects": []
+    },
+    {
+      "round": 9,
+      "priority": 0,
+      "orders": [
+        {
+          "skill": 0,
+          "target": 0
+        },
+        {
+          "skill": 0,
+          "target": 0
+        }
+      ],
+      "actions": 2,
+      "updates": [],
+      "hits": 2,
+      "durationMs": 1240,
+      "playbackMs": 1240,
+      "casts": [],
+      "effects": []
+    }
+  ],
+  "result": {
+    "reason": "wipe",
+    "winner": 0,
+    "units": [
+      [
+        10001,
+        1567,
+        100
+      ],
+      [
+        10010,
+        0,
+        5
+      ],
+      [
+        10009,
+        1800,
+        80
+      ],
+      [
+        10007,
+        0,
+        50
+      ],
+      [
+        10002,
+        0,
+        10
+      ],
+      [
+        -10001,
+        0,
+        55
+      ],
+      [
+        -10010,
+        0,
+        10
+      ],
+      [
+        -10006,
+        0,
+        60
+      ],
+      [
+        -10003,
+        0,
+        10
+      ],
+      [
+        -10002,
+        0,
+        100
+      ]
+    ]
+  },
+  "counts": {
+    "immune": 1,
+    "dodge": 2,
+    "crit": 5,
+    "block": 6
+  }
+}

@@ -8,6 +8,7 @@ import Events from "../../other/Events";
 import { DS } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
+import {lettering,ink,muted,rust} from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -36,6 +37,16 @@ export default class BookHeroItem extends GameView {
         this.patchTxt = this.getCpByType("patchTxt", cc.Label)
         this.heroBar = this.getCpByType("heroBar", cc.ProgressBar)
         this.heroBar.progress = 0
+        this.getNode("bg").active=false
+        this.heroIcon.setPosition(0,37)
+        this.heroIcon.setContentSize(92,92)
+        lettering(this.nameTxt.node,0,-24,180,26,ink)
+        lettering(this.stageTxt.node,-36,-55,102,20,muted)
+        this.stageTxt.node.getComponent(cc.LabelOutline).enabled=false
+        lettering(this.patchTxt.node,55,-55,65,20,rust)
+        this.heroBar.node.y=-76
+        this.heroBar.node.color=cc.color(214,202,179)
+        this.heroBar.barSprite.node.color=new cc.Color().fromHEX(rust)
 
         this.addEventListener_(Events.hero_level_up, this.refresh.bind(this))
     }
@@ -63,6 +74,8 @@ export default class BookHeroItem extends GameView {
 
         // 锁
         if (this.lock) { 
+            this.heroIcon.y=18
+            this.nameTxt.node.y=-46
             this.stageTxt.node.active = false
             this.patchTxt.node.active = false
             this.heroBar.node.active = false
@@ -79,7 +92,7 @@ export default class BookHeroItem extends GameView {
         this.heroBar.node.active = true
 
         let str = formatCopy(uiCopy.BookHeroItem.setData, DS(this.heroLocalData.level), DS(this.heroLocalData.exp))
-        this.stageTxt.string = str
+        this.stageTxt.string = str.replace("\n"," · ")
 
         // 满级
         if (!this.upData) {

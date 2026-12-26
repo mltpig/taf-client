@@ -1,6 +1,8 @@
 # 墨渡 · 九渡行舟图
 
-[16 秒实机演示](play.mp4) · [小屏地图](small.png) · [布阵](setup.png) · [守船](battle.png) · [点睛](hero.png) · [选招](skills.png) · [结算](result.png)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+16 秒实机演示 · [小屏地图](small.png) · [布阵](setup.png) · [守船](battle.png) · [点睛](hero.png) · [选招](skills.png) · [结算](result.png)
 
 ### 在画里选一渡
 

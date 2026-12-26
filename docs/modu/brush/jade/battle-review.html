@@ -443,7 +443,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;cur
 <h2>二、在《墨渡》里怎么做</h2>
 <h3>先做一条可以验收的镜头</h3>
 <p><strong>样板为沈照红「血雨万剑」对刑天。</strong> 先做正常四击存活版，再用提前击败、关闭特效和敌方反向出招验收。镜头结构参考 S05 的剑势和 S08 的交接，造型沿用红莲、黑发高束、细直剑、朱衣与盾斧。保留黑色剪影和纸面干笔，不移植录屏中的立绘、特效贴图、招名或界面。</p>
-<p>以下时间是建议的制作值。插画以自己的播放时间计，交战以真实战报驱动，表里的毫秒值不修改伤害时刻。</p>
+<p>下表保留早期万剑样板的分镜提案。现版沈照红片头为 680 ms，场内由纸偶挑剑、剑雨接力。插画与战报分开计时，实际命中以战报为准。</p>
 <table>
 <thead>
 <tr>
@@ -496,6 +496,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;cur
 <p><strong>色彩与信息</strong>　每招以墨黑、纸白和一支人物主色为主。白芯只占接触点一小块，朱砂给方向，碎墨顺力飞出，纸纹留在静景。先把整招缩成黑白剪影检查，找不到施力方向就先改动作。数字缩小到能读清的程度，一人一组，后续主拍原位更新，末拍才轻抬。伤害、护盾与回复是不同语义，当前战报没有的状态不造字。保留关数字、关特效和原地模式，不新增音轨。</p>
 <h3>各角色如何从自己的插画落到对手身上</h3>
 <p>本表为制作提案。单位、招名与基础段数取自 <a href="../../../../assets/resources/json/modu_units.json">侠客表</a> 和 <a href="../../../../assets/resources/json/modu_enemies.json">敌方表</a>。方向与角色特征对照 <a href="portrait-prompts.json">现有插画动作稿</a> 和 <a href="../../../../assets/resources/json/modu_styles.json">招式表</a>。段数是配置基准，实际看战报。右列编号只借鉴镜头节奏。</p>
+<p>妖神行的负数是图鉴与资源编号。实战按区域选出一位首领，战报始终用 -1 指代它。图鉴用独立战报演示完整招式，实战命中以服务端记录为准。<a href="cast.html?id=-4">从共工开始看</a>。</p>
 <table>
 <thead>
 <tr>
@@ -620,10 +621,34 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;cur
 <td>第一道波触身才算一次，余波消散。S44</td>
 </tr>
 <tr>
+<td>−4 共工 · 怒决天河</td>
+<td align="right">4</td>
+<td>寒江。青鳞越过孤舟，水珠逆行 → 目标脚下起涡</td>
+<td>水势抬人，第三击蛇身破浪，第四击随水落地。</td>
+</tr>
+<tr>
+<td>−5 毕方 · 焚羽燎原</td>
+<td align="right">5</td>
+<td>焚骨。落羽引燃枯枝，独爪压下 → 五支火羽斜落</td>
+<td>五次落点逐击对齐，末击未发生时省去掠过的鸟影。</td>
+</tr>
+<tr>
+<td>−6 夔牛 · 震鼓崩霄</td>
+<td align="right">2</td>
+<td>雷鸣。鼓面下陷，独蹄腾空 → 先见震波，再见雷光</td>
+<td>一踏震起，二踏压低。第一击致死时不落雷。</td>
+</tr>
+<tr>
 <td>−1 刑天 · 干戚裂岳</td>
 <td align="right">3</td>
-<td>踏山、逼盾、胸目睁开 → 日蚀全景，握柄举斧</td>
+<td>万剑。踏山、逼盾、胸目睁开 → 日蚀全景，握柄举斧</td>
 <td>从右向左，盾击、落斧和地裂分开对时。</td>
+</tr>
+<tr>
+<td>−7 九尾狐 · 九尾夺魄</td>
+<td align="right">3</td>
+<td>幽冥。狐爪点水，倒影睁眼 → 流火绕镜，双尾合拢</td>
+<td>三击依次牵起、悬住、碎镜落地。九道流火只描绘尾影。</td>
 </tr>
 </tbody></table>
 <h3>工程改动边界</h3>
@@ -642,22 +667,22 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;cur
 </tr>
 <tr>
 <td><a href="../../../../assets/scripts/app/module/pve/HuntPlayback.ts">HuntPlayback</a></td>
-<td>完整模式绝技带 1150 ms 插画，暂停战报，黑幕中突出双方，普通与原地另走现有逻辑。</td>
+<td>完整单目标绝技播放片头时暂停战报。侠客片头 680 ms，妖神片头 1,050 ms。普攻与原地模式跳过片头。</td>
 <td>逐招核对插画最后一帧与场内第一帧的朝向、手势和武器位置。先解决重复蓄势与空等。</td>
 </tr>
 <tr>
 <td><a href="../../../../assets/scripts/app/module/pve/HuntPortrait.ts">HuntPortrait</a></td>
-<td>每人已有一张高清特写与六格动作。刑天的日蚀远景接在双眼睁开之后。</td>
+<td>每人一张高清主画与六格分镜。按区域顺序，共工、毕方、夔牛、刑天、九尾狐的全景分别出现在第 3、6、2、5、4 镜。</td>
 <td>沿用图集。确需补画时优先补转肩、发力或松弦，避免一张立绘平移放大代替动作。</td>
 </tr>
 <tr>
 <td><a href="../../../../assets/scripts/app/module/pve/HuntMotion.ts">HuntMotion</a></td>
-<td>主拍最多四个。普通停顿 32 ms，绝技中拍 18 ms、末拍 58 ms。远程发射到命中最多借 190 ms。</td>
+<td>侠客最多取四个主拍，毕方五羽均保留。普通停顿 32 ms，绝技中拍 18 ms、末拍 58 ms。远程发射到命中最多借 190 ms。</td>
 <td>统一通过播放时钟对齐。换镜、停顿和缩放均不新增命中计时器。</td>
 </tr>
 <tr>
 <td><a href="../../../../assets/scripts/app/module/pve/HuntFighter.ts">HuntFighter</a></td>
-<td>每击更新生命与怒气，同一时刻分身可计入总伤，主拍后 30 ms 战报时间刷新累计字。</td>
+<td>每击更新生命与怒气，同帧分身计入总伤。完整单目标绝技命中时刷新累计字，普攻与原地模式保留 30 ms 延迟。</td>
 <td>以受击者分组。分身同帧不多抖一次，上一招的数字不压到下一张插画。</td>
 </tr>
 <tr>
@@ -673,7 +698,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:52vh;cur
 <li>刑天先推盾、再落斧，最后裂地。检查接触点、对方后仰方向、字的可读性与双方归位。分别试同目标接力、不同目标换人、同帧分身。</li>
 <li>关闭特效后应保留短出手、局部接触与身体反应。关闭数字只影响数字。暂停在插画、发射、命中、散墨四处，恢复后核对战报与画面一致。再模拟低帧率跨过多击。</li>
 <li>对比完整和原地模式。最终余血、怒气、目标、胜负与奖励一致。末次受击与退场读得清，结算不盖住最后一击。</li>
-<li>先用上述样板调镜头，再铺到全部 20 个出手形象。现有网页回归可用 <code>npm run test:jade:web</code> 与 <code>npm run test:jade:roster</code>，接入条件见 <a href="README.md#%E4%BF%AE%E6%94%B9%E4%B8%8E%E9%AA%8C%E8%AF%81">工程验证说明</a>。以上为下一轮客户端制作后的验收清单。</li>
+<li>检查全部 24 个出手形象。逐区核对预览、布阵、片头和场内纸偶是否为同一位妖神。现有网页回归可用 <code>npm run test:jade:web</code> 与 <code>npm run test:jade:roster</code>，接入条件见 <a href="README.md#%E4%BF%AE%E6%94%B9%E4%B8%8E%E9%AA%8C%E8%AF%81">工程验证说明</a>。以上为下一轮客户端制作后的验收清单。</li>
 </ol>
 <h2>三、录像索引与证据</h2>
 <p><strong>原片</strong>　下载.mp4，1920 × 1080，30 fps，共 4324 帧，约 02:24.133，无音轨。录屏界面显示加速与特效开启，无法由此反推倍率或常速时长。时间是原视频位置。F 从 0 开始，每帧约 33.33 ms，共选出 353 个复核点。分段取相邻镜头的主导动作作为边界，数字、圆阵、旁人淡出允许跨界。下表列出首尾可播放帧，CSV 的结束时刻和结束帧为下一段起点。</p>

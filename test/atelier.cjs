@@ -71,7 +71,7 @@ async function check(browser,width,height){
             }
             window.scene=()=>__require('GameManager').default.getFM()?.brush
         })
-        for(const k of ['lineBtn','okBtn','chapterBtn','brushStart']){
+        for(const k of ['lineBtn','okBtn','towerMenu','chapterBtn','brushStart']){
             await page.waitForFunction(k=>!!find(k),k)
             await page.waitForTimeout(350)
             await tap(k)
@@ -187,6 +187,7 @@ async function check(browser,width,height){
         if(width===667){
             await tap('brushPause')
             await tap('brushLeave')
+            await tap('towerMenu')
             await page.waitForFunction(()=>!!find('worldBtn'))
             await page.waitForTimeout(410)
             await tap('worldBtn')

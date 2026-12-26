@@ -7,7 +7,7 @@ const roster=require('../assets/resources/json/static_hero.json')
 const point=(x=0,y=0)=>({x,y})
 const cc={v2:point}
 const ranks=new Map()
-const modules={ModuTables:require('../scripts/load-modu.cjs'),InkEvolution:{rankOf:id=>ranks.get(id)??2}}
+const modules={ModuTables:require('../scripts/load-modu.cjs'),MartialKit:{rankOf:id=>ranks.get(id)??2}}
 function load(path){
     const src=fs.readFileSync(__dirname+'/../assets/scripts/app/'+path+'.ts','utf8')
     const code=ts.transpileModule(src,{compilerOptions:{target:ts.ScriptTarget.ES5,module:ts.ModuleKind.CommonJS}}).outputText

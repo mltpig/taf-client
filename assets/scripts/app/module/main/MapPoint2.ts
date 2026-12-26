@@ -1,3 +1,4 @@
+import { hideArt, ink, lettering, muted } from "./PaperMenu"
 import DisUtils from "../../../framework/utils/DisUtils";
 import { PATHS } from "../../other/Paths";
 import GameView from "../GameView";
@@ -22,6 +23,10 @@ export default class MapPoint2 extends GameView {
         this.bossImage = this.getNode("bossImage")
         this.mapName = this.getCpByType("mapName", cc.Label)
         this.mapDes = this.getCpByType("mapDes", cc.Label)
+        hideArt(this.getNode("bg"))
+        this.getNode("titleBand").active=false
+        lettering(this.mapName.node,0,110,276,32,ink)
+        lettering(this.mapDes.node,0,20,277,24,muted,4)
     }
 
     setData (data: MAPDATA) {

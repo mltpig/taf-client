@@ -1,7 +1,7 @@
 import {tables,uiCopy,formatCopy} from "./ModuTables"
 import BrushScene from "./BrushScene"
 import MonsterActor from "../../model/monster/MonsterActor"
-import {art, box, button, picture, text} from "./BrushUi"
+import {box, button, picture, plaque, text} from "./BrushUi"
 
 type Dot={x:number,y:number,tag:string}
 type Frame={
@@ -12,7 +12,7 @@ type Frame={
 }
 
 const span=5
-const brown="#342419",red="#922617",gold="#F1C684",pine="#17483D",ivory="#FFF2CF"
+const ink="#182640",red="#962E27",gold="#F4D48D",pine="#1B534B",ivory="#FFF0CB"
 
 // This is a short spatial history, never a second simulation. Monster actors
 // may leave the pool before playback, so keep only their numeric identities.
@@ -64,21 +64,20 @@ export default class BrushDiary {
         sheet.zIndex=30000
         sheet.addComponent(cc.BlockInputEvents)
         const dim=sheet.addComponent(cc.Graphics)
-        dim.fillColor=cc.color(8,21,19,238)
+        dim.fillColor=cc.color(8,14,31,220)
         dim.rect(-3000,-2000,6000,4000);dim.fill()
-        const page=picture(sheet,"paper",0,0,1350,665)
-        for(const sign of [-1,1])picture(page,"inkScroll/roller",0,sign*332,1390,31).scaleY=sign
-        const title=text(page,uiCopy.BrushDiary.replay,-493,283,315,39,red,true)
-        const wave=text(page,"",-128,283,378,29,pine,true)
-        const fire=text(page,"",329,283,420,32,red,true)
+        const page=box(sheet,"paper",0,0,1350,685)
+        plaque(page,0,0,1350,685,"paper")
+        const title=text(page,uiCopy.BrushDiary.replay,-480,291,310,38,red,true,true)
+        const wave=text(page,"",-135,291,378,29,ink,true)
+        const fire=text(page,"",512,291,272,29,red,true)
         const area=box(page,"traceMap",-135,1,986,506)
-        picture(area,"plainXuan",0,0,986,506)
-        picture(area,"stageFrame",0,0,1001,520)
+        plaque(area,0,0,1002,518,"paper")
         // Keep the recording and route positions in battle canvas coordinates.
         const layer=box(area,"tracks",218,-24,1,1)
         const paper=layer.addComponent(cc.Graphics)
-        paper.strokeColor=cc.color(86,53,26,76)
-        paper.lineWidth=2.2
+        paper.strokeColor=cc.color(43,79,95,112)
+        paper.lineWidth=3
         for(const route of harbor.routes){
             if(!route.length) continue
             paper.moveTo(route[0].x,route[0].y)
@@ -89,7 +88,7 @@ export default class BrushDiary {
         const lamp=picture(layer,"lamp",boat.x+21,boat.y+35,26,46)
         const heroNodes=s.heroes.map(h=>picture(layer,"icon/hero/"+h.data.res,0,0,58,58))
         const g=box(layer,"ink",0,0,1,1).addComponent(cc.Graphics)
-        const rail=picture(page,"lacquer",512,0,271,510)
+        const rail=plaque(page,512,0,271,518)
         text(rail,uiCopy.BrushDiary.replay2,0,201,233,31,gold,true)
         const message=text(rail,"",0,123,222,25,ivory,true)
         message.enableWrapText=true
@@ -98,14 +97,14 @@ export default class BrushDiary {
         const saved=text(rail,"",0,-20,210,24,ivory)
         const act=(name:string,label:string,y:number,hot:boolean,run:()=>void)=>{
             const n=button(rail,name,0,y,207,74,run)
-            art(n,hot?"confirm":"jade")
+            if(hot)plaque(n,0,0,207,74,"red")
             text(n,label,0,0,181,28,ivory,true)
         }
         let current=0, clock=0, lastDraw=-1, lastTime=Date.now(), dragging=false
         const dark=cc.color(39,25,17),blood=cc.color(166,29,18),green=cc.color(13,81,70)
         const row=box(page,"brushReplayTrack",-135,-285,986,65)
         const track=row.addComponent(cc.Graphics)
-        const timeLabel=text(page,"",510,-282,257,25,brown,true)
+        const timeLabel=text(page,"",512,-293,257,25,pine,true)
         const render=()=>{
             const t=start+clock
             while(current>0&&frames[current].at>t)current--

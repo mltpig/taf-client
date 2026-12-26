@@ -1,3 +1,4 @@
+import { paperMenu, paperTab } from "./PaperMenu"
 import {uiCopy} from "../pve/ModuTables"
 import List from "../../../framework/creator/List";
 import SelectButton from "../../../framework/creator/SelectButton";
@@ -39,6 +40,8 @@ export default class MapLayer extends GameView {
         this.normal2Btn = this.getCpByType("normal2Btn", SelectButton)
         this.special2Btn = this.getCpByType("special2Btn", SelectButton)
 
+        paperMenu(this.node)
+        for(const tab of [this.normalBtn,this.specialBtn,this.normal2Btn,this.special2Btn])paperTab(tab)
         this.normalBtn.selectCallback = this.showTab.bind(this)
         this.specialBtn.selectCallback = this.showTab.bind(this)
         this.normal2Btn.selectCallback = this.showTab.bind(this)

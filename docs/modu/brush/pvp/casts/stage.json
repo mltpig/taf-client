@@ -1,0 +1,1061 @@
+{
+  "mode": "Cocos DuelStage fixtures, offline playback only",
+  "casts": [
+    {
+      "side": 0,
+      "hero": 10001,
+      "face": 1,
+      "frames": 16,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": -10001,
+      "face": -1,
+      "frames": 16,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": 10002,
+      "face": 1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1550
+    },
+    {
+      "side": 0,
+      "hero": -10002,
+      "face": -1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1550
+    },
+    {
+      "side": 0,
+      "hero": 10003,
+      "face": 1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "face": -1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 0,
+      "hero": 10004,
+      "face": 1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": -10004,
+      "face": -1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": 10006,
+      "face": 1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1300
+    },
+    {
+      "side": 0,
+      "hero": -10006,
+      "face": -1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1300
+    },
+    {
+      "side": 1,
+      "hero": 10001,
+      "face": -1,
+      "frames": 16,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": -10001,
+      "face": 1,
+      "frames": 16,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": 10002,
+      "face": -1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1550
+    },
+    {
+      "side": 1,
+      "hero": -10002,
+      "face": 1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1550
+    },
+    {
+      "side": 1,
+      "hero": 10003,
+      "face": -1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "face": 1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 1,
+      "hero": 10004,
+      "face": -1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": -10004,
+      "face": 1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": 10006,
+      "face": -1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1300
+    },
+    {
+      "side": 1,
+      "hero": -10006,
+      "face": 1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1300
+    },
+    {
+      "side": 0,
+      "hero": 10007,
+      "face": 1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": -10007,
+      "face": -1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": 10009,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 0,
+      "hero": -10009,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 0,
+      "hero": 10010,
+      "face": 1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 0,
+      "hero": -10010,
+      "face": -1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 0,
+      "hero": 10011,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 0,
+      "hero": -10011,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 0,
+      "hero": 10017,
+      "face": 1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1425
+    },
+    {
+      "side": 0,
+      "hero": -10017,
+      "face": -1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1425
+    },
+    {
+      "side": 1,
+      "hero": 10007,
+      "face": -1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": -10007,
+      "face": 1,
+      "frames": 12,
+      "beats": 5,
+      "hp": 4500,
+      "tally": "-500",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": 10009,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 1,
+      "hero": -10009,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 1,
+      "hero": 10010,
+      "face": -1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 1,
+      "hero": -10010,
+      "face": 1,
+      "frames": 12,
+      "beats": 10,
+      "hp": 4000,
+      "tally": "-1000",
+      "elapsed": 1425
+    },
+    {
+      "side": 1,
+      "hero": 10011,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 1,
+      "hero": -10011,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 1,
+      "hero": 10017,
+      "face": -1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1425
+    },
+    {
+      "side": 1,
+      "hero": -10017,
+      "face": 1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1425
+    },
+    {
+      "side": 0,
+      "hero": 10018,
+      "face": 1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1475
+    },
+    {
+      "side": 0,
+      "hero": -10018,
+      "face": -1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1475
+    },
+    {
+      "side": 0,
+      "hero": 10019,
+      "face": 1,
+      "frames": 12,
+      "beats": 15,
+      "hp": 3500,
+      "tally": "-1500",
+      "elapsed": 1525
+    },
+    {
+      "side": 0,
+      "hero": -10019,
+      "face": -1,
+      "frames": 12,
+      "beats": 15,
+      "hp": 3500,
+      "tally": "-1500",
+      "elapsed": 1525
+    },
+    {
+      "side": 0,
+      "hero": 10021,
+      "face": 1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1275
+    },
+    {
+      "side": 0,
+      "hero": -10021,
+      "face": -1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1275
+    },
+    {
+      "side": 0,
+      "hero": 10023,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 0,
+      "hero": -10023,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 0,
+      "hero": 10024,
+      "face": 1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": -10024,
+      "face": -1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": 10018,
+      "face": -1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1475
+    },
+    {
+      "side": 1,
+      "hero": -10018,
+      "face": 1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1475
+    },
+    {
+      "side": 1,
+      "hero": 10019,
+      "face": -1,
+      "frames": 12,
+      "beats": 15,
+      "hp": 3500,
+      "tally": "-1500",
+      "elapsed": 1525
+    },
+    {
+      "side": 1,
+      "hero": -10019,
+      "face": 1,
+      "frames": 12,
+      "beats": 15,
+      "hp": 3500,
+      "tally": "-1500",
+      "elapsed": 1525
+    },
+    {
+      "side": 1,
+      "hero": 10021,
+      "face": -1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1275
+    },
+    {
+      "side": 1,
+      "hero": -10021,
+      "face": 1,
+      "frames": 12,
+      "beats": 3,
+      "hp": 4700,
+      "tally": "-300",
+      "elapsed": 1275
+    },
+    {
+      "side": 1,
+      "hero": 10023,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 1,
+      "hero": -10023,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 1,
+      "hero": 10024,
+      "face": -1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": -10024,
+      "face": 1,
+      "frames": 12,
+      "beats": 4,
+      "hp": 4600,
+      "tally": "-400",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": 10025,
+      "face": 1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": -10025,
+      "face": -1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1450
+    },
+    {
+      "side": 0,
+      "hero": 10027,
+      "face": 1,
+      "frames": 12,
+      "beats": 8,
+      "hp": 4200,
+      "tally": "-800",
+      "elapsed": 1475
+    },
+    {
+      "side": 0,
+      "hero": -10027,
+      "face": -1,
+      "frames": 12,
+      "beats": 8,
+      "hp": 4200,
+      "tally": "-800",
+      "elapsed": 1475
+    },
+    {
+      "side": 0,
+      "hero": 10029,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 0,
+      "hero": -10029,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 0,
+      "hero": 10030,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 0,
+      "hero": -10030,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 1,
+      "hero": 10025,
+      "face": -1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": -10025,
+      "face": 1,
+      "frames": 12,
+      "beats": 6,
+      "hp": 4400,
+      "tally": "-600",
+      "elapsed": 1450
+    },
+    {
+      "side": 1,
+      "hero": 10027,
+      "face": -1,
+      "frames": 12,
+      "beats": 8,
+      "hp": 4200,
+      "tally": "-800",
+      "elapsed": 1475
+    },
+    {
+      "side": 1,
+      "hero": -10027,
+      "face": 1,
+      "frames": 12,
+      "beats": 8,
+      "hp": 4200,
+      "tally": "-800",
+      "elapsed": 1475
+    },
+    {
+      "side": 1,
+      "hero": 10029,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 1,
+      "hero": -10029,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1150
+    },
+    {
+      "side": 1,
+      "hero": 10030,
+      "face": -1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    },
+    {
+      "side": 1,
+      "hero": -10030,
+      "face": 1,
+      "frames": 12,
+      "beats": 1,
+      "hp": 4900,
+      "tally": "-100",
+      "elapsed": 1125
+    }
+  ],
+  "outcomes": [
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "immune": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "免疫"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "dodge": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "闪避"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "block": true
+      },
+      "ko": false,
+      "hp": 4940,
+      "tally": "格挡 -60"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "crit": true
+      },
+      "ko": false,
+      "hp": 4850,
+      "tally": "暴击 -150"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "block": true,
+        "crit": true
+      },
+      "ko": false,
+      "hp": 4910,
+      "tally": "暴击 格挡 -90"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "immune": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "免疫"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "dodge": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "闪避"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "block": true
+      },
+      "ko": false,
+      "hp": 4400,
+      "tally": "格挡 -600"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "crit": true
+      },
+      "ko": false,
+      "hp": 3500,
+      "tally": "暴击 -1500"
+    },
+    {
+      "side": 0,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "block": true,
+        "crit": true
+      },
+      "ko": false,
+      "hp": 4100,
+      "tally": "暴击 格挡 -900"
+    },
+    {
+      "side": 0,
+      "hero": 10003,
+      "kind": "ultimate",
+      "flags": {},
+      "ko": true,
+      "hp": 0,
+      "tally": "-100"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "immune": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "免疫"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "dodge": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "闪避"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "block": true
+      },
+      "ko": false,
+      "hp": 4940,
+      "tally": "格挡 -60"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "crit": true
+      },
+      "ko": false,
+      "hp": 4850,
+      "tally": "暴击 -150"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "normal",
+      "flags": {
+        "block": true,
+        "crit": true
+      },
+      "ko": false,
+      "hp": 4910,
+      "tally": "暴击 格挡 -90"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "immune": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "免疫"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "dodge": true
+      },
+      "ko": false,
+      "hp": 5000,
+      "tally": "闪避"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "block": true
+      },
+      "ko": false,
+      "hp": 4400,
+      "tally": "格挡 -600"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "crit": true
+      },
+      "ko": false,
+      "hp": 3500,
+      "tally": "暴击 -1500"
+    },
+    {
+      "side": 1,
+      "hero": -10003,
+      "kind": "ultimate",
+      "flags": {
+        "block": true,
+        "crit": true
+      },
+      "ko": false,
+      "hp": 4100,
+      "tally": "暴击 格挡 -900"
+    },
+    {
+      "side": 1,
+      "hero": 10003,
+      "kind": "ultimate",
+      "flags": {},
+      "ko": true,
+      "hp": 0,
+      "tally": "-100"
+    }
+  ],
+  "interruptions": [
+    {
+      "side": 0,
+      "hero": -10001
+    },
+    {
+      "side": 0,
+      "hero": 10003
+    },
+    {
+      "side": 1,
+      "hero": -10001
+    },
+    {
+      "side": 1,
+      "hero": 10003
+    }
+  ],
+  "slowFrames": [
+    {
+      "side": 0,
+      "hero": -10001,
+      "hp": 4600
+    },
+    {
+      "side": 0,
+      "hero": 10003,
+      "hp": 4000
+    },
+    {
+      "side": 1,
+      "hero": -10001,
+      "hp": 4600
+    },
+    {
+      "side": 1,
+      "hero": 10003,
+      "hp": 4000
+    }
+  ],
+  "shots": [
+    "ultimate-left-10001.png",
+    "portrait-right-10001.png",
+    "ultimate-right-10001.png",
+    "ultimate-left-10003.png",
+    "outcome-immune.png",
+    "outcome-dodge.png",
+    "outcome-block.png",
+    "outcome-crit.png",
+    "outcome-block-crit.png",
+    "ultimate-right-10019.png"
+  ]
+}

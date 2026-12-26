@@ -1,5 +1,7 @@
 import {uiCopy,formatCopy} from "../pve/ModuTables"
-import { button,text } from "../pve/BrushUi"
+import { button,plaque,surface,text,theme } from "../pve/BrushUi"
+import { glyph } from "../pve/BrushGlyph"
+import { ink } from "../pve/AtlasUi"
 import FerryMap from "./FerryMap"
 import BrushBook from "../pve/BrushBook"
 import { books, BrushPlan } from "../pve/BrushTypes"
@@ -27,7 +29,6 @@ export default class MainScene extends GameView {
     private coinLabel: cc.Label;
     private awardRed: cc.Node;
     private moreMenu: cc.Node;
-    private moreRed: cc.Node;
 
     onLoad () {
         super.onLoad()
@@ -35,7 +36,6 @@ export default class MainScene extends GameView {
         this.coinLabel = this.getCpByType("coinLabel", cc.Label)
         this.awardRed = this.getNode("awardRed")
         this.moreMenu = this.getNode("moreMenu")
-        this.moreRed = this.getNode("moreRed")
 
         PlayerManager.refreshReddotData()       // 刷新
 
@@ -71,33 +71,26 @@ export default class MainScene extends GameView {
 
     private arrangeStage() {
         this.getNode("inkTitle").active=false
-        this.atlas=new FerryMap(this.node,id=>this.getNode(id),plan=>this.enter(plan),()=>this.openBook("evolution"))
-        // Keep the original chat, profile and account controls on the same dismissible sheet.
+        this.atlas=new FerryMap(this.node,id=>this.getNode(id),plan=>this.enter(plan),
+            ()=>this.openBook("manuals"),()=>this.onTouchEnd("setBtn"))
         const sheet=this.getNode("morePaper")
-        sheet.setContentSize(716,631)
-        text(button(sheet,"closeMenu",295,254,86,84,()=>this.moreMenu.active=false),"×",0,0,72,47,"#243732",true)
-        const move=(id:string,x:number,y:number)=>{
-            const n=this.getNode(id)
-            n.parent=sheet
-            n.setPosition(x,y)
-        }
-        move("playerName",-129,252)
-        move("countLabel",125,252)
-        move("coin",-234,193)
-        move("goldTitle",-184,193)
-        move("coinLabel",-102,193)
-        move("soulIcon",10,193)
-        move("soulTitle",81,193)
-        move("soulLabel",194,193)
-        move("bookBtn",-102,99)
-        move("chatPanel",103,99)
-        move("talkIcon",103,118)
-        for(const id of ["exchangeBtn","awardBtn","adBtn","ruleBtn","rankBtn","setBtn"]){
-            this.getNode(id).y-=117
-        }
-        if(PlayerManager.isOutLine){
-            for(const id of ["rankBtn","awardBtn"])text(this.getNode(id),uiCopy.MainScene.arrangeStage,0,-68,143,21,"#87331A")
-        }
+        sheet.setContentSize(800,416)
+        sheet.getComponent(cc.Sprite).enabled=false
+        plaque(sheet,0,0,800,416,"paper").setSiblingIndex(0)
+        text(sheet,uiCopy.FerryMap.more,-190,138,330,39,ink,true,true)
+        glyph(button(sheet,"closeMenu",330,138,88,86,()=>this.moreMenu.active=false),"close",0,0,36,ink)
+        const entries=["exchangeBtn","rankBtn","ruleBtn","setBtn"]
+        entries.forEach((id,i)=>{
+            const n=this.getNode(id),locked=PlayerManager.isOutLine&&id==="rankBtn"
+            const title=n.getComponentInChildren(cc.Label).string
+            n.children.forEach(child=>child.active=false)
+            n.setPosition(i%2?185:-185,i<2?20:-112)
+            n.setContentSize(350,112)
+            surface(n,0,0,350,112,theme.white,14,theme.line)
+            glyph(n,["swap","trophy","info","tune"][i],-118,0,38,theme.jade)
+            text(n,title,29,locked?17:0,210,28,ink,true,true)
+            if(locked)text(n,uiCopy.MainScene.arrangeStage,29,-20,210,22,theme.muted,false,true)
+        })
     }
 
     private dockMenu() {
@@ -122,19 +115,19 @@ export default class MainScene extends GameView {
             waveId:String(book.waveId),customData:{brush:plan}})
     }
 
-    private openBook(page:"home"|"chapters"|"trials"|"evolution",rivers=true) {
+    private openBook(page:"home"|"chapters"|"trials"|"manuals",rivers=true) {
         if(this.node.getChildByName("BrushBook"))return
         const selected=this.atlas.plan()
-        new BrushBook(this.node,plan=>this.enter(plan),{chapter:selected.chapter,party:selected,page,rivers,classic:dream=>{
-            GameManager.runeType=1
-            LayerManager.pop({script:"MapLayer",prefab:PATHS.main+"/mapLayer",
-                opacity:255,fit:true,data:dream ? SELECTBTNTYPE.model_dream : SELECTBTNTYPE.model_normal})
+        new BrushBook(this.node,plan=>this.enter(plan),{chapter:selected.chapter,party:selected,page,rivers,classic:(scene,runeType)=>{
+            if(this.entering)return
+            this.entering=true
+            GameManager.runeType=runeType
+            GameUtils.loadScene(scene)
         }})
     }
 
     refreshRed () {
         this.awardRed.active = !PlayerManager.isOutLine && PlayerManager.getReddot(REDDOTTYPE.award)
-        this.moreRed.active = this.awardRed.active
     }
     
     onTouchEnd (name: string) {

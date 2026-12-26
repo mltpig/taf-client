@@ -1,14 +1,14 @@
 import {tables,uiCopy,formatCopy} from "./ModuTables"
 import type BrushScene from "./BrushScene"
-import { brushWash, glyph } from "./BrushGlyph"
+import { glyph } from "./BrushGlyph"
 import { detailPage, heroDiagram } from "./BrushPreview"
-import { box, button, picture, text } from "./BrushUi"
+import { box, button, picture, plaque, text } from "./BrushUi"
 import { challenge, pacts, trials, WAVES } from "./BrushTypes"
 import { school } from "./BrushSchools"
-import {evolutionOf,pathOf,rankOf} from "./InkEvolution"
+import {evolutionOf,pathOf,rankOf} from "./MartialKit"
 import HeroManager from "../../manager/HeroManager"
 
-const ink="#112F33", rust="#9B321D", warm="#FFF0CB", muted="#52402F"
+const ink="#182640", rust="#962E27", warm="#FFF0CB", muted="#64503C"
 type Page = "brushOverview" | "brushSkills" | "brushHelp"
 function pageList():[Page,string][]{return [["brushOverview",uiCopy.BrushReport.pageList],["brushSkills",uiCopy.BrushReport.pageList2],["brushHelp",uiCopy.BrushReport.pageList3]]}
 
@@ -19,7 +19,7 @@ export default class BrushReport {
     private trial=trials.find(t=>t.id===this.s.plan.trial)
     constructor(private s:BrushScene, private panel:cc.Node, first:Page, resume:()=>void){
         const name=this.trial?formatCopy(uiCopy.BrushReport.create, this.trial.name):s.title
-        text(panel,s.practice?uiCopy.BrushReport.create2:name,-407,265,286,35,ink,true,true)
+        text(panel,s.practice?uiCopy.BrushReport.create2:name,-400,265,283,35,ink,true,true)
         glyph(panel,"wave",-225,265,38,rust)
         text(panel,s.started?s.wave+" / "+WAVES:uiCopy.BrushReport.create3,-147,265,114,30,ink,true)
         for(let i=0;i<tables.progression.life;i++){
@@ -38,38 +38,37 @@ export default class BrushReport {
             text(panel,""+s.workshop.silver,490,265,97,30,ink,true)
         }
         this.tabs=pageList().map(([id,label],i)=>{
-            const n=button(panel,id,(i-1)*371,185,357,67,()=>this.show(id))
-            const off=box(n,"label",0,0,357,67)
-            const on=box(n,"currentPage",0,0,357,67)
-            brushWash(on,328,67)
+            const n=button(panel,id,(i-1)*368,185,352,68,()=>this.show(id))
+            const off=box(n,"label",0,0,352,68)
+            const on=box(n,"currentPage",0,0,352,68)
+            plaque(on,0,0,352,68)
             for(const tile of [off,on]){
-                glyph(tile,["flag","sword","hand"][i],-89,0,39,tile===on?warm:rust)
-                text(tile,label,25,0,233,29,tile===on?warm:ink,true)
+                glyph(tile,["flag","sword","hand"][i],-83,0,36,tile===on?warm:rust)
+                text(tile,label,23,0,211,29,tile===on?warm:ink,true)
             }
             return {id,on,off}
         })
-        const safe=button(panel,"brushSafeSpeed",0,-151,1094,66,()=>{
+        const safe=button(panel,"brushSafeSpeed",0,-152,1094,66,()=>{
             s.safeSpeed=!s.safeSpeed
             render()
         })
         glyph(safe,"slow",-516,0,40,rust)
         text(safe,uiCopy.BrushReport.create4,-371,0,211,28,ink,true,true)
         text(safe,uiCopy.BrushReport.create5,36,0,514,26,muted)
-        const enabled=picture(safe,"moonTab",441,0,202,57)
-        const disabled=picture(safe,"moonBadge",441,0,202,57)
+        const enabled=plaque(safe,441,0,206,58,"jade")
+        const disabled=plaque(safe,441,0,206,58,"paper")
         glyph(enabled,"check",-43,0,31,warm)
         glyph(disabled,"close",-43,0,31,ink)
         text(enabled,uiCopy.BrushReport.create6,22,0,97,26,warm,true)
         text(disabled,uiCopy.BrushReport.create7,22,0,97,26,ink,true)
         const render=()=>{enabled.active=s.safeSpeed;disabled.active=!s.safeSpeed}
         render()
-        const quit=button(panel,"brushLeave",-420,-242,250,77,()=>s.leave())
-        brushWash(quit,246,75)
-        glyph(quit,"back",-82,0,35,warm)
-        text(quit,s.practice?uiCopy.BrushReport.create8:uiCopy.BrushReport.create9,24,0,157,29,warm,true)
-        text(panel,s.practice?uiCopy.BrushReport.create10:uiCopy.BrushReport.create11,-86,-242,385,25,muted)
-        const go=button(panel,"brushResume",350,-242,395,82,resume)
-        brushWash(go,384,82,rust)
+        const quit=button(panel,"brushLeave",-450,-242,198,82,()=>s.leave())
+        glyph(quit,"back",-69,0,36,rust)
+        text(quit,s.practice?uiCopy.BrushReport.create8:uiCopy.BrushReport.create9,18,0,144,29,ink,true)
+        text(panel,s.practice?uiCopy.BrushReport.create10:uiCopy.BrushReport.create11,-100,-242,450,24,muted,false,true)
+        const go=button(panel,"brushResume",373,-242,344,82,resume)
+        plaque(go,0,0,344,82,"red")
         glyph(go,"play",-103,0,44,warm)
         text(go,s.started?uiCopy.BrushReport.resume:uiCopy.BrushReport.create12,26,0,290,33,warm,true)
         this.show(first)
@@ -127,7 +126,7 @@ export default class BrushReport {
             const move=branch?role.branches[branch-1]:role
             const level=rank?formatCopy(uiCopy.BrushReport.skills, rank):uiCopy.BrushReport.skills2
             const x=(i-(roster.length-1)/2)*270
-            const b=button(this.body,"brushMember"+i,x,10,250,204,()=>{
+            const b=button(this.body,"brushMember"+i,x,23,250,202,()=>{
                 const lines=[level,kit?.base||role.desc]
                 if(kit&&rank>=1)lines.push(kit.first)
                 if(kit&&rank>=2)lines.push(kit.second)
@@ -135,13 +134,13 @@ export default class BrushReport {
                 if(this.s.schools)lines.push(move.name+" · "+move.desc)
                 detailPage(this.panel,data.name,lines,heroDiagram(id,rank,path))
             })
-            picture(b,"icon/hero/"+data.res,0,56,90,90)
-            text(b,data.name,-13,-17,146,31,ink,true)
-            glyph(b,"info",69,-17,31,rust)
-            text(b,(this.s.schools?move.name+" · ":"")+level,0,-62,244,25,muted)
+            picture(b,"icon/hero/"+data.res,0,58,98,98)
+            text(b,data.name,-14,-18,144,30,ink,true)
+            glyph(b,"info",59,-18,30,rust)
+            text(b,(this.s.schools?move.name+" · ":"")+level,0,-58,244,25,muted)
         })
-        const moves=this.s.voyage.moves.map(m=>m.name).join(" · ")
-        text(this.body,moves?formatCopy(uiCopy.Martial.owned,moves):uiCopy.BrushReport.skills3,0,-93,1040,25,muted)
+        const moves=this.s.voyage.moves.map(m=>m.name).concat(this.s.voyage.talents).join(" · ")
+        text(this.body,moves?formatCopy(uiCopy.Martial.owned,moves):uiCopy.BrushReport.skills3,0,-90,1040,25,rust,true)
     }
 
     private help(){
@@ -158,10 +157,9 @@ export default class BrushReport {
             [uiCopy.BrushReport.help22,uiCopy.BrushReport.help23]
         ]
         rows.forEach(([title,desc],i)=>{
-            const x=(i%2)*553,y=55-Math.floor(i/2)*48
-            glyph(this.body,["target","burst","move","crack","clock","boss","speed","play"][i],x-528,y,35,rust)
-            text(this.body,title,x-443,y,107,26,rust,true,true)
-            text(this.body,desc,x-191,y,377,24,ink,false,true)
+            const x=(i%2)*564,y=55-Math.floor(i/2)*48
+            text(this.body,title,x-479,y,112,26,rust,true,true)
+            text(this.body,desc,x-223,y,396,24,ink,false,true)
         })
     }
 }

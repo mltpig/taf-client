@@ -1,3 +1,4 @@
+import { confirmation, ink, lettering } from "../main/PaperMenu"
 import {uiCopy} from "../pve/ModuTables"
 import { TIPSTYPE } from "../../other/Enum";
 import GameView from "../GameView";
@@ -16,6 +17,9 @@ export default class DialogLayer extends GameView {
 
     onLoad () {
         super.onLoad()
+        confirmation(this.node)
+        this.getNode("New Sprite").active=false
+        lettering(this.getNode("strTxt"),0,5,512,27,ink,4)
 
         this.okBtn = this.getNode("okBtn")
         this.cancelBtn = this.getNode("cancelBtn")

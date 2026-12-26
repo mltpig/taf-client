@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-26",
+  "client": "Cocos Creator Web Mobile",
+  "viewports": [
+    "667x375",
+    "844x390"
+  ],
+  "environment": "local MySQL + Redis + Go",
+  "groupsPassed": {
+    "arena": [
+      "two-guests",
+      "arena-entry",
+      "matchmaking",
+      "human-clock"
+    ],
+    "campaign": [
+      "resume",
+      "six-stages",
+      "formation",
+      "route-a",
+      "route-b"
+    ],
+    "hunt": [
+      "first-set",
+      "rematch",
+      "six-piece"
+    ],
+    "journey": [
+      "api"
+    ],
+    "reports": [
+      "review",
+      "loss",
+      "ward"
+    ],
+    "side": [
+      "home",
+      "offline"
+    ]
+  },
+  "goRacePassedTopLevel": {
+    "taf-server/internal/arena": 2,
+    "taf-server/internal/jade": 63,
+    "taf-server/internal/onboarding": 1,
+    "taf-server/internal/pvp": 45,
+    "taf-server/internal/turn": 1,
+    "taf-server/web/app": 51
+  },
+  "extraCheckPassed": [
+    "TestAbyssBalancePositions"
+  ],
+  "api": {
+    "posts": 239,
+    "expectedErrors": 12,
+    "stages": [
+      {
+        "stage": 1,
+        "name": "青丘迷阵",
+        "turns": 7,
+        "lessonIDs": [
+          "hold",
+          "protect"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "丹火阵",
+        "turns": 6,
+        "lessonIDs": [
+          "rain"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "丰年阵",
+        "turns": 7,
+        "lessonIDs": [
+          "bypass"
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "玄甲阵",
+        "turns": 7,
+        "lessonIDs": [
+          "armor"
+        ]
+      },
+      {
+        "stage": 5,
+        "name": "裂岳阵",
+        "turns": 8,
+        "lessonIDs": [
+          "reserve",
+          "threat"
+        ]
+      },
+      {
+        "stage": 6,
+        "name": "流波雷阵",
+        "turns": 7,
+        "lessonIDs": [
+          "drum"
+        ]
+      }
+    ],
+    "hunts": [
+      {
+        "durationMs": 21610,
+        "hitCount": 0,
+        "damage": 0
+      },
+      {
+        "durationMs": 19320,
+        "hitCount": 5,
+        "damage": 450
+      }
+    ],
+    "rematch": [
+      {
+        "turns": 7,
+        "procs": 7,
+        "dust": 3
+      },
+      {
+        "turns": 7,
+        "procs": 7,
+        "dust": 0
+      }
+    ],
+    "drills": [
+      {
+        "stage": 1,
+        "blocked": false,
+        "hits": [
+          196,
+          216
+        ]
+      },
+      {
+        "stage": 2,
+        "blocked": true,
+        "hits": [
+          82,
+          151
+        ]
+      },
+      {
+        "stage": 3,
+        "blocked": true,
+        "hits": [
+          82,
+          151
+        ]
+      }
+    ],
+    "blocked": 358,
+    "pieces": 4,
+    "fullPause": true,
+    "deferFirst": true,
+    "best": [
+      7,
+      6,
+      7,
+      7,
+      8,
+      7
+    ]
+  },
+  "firstBattle": {
+    "width": 844,
+    "height": 390,
+    "choiceReadyMs": 4359,
+    "choiceMs": 4528,
+    "feedback": "金钟护住陆横舟　·　吸收 358 点伤害　·　剩余气血 1824",
+    "finishedMs": 22445
+  },
+  "buildInputs": {
+    "ta": {
+      "files": 3024,
+      "hash": "4e193a95f7f0f754109043e77242798085523eacb0b150f14437cbb551cdcbbf"
+    },
+    "go": {
+      "files": 217,
+      "hash": "ceafbd92217ff6b0e4f47cbfb6985203bd21f20b821227706221134cb32704e4"
+    }
+  }
+}

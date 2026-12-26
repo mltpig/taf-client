@@ -4,6 +4,8 @@ import HuntBlade from "./HuntBlade"
 import {box} from "./BrushUi"
 import type HuntFighter from "./HuntFighter"
 
+type BladeTarget={foot:cc.Vec2,node:{x:number,y:number},height:number,miss?:boolean}
+
 const white=0xfffbe7,gold=0xffb045,red=0xf32112,rose=0xff3770,plum=0x93135c
 const unit=(n:number)=>Math.max(0,Math.min(1,n))
 const smooth=(n:number)=>{const t=unit(n);return t*t*(3-2*t)}
@@ -43,7 +45,7 @@ export default class HuntRift {
     readonly blade:HuntBlade
     private readonly soft=falloff()
     private readonly lights:cc.Sprite[]=[]
-    private readonly flare:cc.Node
+    readonly flare:cc.Node
     private count=0
     private disposed=false
 
@@ -162,7 +164,8 @@ export default class HuntRift {
         this.root.active=this.flare.active=false
     }
 
-    paint(g:cc.Graphics,front:cc.Graphics,actor:HuntFighter,target:HuntFighter,now:number,fade:number,portraitLeft=0){
+    paint(g:cc.Graphics,front:cc.Graphics,actor:Pick<HuntFighter,"action"|"beats">,
+          target:BladeTarget,now:number,fade:number,portraitLeft=0,view?:{height:number,width:number}){
         const alpha=fade*fade
         if(alpha<=.005)return this.hide()
         this.root.active=this.flare.active=true
@@ -170,14 +173,14 @@ export default class HuntRift {
         this.count=0
         this.detail.active=false
         for(const sprite of this.plates)if(sprite)sprite.node.active=false
-        const h=cc.winSize.height/this.board.scaleY,w=cc.winSize.width/this.board.scaleX
+        const h=view?.height||cc.winSize.height/this.board.scaleY,w=view?.width||cc.winSize.width/this.board.scaleX
         const pose=this.blade.sample(actor,target,now,h,w)
         // The portrait opens onto the sword tip 82 ms before its clock runs out.
         this.effects(g,front,pose,target,h,w,now-actor.beats[0].at-portraitLeft,alpha)
         for(let i=this.count;i<this.lights.length;i++)this.lights[i].node.active=false
     }
 
-    private effects(g:cc.Graphics,front:cc.Graphics,p:HuntBlade["pose"],target:HuntFighter,h:number,w:number,age:number,alpha:number){
+    private effects(g:cc.Graphics,front:cc.Graphics,p:HuntBlade["pose"],target:BladeTarget,h:number,w:number,age:number,alpha:number){
         const x=target.foot.x,y=target.foot.y,left=x-w*.765
         if(this.blade.ready){
             if(age< -215&&this.tip.spriteFrame){
@@ -210,7 +213,7 @@ export default class HuntRift {
                 [red,rose,gold,white][i],alpha*[.25,.52,.97,1][i])
         }
         this.curtain(g,x,y,Math.min(h,w*.52),age,rise,pulse,alpha,index)
-        if(pulse>0)this.flash(front,target,h,index,pulse,alpha)
+        if(pulse>0&&!target.miss)this.flash(front,target,h,index,pulse,alpha)
         if(index===3&&dt<153)this.reap(front,x-w*.265,y,w,h,dt/153,alpha)
         this.shale(front,x,y,h,age,alpha*rise)
     }
@@ -304,7 +307,7 @@ export default class HuntRift {
         if(index===1)this.glow(x,y+h*.18,h*.77,h*.66,white,pulse*.76,true)
     }
 
-    private flash(g:cc.Graphics,target:HuntFighter,h:number,i:number,pulse:number,a:number){
+    private flash(g:cc.Graphics,target:BladeTarget,h:number,i:number,pulse:number,a:number){
         const x=target.node.x,y=target.node.y+target.height*[.1,.035,-.04,-.21][i]
         const hot=pulse*pulse,angle=[.12,-.97,.99,-.16][i]
         const r=h*(i===3?.4:i?.21:.29)*(1.42-.42*hot)

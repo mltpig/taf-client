@@ -5,7 +5,7 @@ import type InkDouble from "../../model/hero/InkDouble"
 import MonsterActor from "../../model/monster/MonsterActor"
 import { ATTRTYPE } from "../../other/FightEnum"
 import { pos } from "./BrushField"
-import { rankOf } from "./InkEvolution"
+import { rankOf } from "./MartialKit"
 
 let rules:typeof tables.combat.schools
 onTables(({combat})=>rules=combat.schools)

@@ -1,12 +1,14 @@
 # 墨渡 · 技能和普通攻击制作手册
 
-[金砺的金色法相](guardian.mp4) · [唐小满与金砺](duet.mp4) · [抬手前后对照](hand-compare.png) · [四人普攻慢放](attacks.mp4) · [同帧定格](attacks.png) · [两种斩击慢放](thread-cuts.mp4) · [19 人大招实录](ultimates.mp4) · [大招一览](ultimates.png) · [血雨万剑](blood-rain.mp4) · [逐人对照](index.html) · [原包与提示词](../ink-ensemble/freehand/README.md)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+金砺的金色法相 · 唐小满与金砺 · [抬手前后对照](hand-compare.png) · 四人普攻慢放 · [同帧定格](attacks.png) · 两种斩击慢放 · 19 人大招实录 · [大招一览](ultimates.png) · 血雨万剑 · [逐人对照](index.html) · [原包与提示词](../ink-ensemble/freehand/README.md)
 
 **19 位侠客的普攻均为单体直击。** 9 位用次元斩，10 位用飞白干刷斩。每人独立配色，大招和普攻共用一组七阶色。正式客户端只读取 `assets` 下的图集。[本机逐人回放](http://127.0.0.1:19932/?view=new#10002)可切换[同帧配色对照](http://127.0.0.1:19932/?view=both#10029)。两边都采用本次的单体直击和四轮血雨，仅替换配色图集与对应帧表。
 
 ![逐人斩击与细线色卡](strikes.png)
 
-[四人普攻慢放](attacks.mp4)按四分之一速度放映，角色为骆乘风、沈照红、祝飞焰、金砺。标注根据实际扣血记录点亮，见[录制数据](attacks.json)。[五段连击原包](art/five)和[早期素材档案](../vfxsmith/source)供制作新招参考。
+四人普攻慢放按四分之一速度放映，角色为骆乘风、沈照红、祝飞焰、金砺。标注根据实际扣血记录点亮，见[录制数据](attacks.json)。[五段连击原包](art/five)和[早期素材档案](../vfxsmith/source)供制作新招参考。
 
 ## 一张新招制作单
 
@@ -96,7 +98,7 @@ node "$H/src/colour.cjs" --help
 
 ### 金砺的八面佛与唐小满的彼岸花海
 
-[花海原速和半速](higan.mp4) · [花海定格](higan.jpg) · [金砺原速和半速](guardian.mp4) · [八风定格](guardian.jpg) · [三帧动作](guardian-motion.jpg) · [两招完整实战](duet.mp4) · [两招定格](duet.png) · [碰撞、命中与回收](duet-battle.json)
+花海原速和半速 · [花海定格](higan.jpg) · 金砺原速和半速 · [八风定格](guardian.jpg) · [三帧动作](guardian-motion.jpg) · 两招完整实战 · [两招定格](duet.png) · [碰撞、命中与回收](duet-battle.json)
 
 这两招从透明原画起稿，没有对应的像素原包。沿用[写意手绘规范](../ink-ensemble/freehand/README.md)的分格、统一支点和四段发力，按角色七阶色上色。原画由内置 `image_gen` 生成，保留了[提示词和参考图关系](art/duet/prompts.json)。[逐帧编排](src/duet.js)负责取格、运笔、透明边缘与飞溅。[烘焙程序](src/bake.cjs)输出共用图集和支点。战斗中只播放已烘焙的片段。
 
@@ -105,7 +107,7 @@ node "$H/src/colour.cjs" --help
 - [合掌法相](art/duet/vow.png)有九个姿态。每格先清除相邻图案的毛边，再配合袖风、重心和掌间亮光，烘焙为十八帧。法相在金砺身后，脸部和胸腹透出纸面，合掌时的亮光只占掌心一小块。
 - [八风与碎墨](art/duet/winds.png)将尖锋、回卷、竖向爆发和两侧飞溅拆开。八道风共用一段十二帧的 `windTip`。每道风以笔尖为支点，按方向和起笔时间独立转动，在最后约三分之一的蓄势时间内加速收拢。未收到实战命中事件时，八个笔尖与中心始终保留距离。
 - [InkTheatre.ts](../../../assets/scripts/app/model/InkTheatre.ts)按真实区域实例匹配法相和风锋。收到命中事件才合掌、让八锋归心，并在中心播放一次十四帧的 `windBreak`。追猎回放若直接传入接触事件，直接播对应的合掌和爆发。密集战斗中若池内位置不足，整组风锋一起省略。伤害、受击与门派进阶独立结算。
-- 受击者的皮影沿落点向外短暂偏移，战斗根节点和碰撞体保持原位。多个目标同时受击共用一次重音。[技能短片](guardian.mp4)是独立 Web Mobile 构建的实战画面。逐帧录制时不采集系统声音，在原速和半速的实际接触帧各同步一次游戏自带的 [fist-finish.wav](../../../assets/resources/inkHit/fist-finish.wav)。
+- 受击者的皮影沿落点向外短暂偏移，战斗根节点和碰撞体保持原位。多个目标同时受击共用一次重音。技能短片是独立 Web Mobile 构建的实战画面。逐帧录制时不采集系统声音，在原速和半速的实际接触帧各同步一次游戏自带的 [fist-finish.wav](../../../assets/resources/inkHit/fist-finish.wav)。
 
 **彼岸花海 100252**　射程 480，半径 125，落笔后 0.2 秒开花，持续 3.6 秒。用[俯视花冠与散瓣](art/duet/ground-petals.png)绘制 76 朵无茎小花，按距离分三层由内向外铺开。大部分花冠宽 25 至 40 个画布单位，先拢后开。层次只改变画面，整片 `higan` 共用一个判定区域，`pistil` 在真实受击时洒出花瓣。参考[彼岸花技能资料](https://bkso.baidu.com/item/%E5%BD%BC%E5%B2%B8%E8%8A%B1/20806430)中花海分层与入阵受伤的思路。实战使用《墨渡》的计时制和原创手绘分帧。
 
@@ -117,11 +119,11 @@ node "$H/src/colour.cjs" --help
 
 ### 顾雁行的五段剑式
 
-[原包、彩墨与写意实战慢放](five.mp4) · [实战逐帧定位](http://127.0.0.1:19932/?view=new#10007) · [上传的五段连击](art/five/five-stage-sword-combo-vfx-v1-aaed4d8d.zip) · [透明原画](art/five/strokes.png) · [绘制要求](art/five/prompt.json)
+原包、彩墨与写意实战慢放 · [实战逐帧定位](http://127.0.0.1:19932/?view=new#10007) · 上传的五段连击 · [透明原画](art/five/strokes.png) · [绘制要求](art/five/prompt.json)
 
 顾雁行的「风卷千重」100072 沿用原表的五次 60° 扇形判定，每段造成攻击力 80% 的伤害。瞄准方向决定扇形和落点。[InkTheatre.ts](../../../assets/scripts/app/model/InkTheatre.ts) 让五式始终正着播放，只在目标位于左侧时水平翻转。即便朝斜上或正下方施法，第五式「落潮」也从上向下劈，砸地水花沿地面向两侧散开。
 
-[下劈前后对照](sweep-compare.png) · [方向对照慢放](sweep-compare.mp4) · [八方向实测](sweep-direction.json)
+[下劈前后对照](sweep-compare.png) · 方向对照慢放 · [八方向实测](sweep-direction.json)
 
 用 [sweep_direction.py](src/sweep_direction.py) 在常速和二倍速各测八个方向。每次布置五个目标，其中两个在扇形内。两版各有 80 段、160 次实际命中。新旧落点、受击对象、伤害、命中时刻、各段动画帧都一致。原来正上、正下施法时第五段会横转 90°，现在全部保持 0° 旋转。
 
@@ -147,7 +149,7 @@ FFMPEG=$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())') node 
 
 ### 沈照红的血雨万剑
 
-[原画](art/rain/swords.png) · [生成提示](art/rain/prompt.json) · [逐帧编排](src/rain.js) · [命中定格](blood-rain.png) · [实战与慢放](blood-rain.mp4) · [伤害验证](rain.json)
+[原画](art/rain/swords.png) · [生成提示](art/rain/prompt.json) · [逐帧编排](src/rain.js) · [命中定格](blood-rain.png) · 实战与慢放 · [伤害验证](rain.json)
 
 沈照红的大招沿用 100012。施法距离 500，落点半径 136。在 [modu_native.json](../../../assets/resources/json/modu_native.json) 里将四次判定设为 0.30、0.55、0.80、1.05 秒，各取攻击力的 200%。持续在范围内的单个目标最多吃满 800% 基础倍率。实际出现时间取决于发射器加入场景的帧和战斗步长。验证中攻击力 40，吃满四次扣 320，减伤 25% 扣 240，半途进入或退出各扣 160，范围外不扣血。
 
@@ -235,7 +237,7 @@ python -m http.server 19931 --bind 127.0.0.1 --directory "$WORK/out/web-mobile"
 | 密集与回收 | 暂停、二倍速、重复触发、退出后重进正常 | [图集与对象池](check.json) 和浏览器专项覆盖 350 次密集触发、90 个目标、10 组执笔比例检查，保留首领预警 |
 | 配色对照 | 两套图集的施法、角度、支援、路径、伤害等 13 项完全相同 | [同场实录](replay.json) 各 19 组、3,496 帧。每版 671 次受击、40,377 个怪物位置和 2,867 个大招弹道位置样本 |
 
-[四人慢放](attacks.mp4)保留伤害数字。19 人配色实录取自离线首关，布置确定数量的目标，保留关卡刷怪，隐藏跳字以便观察。骨骼检查另从提交攻击的那帧开始计数，在 `EVENT_AFTER_DRAW` 读取实际显示的手臂和兵器。常速下旧版画面晚 5–8 帧，二倍速晚 2–3 帧，新版都相差 0 帧。首帧地台缩放后，线头到握点的最大距离为 0.434 个设计单位以内。
+四人慢放保留伤害数字。19 人配色实录取自离线首关，布置确定数量的目标，保留关卡刷怪，隐藏跳字以便观察。骨骼检查另从提交攻击的那帧开始计数，在 `EVENT_AFTER_DRAW` 读取实际显示的手臂和兵器。常速下旧版画面晚 5–8 帧，二倍速晚 2–3 帧，新版都相差 0 帧。首帧地台缩放后，线头到握点的最大距离为 0.434 个设计单位以内。
 
 专项检查单独推进发射、碰撞和受击队列。升级金光在专项中触发，本组录像没有自然升级。Web Mobile 通过桌面 Chrome 和窄屏页面检查，未做真机显存、发热或长局掉帧测试。
 

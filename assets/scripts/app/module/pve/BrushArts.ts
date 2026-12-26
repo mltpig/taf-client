@@ -2,7 +2,7 @@ import {onTables,tables} from "./ModuTables"
 import HeroActor from "../../model/hero/HeroActor"
 import MonsterActor from "../../model/monster/MonsterActor"
 import { BrushWorld } from "./BrushTypes"
-import { rankOf } from "./InkEvolution"
+import { rankOf } from "./MartialKit"
 
 let combos:typeof tables.effects.combos
 onTables(({effects})=>combos=effects.combos)

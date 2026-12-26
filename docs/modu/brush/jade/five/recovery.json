@@ -1,0 +1,102 @@
+{
+  "growth": {
+    "next": "shop",
+    "count": 3
+  },
+  "rejected": {
+    "manual": 400,
+    "auto": 400,
+    "spirit": 400,
+    "four": 400
+  },
+  "invalidCopies": {
+    "duplicateCell": "invalid battle",
+    "missingHero": "missing combatant",
+    "missingPassive": "invalid passive",
+    "wrongInitial": "invalid passive",
+    "zeroGain": "invalid passive",
+    "bossPassive": "invalid boss",
+    "wrongMeter": "invalid passive side",
+    "falseCritical": "invalid passive effect",
+    "falseDodge": "invalid passive effect",
+    "badHealth": "invalid encounter hit",
+    "absorbed": "invalid encounter hit",
+    "bonus": "invalid encounter action",
+    "tactic": "invalid tactic",
+    "channel": "invalid channel",
+    "spirit": "invalid tactic",
+    "decision": "invalid decision",
+    "badDuration": "invalid encounter result",
+    "wrongResult": "invalid encounter result"
+  },
+  "team": [
+    10001,
+    10010,
+    10006,
+    10007,
+    10002
+  ],
+  "cells": [
+    2,
+    3,
+    6,
+    8,
+    5
+  ],
+  "reason": "kill",
+  "actions": 29,
+  "resumedSameReport": true,
+  "impact": {
+    "casts": 0,
+    "chase": 0,
+    "echo": 0
+  },
+  "loot": 1,
+  "dust": 3,
+  "calls": [
+    [
+      "profile",
+      200
+    ],
+    [
+      "action",
+      200
+    ],
+    [
+      "profile",
+      200
+    ],
+    [
+      "start",
+      400
+    ],
+    [
+      "start",
+      400
+    ],
+    [
+      "start",
+      400
+    ],
+    [
+      "start",
+      400
+    ],
+    [
+      "profile",
+      200
+    ],
+    [
+      "start",
+      200
+    ],
+    [
+      "profile",
+      200
+    ],
+    [
+      "finish",
+      200
+    ]
+  ]
+}

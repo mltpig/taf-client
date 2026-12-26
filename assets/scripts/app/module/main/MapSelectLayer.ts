@@ -1,3 +1,4 @@
+import { hideArt, paperButton } from "./PaperMenu"
 import {uiCopy,formatCopy} from "../pve/ModuTables"
 import DisUtils from "../../../framework/utils/DisUtils";
 import PlayerManager from "../../manager/PlayerManager";
@@ -6,6 +7,7 @@ import { SCENETYPE, PVETYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
 import { DS, ES } from "../../other/Global";
 import { PATHS } from "../../other/Paths";
+import { plaque } from "../pve/BrushUi"
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -49,6 +51,16 @@ export default class MapSelectLayer extends GameView {
         this.waveMoreBtn = this.getNode("waveMoreBtn")
         this.waveContent = this.getNode("waveContent")
         this.waveBtn = this.getNode("waveBtn")
+        const details=this.getNode("mapDetails")
+        hideArt(details)
+        plaque(details,0,0,details.width,details.height).setSiblingIndex(0)
+        const list=this.getNode("mapList")
+        hideArt(list.getChildByName("bg"))
+        plaque(list,0,0,list.width,list.height).setSiblingIndex(0)
+        list.getChildByName("xiantiao").active=false
+        list.getChildByName("xiantiao copy").active=false
+        paperButton(this.getNode("challengeBtn"),"red",31)
+        this.getNode("challengeImage").active=false
     }
 
     showComplete_ () {

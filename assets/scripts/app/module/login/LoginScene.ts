@@ -1,8 +1,7 @@
 import {uiCopy,formatCopy,setCopy,tables} from "../pve/ModuTables"
 
-import { box, button, text } from "../pve/BrushUi"
-import { brushWash } from "../pve/BrushGlyph"
-import { caption, cream, help, ink, plate, tone } from "../pve/AtlasUi"
+import { bodyFont, box, button, paperCut, surface, text, theme } from "../pve/BrushUi"
+import { help, tone } from "../pve/AtlasUi"
 import AssetManager from "../../manager/AssetManager";
 import { CLOUDFUN } from "../../manager/CloundKey";
 import HeroManager from "../../manager/HeroManager";
@@ -10,6 +9,7 @@ import PlayerManager from "../../manager/PlayerManager";
 import StaticManager from "../../manager/StaticManager";
 import VER from "../../manager/Ver";
 import {connectJade,localJade} from "../pve/JadeService"
+import {connectStory,resetStory} from "../pve/ShanhaiService"
 import { request } from "../../net/CloudCommand";
 import { TIPSTYPE } from "../../other/Enum";
 import { SCENETYPE } from "../../other/FightEnum";
@@ -55,11 +55,11 @@ export default class LoginScene extends GameView {
 
     start () {
         this.addMaskUse()
-        const seal = this.getNode("brandSeal")
-        const mark = text(seal, uiCopy.LoginScene.seal, 0, 0, 29, 19, "#FFEBC6")
-        mark.lineHeight = 23
-        mark.node.height = 101
-        const root=this.titleGroup=box(this.node,"PineTitle",0,0,520,720)
+        this.getNode("gameBg").active=false
+        this.getNode("brandSeal").active=false
+        const root=this.titleGroup=box(this.node,"PineTitle",0,0,1440,720)
+        root.setSiblingIndex(1)
+        surface(root,0,0,6000,4000,theme.deep,0)
         const attach=(name:string,x:number,y:number)=>{
             const n=this.getNode(name)
             n.parent=root
@@ -67,43 +67,40 @@ export default class LoginScene extends GameView {
             n.setScale(1)
             return n
         }
-        const title=attach("New Label",-21,112)
-        title.color=tone(ink)
-        title.setContentSize(410,225)
-        attach("brandSeal",191,112)
-        const genre=attach("subtitle",0,-27)
-        genre.color=tone(ink)
+        const title=attach("New Label",0,135)
+        title.color=tone(theme.white)
+        title.setContentSize(415,218)
+        const genre=attach("subtitle",0,-4)
+        genre.color=tone("#AFE1D3")
         const label=genre.getComponent(cc.Label)
-        label.fontSize=32
+        label.fontSize=27
         label.string=uiCopy.LoginScene.genre
-        for(const x of [-128,128])plate(box(root,"line",x,-29,59,2),ink,null,1,120)
-        const enter=attach("enterPlate",0,-154)
+        const enter=attach("enterPlate",0,-126)
         enter.getComponent(cc.Sprite).enabled=false
-        enter.setContentSize(355,86)
-        this.onlinePlate=box(enter,"online",0,0,355,86)
-        attach("txtLoad",0,-154).setContentSize(329,67)
-        this.txtLoad.fontSize=35
+        enter.setContentSize(388,86)
+        this.onlinePlate=paperCut(enter)
+        attach("txtLoad",0,-126).setContentSize(364,66)
+        bodyFont(this.txtLoad)
         this.txtLoad.enableBold=true
-        this.loginBtn.setContentSize(355,86)
+        this.loginBtn.setContentSize(388,86)
         const offline=this.lineBtn
         offline.getComponentInChildren(cc.Sprite).enabled=false
-        const offlineText=offline.getComponentInChildren(cc.Label)
-        offlineText.fontSize=28
-        offlineText.string=uiCopy.LoginScene.offline
-        this.offlinePlate=box(offline,"offline",0,0,296,68)
+        bodyFont(offline.getComponentInChildren(cc.Label))
+        offline.setContentSize(388,80)
+        this.offlinePlate=paperCut(offline)
         this.offlinePlate.setSiblingIndex(0)
-        offline.setContentSize(296,68)
-        attach("connectionHint",0,-306).color=tone("#71432C")
-        this.connectionHint.fontSize=23
+        attach("connectionHint",0,-306).color=tone("#FFC6AC")
+        bodyFont(this.connectionHint)
+        this.connectionHint.fontSize=24
         this.styleEntry(false)
-        const how=button(root,"startGuide",202,296,133,66,()=>{
+        const how=button(root,"startGuide",606,289,139,76,()=>{
             const n=box(this.node,"pineHelp",0,0,1,1)
             n.setScale(Math.min(this.node.width/1440,this.node.height/720))
             help(n)
             n.once(cc.Node.EventType.CHILD_REMOVED,()=>n.destroy())
         })
-        plate(how,"#EEE9DB",null,7,238)
-        caption(how,uiCopy.LoginScene.instructions,0,0,123,25,ink,true)
+        surface(how,0,0,128,64,"#214346",12)
+        text(how,uiCopy.LoginScene.instructions,0,0,115,27,theme.white)
         this.fitTitle()
         this.scheduleOnce(this.fitTitle,0)
         this.node.on(cc.Node.EventType.SIZE_CHANGED, this.fitTitle, this)
@@ -116,15 +113,10 @@ export default class LoginScene extends GameView {
     }
 
     private fitTitle () {
-        // Keep the controls in the open paper on the right, including 16:9 and wider screens.
         const { width, height } = this.node
-        const bg = this.getNode("gameBg")
-        bg.setScale(1)
-        bg.setContentSize(Math.max(width, height * 1.64), Math.max(height, width / 2.22))
         this.titleGroup.setScale(Math.min(width/1440,height/720))
-        this.titleGroup.setPosition(width*.27,0)
-        for(const [control,y] of [[this.loginBtn,-154],[this.lineBtn,-241]] as [cc.Node,number][]){
-            control.setPosition(this.titleGroup.x,y*this.titleGroup.scale)
+        for(const [control,y] of [[this.loginBtn,-126],[this.lineBtn,-228]] as [cc.Node,number][]){
+            control.setPosition(0,y*this.titleGroup.scale)
             control.setScale(this.titleGroup.scale)
         }
         this.updateBtn.setPosition(-width/2+154,-height/2+77)
@@ -165,7 +157,7 @@ export default class LoginScene extends GameView {
         this.connectionHint.string = ""
         this.txtLoad.string = uiCopy.LoginScene.connecting
         request(CLOUDFUN.getServerTime).then(async data=>{
-            await connectJade()
+            await Promise.all([connectJade(),connectStory()])
             return data
         }).then(data => {
             if (cc.isValid(this, true) && !PlayerManager.isOutLine) this.readyGame(data)
@@ -183,15 +175,14 @@ export default class LoginScene extends GameView {
     private onlinePlate:cc.Node
     private styleEntry(offline: boolean) {
         if(!this.onlinePlate)return
-        for(const n of [this.onlinePlate,this.offlinePlate]){
-            if(!n.getComponent(cc.Graphics))brushWash(n,n.width,n.height,"#A72F22")
-        }
         this.onlinePlate.active=!offline
         this.offlinePlate.active=offline
-        this.txtLoad.node.color=tone(offline?ink:cream)
+        this.txtLoad.fontSize=offline?28:36
+        this.txtLoad.node.color=tone(offline?"#BCD5CE":theme.white)
         const label=this.lineBtn.getComponentInChildren(cc.Label)
-        label.node.color=tone(offline?cream:ink)
+        label.node.color=tone(offline?theme.white:"#BCD5CE")
         label.string=offline?uiCopy.LoginScene.offlineStart:uiCopy.LoginScene.offline
+        label.fontSize=offline?34:28
         label.enableBold=offline
     }
 
@@ -245,6 +236,7 @@ export default class LoginScene extends GameView {
                     if (confirm) {
                         PlayerManager.initOutLine()
                         localJade()
+                        resetStory()
                         GameUtils.loadScene({
                             name: "main",
                             type: SCENETYPE.none,

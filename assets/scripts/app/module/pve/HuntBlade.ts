@@ -21,7 +21,7 @@ export default class HuntBlade {
 
     get ready(){return !this.disposed}
 
-    sample(actor:HuntFighter,target:HuntFighter,now:number,h:number,w:number){
+    sample(actor:Pick<HuntFighter,"action"|"beats">,target:Pick<HuntFighter,"foot">,now:number,h:number,w:number){
         const beats=actor.beats,first=beats[0].at
         const span=Math.max(1,Math.min(400/3,(first-actor.action.at)*.68))
         const release=Math.min(1,Math.max(0,1+(now-first)/span))

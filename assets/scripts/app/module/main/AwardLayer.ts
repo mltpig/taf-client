@@ -4,6 +4,7 @@ import PlayerManager from "../../manager/PlayerManager";
 import { REDDOTTYPE, SELECTBTNTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
 import GameView from "../GameView";
+import { paperMenu,sideTabs } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
 
@@ -40,6 +41,8 @@ export default class AwardLayer extends GameView {
         this.signBtn.selectCallback = this.showView.bind(this)
         this.dailyBtn.selectCallback = this.showView.bind(this)
         this.achieveBtn.selectCallback = this.showView.bind(this)
+        paperMenu(this.node)
+        sideTabs(this.node,[this.signBtn,this.dailyBtn,this.achieveBtn])
 
         this.addTitleLayer_({
             name: uiCopy.AwardLayer.onLoad,
@@ -79,6 +82,9 @@ export default class AwardLayer extends GameView {
             default:
                 break;
         }
+        const page=this.awardNode.children[this.awardNode.childrenCount-1]
+        page.getChildByName("black").active=false
+        page.getChildByName("bg3").active=false
     }    
 
 }

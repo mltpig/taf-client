@@ -1,6 +1,8 @@
 # 墨渡 · 纸影守灯
 
-[新版三怪连击](small.gif) · [字号调整前后](crowd.gif) · [五段浮字慢放](damage.gif) · [实机截帧](damage.png) · [九卷开场](chapters.png) · [上一版实战录像](film.mp4) · [整局记录](runs.json) · [队列压测](model.json) · [经典关卡](../balance/classic.md)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+[新版三怪连击](small.gif) · [字号调整前后](crowd.gif) · [五段浮字慢放](damage.gif) · [实机截帧](damage.png) · [九卷开场](chapters.png) · 上一版实战录像 · [整局记录](runs.json) · [队列压测](model.json) · [经典关卡](../balance/classic.md)
 
 ![芦灯渡的两路敌人和渡船](scene.png)
 

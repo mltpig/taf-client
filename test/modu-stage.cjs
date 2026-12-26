@@ -66,6 +66,11 @@ checkFiles(root + 'prefab')
 // This is a numeric and attribute subset. General UI text must use a full font.
 assert.deepEqual(callers.sort(), ['flyAttr.prefab', 'heroItem.prefab'])
 const main = json('assets/res/scene/main.fire')
+// Even a disabled landscape is loaded from the scene before the first UI frame.
+for (const name of ['login','main','load','update']) {
+    const scene = name === 'main' ? main : json('assets/res/scene/' + name + '.fire')
+    assert(!node(scene, 'gameBg').some(c => c._spriteFrame), name + ' should start on a solid background')
+}
 for (const name of ['bookBtn','rankBtn','awardBtn','adBtn','mapBtn','worldBtn','setBtn','ruleBtn']) {
     assert(node(main, name).some(n => n.__type__ === 'cc.Button'), name)
 }

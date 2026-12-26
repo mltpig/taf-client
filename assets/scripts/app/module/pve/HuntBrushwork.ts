@@ -95,7 +95,7 @@ export default class HuntBrushwork {
         // A cancelled finisher may report only its opening sweeps. Never
         // promote the last surviving sweep to the ground-breaking blow.
         const last=this.rain?tables.units.find(u=>u.id===actor.unit.id)?.beats:
-            tables.enemies.find(u=>-u.id===actor.unit.id)?.beats
+            tables.enemies.find(u=>-u.id===actor.artId)?.beats
         this.finishing=this.major&&index+1===last
         this.slam=actor.clip==="lordBreak"||tide&&this.finishing
         this.reap=actor.clip==="lordReap"||actor.clip==="lordTurn"||tide&&!this.slam

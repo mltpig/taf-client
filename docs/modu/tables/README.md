@@ -1,6 +1,6 @@
 # 《墨渡》客户端配置表
 
-客户端的可编辑数据位于 [assets/resources/json](../../../assets/resources/json)。原有 33 张 `static_*.json` 继续提供账号、地图、关卡、掉落、道具、侠客和技能基础数据。本轮共 16 张 `modu_*.json`，供新玩法、经典关适配和界面共用。新表直接编辑 JSON，不需要修改旧 Excel、重写 `static_*` 或运行旧文案合并脚本。
+客户端的可编辑数据位于 [assets/resources/json](../../../assets/resources/json)。原有 33 张 `static_*.json` 继续提供账号、地图、关卡、掉落、道具、侠客和技能基础数据。当前共 31 张 `modu_*.json`，供新玩法、经典关适配和界面共用。先按[生成方向](../../HANDOFF.md#配表与生成方向)区分手写 JSON 和 Luban 产物，公共战斗表从服务端 CSV 生成。
 
 ## 改一处看结果
 
@@ -17,15 +17,16 @@
 | [modu_trials](../../../assets/resources/json/modu_trials.json) | 试炼对应章节、起始灯火、增援、首领血量倍率、修灯、分身、山洪等特例。 |
 | [modu_pacts](../../../assets/resources/json/modu_pacts.json) | 契约名称、说明、上阵人数、敌方生命和伤害等属性。 |
 | [modu_balance](../../../assets/resources/json/modu_balance.json) | 敌方生命曲线、行进时长、战斗节奏、移位打击、范围加成、初始怒气、河灯与金灯编号。经典关中需要保留首波间隔的怪物填入 `classic.keepOpeningSpread`。 |
-| [modu_martial](../../../assets/resources/json/modu_martial.json) | 武学波次、门类、技能参数、融合门槛和刷新次数。 |
-| [modu_jade](../../../assets/resources/json/modu_jade.json) | 魂玉品质、槽位、属性、套装、强化和兑换。在线用服务端下发值。 |
+| [modu_martial](../../../assets/resources/json/modu_martial.json) | 塔防基础能力、研习波次、各门局内属性、技能参数、融合门槛和刷新次数。 |
+| modu_channels、modu_spells、modu_conditions、modu_presets、modu_intents | Luban 生成的通灵规则、招式、条件、预设和首领预告，战斗结果由服务端计算。 |
+| [modu_jade](../../../assets/resources/json/modu_jade.json) | 回合制点睛的品质、槽位、属性、套装、强化和兑换。在线使用服务端下发值，追击回合冷却由 Luban 的 jadeproc 表提供，客户端副本为 modu_jadeprocs.json。 |
 | [modu_abyss](../../../assets/resources/json/modu_abyss.json) | 单首领限时、阵位、分区、难度、奖励和权重。在线用服务端下发值。 |
 | [modu_progression](../../../assets/resources/json/modu_progression.json) | 初始阵容、上阵波次、银两收支、布阵时机、提前出怪、灯火上限、基础成长和幽船奖励。 |
-| [modu_roster](../../../assets/resources/json/modu_roster.json) | 32 位侠客的流派、元素、外观替换、绝招映射、点睛两条路线和演示。当前 19 位有 `ultimate`，会进入可用名单。`onCast` 可选 `water` 或 `chord`，在达到合招所需等级后施放绝招时触发。护灯和琴音按 `effect` 匹配。 |
+| [modu_roster](../../../assets/resources/json/modu_roster.json) | 32 位侠客的流派、元素、外观替换、绝招映射、塔防基础招式和演示。当前 19 位有 `ultimate`，会进入可用名单。`onCast` 可选 `water` 或 `chord`，在达到合招所需等级后施放绝招时触发。护灯和琴音按 `effect` 匹配。 |
 | [modu_native](../../../assets/resources/json/modu_native.json) | 基础表覆盖项、普攻模板、技能修订、经典秘籍。保留存档 ID。 |
 | [modu_schools](../../../assets/resources/json/modu_schools.json) | 8 个流派的基础与两种分支射程、名称、分阶说明。 |
 | [modu_combat](../../../assets/resources/json/modu_combat.json) | 流派招式倍率、目标上限、施放间隔、扑灯、精英和首领机制的数值。 |
-| [modu_effects](../../../assets/resources/json/modu_effects.json) | 19 套点睛效果和 5 种合招。`roster.effect` 指向 `skills` 中的效果。`damage` 为倍率，例如 1.4 表示 140%。 |
+| [modu_effects](../../../assets/resources/json/modu_effects.json) | 19 套基础招式效果和 5 种合招。`roster.effect` 指向 `skills` 中的效果。`damage` 为倍率，例如 1.4 表示 140%。 |
 | [modu_cues](../../../assets/resources/json/modu_cues.json) | 技能动画触发点、时长、位置方式、尺寸和透明度。没有 `key` 的绝招动作按侠客的 `ultimate` 映射取素材。 |
 | [modu_text](../../../assets/resources/json/modu_text.json) | 57 个模块共 720 条文案，含登录、首页、布阵、战中、结算、帮助和经典秘籍短句。保留 `{0}` 等参数、`{waves}`、`{anchor}` 与富文本标签。秘籍的 `#` 按原始表中数值顺序填入。 |
 

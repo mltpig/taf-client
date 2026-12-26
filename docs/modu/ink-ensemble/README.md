@@ -1,6 +1,8 @@
 # 墨渡 · 招式画风对照
 
-[原包、彩墨、写意手绘三版对照](http://127.0.0.1:19928/plates.html#altar)　·　[手绘版原画与提示词](freehand/README.md)　·　[28 招短片](three-styles.mp4)
+> 旧版演示视频和 ZIP 已清理。下文保留制作记录，部分回看页面需要原始录像。
+
+[原包、彩墨、写意手绘三版对照](http://127.0.0.1:19928/plates.html#altar)　·　[手绘版原画与提示词](freehand/README.md)　·　28 招短片
 
 当前主工程使用写意手绘，包含普通攻击。下文保留彩墨版的历史记录。[新工作流和复查命令](../hand-runtime/README.md) · [19 位侠客最新同场回放](../hand-runtime/index.html)。
 
@@ -49,22 +51,22 @@ node docs/modu/ink-ensemble/src/serve.cjs
 
 | 侠客 | 主动技能 | 技能 ID | 普攻 | 主图集片段 |
 |---|---|---|---|---|
-| [沈照红](movies/10001.mp4) | 一剑穿云 | 100012 | 月波形态剑气 | [lance-pierce-spiral](http://127.0.0.1:19928/plates.html#lance) |
-| [陆横舟](movies/10002.mp4) | 疾风快刀 | 100022 | 飞白干刷斩 | [td-katana-iai-dash](http://127.0.0.1:19928/plates.html#dash) |
-| [秦听雨](movies/10003.mp4) | 十针落雨 | 100032 | 飞白干刷斩 | [calligraphy-dry-brush-slash](http://127.0.0.1:19928/plates.html#brush) |
-| [迟星野](movies/10004.mp4) | 五更潮 | 100042 | 月波形态剑气 | [feral-roar-howl](http://127.0.0.1:19928/plates.html#roar) |
-| [祝飞焰](movies/10006.mp4) | 三轮流火 | 100062 | 魔法球 | [crimson-eclipse-blood-altar](http://127.0.0.1:19928/plates.html#altar) |
-| [顾雁行](movies/10007.mp4) | 风卷千重 | 100072 | 月波形态剑气 | [scythe-reap-crescent](http://127.0.0.1:19928/plates.html#sickle) |
-| [巫青篆](movies/10009.mp4) | 百川同印 | 100092 | 魔法球 | [bagua-taiji-seal](http://127.0.0.1:19928/plates.html#taiji) |
-| [白凝霜](movies/10010.mp4) | 寒梅十落 | 100102 | 魔法球 | [blizzard-storm-zone](http://127.0.0.1:19928/plates.html#snow) |
-| [晏无咎](movies/10011.mp4) | 朱砂破 | 100112 | 飞白干刷斩 | [shadow-crush-hand](http://127.0.0.1:19928/plates.html#grasp) |
-| [燕北川](movies/10017.mp4) | 六雁齐飞 | 100172 | 月波形态剑气 | [multishot-fan-volley](http://127.0.0.1:19928/plates.html#fan) |
-| [骆乘风](movies/10018.mp4) | 白驹过隙 | 100182 | 空间次元斩击 | [cyclone-launch-slash](http://127.0.0.1:19928/plates.html#cyclone) |
-| [闻九章](movies/10019.mp4) | 金甲镇渡 | 100192 | 魔法球 | [sword-rain](http://127.0.0.1:19928/plates.html#rain) |
-| [墨连丝](movies/10021.mp4) | 千丝照夜 | 100211 | 无 | [td-laser-beam-sweep](http://127.0.0.1:19928/plates.html#laser) |
-| [裴止戈](movies/10023.mp4) | 藏锋式 | 100232 | 空间次元斩击 | [void-rift-slash](http://127.0.0.1:19928/plates.html#voidCut) |
-| [温含烟](movies/10024.mp4) | 四叠瘴 | 100242 | 魔法球 | [void-rift-collapse](http://127.0.0.1:19928/plates.html#rift) |
-| [唐小满](movies/10025.mp4) | 放灯愿 | 100252 | 无 | [calligraphy-scroll-spin](http://127.0.0.1:19928/plates.html#scroll) |
-| [桑寄舟](movies/10027.mp4) | 八影同行 | 100272 | 空间次元斩击 | [dimension-cut-delay](http://127.0.0.1:19928/plates.html#delayCut) |
-| [棠惊蛰](movies/10029.mp4) | 惊蛰 | 100292 | 飞白干刷斩 | [tempest-thunder-matrix](http://127.0.0.1:19928/plates.html#storm) |
-| [柳十音](movies/10030.mp4) | 十面回声 | 100302 | 魔法球 | [katana-sheathe-cross](http://127.0.0.1:19928/plates.html#cross) |
+| 沈照红 | 一剑穿云 | 100012 | 月波形态剑气 | [lance-pierce-spiral](http://127.0.0.1:19928/plates.html#lance) |
+| 陆横舟 | 疾风快刀 | 100022 | 飞白干刷斩 | [td-katana-iai-dash](http://127.0.0.1:19928/plates.html#dash) |
+| 秦听雨 | 十针落雨 | 100032 | 飞白干刷斩 | [calligraphy-dry-brush-slash](http://127.0.0.1:19928/plates.html#brush) |
+| 迟星野 | 五更潮 | 100042 | 月波形态剑气 | [feral-roar-howl](http://127.0.0.1:19928/plates.html#roar) |
+| 祝飞焰 | 三轮流火 | 100062 | 魔法球 | [crimson-eclipse-blood-altar](http://127.0.0.1:19928/plates.html#altar) |
+| 顾雁行 | 风卷千重 | 100072 | 月波形态剑气 | [scythe-reap-crescent](http://127.0.0.1:19928/plates.html#sickle) |
+| 巫青篆 | 百川同印 | 100092 | 魔法球 | [bagua-taiji-seal](http://127.0.0.1:19928/plates.html#taiji) |
+| 白凝霜 | 寒梅十落 | 100102 | 魔法球 | [blizzard-storm-zone](http://127.0.0.1:19928/plates.html#snow) |
+| 晏无咎 | 朱砂破 | 100112 | 飞白干刷斩 | [shadow-crush-hand](http://127.0.0.1:19928/plates.html#grasp) |
+| 燕北川 | 六雁齐飞 | 100172 | 月波形态剑气 | [multishot-fan-volley](http://127.0.0.1:19928/plates.html#fan) |
+| 骆乘风 | 白驹过隙 | 100182 | 空间次元斩击 | [cyclone-launch-slash](http://127.0.0.1:19928/plates.html#cyclone) |
+| 闻九章 | 金甲镇渡 | 100192 | 魔法球 | [sword-rain](http://127.0.0.1:19928/plates.html#rain) |
+| 墨连丝 | 千丝照夜 | 100211 | 无 | [td-laser-beam-sweep](http://127.0.0.1:19928/plates.html#laser) |
+| 裴止戈 | 藏锋式 | 100232 | 空间次元斩击 | [void-rift-slash](http://127.0.0.1:19928/plates.html#voidCut) |
+| 温含烟 | 四叠瘴 | 100242 | 魔法球 | [void-rift-collapse](http://127.0.0.1:19928/plates.html#rift) |
+| 唐小满 | 放灯愿 | 100252 | 无 | [calligraphy-scroll-spin](http://127.0.0.1:19928/plates.html#scroll) |
+| 桑寄舟 | 八影同行 | 100272 | 空间次元斩击 | [dimension-cut-delay](http://127.0.0.1:19928/plates.html#delayCut) |
+| 棠惊蛰 | 惊蛰 | 100292 | 飞白干刷斩 | [tempest-thunder-matrix](http://127.0.0.1:19928/plates.html#storm) |
+| 柳十音 | 十面回声 | 100302 | 魔法球 | [katana-sheathe-cross](http://127.0.0.1:19928/plates.html#cross) |

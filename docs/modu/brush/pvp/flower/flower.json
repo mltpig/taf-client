@@ -1,0 +1,78 @@
+{
+  "team": [
+    10002,
+    10025,
+    10004,
+    10011,
+    10006
+  ],
+  "cells": [
+    5,
+    4,
+    2,
+    6,
+    8
+  ],
+  "region": 2,
+  "tier": 0,
+  "passive": {
+    "name": "花界",
+    "effect": "immune",
+    "condition": "afterBloom",
+    "hint": "绝招命中后至下轮末首次受击",
+    "initial": 40,
+    "gain": 60,
+    "threshold": 0
+  },
+  "boss": "夔牛",
+  "cast": {
+    "name": "彼岸花海",
+    "beats": 6,
+    "round": 3,
+    "notice": "花界展开 · 至下轮末",
+    "meter": 40,
+    "ms": 9000
+  },
+  "firstIncoming": {
+    "at": 12970,
+    "damage": [
+      0
+    ],
+    "before": {
+      "round": 4,
+      "ms": 12958,
+      "hp": 1870,
+      "rage": 0,
+      "meter": 40,
+      "bar": 1,
+      "visible": true,
+      "trait": "花界  40/100"
+    },
+    "after": {
+      "round": 4,
+      "ms": 13014,
+      "hp": 1870,
+      "rage": 0,
+      "meter": 0,
+      "bar": 1,
+      "visible": true,
+      "trait": "花界  0/100",
+      "tally": "免疫",
+      "notice": "唐小满 · 花界 · 免疫   余势 0",
+      "clock": "4/20"
+    }
+  },
+  "nextIncoming": {
+    "round": 5,
+    "hp": 1170
+  },
+  "result": {
+    "win": true,
+    "reason": "kill",
+    "round": 7,
+    "hits": 51,
+    "traits": "拦截 3　格挡 1　闪避 0　免疫 1　暴击 2",
+    "loot": 1,
+    "dust": 3
+  }
+}
