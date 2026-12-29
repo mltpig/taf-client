@@ -398,7 +398,7 @@ export async function action(command:Action){
     }
     finally{writing=false}
 }
-export async function startHunt(region:number,tier:number,deferFirst=false){
+export async function startHunt(region:number,tier:number,deferFirst=false,progress?:(done:number,total:number)=>void){
     if(!onlineJade()||writing)throw Error("jade unavailable")
     writing=true
     try{
@@ -415,7 +415,7 @@ export async function startHunt(region:number,tier:number,deferFirst=false){
         // Keep the report pending on an asset error so retry never rerolls it.
         const battle=pending
         await Promise.all([prepareView(huntViewIndex(battle.region)),
-            preparePaper(battle.team,[-bossForRegion(battle.region).id])])
+            preparePaper(battle.team,[-bossForRegion(battle.region).id],undefined,progress)])
         if(!onlineJade()||pending!==battle)throw Error("jade session changed")
         return battle
     }finally{writing=false}

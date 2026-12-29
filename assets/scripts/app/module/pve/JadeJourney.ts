@@ -117,7 +117,11 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
         if(!pending&&first.status==="locked")key("journeyDefer",defer?c.defer:c.auto,right+178,-125,336,()=>{defer=!defer;draw()})
         else key("journeyRefresh",c.refresh,right+178,-125,336,sync)
         const launch=()=>run(async()=>{
-            const battle=await startHunt(region,tier,defer)
+            const hint=page.getChildByName("journeyHint")?.getComponent(cc.Label)
+            if(hint)hint.string=uiCopy.Hunt.wait
+            const battle=await startHunt(region,tier,defer,(done,total)=>{
+                if(hint&&cc.isValid(hint,true))hint.string=uiCopy.LoginScene.loading+" "+done+"/"+total
+            })
             if(!valid())return false
             const brush=huntPlan(battle),book=tables.chapters[brush.chapter-1]
             GameUtils.loadScene({name:"pve",type:SCENETYPE.pve,mapId:String(book.mapId),waveId:String(book.waveId),customData:{brush}})

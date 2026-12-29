@@ -778,7 +778,11 @@ async function replayResources(){
     }
     hero.sample(at,i/Math.max(1,seq.length-1));assert.equal(hero.node.sprite.spriteFrame,frame)
     const loaded=calls.length
-    await paper.preparePaper(team)
+    const progress=[]
+    await paper.preparePaper(team,[-1],undefined,(done,total)=>progress.push([done,total]))
+    const groups=progress.length-1
+    assert(groups>=team.length)
+    assert.deepEqual(progress,Array.from({length:groups+1},(_,i)=>[i,groups]))
     actors.forEach(a=>a.dispose())
     assert(!frame.disposed)
     const next=party()

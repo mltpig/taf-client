@@ -587,11 +587,16 @@ class FightManager {
     /****************************** 资源加载 ******************************/
 
     // 加载
-    loadPrefabs (callback: Function) {
+    loadPrefabs (callback: Function, progress?: (done:number, total:number) => void) {
         // The prefabs, effects and projectile atlases are independent.
         // Hold the scene transition until every group has finished.
         let pending = 1
-        const ready = () => { if (!--pending) callback() }
+        let total = 0
+        const ready = () => {
+            pending--
+            if (total) progress?.(total - pending, total)
+            if (!pending) callback()
+        }
         const ink = <T extends cc.Asset>(name: string, type: typeof cc.Asset & {new(): T}, assign: (asset: T) => void) => {
             pending++
             cc.resources.load<T>("inkFx/" + name, type, (err, asset) => {
@@ -627,6 +632,8 @@ class FightManager {
             for (const asset of assets || []) this.prefabs.set(asset.name, asset)
             ready()
         })
+        // Some resources may already be cached. Count only outstanding groups.
+        total = pending - 1
         ready()
     }
 

@@ -44,7 +44,11 @@ export default class SceneManager {
             GameManager.setFM(fm)
             fm.initData(data)
             cc.director.preloadScene(data.name)
-            fm.loadPrefabs(callback)
+            const label = cc.find("Canvas/desTxt")?.getComponent(cc.Label)
+            const caption = label?.string
+            fm.loadPrefabs(callback, (done, total) => {
+                if (label && cc.isValid(label, true)) label.string = caption + "  " + done + "/" + total
+            })
         })
         return () => TSCENE().addComponent(data.customData && data.customData.brush ? BrushScene : Scene)
     }

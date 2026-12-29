@@ -201,7 +201,7 @@ export function keepPartyForRetry(team:number[]){
 
 // The menu requests only the boss idle animation. A battle supplies the saved
 // team and enemies, which can be different from today's formation.
-export async function preparePaper(team:number[]=[],enemies:number[]=[-1],owner?:cc.Node){
+export async function preparePaper(team:number[]=[],enemies:number[]=[-1],owner?:cc.Node,progress?:(done:number,total:number)=>void){
     if(enemies.length)selectedBoss=enemies[0]
     const ids=new Set(team.concat(enemies)),full=team.length>0
     if(full)reserved=ids
@@ -222,7 +222,11 @@ export async function preparePaper(team:number[]=[],enemies:number[]=[-1],owner?
                 cc.resources.load("inkFx/atmosphere",cc.EffectAsset,()=>resolve())
             }))
         }
-        await Promise.all(jobs)
+        if(progress){
+            let done=0
+            progress(done,jobs.length)
+            await Promise.all(jobs.map(job=>job.then(()=>progress(++done,jobs.length))))
+        }else await Promise.all(jobs)
     }catch(error){
         if(reserved===ids)reserved.clear()
         films.forEach(f=>f.trim())

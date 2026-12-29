@@ -147,7 +147,9 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
             busy.addComponent(cc.BlockInputEvents)
             status.string=c.wait
             try{
-                const battle=await startHunt(region,tier)
+                const battle=await startHunt(region,tier,false,(done,total)=>{
+                    if(cc.isValid(b,true)&&b.activeInHierarchy)status.string=uiCopy.LoginScene.loading+" "+done+"/"+total
+                })
                 if(cc.isValid(b,true)&&b.activeInHierarchy)enter(huntPlan(battle))
             }catch(err){
                 if(!cc.isValid(b,true)||!b.activeInHierarchy)return
