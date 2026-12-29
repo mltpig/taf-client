@@ -1,4 +1,4 @@
-import {prepareView} from "./BattleView"
+import {prepareView,warmView} from "./BattleView"
 import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 import {portrait} from "./AtlasUi"
@@ -6,7 +6,7 @@ import {teamField} from "./MediumGuide"
 import {clear,hasBeastSkills,showBeastSkills,key,veil,ink,teal,faded} from "./DuelPages"
 import DuelField,{CampaignDuel} from "./DuelField"
 import {keepPartyForRetry,preparePaper} from "./HuntPaper"
-import {uiCopy,formatCopy as fmt,tables} from "./ModuTables"
+import {uiCopy,formatCopy as fmt} from "./ModuTables"
 import ShanhaiArt from "./ShanhaiArt"
 import {refreshJade} from "./JadeService"
 import {JadeRematchService,RematchOp} from "./JadeRematchService"
@@ -106,6 +106,8 @@ class JadeRematch implements CampaignDuel {
 
     private preview(index:number){
         const s=this.data.stages[index],p=veil(this.page,"rematchPreview")
+        ShanhaiArt.warm(this.data.nextFormation.team,s.foes)
+        warmView(index)
         plaque(p,0,0,1050,505,"paper")
         text(p,fmt(this.story.vs,s.name,s.mechanic),0,178,900,40,ink,true)
         text(p,s.hint,0,102,930,28,teal,true)
@@ -143,14 +145,11 @@ class JadeRematch implements CampaignDuel {
                 loading.string=this.story.loading
                 const p=this.page=surface(this.root,0,0,5000,4000,theme.paper,0)
                 this.party=this.data.formation.team
-                const enemies=this.room.battle.units.filter(u=>u.id<0)
-                await Promise.all(enemies.map(u=>{
-                    const n=this.bodies[u.id]=box(p,"body"+u.id,0,-1800,1,1)
-                    return ShanhaiArt.draw(n,u.id,tables.stage[0].heroHeight*1.22,false,true)
-                }))
-                if(!cc.isValid(p,true))return
-                await Promise.all([prepareView(this.sceneIndex),preparePaper(this.party,[],p)])
-                if(!cc.isValid(p,true))return
+                await Promise.all([
+                    prepareView(this.sceneIndex),preparePaper(this.party,[],p),
+                    ShanhaiArt.prepareEnemies(p,this.bodies,this.room.battle.units)
+                ])
+                if(this.page!==p||!cc.isValid(p,true))return
                 this.field=new DuelField(p,this.service,o=>{
                     if(this.choosing)this.send("order",{id:this.room.id,round:this.room.battle.round,...o})
                 },this.leave,this)

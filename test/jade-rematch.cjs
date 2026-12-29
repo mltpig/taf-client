@@ -55,10 +55,25 @@ async function clearThrough(count){
         }
     }
     for(let stage=story.best.length;stage<count;stage++){
-        await send('start',{stage})
-        while(story.room.phase==='playing')await send('order',pass(story.room))
-        assert.equal(story.room.battle.winner,0,'test setup lost at '+(stage+1))
-        await send('leave',{id:story.room.id})
+        // Later beasts can beat an unchanged starter formation. Use only
+        // legal seat changes to unlock the second page for the browser test.
+        const {team,cells}=story.formation
+        const positions=[cells]
+        if(stage>=2)for(let i=0;i<team.length;i++)for(let j=i+1;j<team.length;j++){
+            const next=cells.slice()
+            next[i]=cells[j]
+            next[j]=cells[i]
+            positions.push(next)
+        }
+        for(const next of positions){
+            if(next!==cells)await send('save',{team,cells:next})
+            await send('start',{stage})
+            while(story.room.phase==='playing')await send('order',pass(story.room))
+            const won=story.room.battle.winner===0
+            await send('leave',{id:story.room.id})
+            if(won)break
+        }
+        assert.equal(story.best.length,stage+1,'test setup lost at '+(stage+1))
     }
     return story
 }
@@ -161,7 +176,7 @@ async function web({account,uid,dust,rewardDust},url){
             assert(x>0&&y>0&&x<width&&y<height,k+' outside viewport')
             await page.touchscreen.tap(x,y)
             await page.waitForTimeout(165)
-            await page.waitForFunction(()=>!find('rematchSending'))
+            await page.waitForFunction(()=>!find('rematchSending')&&!find('journeySync'))
             const issue=await page.evaluate(()=>find('rematchInterrupted')?.getComponentsInChildren(cc.Label).map(l=>l.string).join(' / '))
             if(issue)throw Error(k+' '+issue)
         }
@@ -202,15 +217,13 @@ async function web({account,uid,dust,rewardDust},url){
             const preview=await page.evaluate(()=>find('rematchPreview').getComponentsInChildren(cc.Label).map(l=>l.string))
             assert(preview.some(line=>line.includes(scale.hpPct+'%')&&line.includes(scale.damagePct+'%')))
             await shot('preview-667')
+            const start=Date.now()
             await tap('rematchStart')
-            await wait('duelOrders')
-            await shot('orders-667')
-            for(let i=0;i<20&&!await page.evaluate(()=>!!find('rematchReward'));i++){
-                await tap('duelPass')
-                await wait('duelReveal')
-                if(!i)await tap('storySpeed')
-                await page.waitForFunction(()=>!!find('duelOrders')||!!find('rematchReward'))
-            }
+            await wait('storySpeed')
+            console.log("Rematch ready (ms)",Date.now()-start)
+            await shot('round-667')
+            await tap('storySpeed')
+            await tap('storySpeed')
             await wait('rematchReward')
             await shot('result-667')
             const data=await request('jade/rematch/profile')
@@ -218,8 +231,10 @@ async function web({account,uid,dust,rewardDust},url){
             const expected=hits(data)
             assert(expected.length>0)
             const shown=await page.evaluate(()=>shown)
+            // The wire groups hits by target. Playback interleaves the hits
+            // of a simultaneous attack by timestamp, keeping tied beats stable.
             const contacts=data.room.battle.rounds.flatMap(t=>t.events.flatMap(e=>e.hits.map(h=>
-                [e.round,e.hero,h.target,h.kind,h.hp,h.rage,h.damage])))
+                [e.round,e.hero,h.target,h.kind,h.hp,h.rage,h.damage,h.at])).sort((a,b)=>a[7]-b[7]))
             assert.deepEqual(shown.map(a=>a.slice(0,6)),contacts.map(a=>a.slice(0,6)))
             const labels=require('../assets/resources/json/modu_text.json')
             const sources={jade:labels.Growth.proc,combo:labels.Hunt.link}
@@ -241,9 +256,11 @@ async function web({account,uid,dust,rewardDust},url){
             await tap('duelReportBack')
             await page.setViewportSize({width:844,height:390})
             await shot('result-844')
+            const retry=Date.now()
             await tap('rematchAgain')
-            await wait('duelOrders')
-            await shot('orders-844')
+            await wait('storySpeed')
+            console.log("Rematch retry ready (ms)",Date.now()-retry)
+            await shot('round-844')
             await tap('duelResign')
             await tap('duelSurrender')
             await wait('rematchStage0')

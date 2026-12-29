@@ -1,5 +1,6 @@
 // Presentation only. A scene can be changed even during a paused replay.
 // Nothing here reads/writes the battle clock, party or saved game.
+import {canWarm} from "./TurnTexture"
 import PlayerManager from "../../manager/PlayerManager"
 import {box,button,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
@@ -12,9 +13,21 @@ export const arenaView=2
 export const huntViewIndex=(region:number)=>[1,3,0,2,4][region]??1
 export const cutArt=["inkStage/cutWash","inkStage/finalCut","inkStage/cutWriting"]
 
+const warming=new Map<number,Promise<void>>()
+export function warmView(index:number){
+    if(!canWarm())return
+    const key=index%views.length
+    if(warming.has(key))return
+    const clear=()=>warming.delete(key)
+    warming.set(key,prepareView(key))
+    warming.get(key).then(clear,clear)
+}
+
 // Decode alongside actor art so the first attack has a floor even on
 // a cold cache. A missing optional backdrop must never block combat.
 export async function prepareView(index:number):Promise<void>{
+    const pending=warming.get(index%views.length)
+    if(pending)return pending
     if(cc.Material)prepareAtmosphere()
     await Promise.all([assetPath(index),...cutArt].map(path=>{
         if(cc.resources.get(path,cc.SpriteFrame))return

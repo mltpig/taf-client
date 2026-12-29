@@ -1,3 +1,4 @@
+import {peekPage} from "../module/pve/TurnTexture"
 import {clips,Clip} from './SmithFrames'
 
 const other=new WeakMap<cc.Texture2D,cc.Texture2D>()
@@ -5,7 +6,7 @@ const sheets=new WeakMap<cc.Texture2D,Map<Clip,cc.SpriteFrame[]>>()
 export function installSheets(main:cc.Texture2D,extra:cc.Texture2D){
     if(main&&extra)other.set(main,extra)
 }
-export function sheet(){return cc.resources.get<cc.Texture2D>('inkFx/riverArts',cc.Texture2D)}
+export function sheet(){return cc.resources.get<cc.Texture2D>('inkFx/riverArts',cc.Texture2D)||peekPage('inkFx/riverArts')}
 
 // Each frame carries its offset inside one stable canvas. In particular, a
 // fading crumb at the edge must not move the centre of an entire attack.
@@ -14,7 +15,7 @@ export function pixelFrame(main:cc.Texture2D,key:Clip,phase=0):cc.SpriteFrame{
     const clip=clips[key]
     const i=Math.max(0,Math.min(clip.frames.length-1,Math.floor(phase*clip.frames.length)))
     const [page,x,y,w,h,left,top]=clip.frames[i]
-    const tex=page?(other.get(main)||cc.resources.get<cc.Texture2D>('inkFx/current',cc.Texture2D)):main
+    const tex=page?(other.get(main)||cc.resources.get<cc.Texture2D>('inkFx/current',cc.Texture2D)||peekPage('inkFx/current')):main
     if(!tex)return null
     let cache=sheets.get(tex)
     if(!cache){

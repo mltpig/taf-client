@@ -85,6 +85,10 @@ export function readActions(actions:MediumAction[],events:Attack[],units:Member[
                 if(!natural(h.at)||h.at<time||h.at>e.end||h.target!==e.target||!natural(h.damage)||
                     !natural(h.hp)||!validRage(h.rage)||!natural(h.absorbed??0)||
                     h.kind!==a.kind&&h.kind!=="jade"&&h.kind!=="combo")throw Error("invalid cast hit")
+                // Installed replays can share the same hit object with the raw
+                // action. Check the follow-up against the previous HP as well.
+                if(h.kind!==a.kind&&(!i||e.hits[i-1].hp-h.damage!==h.hp))
+                    throw Error("inconsistent follow-up hit")
                 // Preserve hit identity for each defender's per-beat recoil.
                 hits.push(a.beast?r:h)
                 time=h.at

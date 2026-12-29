@@ -5,13 +5,12 @@ import {deep,pale,spotlight} from "../main/HomeUi"
 import {jadeCharm} from "./JadeCharm"
 import {showJadeJourney} from "./JadeJourney"
 import {previewParty} from "./HuntPaper"
-import StaticManager from "../../manager/StaticManager"
 import {Formation,guardsFront,huntHeading,huntSheet,loadFormation,openFormation,openHuntRules} from "./HuntFormation"
 import {glyph} from "./BrushGlyph"
 import {ownsHero,ownedCount,rosterProfile,rosterRules,refreshRoster} from "./RosterService"
 import {openRoster} from "./RosterPanel"
 import {deployable,fieldFor,teamField} from "./MediumGuide"
-import {pendingBattle,refreshJade,startHunt,huntPlan,huntRules,action,Action} from "./JadeService"
+import {pendingBattle,refreshJade,startHunt,warmHunt,huntPlan,huntRules,action,Action} from "./JadeService"
 import {ledger,turnBonuses,growthSet,growthGoal,Jade,onlineJade} from "./InkEvolution"
 import type {BrushPlan} from "./BrushTypes"
 
@@ -77,9 +76,6 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
         },true,84)
         return
     }
-    // Fetch only the selected party's first pages. Preload does not reserve
-    // decoded films, change a formation, or start a server battle.
-    StaticManager.prepareStages().catch(()=>{})
     function show(message="",deployment=false){
         if(body)retire(body)
         const b=body=box(n,"regions",0,0,1440,720)
@@ -107,10 +103,7 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
         const stage=box(b,"paperParty",center,67,553,220)
         stage.scale=1.12
         previewParty(stage,boss)
-        const connection=typeof navigator==="undefined"?null:(navigator as any).connection
-        if (!connection?.saveData && !/2g/.test(connection?.effectiveType||"")) {
-            cc.resources.preload(formation.team.map(id=>"inkFilms/"+id+"_0"),cc.Texture2D)
-        }
+        warmHunt(region,formation.team)
         const cap=box(b,"bossName",center,-126,489,60)
         text(cap,fmt(fc.foeTitle,fmt(c.boss,boss.name),fc[boss.role]),0,0,475,32,ivory,true)
         text(b,fmt(fc.foeTitle,c.foeSkill,boss.ultimate),center,-182,528,26,pale)

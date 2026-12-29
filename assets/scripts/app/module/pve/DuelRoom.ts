@@ -1,12 +1,12 @@
-import {prepareView,arenaView} from "./BattleView"
+import {prepareView,arenaView,warmView} from "./BattleView"
 import {openRoster} from "./RosterPanel"
 import {rosterProfile,refreshRoster} from "./RosterService"
 import PlayerManager from "../../manager/PlayerManager"
 import {box,plaque,text,theme} from "./BrushUi"
 import {plate} from "./AtlasUi"
-import {preparePaper} from "./HuntPaper"
+import {keepPartyForRetry,preparePaper,warmPaper} from "./HuntPaper"
 import {uiCopy} from "./ModuTables"
-import {DuelService,Op} from "./DuelService"
+import {DuelService,Op,owns} from "./DuelService"
 import DuelField from "./DuelField"
 import DuelPractice from "./DuelPractice"
 import {adjustDuel,clear,formation,ink,key,lobby,paper} from "./DuelPages"
@@ -31,6 +31,7 @@ class DuelRoom {
     private page:cc.Node
     private field:DuelField
     private drill:DuelPractice
+    private party:number[]
     private arenaId:string
     private adjusting:string
     private updateClock:(seconds:number)=>void
@@ -65,18 +66,25 @@ class DuelRoom {
     private close=()=>{
         if(this.service.writing)return
         this.timer.unscheduleAllCallbacks()
-        this.field?.destroy()
-        this.drill?.destroy()
+        this.releaseStage()
         clear(this.root)
+    }
+
+    private releaseStage(){
+        // Keep only our five fighters for a short retry. The service can
+        // already hold a different room by the time the old page closes.
+        if(this.party)keepPartyForRetry(this.party)
+        this.party=undefined
+        this.field?.destroy()
+        this.field=undefined
+        this.drill?.destroy()
+        this.drill=undefined
     }
 
     private fresh(name:string){
         this.updateClock=undefined
         this.editing=false
-        if(this.field)this.field.destroy()
-        this.field=undefined
-        this.drill?.destroy()
-        this.drill=undefined
+        this.releaseStage()
         this.arenaId=undefined
         this.adjusting=undefined
         clear(this.page)
@@ -95,6 +103,7 @@ class DuelRoom {
         text(p,message,0,48,820,36,ink,true)
         if(retry)key(p,"duelRetry",label,0,-54,215,retry,"red")
         if(!this.room||retry)key(p,"duelClose",this.c.back,0,-164,215,this.close,"plain")
+        return p
     }
 
     private async send(op:Op,body:object={},afterCancel=false){
@@ -170,6 +179,8 @@ class DuelRoom {
 
     private home=()=>{
         const p=this.fresh("duelLobby")
+        warmView(arenaView)
+        warmPaper(this.service.data.formation.team)
         this.updateClock=lobby(p,this.service.data,String(PlayerManager.uid),this.close,()=>{
             // A previous save confirmation otherwise covers the copy source tabs.
             clear(this.note)
@@ -189,34 +200,39 @@ class DuelRoom {
 
     private practice=async(play:boolean)=>{
         const data=this.service.data
-        this.loading(this.c.film)
+        if(play&&this.drill?.revealOrder(data.drill,data.rules))return
+        const page=this.loading(this.c.film)
+        const {units}=data.drill.battle
         try{
-            await Promise.all([prepareView(arenaView),preparePaper(data.drill.battle.units.map(u=>Math.abs(u.id)),[])])
+            await Promise.all([prepareView(arenaView),preparePaper(units.map(u=>Math.abs(u.id)),[],page)])
         }catch(_){
-            if(this.alive&&this.service.data===data)this.loading(this.c.filmError,()=>this.practice(play))
+            if(this.alive&&this.page===page&&this.service.data===data)this.loading(this.c.filmError,()=>this.practice(play))
             return
         }
-        if(!this.alive||this.service.data!==data)return
+        if(!this.alive||this.page!==page||this.service.data!==data)return
         this.drill=new DuelPractice(this.fresh("duelDrill"),data.drill,data.rules,(op,body)=>this.send(op,body),play)
+        this.party=units.filter(u=>owns(data.drill.side,u.id)).map(u=>Math.abs(u.id))
         this.tick()
     }
 
     private arena=async()=>{
-        this.loading(this.c.film)
+        const page=this.loading(this.c.film)
         const id=this.arenaId=this.room.id
+        const {units}=this.room.battle
         try{
-            await Promise.all([prepareView(arenaView),preparePaper(this.room.battle.units.map(u=>Math.abs(u.id)),[])])
+            await Promise.all([prepareView(arenaView),preparePaper(units.map(u=>Math.abs(u.id)),[],page)])
         }catch(_){
-            if(this.alive&&this.arenaId===id)this.loading(this.c.filmError,this.arena)
+            if(this.alive&&this.page===page&&this.arenaId===id)this.loading(this.c.filmError,this.arena)
             return
         }
-        if(!this.alive||this.room?.id!==id)return
+        if(!this.alive||this.page!==page||this.room?.id!==id)return
         const p=this.fresh("duelArena")
         this.arenaId=id
         this.field=new DuelField(p,this.service,o=>{
             const r=this.room
             this.send("order",{id:r.id,round:r.battle.round,...o})
         },this.leave,undefined,()=>this.send("again",{id:this.room.id}))
+        this.party=units.filter(u=>owns(this.room.side,u.id)).map(u=>Math.abs(u.id))
         this.tick()
     }
 }

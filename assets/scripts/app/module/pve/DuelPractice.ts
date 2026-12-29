@@ -24,7 +24,7 @@ export default class DuelPractice {
         const b=d.battle
         this.view=new BattleView(page,arenaView)
         this.stage=new DuelStage(page,b.units,d.side,b.rageMax,id=>{
-            if(d.done||!this.available().includes(id))return
+            if(this.d.done||!this.available().includes(id))return
             this.target=id===this.target?0:id
             this.decide()
         },{},{
@@ -41,6 +41,21 @@ export default class DuelPractice {
         }
     }
     destroy(){this.stage.destroy()}
+
+    // A submitted drill order returns the same encounter plus its server
+    // round. Reuse the stage for the reveal only if its seats still match.
+    revealOrder(next:Drill,rules:Rules){
+        const previous=this.d,a=previous.battle,b=next.battle
+        if(previous.done||!next.done||previous.id!==next.id||previous.stage!==next.stage||
+            previous.side!==next.side||a.rageMax!==b.rageMax||this.rules.spiritMax!==rules.spiritMax||
+            a.spirits.join()!==b.spirits.join()||a.units.length!==b.units.length||
+            a.units.some((unit,i)=>unit.id!==b.units[i].id||unit.cell!==b.units[i].cell))return false
+        this.d=next
+        this.rules=rules
+        this.reveal()
+        return true
+    }
+
     private get title(){return fmt(this.a.opening,this.a["stage"+this.d.stage])}
     private name(id:number){return this.d.battle.units.find(u=>u.id===id).name}
     private order(o:Order){

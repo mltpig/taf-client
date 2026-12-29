@@ -1,3 +1,4 @@
+import {canWarm,prefetchPages,prefetchPaths,turnPage,releasePage} from "./TurnTexture"
 import {poseAt} from "./HuntMotion"
 import {box} from "./BrushUi"
 import {tables} from "./ModuTables"
@@ -25,6 +26,39 @@ function asset<T extends cc.Asset>(path:string,type:typeof cc.Asset&{new():T}){
             resolve(value)
         })
     })
+}
+
+// Warm bytes independently of the reservation holding an active replay.
+// A server response is free to replace the menu team, even mid-load.
+const extras=(id:number)=>id===10034?["dragon","current"]:id===10036?["bell"]:[]
+function routinePages(id:number,data:FilmData){
+    const clip=tables.styles.find(s=>s.id===id).routine[0]
+    const pages=new Set<number>()
+    for(let phase=0;phase<3;phase++){
+        for(const i of data.clips[clip+phase])pages.add(data.frames[i][0])
+    }
+    return Array.from(pages)
+}
+
+export function warmPaper(ids:number[],campaign=false){
+    if(!canWarm()||!cc.resources?.preload)return
+    const unique=Array.from(new Set(ids))
+    prefetchPages(unique,fields,campaign)
+    for(const id of unique){
+        const path="inkFilms/"+id
+        if(campaign&&id<0){
+            cc.resources.load<cc.JsonAsset>(path,cc.JsonAsset,(err,asset)=>{
+                if(!err&&asset)prefetchPaths(routinePages(id,asset.json).map(i=>path+"_"+i))
+            })
+        }else cc.resources.preload(path,cc.JsonAsset)
+        // These are also sampled directly by canvas effects at native size.
+        for(const key of extras(id)){
+            const name="inkOriginals/field/"+id+"-"+key
+            if(!cc.resources.get(name,cc.Texture2D))cc.resources.load(name,cc.Texture2D,()=>{})
+        }
+    }
+    if(ids.includes(10001)||ids.includes(10002))cc.resources.preload("inkFilms/motion/paper",cc.JsonAsset)
+    if(ids.some(id=>tables.medium?.some(m=>m.id===id)))cc.resources.preload("inkFx/inscriptions",cc.Texture2D)
 }
 
 // Shen needs the timing and trails, Lu also needs the reaction drawings.
@@ -98,16 +132,13 @@ class Film {
         // Keep this separate from preview so trim() can release the attack.
         const needed=new Set(this.preview)
         if(full==="cast"&&this.id<0){
-            const clip=tables.styles.find(s=>s.id===this.id).routine[0]
-            for(let phase=0;phase<3;phase++){
-                for(const i of this.data.clips[clip+phase])needed.add(this.data.frames[i][0])
-            }
+            for(const page of routinePages(this.id,this.data))needed.add(page)
         }
         let failure:Error
         const jobs:Promise<void>[]=[]
         for(let i=0;i<this.data.pages;i++){
             if(this.pages[i]||(full!==true&&full!=="tower"&&!needed.has(i)))continue
-            jobs.push(asset(this.path+"_"+i,cc.Texture2D).then(texture=>{this.pages[i]=texture},
+            jobs.push((full==="tower"?asset(this.path+"_"+i,cc.Texture2D):turnPage(this.path+"_"+i)).then(texture=>{this.pages[i]=texture},
                 error=>{failure=error}))
         }
         // A tower fires its own effects. Only the shared actor pages are needed.
@@ -119,11 +150,11 @@ class Film {
         // Keep the whole painted action with the actor. Menus need only
         // the idle page, and Shen still has her own sword choreography.
         if(full&&!this.original){
-            jobs.push(asset("inkOriginals/"+this.id,cc.Texture2D).then(
+            jobs.push(turnPage("inkOriginals/"+this.id).then(
                 page=>{this.original=page},error=>{failure=error}))
         }
         if(full&&fields[this.id]&&!this.field){
-            jobs.push(asset("inkOriginals/field/"+fields[this.id].page,cc.Texture2D).then(
+            jobs.push(turnPage("inkOriginals/field/"+fields[this.id].page).then(
                 page=>{this.field=page},error=>{failure=error}))
         }
         if(full&&tables.channel?.length){
@@ -134,8 +165,7 @@ class Film {
             if(this.data.clips.awaken&&cc.Sprite?.Type?.FILLED!=null&&!this.effects.title)
                 jobs.push(asset("inkFx/inscriptions",cc.Texture2D)
                     .then(page=>{this.effects.title=page},()=>{}))
-            const extra=this.id===10034?["dragon","current"]:this.id===10036?["bell"]:[]
-            for(const key of extra){
+            for(const key of extras(this.id)){
                 if(!this.effects[key])jobs.push(asset("inkOriginals/field/"+this.id+"-"+key,cc.Texture2D)
                     .then(page=>{this.effects[key]=page},error=>{failure=error}))
             }
@@ -160,9 +190,9 @@ class Film {
         // visible. Keep its idle page until that preview leaves the stage.
         this.previews.forEach(n=>{if(!cc.isValid(n,true)||n.activeInHierarchy===false)this.previews.delete(n)})
         const retain=this.id===selectedBoss||this.previews.size>0
-        this.original?.decRef()
+        releasePage(this.original)
         this.original=undefined
-        this.field?.decRef()
+        releasePage(this.field)
         this.field=undefined
         releaseMotion(this)
         for(const key of Object.keys(this.effects)){
@@ -177,7 +207,7 @@ class Film {
         })
         this.pages.forEach((page,i)=>{
             if(page&&(!retain||!this.preview.has(i))){
-                page.decRef()
+                releasePage(page)
                 this.pages[i]=undefined
             }
         })

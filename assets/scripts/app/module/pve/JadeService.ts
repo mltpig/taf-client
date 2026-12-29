@@ -1,9 +1,10 @@
-import {prepareView,huntViewIndex} from "./BattleView"
+import {prepareView,huntViewIndex,warmView} from "./BattleView"
 import {MediumAction,newTrack,readActions} from "./MediumActions"
 import type {Passive,Unit} from "./DuelService"
-import {preparePaper} from "./HuntPaper"
+import {preparePaper,warmPaper} from "./HuntPaper"
 import {request} from "../../net/CloudCommand"
 import PlayerManager from "../../manager/PlayerManager"
+import SceneManager from "../../manager/SceneManager"
 import {bossForRegion,installJade,tables} from "./ModuTables"
 import {setRemote,Jade,onlineJade,setProgress} from "./InkEvolution"
 import type {BrushPlan} from "./BrushTypes"
@@ -398,19 +399,31 @@ export async function action(command:Action){
     }
     finally{writing=false}
 }
+// Previews are hints only. A recovered report may contain another team or
+// boss, so the authoritative preparation after jade/start still uses pending.
+export function warmHunt(region:number,team:number[],launch=false){
+    if(!cc.director?.preloadScene)return
+    const net=typeof navigator==="undefined"?null:(navigator as any).connection
+    if(!launch&&(net?.saveData||/2g/.test(net?.effectiveType||"")))return
+    SceneManager.preloadHunt()
+    warmPaper(team.concat(-bossForRegion(region).id))
+    warmView(huntViewIndex(region))
+}
+
 export async function startHunt(region:number,tier:number,deferFirst=false,progress?:(done:number,total:number)=>void){
     if(!onlineJade()||writing)throw Error("jade unavailable")
     writing=true
     try{
         if(!pending){
-            const loadoutRev=savedHunt().rev
+            const {rev:loadoutRev,team}=savedHunt()
+            warmHunt(region,team,true)
             const data=await request("jade/start",{loadoutRev,region,tier,requestId:requestId(),...(deferFirst?{deferFirst}:{})}).catch(async err=>{
                 if(err.status===409)await recoverHunt()
                 throw err
             })
             if(!onlineJade())throw Error("offline")
             pending=checkBattle(data.battle)
-        }
+        }else if(cc.director?.preloadScene)SceneManager.preloadHunt()
         // The server may resume an earlier attempt with a different party.
         // Keep the report pending on an asset error so retry never rerolls it.
         const battle=pending

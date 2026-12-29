@@ -26,14 +26,14 @@ export default class BrushEffects{
     private closed=false
     private outline:{[name:string]:cc.Color}={}
     private warning=cc.color(255,189,194,245)
-    constructor(private canvas:cc.Node){
+    constructor(private canvas:cc.Node,hunt=false){
         this.lower=new cc.Node('BrushGround')
         this.upper=new cc.Node('BrushLight')
         canvas.addChild(this.lower,UI_ZORDER.hitDownZoder+5)
         canvas.addChild(this.upper,UI_ZORDER.hitUpZoder+4)
         this.guide=this.lower.addComponent(cc.Graphics)
         this.texture=sheet()
-        if(!this.texture)cc.resources.load<cc.Texture2D>('inkFx/riverArts',cc.Texture2D,(err,a)=>{
+        if(!this.texture&&!hunt)cc.resources.load<cc.Texture2D>('inkFx/riverArts',cc.Texture2D,(err,a)=>{
             if(!this.closed&&!err&&a)this.texture=a
         })
     }
@@ -61,6 +61,7 @@ export default class BrushEffects{
         this.marks.push(m)
     }
     private sprite(key:Clip,x:number,y:number,w:number,h:number,angle:number,t:number,alpha:number,low=false,base?:Clip){
+        if(!this.texture)this.texture=sheet()
         if(!this.texture||this.next>=60)return
         let sp=this.pool[this.next]
         if(!sp){

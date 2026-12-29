@@ -269,7 +269,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
         this.fm.maxMonster=ES(tables.balance.maxMonster)
         this.fm.maxUp=ES(this.plan.team.length)
         this.listNode.active=this.downNode.active=this.fightBtn.active=false
-        this.effects=new BrushEffects(this.canvas)
+        this.effects=new BrushEffects(this.canvas,!!this.plan.hunt)
         this.field=new BrushField(this,(m,s)=>this.harbor.arrive(m,s))
         this.arts=new BrushArts(this)
     }

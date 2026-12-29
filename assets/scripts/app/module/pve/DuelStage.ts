@@ -1,3 +1,4 @@
+import {releasePage,turnPage} from "./TurnTexture"
 import PlayerManager from "../../manager/PlayerManager"
 import {box,button,text,theme} from "./BrushUi"
 import type {Attack,Hit,Unit,Round,Spirit} from "./DuelService"
@@ -621,11 +622,10 @@ export default class DuelStage {
         }
         // The duel can be entered without first mounting a boss/tower scene.
         for(const path of ["inkFx/riverArts","inkFx/current"]){
-            cc.resources.load<cc.Texture2D>(path,cc.Texture2D,(err,atlas)=>{
-                if(err||!atlas||this.disposed||!cc.isValid(this.root,true))return
-                atlas.addRef()
+            turnPage(path).then(atlas=>{
+                if(this.disposed||!cc.isValid(this.root,true))return releasePage(atlas)
                 this.atlases.push(atlas)
-            })
+            },err=>cc.warn(path,err))
         }
         this.pigment=new HuntPigment(this.root,z.effects-1,true)
         if(beastBodies)this.beasts=new ShanhaiCast(this.root,z.effects-1)
@@ -962,7 +962,7 @@ export default class DuelStage {
         // with keepPartyForRetry, the next fight can acquire its own ref
         // before Creator drops the decoded textures and fetches them again.
         const pages=this.atlases.splice(0)
-        const release=()=>pages.forEach(atlas=>atlas.decRef())
+        const release=()=>pages.forEach(releasePage)
         if(this.beasts)setTimeout(release,10000)
         else release()
         if(cc.isValid(this.root,true))this.root.destroy()

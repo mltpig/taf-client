@@ -9,6 +9,7 @@ import {teamField} from "./MediumGuide"
 import {arrange} from "./ShanhaiFormation"
 import ShanhaiArt from "./ShanhaiArt"
 import ShanhaiBattle from "./ShanhaiBattle"
+import {warmView} from "./BattleView"
 import {openNotebook} from "./StoryNotebook"
 
 const {ink,muted,jade:teal,gold,white:paper}=theme
@@ -68,17 +69,12 @@ export default class ShanhaiCampaign {
     show(on:boolean){
         this.page.active=this.dock.active=on
         clearTimeout(this.warmTimer)
-        if(on&&this.service){
-            this.refresh()
-            // Avoid pulling a whole battle when the player just crosses the hall.
-            const net=typeof navigator==="undefined"?null:(navigator as any).connection
-            if (!this.playing && !net?.saveData && !/2g/.test(net?.effectiveType||"")) {
-                this.warmTimer=setTimeout(()=>{
-                    if (!cc.isValid(this.page,true)||!this.page.activeInHierarchy||this.arena||!this.data) return
-                    cc.resources.preload(this.data.formation.team.map(id=>"inkFilms/"+id+"_0"),cc.Texture2D)
-                },1500)
-            }
-        }
+        if(on&&this.service)this.refresh()
+    }
+
+    private warm(stage:number){
+        ShanhaiArt.warm(this.data.formation.team,this.data.stages[stage].foes)
+        warmView(stage)
     }
 
     private get shownStage(){return this.data.room?.stage??this.data.stage}
@@ -115,6 +111,14 @@ export default class ShanhaiCampaign {
         }
         lineup(this.bar,team,this.c.team,teamField(team)?.name||uiCopy.Medium.free)
         this.face(team[0])
+        // Also follow map selections and formation edits. Leave the network
+        // to the foreground mode if a roster update arrives under an overlay.
+        clearTimeout(this.warmTimer)
+        this.warmTimer=setTimeout(()=>{
+            if(!cc.isValid(this.page,true)||!this.page.activeInHierarchy||this.arena||this.service.writing||
+                this.root.getChildByName("duel")||this.root.getChildByName("jadeJourneyPanel"))return
+            this.warm(this.shownStage)
+        },500)
     }
 
     private edit(launch=false){
@@ -206,6 +210,10 @@ export default class ShanhaiCampaign {
         const badge=plaque(wait,0,0,420,80,"ink")
         text(badge,this.c.sync,0,0,377,28,paper,true)
         const previous=this.data.room
+        if(op==="start"||op==="profile"&&previous){
+            clearTimeout(this.warmTimer)
+            this.warm((body as {stage?:number}).stage??this.shownStage)
+        }
         try{
             await this.service.send(op,body)
         }catch(e){

@@ -265,6 +265,13 @@ export default class PveScene extends GameView {
         windowNode.addChild(mount)
         mount.setPosition(218,-295)
         this.scroll = mount.addComponent(InkScroll)
+        // Hunts use the full-screen BattleView and the report's spawn points.
+        // Keep the same canvas transform, but do not wait for the hidden TMX
+        // tiles or unroll a placement grid that is never used in this mode.
+        if (this.fm.brush?.plan.hunt) {
+            this.initData()
+            return
+        }
         cc.resources.load("map/" + this.waveData.map, cc.TiledMapAsset, (error, map) => {
             if (error || !cc.isValid(this, true)) return
             this.tiledMap.tmxAsset = map as cc.TiledMapAsset

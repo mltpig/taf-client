@@ -41,7 +41,7 @@ function load(name,deps){
     new Function('exports','require','cc',js.outputText)(api,key=>deps[key],cc)
     return api
 }
-const paper=load('HuntPaper',{'./BrushUi':{box},'./HuntSheets':load('HuntSheets'),'./ModuTables':{tables:{stage:[stage]}}})
+const paper=load('HuntPaper',{'./TurnTexture':load('TurnTexture'),'./BrushUi':{box},'./HuntSheets':load('HuntSheets'),'./ModuTables':{tables:{stage:[stage]}}})
 async function check(){
     const {clips,frames}=JSON.parse(fs.readFileSync(root+base+'.json'))
     const idle=await paper.idleActor({},id,stage.heroHeight)

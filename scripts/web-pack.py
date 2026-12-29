@@ -39,6 +39,20 @@ def pack(root):
             else:
                 meta.unlink()
 
+    # Hunt heroes keep their normal state, skill and collider components.
+    # HeroActor calls InkCast.retire() before drawing any tower costumes.
+    # A separate prefab keeps these dependencies out of the hunt scene.
+    hero = resources / 'prefab/fight/heroItem.prefab'
+    data = json.loads(hero.read_text())
+    cast, = [c for c in data if all(k in c for k in ('sheet', 'players', 'costumes'))]
+    cast.update(sheet=None, players=[], costumes=[])
+    target = resources / 'prefab/huntHero.prefab'
+    meta = json.loads(Path(str(hero) + '.meta').read_text())
+    original = meta['uuid']
+    meta['uuid'] = '9bcfe03d-f8b1-442d-97b2-85ad511db256'
+    write_json(Path(str(target) + '.meta'), meta)
+    write_json(target, json.loads(json.dumps(data).replace(original, meta['uuid'])))
+
     login = assets / 'res/scene/login.fire'
     scene = login.read_text(encoding='utf8')
     text = json.loads((source / 'modu_text.json').read_text(encoding='utf8'))['LoginScene']

@@ -624,7 +624,7 @@ async function replayResources(){
         parent?.children.push(node)
         return node
     }
-    const paper=load('HuntPaper',{'./HuntMotion':load('HuntMotion'),'./BrushUi':{box},'./HuntSheets':huntSheets},cc)
+    const paper=load('HuntPaper',{'./TurnTexture':load('TurnTexture',{},cc),'./HuntMotion':load('HuntMotion'),'./BrushUi':{box},'./HuntSheets':huntSheets},cc)
     const replacement=data.tables.units.find(row=>!team.includes(row.id)).id
     const changed=[replacement,...team.slice(1)]
     const lineup={team:[...team,replacement],cells:[0,1,2,3,4],rev:1}

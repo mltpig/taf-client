@@ -26,6 +26,7 @@ if [ "$code" != 0 ] && [ "$code" != 36 ]; then tail -40 "$out/build.log"; exit "
 test -s "$stage/web-mobile/index.html"
 grep -Fq 'location.origin' "$stage/web-mobile/assets/main/"index*.js
 grep -Fq '/api/v1' "$stage/web-mobile/assets/main/"index*.js
+node scripts/turn-textures.cjs "$work/assets/resources" "$stage/web-mobile"
 "${PYTHON:-python3}" "$PWD/scripts/web-pack.py" compress "$stage/web-mobile"
 mv "$stage/web-mobile" "$out/"
 echo "Built $out/web-mobile"

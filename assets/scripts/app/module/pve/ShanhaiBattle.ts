@@ -1,7 +1,7 @@
 import {prepareView} from "./BattleView"
 import {box,text,theme} from "./BrushUi"
 import {plate} from "./AtlasUi"
-import {formatCopy as fmt,tables,uiCopy} from "./ModuTables"
+import {formatCopy as fmt,uiCopy} from "./ModuTables"
 import {keepPartyForRetry,preparePaper} from "./HuntPaper"
 import type {ShanhaiService,StoryOp} from "./ShanhaiService"
 import DuelField,{CampaignDuel} from "./DuelField"
@@ -47,15 +47,12 @@ export default class ShanhaiBattle implements CampaignDuel {
         const loading=box(p,"storyLoading",0,0,1,1)
         const label=text(loading,c.loading,0,51,800,37,ink,true)
         const back=key(loading,"storyBack",c.home,0,-90,224,()=>this.leave())
-        const enemies=this.room.battle.units.filter(u=>u.id<0)
         try{
-            await Promise.all(enemies.map(u=>{
-                const n=this.bodies[u.id]=box(p,"body"+u.id,0,-1800,1,1)
-                return ShanhaiArt.draw(n,u.id,tables.stage[0].heroHeight*1.22,false,true)
-            }))
-            if(!cc.isValid(p,true))return
-            await Promise.all([prepareView(this.sceneIndex),preparePaper(this.team,[],p)])
-            if(!cc.isValid(p,true))return
+            await Promise.all([
+                prepareView(this.sceneIndex),preparePaper(this.team,[],p),
+                ShanhaiArt.prepareEnemies(p,this.bodies,this.room.battle.units)
+            ])
+            if(!cc.isValid(p,true)||!cc.isValid(loading,true))return
             this.field=new DuelField(p,this.service,o=>{
                 if(!this.choosing)return
                 this.choosing=false
@@ -64,7 +61,7 @@ export default class ShanhaiBattle implements CampaignDuel {
             clear(loading)
             this.timer.schedule(this.tick,.2)
         }catch(error){
-            if(!cc.isValid(p,true))return
+            if(!cc.isValid(p,true)||!cc.isValid(loading,true))return
             cc.warn("Shanhai",error)
             loading.zIndex=110
             label.string=c.failed

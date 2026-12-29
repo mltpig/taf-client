@@ -7,7 +7,7 @@ import {deep,pale} from "../main/HomeUi"
 import {tables,uiCopy,formatCopy as fmt} from "./ModuTables"
 import {Jade,ledger,onlineJade,setProgress,turnBonuses} from "./InkEvolution"
 import {jadeCharm} from "./JadeCharm"
-import {action,claimFirst,firstReward,huntPlan,pendingBattle,refreshJade,savedHunt,startHunt} from "./JadeService"
+import {action,claimFirst,firstReward,huntPlan,pendingBattle,refreshJade,savedHunt,startHunt,warmHunt} from "./JadeService"
 import {openFormation} from "./HuntFormation"
 import {ownsHero,rosterProfile,rosterRules} from "./RosterService"
 import {deployable} from "./MediumGuide"
@@ -45,14 +45,14 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
         text(btn,title,0,0,w-22,27,hot?white:jade,true)
         return btn
     }
-    const run=async(job:()=>Promise<boolean>)=>{
+    const run=async(job:()=>Promise<boolean>,entering=false)=>{
         if(busy)return
         busy=true
         const shield=box(n,"journeySync",0,0,6000,4000)
         shield.addComponent(cc.BlockInputEvents)
         let ok=false
         try{ok=await job()}catch(_){}
-        if(!valid())return
+        if(!valid()||(entering&&ok))return
         busy=false
         remove(shield)
         confirm=-1
@@ -126,7 +126,7 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
             const brush=huntPlan(battle),book=tables.chapters[brush.chapter-1]
             GameUtils.loadScene({name:"pve",type:SCENETYPE.pve,mapId:String(book.mapId),waveId:String(book.waveId),customData:{brush}})
             return true
-        })
+        },true)
         if(!pending&&!party.team.every(ownsHero)){
             const c=uiCopy.RosterCombat,signup=rosterProfile()?.signin===0
             const count=deployable(rosterRules().pool.filter(ownsHero)).length
@@ -138,6 +138,7 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
             },true)
             return
         }
+        if(!message)warmHunt(pending?.region??region,pending?.team??party.team)
         const hunt=fmt(pending?c.pending:c.again,a.regions[pending?.region??region].name,a.tiers[pending?.tier??tier].name)
         key("journeyHunt",!pending&&!deployed?uiCopy.Formation.open:hunt,right-179,-224,336,()=>{
             if(pending||deployed)launch()

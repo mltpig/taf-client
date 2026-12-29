@@ -1,3 +1,4 @@
+import {releasePage,turnPage} from "../module/pve/TurnTexture"
 import BrushScene from "../module/pve/BrushScene"
 import InkStage from "./InkStage"
 import { UI_ZORDER } from "../../framework/utils/Enumer"
@@ -589,17 +590,32 @@ class FightManager {
 
     /****************************** 资源加载 ******************************/
 
+    private static readonly huntPrefabs = ["heroItem", "bloodItem", "flyAttr", "flyItem"]
+
+    private static huntPath(key:string) {
+        if(key==="heroItem" && cc.resources.getInfoWithPath("prefab/huntHero",cc.Prefab))return "prefab/huntHero"
+        return PATHS.fight + "/" + key
+    }
+
+    // Download the shared assets without mutating an active FightManager.
+    // The actual load below remains responsible for references and cleanup.
+    static preloadHunt() {
+        cc.resources.preload(this.huntPrefabs.map(key => this.huntPath(key)), cc.Prefab)
+        cc.resources.preload(["inkFx/river", "inkFx/tide", "inkFx/edge", "inkFx/contact"], cc.EffectAsset)
+        cc.resources.preload("inkFx/stroke", cc.SpriteAtlas)
+    }
+
     private streamPigment(stage: InkStage) {
         for (const key of ["riverArts", "current"]) {
-            cc.resources.load<cc.Texture2D>("inkFx/" + key, cc.Texture2D, (err, texture) => {
-                if (err || !texture || stage !== this.ink || !cc.isValid(stage, true) || stage.fm !== this) return
-                if (key === "current") this.current = texture.addRef() as cc.Texture2D
-                else this.drawings = texture.addRef() as cc.Texture2D
+            turnPage("inkFx/" + key).then(texture => {
+                if (stage !== this.ink || !cc.isValid(stage, true) || stage.fm !== this) return releasePage(texture)
+                if (key === "current") this.current = texture
+                else this.drawings = texture
                 if (this.current && this.drawings) {
                     stage.tide.install(this.current)
                     stage.tide.installBreath(this.drawings)
                 }
-            })
+            }, err=>cc.warn(key,err))
         }
     }
 
@@ -635,9 +651,9 @@ class FightManager {
         if (hunt) {
             // BrushScene replays server hits. It never creates tower enemies,
             // fires local projectiles, or opens the classic drag/shop panels.
-            for (const key of ["heroItem", "bloodItem", "flyAttr", "flyItem"]) {
+            for (const key of FightManager.huntPrefabs) {
                 pending++
-                cc.resources.load<cc.Prefab>(PATHS.fight + "/" + key, cc.Prefab, (err, asset) => {
+                cc.resources.load<cc.Prefab>(FightManager.huntPath(key), cc.Prefab, (err, asset) => {
                     if (err) cc.warn(key, err)
                     else this.prefabs.set(key, asset)
                     ready()
@@ -671,7 +687,11 @@ class FightManager {
     }
 
     releasePrefabs () {
-        this.prefabs.forEach((_, key) => cc.resources.release(PATHS.fight + "/" + key, cc.Prefab))
+        this.prefabs.forEach((asset, key) => {
+            const path = key==="heroItem" && cc.resources.get("prefab/huntHero",cc.Prefab)===asset
+                ? "prefab/huntHero" : PATHS.fight + "/" + key
+            cc.resources.release(path, cc.Prefab)
+        })
         this.spriteAtlas.forEach((_, key) => cc.resources.release(PATHS.plist + "/" + key, cc.SpriteAtlas))
         this.prefabs.clear()
         this.spriteAtlas.clear()
@@ -1239,10 +1259,10 @@ class FightManager {
         if (this.ink?.fm === this) this.ink.close()
         this.ink = null
         if (this.breathPaint) this.breathPaint.decRef()
-        if (this.drawings) this.drawings.decRef()
+        releasePage(this.drawings)
         this.drawings=null
         this.breathPaint=null
-        if (this.current) this.current.decRef()
+        releasePage(this.current)
         this.current=null
         if (this.tidePaint) this.tidePaint.decRef()
         this.tidePaint = null

@@ -39,12 +39,31 @@ function mode(type: SCENETYPE): [typeof FightManager, typeof PveScene] {
 }
 
 export default class SceneManager {
+    private static huntPreviews = new WeakSet<cc.Scene>()
+
+    // The scene is common to all regions. Switching boss, difficulty or
+    // formation must not queue the same scene again on each menu redraw.
+    static preloadHunt() {
+        const scene = cc.director.getScene()
+        if (!scene || this.huntPreviews.has(scene) || GameManager.getFM()) return
+        this.huntPreviews.add(scene)
+        StaticManager.prepareStages().catch(() => this.huntPreviews.delete(scene))
+        cc.director.preloadScene("pve", null, error => {
+            if (error) this.huntPreviews.delete(scene)
+        })
+        FightManager.preloadHunt()
+    }
+
     static loadPveScene (data: SCENEDATA, callback: Function) {
         const [Manager, Scene] = mode(data.type)
-        cc.director.loadScene("load", () => {
+        const prepare = () => {
             const fm = Manager.getInstance()
             GameManager.setFM(fm)
             fm.initData(data)
+            return fm
+        }
+        const showLoading = () => cc.director.loadScene("load", () => {
+            const fm = prepare()
             cc.director.preloadScene(data.name)
             const label = cc.find("Canvas/desTxt")?.getComponent(cc.Label)
             const caption = label?.string
@@ -64,6 +83,13 @@ export default class SceneManager {
                 if (label && cc.isValid(label, true)) label.string = caption + "  " + done + "/" + total
             })
         })
+        // A hunt launched from the menu already has a blocking progress
+        // overlay. On rematch the outgoing PveScene must finish clearing its
+        // singleton before we initialize it again. Keep the normal loading
+        // screen (including its retry button) on a stage table error.
+        if (data.customData?.brush?.hunt && !GameManager.getFM()) {
+            StaticManager.prepareStages().then(() => prepare().loadPrefabs(callback), showLoading)
+        } else showLoading()
         return () => TSCENE().addComponent(data.customData && data.customData.brush ? BrushScene : Scene)
     }
 }

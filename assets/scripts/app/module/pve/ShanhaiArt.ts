@@ -1,5 +1,6 @@
 import {box} from "./BrushUi"
-import {idleActor,PaperActor} from "./HuntPaper"
+import {releasePage,prefetchPaths,turnPage} from "./TurnTexture"
+import {idleActor,PaperActor,warmPaper} from "./HuntPaper"
 import {tables} from "./ModuTables"
 import {portraits,responses} from "./ShanhaiCels"
 import {moves} from "./ShanhaiMoves"
@@ -25,6 +26,8 @@ const crops:Record<number,number[]>={
 // zero-based roster. Convert only at this boundary.
 const pageOf=(chapter:number)=>5+Math.floor((chapter-31)/4)
 
+const bodyPage=(index:number)=>portraits[index+1]?pageOf(index+1).toString():index<9?"":index<15?"2":index<21?"3":"4"
+
 @cc._decorator.ccclass
 export default class ShanhaiArt extends cc.Component {
     sheet:cc.Texture2D
@@ -46,6 +49,32 @@ export default class ShanhaiArt extends cc.Component {
     private normalFrame=-1
     private flinch=0
 
+    // Stage profiles index beasts from zero. Only the original lords have
+    // actor films. Their IDs are unrelated to signed combat seat IDs.
+    static warm(team:number[],foes:number[]){
+        warmPaper(team.concat(foes.map(id=>films[id]).filter(id=>id!=null)),true)
+        const pages=new Set<string>()
+        for(const index of foes){
+            const chapter=index+1
+            if(!crops[index]&&!portraits[chapter])continue
+            pages.add("Cast/"+chapter)
+            pages.add(bodyPage(index))
+            if(portraits[chapter]){
+                pages.add("Hit"+pageOf(chapter))
+                pages.add("Strike")
+                if(moves[chapter].insert)pages.add("Beats")
+            }
+        }
+        prefetchPaths(Array.from(pages,key=>"inkOriginals/shanhai"+key))
+    }
+
+    static prepareEnemies(parent:cc.Node,bodies:Record<number,cc.Node>,units:{id:number}[]){
+        return Promise.all(units.filter(u=>u.id<0).map(u=>{
+            const n=bodies[u.id]=box(parent,"body"+u.id,0,-1800,1,1)
+            return this.draw(n,u.id,tables.stage[0].heroHeight*1.22,false,true)
+        }))
+    }
+
     static async raidPreview(parent:cc.Node,bossId:number){
         const species=Object.keys(films).map(Number).find(k=>films[k]===-bossId)
         if(species===undefined)throw new Error("Missing raid preview "+bossId)
@@ -63,17 +92,10 @@ export default class ShanhaiArt extends cc.Component {
             extra?art.page("Strike","strike"):undefined])
     }
 
-    private page(path:string,key:"sheet"|"hurt"|"strike"|"beats"){
-        return new Promise<void>((resolve,reject)=>{
-            cc.resources.load<cc.Texture2D>("inkOriginals/shanhai"+path,cc.Texture2D,(err,texture)=>{
-                if(err||!texture)return reject(err||new Error("Missing beast page "+path))
-                if(cc.isValid(this,true)){
-                    texture.addRef()
-                    this[key]=texture
-                }
-                resolve()
-            })
-        })
+    private async page(path:string,key:"sheet"|"hurt"|"strike"|"beats"){
+        const texture=await turnPage("inkOriginals/shanhai"+path)
+        if(cc.isValid(this,true))this[key]=texture
+        else releasePage(texture)
     }
 
     private async load(id:number,height:number,thumbnail:boolean,battle:boolean){
@@ -82,22 +104,16 @@ export default class ShanhaiArt extends cc.Component {
         if(crop||thumbnail){
             // The directory shows every boss at once. One first-frame PNG
             // per existing model keeps all its animation pages off that screen.
-            const sheet=portraits[-id]?pageOf(-id):index<9?"":index<15?"2":index<21?"3":"4"
+            const sheet=bodyPage(index)
             const path=crop?"inkOriginals/shanhai"+sheet:"inkOriginals/idle"+film
-            const texture=await new Promise<cc.Texture2D>((resolve,reject)=>{
-                cc.resources.load<cc.Texture2D>(path,cc.Texture2D,(err,asset)=>{
-                    if(err||!asset)reject(err)
-                    else resolve(asset)
-                })
-            })
-            if(!cc.isValid(this,true))return
+            const texture=await turnPage(path)
+            if(!cc.isValid(this,true)){releasePage(texture);return}
             const [x,y,w,h]=crop||[0,0,texture.width,texture.height]
             const n=box(this.node,"beast",0,0,height*w/h,height)
             n.setAnchorPoint(.5,0)
             const s=n.addComponent(cc.Sprite)
             s.sizeMode=cc.Sprite.SizeMode.CUSTOM
             this.frame=new cc.SpriteFrame(texture,cc.rect(x,y,w,h))
-            texture.addRef()
             s.spriteFrame=this.frame
             this.sprite=s
             this.height=height
@@ -190,13 +206,13 @@ export default class ShanhaiArt extends cc.Component {
     }
     onDestroy(){
         this.mesh?.clear(this.sprite)
-        this.sheet?.decRef()
-        this.strike?.decRef()
-        this.beats?.decRef()
+        releasePage(this.sheet)
+        releasePage(this.strike)
+        releasePage(this.beats)
         this.poses.forEach(p=>p.destroy())
-        this.hurt?.decRef()
+        releasePage(this.hurt)
         this.actor?.dispose()
-        this.frame?.getTexture().decRef()
+        releasePage(this.frame?.getTexture())
         this.frame?.destroy()
     }
 }
