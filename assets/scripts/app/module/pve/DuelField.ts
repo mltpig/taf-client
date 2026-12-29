@@ -6,6 +6,7 @@ import {DuelService,owns,Order,Round,Attack} from "./DuelService"
 import {fieldFor,triggerHint,benefit} from "./MediumGuide"
 import {clear,key,veil,ink,wine,teal,paper,faded,Encounter} from "./DuelPages"
 import DuelStage from "./DuelStage"
+import {beastFeedback} from "./MediumStage"
 import DuelOrders,{orderReport} from "./DuelOrders"
 import {BattleView,arenaView,battleButton} from "./BattleView"
 import {TurnRail} from "./TurnRail"
@@ -123,8 +124,12 @@ export default class DuelField {
         return owner&&fieldFor(owner.id)
     }
     private move(e:Attack){
-        return e.kind==="ultimate"?this.unit(e.hero).ultimate:
+        return e.kind==="ultimate"?e.frame?.beast?.name||this.unit(e.hero).ultimate:
             tables.medium.find(h=>h.id===Math.abs(e.hero))?.normalName||this.c.basic
+    }
+    private targetName(e:Attack){
+        if(!(e.frame?.events.length>1))return this.unit(e.target).name
+        return e.frame.beast?fmt(uiCopy.Shanhai.beastVictims,e.frame.events.length):uiCopy.Medium.all
     }
 
     private panel(hud:cc.Node,side:number,round:Round){
@@ -227,10 +232,13 @@ export default class DuelField {
         // The live room may already be one round ahead of the animation.
         // Replays always use the cue saved with this particular round.
         const forecast=this.campaign&&this.service.data.rules.automatic&&round.forecast
+        const sweep=(e:Attack)=>e?.frame?.beast?.targets>1
+        const hasSweep=this.campaign&&round.events.some(sweep)
         const y=forecast?17:0
-        const header=surface(hud,0,309,forecast?504:206,forecast?84:59,"#091D29",30,undefined,193)
+        const header=surface(hud,0,309,forecast||hasSweep?504:206,forecast?84:59,"#091D29",30,undefined,193)
         header.name="duelHeader"
-        text(header,fmt(uiCopy.BattleView.begin,round.round,this.battle.roundLimit),0,y,174,24,paper,true)
+        const counter=box(header,"roundNumber",0,y,250,38)
+        text(counter,fmt(uiCopy.BattleView.begin,round.round,this.battle.roundLimit),0,0,174,24,paper,true)
         if(forecast)text(header,forecast,0,-16,472,23,theme.gold,true).node.name="storyForecast"
         if(round.tactic){
             const strip=surface(hud,0,-232,1120,43,theme.deep,21,undefined,218)
@@ -241,8 +249,25 @@ export default class DuelField {
             }
         }
         for(const sign of [-1,1]){
-            surface(header,sign*99,y,7,7,theme.gold,0).angle=45
-            surface(header,sign*115,y,19,2,theme.gold,0,undefined,173)
+            surface(counter,sign*99,0,7,7,theme.gold,0).angle=45
+            surface(counter,sign*115,0,19,2,theme.gold,0,undefined,173)
+        }
+        // Show the committed targets one action before a group attack. The
+        // next round may already be live, so take positions from this replay.
+        const warning=hasSweep?text(header,"",0,y,476,24,coral,true):undefined
+        if(warning)warning.node.name="beastWarning"
+        const warn=(e:Attack)=>{
+            if(!warning)return
+            const cast=sweep(e)?e:round.events[round.events.indexOf(e)+1]
+            const visible=sweep(cast)
+            counter.active=!visible
+            warning.node.active=visible
+            if(!visible)return
+            const seats=cast.frame.events.map(v=>{
+                const target=round.start.find(u=>u.id===v.target)
+                return this.service.data.rules.numbers[target.cell]
+            })
+            warning.string=fmt(uiCopy.Shanhai.beastWarning,round.round,cast.frame.beast.name,seats.join("、"))
         }
         const rail=new TurnRail(hud,(n,id,size)=>{
             this.portrait(n,id,0,0,this.campaign&&id<0?size*1.28:size)
@@ -297,11 +322,11 @@ export default class DuelField {
         this.stage.onAction=e=>{
             pending.delete(e.hero)
             refresh(e.hero)
+            warn(e)
             action.string=fmt(m.casting,this.unit(e.hero).name,this.move(e))
             action.node.color=tone(owns(this.side,e.hero)?theme.gold:coral)
             procs.forEach((line,i)=>{
-                line.string=owns(i,e.hero)?fmt(m.attackLine,this.unit(e.hero).name,
-                    e.frame?.events.length>1?m.all:this.unit(e.target).name):""
+                line.string=owns(i,e.hero)?e.frame?.beast?.hint||fmt(m.attackLine,this.unit(e.hero).name,this.targetName(e)):""
             })
             details()
         }
@@ -442,7 +467,7 @@ export default class DuelField {
             if(i%2===0)surface(row,0,0,1080,step,theme.panel,8)
             if(details)glyph(row,"arrow",517,0,21,teal)
             text(row,ally?c.ally:c.enemy,-501,0,72,24,ally?teal:coral,true)
-            text(row,fmt(c.record,u.name,e.frame?.events.length>1?uiCopy.Medium.all:v.name),-341,0,239,26,ink,true)
+            text(row,fmt(c.record,u.name,this.targetName(e)),-341,0,239,26,ink,true)
             text(row,this.move(e),-132,0,170,24,teal)
             const defense=e.immune?c.immune:e.dodge?c.dodge:e.block?c.block:""
             const marks=[e.guard&&c.guarded,e.crit&&fmt(c.passiveSource,u.passive?.name||"",c.crit),
@@ -469,12 +494,15 @@ export default class DuelField {
         const actor=this.unit(e.hero),target=this.unit(e.target)
         plaque(p,0,0,1020,554,"paper")
         const many=e.frame?.events.length>1
-        text(p,fmt(c.record,actor.name,many?uiCopy.Medium.all:target.name),0,225,890,38,ink,true)
-        text(p,fmt(c.vs,this.move(e),fmt(c.hit,e.hits.reduce((n,h)=>n+h.damage,0))),
+        const effects=(e.frame?.changes||[]).filter(v=>beastFeedback[v.reason]).map(v=>
+            this.unit(v.target).name+" "+beastFeedback[v.reason]+(v.amount>0?" +":" −")+Math.abs(v.amount))
+        text(p,fmt(c.record,actor.name,this.targetName(e)),0,225,890,38,ink,true)
+        const move=e.frame?.beast?fmt(c.vs,this.move(e),e.frame.beast.hint):this.move(e)
+        text(p,fmt(c.vs,move,fmt(c.hit,e.hits.reduce((n,h)=>n+h.damage,0))),
             0,171,904,27,coral,true)
         if(many){
             e.frame.events.forEach((event,i)=>{
-                const row=surface(p,0,113-57*i,870,52,theme.panel,6)
+                const row=surface(p,0,113-(effects.length?52:57)*i,870,effects.length?48:52,theme.panel,6)
                 const victim=this.unit(event.target)
                 this.portrait(row,victim.id,-378,0,45)
                 text(row,victim.name,-231,0,206,25,paper,true)
@@ -484,7 +512,7 @@ export default class DuelField {
             })
         }else for(const u of [actor,target]){
             const attack=u===actor,side=u.id>0?0:1,ally=side===this.side,a=u.passive
-            const row=surface(p,0,attack?63:-80,936,129,theme.panel)
+            const row=surface(p,0,effects.length?(attack?68:-55):(attack?63:-80),936,effects.length?112:129,theme.panel)
             row.name="duelSource"+side
             this.portrait(row,u.id,-394,0,90)
             text(row,fmt(c.vs,ally?c.ally:c.enemy,u.name),-226,0,202,27,ally?teal:coral,true)
@@ -500,6 +528,10 @@ export default class DuelField {
             let before=t.start.find(v=>v.id===u.id).meter??0
             for(let i=0;i<index;i++){
                 const prev=t.events[i]
+                if(prev.frame){
+                    before=prev.frame.after.find(v=>v.id===u.id).meter??0
+                    continue
+                }
                 if(prev.hero===u.id)before=prev.heroMeter??before
                 if(prev.target===u.id)before=prev.targetMeter??before
             }
@@ -510,6 +542,7 @@ export default class DuelField {
                 :fmt(c.meterChange,before,after,r.spiritMax,a.name,a.gain,extra)
             text(row,line,164,-26,554,25,teal,true).node.name="duelMeter"+side
         }
-        key(p,"duelDetailBack",c.back,0,-209,250,()=>clear(p))
+        if(effects.length)text(p,effects.join("   ·   "),0,-151,920,24,theme.gold,true).node.name="beastEffects"
+        key(p,"duelDetailBack",c.back,0,effects.length?-220:-209,250,()=>clear(p))
     }
 }

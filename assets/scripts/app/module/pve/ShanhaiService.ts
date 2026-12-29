@@ -3,7 +3,7 @@ import PlayerManager from "../../manager/PlayerManager"
 import {checkDuel,Profile,Room,Order} from "./DuelService"
 import type {Encounter} from "./DuelPages"
 
-type Stage=Encounter&{foes:number[],cells:number[],spirit:number}
+type Stage=Encounter&{cells:number[],spirit:number}
 type Goal={id:string,copy:string,entry:"start"|"resume"|"jade"|"arena"}
 type Lesson={
     id:string,round:number,copy:string,level:string,paused:boolean,remainingMs?:number,

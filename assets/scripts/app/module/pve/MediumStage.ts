@@ -17,9 +17,13 @@ type Drawable={ink:cc.Graphics,node:cc.Node}
 type Pose={awake?:number,bright?:boolean}
 const clamp=(v:number)=>Math.max(0,Math.min(1,v))
 const ease=(v:number)=>{v=clamp(v);return v*v*(3-2*v)}
+export const beastFeedback:Record<string,string>={
+    beastWard:"护盾",beastHeal:"气血",beastRage:"怒气",beastDrain:"怒气"
+}
 const feedback:Record<string,string>={
     shield:"潮盾",feather:"火羽",drain:"蚀怒",bell:"沉钟",herb:"药引",spring:"回春",
-    thunder:"落雷",lamp:"灯影",light:"点灯",extinguish:"灯灭"
+    thunder:"落雷",lamp:"灯影",light:"点灯",extinguish:"灯灭",
+    ...beastFeedback
 }
 export function mediumPose(paper:PaperActor,state:Pose,action:BattleAction,now:number,dead:boolean,fall:number,
     stagger:number,idle:number){
@@ -43,7 +47,7 @@ export function mediumPose(paper:PaperActor,state:Pose,action:BattleAction,now:n
 }
 
 export function against(e:BattleAction,id:number):BattleAction{
-    if(!e.frame||e.frame.events?.length<2||id===e.target)return e
+    if(!e.frame||e.frame.events?.length<2||id===e.target&&!e.frame.beast)return e
     return e.frame.events?.find(a=>a.target===id)??e
 }
 
@@ -252,11 +256,13 @@ export default class MediumStage {
         this.count=this.words=0
     }
     paint(now:number){
-        if(!this.owners.length)return
+        // A beast can grant shields, healing or rage without a medium on
+        // either team. These committed changes share the ordinary captions.
+        if(!this.owners.length&&!this.settled?.frame?.beast)return this.hide()
         const current=this.current
         this.spirit=!PlayerManager.isForbidEffect&&current&&this.owners.includes(this.seats[current.hero])?
             spiritFrame(current,now):null
-        const cinema=this.cinema.paint(now,!PlayerManager.isForbidEffect)
+        const cinema=this.cinema?.paint(now,!PlayerManager.isForbidEffect)
         if(!PlayerManager.isForbidEffect){
             for(const f of this.owners){
                 if(!cinema)this.field(f,now)
@@ -275,7 +281,8 @@ export default class MediumStage {
             for(const fx of e.frame.changes||[]){
                 const name=feedback[fx.reason],p=this.seats[fx.target]
                 if(!name||!p)continue
-                const owner=this.owners.find(f=>(f.unit.id>0?0:1)===fx.side)
+                const beast=fx.reason.startsWith("beast")
+                const owner=beast?this.seats[fx.source]:this.owners.find(f=>(f.unit.id>0?0:1)===fx.side)
                 if(!owner)continue
                 const h=p.height*1.37
                 if(!PlayerManager.isForbidEffect&&(!cinema||fx.reason!=="shield"&&fx.reason!=="thunder"))
@@ -283,7 +290,7 @@ export default class MediumStage {
                 const good=fx.side===(p.unit.id>0?0:1)&&fx.reason!=="drain"
                 const value=fx.amount?(good?" +":" −")+Math.abs(fx.amount):""
                 if(!PlayerManager.isForbidNumber)this.float(name+value,p.foot.x-p.face*65,
-                    p.foot.y+p.height*.63+t*12,2*(1-t),good)
+                    p.foot.y+p.height*(beast?.83:.63)+t*12,2*(1-t),good)
             }
         }
         this.hide()

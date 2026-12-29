@@ -3,7 +3,7 @@ import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 import {portrait} from "./AtlasUi"
 import {teamField} from "./MediumGuide"
-import {clear,key,veil,ink,teal,faded} from "./DuelPages"
+import {clear,hasBeastSkills,showBeastSkills,key,veil,ink,teal,faded} from "./DuelPages"
 import DuelField,{CampaignDuel} from "./DuelField"
 import {keepPartyForRetry,preparePaper} from "./HuntPaper"
 import {uiCopy,formatCopy as fmt,tables} from "./ModuTables"
@@ -113,8 +113,11 @@ class JadeRematch implements CampaignDuel {
         const scale=this.data.difficulty?.[index]
         if(scale)text(p,fmt(this.c.difficulty,scale.hpPct,scale.damagePct),0,-11,920,26,ink,true)
         text(p,this.record(index),0,scale?-66:-41,700,31,theme.coral,true)
-        key(p,"rematchCancel",uiCopy.Duel.back,-177,-151,269,()=>clear(p))
-        key(p,"rematchStart",this.c.start,177,-151,289,()=>this.send("start",{stage:index}),"red",88)
+        const skills=hasBeastSkills(s),dx=skills?317:177
+        key(p,"rematchCancel",uiCopy.Duel.back,-dx,-151,269,()=>clear(p))
+        if(skills)key(p,"rematchBeastSkills",this.story.beastSkills,0,-151,269,()=>
+            showBeastSkills(p,s,this.data.beasts),"ink")
+        key(p,"rematchStart",this.c.start,dx,-151,289,()=>this.send("start",{stage:index}),"red",88)
     }
 
     private async send(op:RematchOp,body:object={}){

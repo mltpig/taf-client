@@ -7,6 +7,7 @@ import {plate,portrait} from "./AtlasUi"
 import {glyph} from "./BrushGlyph"
 import {tables,uiCopy,formatCopy as fmt} from "./ModuTables"
 import {benefit,channelHint,deployable,fieldFor,fitsTeam,limitHint,openFields,teamField,triggerHint} from "./MediumGuide"
+import {BeastSkill,validBeastSkill} from "./MediumActions"
 import type {Formation,Profile,Rules,Skill,Spirit,Tactics,Unit} from "./DuelService"
 
 export const ink=theme.ink,teal=theme.jade,faded=theme.muted,wine=theme.red,paper=theme.white
@@ -62,7 +63,39 @@ export function statLabel(label:cc.Label,r:Rules,live=false){
     label.node.height=live?52:60
     label.enableWrapText=true
 }
-export type Encounter={name:string,mechanic:string,hint:string,tip:string}
+export type Encounter={name:string,mechanic:string,hint:string,tip:string,foes:number[],beastSkills?:BeastSkill[]}
+
+// A saved encounter predating beast skills has no entries. Never fill gaps
+// from another stage or infer a skill from the client's portrait catalog.
+export function hasBeastSkills(s:Encounter){
+    return Array.isArray(s?.beastSkills)&&s.beastSkills.length===s.foes.length&&s.beastSkills.every(validBeastSkill)
+}
+
+export function showBeastSkills(parent:cc.Node,s:Encounter,beasts:string[]){
+    if(!hasBeastSkills(s)||parent.getChildByName("beastSkillSheet"))return
+    const p=veil(parent,"beastSkillSheet",217),c=uiCopy.Shanhai
+    p.zIndex=110
+    plaque(p,0,0,1216,674,"paper")
+    text(p,fmt(c.vs,s.name,c.beastSkills),0,277,1080,40,theme.gold,true)
+    text(p,s.hint,0,221,1120,26,teal,true)
+    text(p,s.tip,0,182,1120,24,paper)
+    s.beastSkills.forEach((skill,i)=>{
+        const species=s.foes[i],group=skill.targets>1
+        const row=surface(p,0,117-i*75,1134,69,i%2?theme.deep:theme.panel,8)
+        row.name="beastSkill"+i
+        const icon=box(row,"beastPortrait",-513,-29,1,1)
+        ShanhaiArt.draw(icon,-species-1,species===4||species===5?46:59,true)
+            .catch(()=>{if(cc.isValid(icon,true))icon.active=false})
+        text(row,beasts[species],-388,0,135,27,i===0?theme.gold:ink,true,true)
+        text(row,skill.name,-239,0,164,26,ink,true,true)
+        text(row,group?fmt(c.beastGroup,skill.targets):c.beastSingle,-77,0,156,22,group?theme.coral:teal,true)
+        const description=text(row,skill.hint,281,0,536,25,paper,false,true)
+        description.enableWrapText=true
+        description.node.height=65
+    })
+    key(p,"beastSkillBack",uiCopy.Duel.back,0,-271,245,()=>clear(p),"jade")
+}
+
 export function tacticGuide(parent:cc.Node,r:Rules,cfg:Tactics,skills:Skill[],practice=false){
     if(parent.getChildByName("duelTacticGuide"))return
     const p=veil(parent,"duelTacticGuide",181),c=uiCopy.Duel
@@ -82,7 +115,7 @@ export function tacticGuide(parent:cc.Node,r:Rules,cfg:Tactics,skills:Skill[],pr
     text(p,c.tacticTips,-134,-254,780,22,ink,false,true)
     key(p,"duelTacticBack",c.ok,410,-254,227,()=>clear(p),"red")
 }
-export function guide(parent:cc.Node,r:Rules,encounter?:Encounter){
+export function guide(parent:cc.Node,r:Rules,encounter?:Encounter,beasts?:string[]){
     if(parent.getChildByName("duelGuide"))return
     const c=uiCopy.Duel,p=veil(parent,"duelGuide",168)
     surface(p,0,0,1200,672,theme.paper,16)
@@ -101,6 +134,8 @@ export function guide(parent:cc.Node,r:Rules,encounter?:Encounter){
     hints.push(fmt(c.ruleLimit,r.roundLimit))
     hints.forEach((h,i)=>text(p,h,0,-18-i*(hints.length>4?37:53),1112,23,i===hints.length-2?ink:faded,false,true))
     key(p,"duelPassiveHelp",uiCopy.Medium.guide,-433,-270,249,()=>openFields(p),"jade")
+    if(beasts&&hasBeastSkills(encounter))
+        key(p,"duelBeastHelp",uiCopy.Shanhai.beastSkills,0,-270,256,()=>showBeastSkills(p,encounter,beasts))
     if(!encounter&&r.tactics&&r.tacticSkills)
         key(p,"duelTacticHelp",c.tactics,0,-270,256,()=>tacticGuide(p,r,r.tactics,r.tacticSkills),"jade")
     key(p,"duelUnderstood",c.ok,431,-270,250,()=>clear(p),"red")

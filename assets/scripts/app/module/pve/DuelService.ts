@@ -168,15 +168,13 @@ export function checkDuel(data:Profile,previous?:Room,foes?:number[],mode?:"jade
         for(const t of b.rounds){
             if(!t.actions?.length||!Array.isArray(t.events)||t.start?.length!==10)throw Error("missing automatic round")
             if(t.forecast!=null&&typeof t.forecast!=="string")throw Error("invalid round forecast")
-            // The service may revalidate a previously installed object.
-            if(t.events[0]?.frame){
-                track.sequence+=t.actions.length
-                for(const a of t.actions){
-                    track.active.push(...(a.preOpened||[]),...(a.opened||[]))
-                    track.value=a.value
-                    if(a.kind==="normal")track.normals[a.actor]=(track.normals[a.actor]||0)+1
-                }
-            }else t.events=readActions(t.actions,t.events,t.start,b.rageMax,t.durationMs,track,t.round)
+            // An installed replay already has one event per cast. Rebuild its
+            // per-target references and apply the same checks as a live round.
+            const installed=t.events[0]?.frame
+            const raw=installed?t.actions.reduce((out,a)=>out.concat(a.events),[] as Attack[]):t.events
+            const events=readActions(t.actions,raw,t.start,b.rageMax,t.durationMs,track,t.round,foes)
+            if(installed&&JSON.stringify(events)!==JSON.stringify(t.events))throw Error("inconsistent replay")
+            t.events=events
         }
     }
     if(old&&(r.side!==previous.side||r.equipped!==previous.equipped||r.rev<previous.rev||old.rounds.length>b.rounds.length||

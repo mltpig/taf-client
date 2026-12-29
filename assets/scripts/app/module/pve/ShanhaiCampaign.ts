@@ -4,7 +4,7 @@ import {glyph} from "./BrushGlyph"
 import {uiCopy,formatCopy as fmt} from "./ModuTables"
 import {ownsHero,refreshRoster} from "./RosterService"
 import {currentStory,StoryOp} from "./ShanhaiService"
-import {clear,guide,veil,key} from "./DuelPages"
+import {clear,guide,hasBeastSkills,showBeastSkills,veil,key} from "./DuelPages"
 import {teamField} from "./MediumGuide"
 import {arrange} from "./ShanhaiFormation"
 import ShanhaiArt from "./ShanhaiArt"
@@ -20,6 +20,7 @@ export default class ShanhaiCampaign {
     private arena:ShanhaiBattle
     private deployText:cc.Label
     private skip:cc.Node
+    private skills:cc.Node
     private page:cc.Node
     private dock:cc.Node
     private bar:cc.Node
@@ -38,11 +39,15 @@ export default class ShanhaiCampaign {
             text(p,c.offline,0,0,552,31,ink,true)
             return
         }
-        const details=()=>guide(this.root,this.data.rules,this.data.stages[this.shownStage])
+        const details=()=>guide(this.root,this.data.rules,this.data.stages[this.shownStage],this.data.beasts)
         const milestone=button(p,"storyProgress",-163,278,226,76,()=>this.map())
         this.progress=text(milestone,"",0,0,226,25,muted,false,true)
         this.skip=button(p,"storySkip",34,278,148,68,()=>this.send("skip"))
         text(this.skip,uiCopy.StoryGuide.skip,0,0,144,24,teal,true)
+        this.skills=button(p,"storyBeastSkills",44,278,181,76,()=>
+            showBeastSkills(this.root,this.data.stages[this.shownStage],this.data.beasts))
+        glyph(this.skills,"fox",-59,0,32,gold,theme.paper)
+        text(this.skills,c.beastSkills,17,0,117,25,gold,true)
         this.number=text(p,"",0,176,552,27,teal,true,true)
         this.title=text(p,"",0,104,552,68,gold,true,true)
         const inspect=button(p,"storyMechanic",0,2,552,112,details)
@@ -78,6 +83,7 @@ export default class ShanhaiCampaign {
         const subject=goal==="defend"?name:room?room.battle.round:goal==="lord"||goal==="restrain"?beasts[id]:s.name
         this.deployText.string=goal==="defend"&&!name?c.noGuard:c[goal]?fmt(c[goal],subject):room?this.c.rejoin:this.c.deploy
         this.skip.active=!!this.data.canSkip
+        this.skills.active=!this.skip.active&&hasBeastSkills(s)
         const guests=team.filter(id=>!ownsHero(id))
         this.number.string=fmt(room&&!room.equipped?c.fixed:c.growth,stage+1)+
             (guests.length?"  ·  "+fmt(uiCopy.RosterCombat.borrowed,guests.length):"")

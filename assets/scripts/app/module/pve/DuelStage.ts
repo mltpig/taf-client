@@ -5,6 +5,7 @@ import {impactInk} from "./HuntBrushwork"
 import {accents,approachRatio,beatTime,Cue,curtainMs,motion,stageClock,timeline} from "./HuntMotion"
 import {PaperActor} from "./HuntPaper"
 import MediumStage,{against,mediumPose} from "./MediumStage"
+import {longestPath} from "./MediumActions"
 import {swordPose,defendPose,swordTrail} from "./SwordMotion"
 import {signature,hasMissile,missile} from "./HuntSignatures"
 import {drawShadow,drawFocus,drawVitals,drawMeter,drawCounter,opensBloom} from "./TurnMarks"
@@ -28,6 +29,13 @@ const paper=theme.white,gold=theme.gold
 const tint=(hex:string)=>new cc.Color().fromHEX(hex)
 const z={body:10,plate:20,victim:30,actor:40,effects:50,number:60,button:70}
 const avoided=(e:Attack)=>e?.immune||e?.dodge
+const spread=(e:Attack)=>e?.frame?.beast&&e.frame.events.length>1?e.frame.events:undefined
+// The caster's film and hit stops have one entry per beat, even when
+// several victims share it. Keep the primary's guard and dodge flags.
+function castPath(e:Attack){
+    const paths=spread(e)
+    return paths?{...e,hits:longestPath(paths).hits}:e
+}
 const shen=10001
 type Guardians={max:number,spirits:Spirit[]}
 
@@ -356,8 +364,9 @@ class Duelist {
         const force=!acting&&this.force&&!PlayerManager.isForbidEffect?this.force:null
         const power=pressure*.7
         // A single sidestep spans a whole flurry, including its hit stops.
-        if(target&&against(attack,u.id).dodge){
-            const hits=attack.hits
+        const incoming=target&&against(attack,u.id)
+        if(incoming?.dodge){
+            const hits=incoming.hits
             const dodge=ease((now-hits[0].at+128)/128)*ease((hits[hits.length-1].at+178-now)/178)
             x-=this.face*50*dodge
             lift+=14*dodge
@@ -573,6 +582,7 @@ export default class DuelStage {
     private cursor=0
     private playing:Round
     private active:Attack
+    private cast:Attack
     private strokes:Stroke[]=[]
     private done:()=>void
     onAction?:(event:Attack)=>void
@@ -630,7 +640,7 @@ export default class DuelStage {
         this.finalCut?.dispose()
         this.finalCut=undefined
         this.showMeters=undefined
-        this.playing=this.active=this.done=undefined
+        this.playing=this.active=this.cast=this.done=undefined
         this.cues.length=this.cursor=this.now=this.elapsed=this.strokes.length=0
         this.fx.clear()
         this.under.clear()
@@ -673,7 +683,7 @@ export default class DuelStage {
         this.reportTime=round.playbackMs>round.durationMs||round.events.every(e=>e.kind==="normal")
             ?stageClock(round.events.map(e=>{
                 const f=this.fighters[e.hero]
-                return {...e,hero:f.heroId||-e.hero}
+                return {...castPath(e),hero:f.heroId||-e.hero}
             }),round.durationMs,-1,round.playbackMs||round.durationMs,id=>moves[id]?.stops)
             :elapsed=>Math.min(round.durationMs,elapsed)
         this.tick(0)
@@ -682,6 +692,7 @@ export default class DuelStage {
     private begin(e:Attack){
         this.finish()
         this.active=e
+        this.cast=castPath(e)
         this.fields.begin(e)
         this.onAction?.(e)
         const f=this.fighters[e.hero]
@@ -707,12 +718,13 @@ export default class DuelStage {
             for(const row of e.frame.after)this.fighters[row.id].settle(row,e)
             this.showMeters?.(["",""],e,true)
         }
-        this.active=undefined
+        this.active=this.cast=undefined
         this.title.node.active=false
     }
 
     private paint(){
         const attack=this.active,foe=attack&&this.fighters[attack.target],now=this.now
+        const paths=spread(attack)
         const artist=attack&&this.fighters[attack.hero]
         const major=attack?.kind==="ultimate"&&!PlayerManager.isForbidEffect
         const sheet=major&&artist.beast?.sheet
@@ -727,10 +739,10 @@ export default class DuelStage {
             focus=ease(Math.min((now-attack.at)/Math.max(1,curtainMs(attack)),
                 (attack.end-now)/exit,(last+260-now)/155))
         }
-        if(sheet)scene.time(id,artist.unit.ultimate,attack,now,moves[id].lead[2])
+        if(sheet)scene.time(id,artist.unit.ultimate,this.cast,now,moves[id].lead[2])
         else if(scene){
             const card=score[id],windup=attack.hits[0].at-attack.at
-            scene.time(id,artist.style.art,attack,now,card.flight*clamp(windup*.69/card.windup))
+            scene.time(id,artist.style.art,this.cast,now,card.flight*clamp(windup*.69/card.windup))
         }
         const cut=rain?focus:0
         this.root.zIndex=cut?1:0
@@ -805,10 +817,20 @@ export default class DuelStage {
             artist.castAt(drawing.x,drawing.ground)
             // Pivot around the actual contact and leave the fixed HUD still.
             const kick=sheet?moves[id].force[scene.index]:impulse(scene.art,accentIndex(id,scene.index,scene.hits.length))
-            if(!avoided(attack))this.wash.draw(this.fx,scene,attack,artist.face,foot,foe.height,focus,kick)
-            if(kick&&scene.index>=0&&!avoided(attack)){
+            let pivot=attack
+            if(paths){
+                pivot=paths.find(e=>!avoided(e)&&e.hits.length>scene.index)
+                for(const e of paths){
+                    if(scene.index>=e.hits.length)continue
+                    const v=this.fighters[e.target]
+                    this.wash.spread(this.fx,scene,e,artist.face,artist.foot,v.foot,v.height,focus)
+                    this.wash.draw(this.fx,scene,e,artist.face,v.foot,v.height,focus,kick)
+                }
+            }else if(!avoided(attack))this.wash.draw(this.fx,scene,attack,artist.face,foot,foe.height,focus,kick)
+            if(kick&&scene.index>=0&&pivot&&!avoided(pivot)){
+                const foot=this.fighters[pivot.target].foot
                 const t=clamp(scene.dt/110)
-                const weight=focus*(attack.block ? .4 : attack.crit ? 1.24 : 1)
+                const weight=focus*(pivot.block ? .4 : pivot.crit ? 1.24 : 1)
                 const pulse=(1-t)**2*Math.cos(t*6.5)*weight
                 const zoom=Math.min(.037,Math.hypot(...kick)*.0012)*(1-ease(t))*weight
                 this.root.scale=1+zoom
@@ -847,11 +869,19 @@ export default class DuelStage {
             if(pose&&artist.beast?.strike){
                 this.beasts.normal(-attack.hero,artist.beast.strike,artist.face,artist.body,foe.foot,
                     artist.height,pose.flight,now-attack.hits[0].at,avoided(attack))
-            }else if(pose)beastLight(this.fx,artist,foe,attack,pose,now)
+            }else if(pose){
+                if(paths&&pose.flight)for(const e of paths)beastLight(this.fx,artist,this.fighters[e.target],e,pose,now)
+                else beastLight(this.fx,artist,foe,attack,pose,now)
+            }
             for(const stroke of this.strokes)stroke.draw(this.fx,now)
             if(artist?.sword&&!avoided(attack))
                 swordTrail(this.fx,artist.sword,artist.face,now-attack.hits[0].at,artist.height)
-            if(attack){
+            if(paths){
+                for(const e of paths){
+                    const v=this.fighters[e.target]
+                    drawCounter(this.marks,e,now,v.body.x,v.body.y+v.height*.5,v.height,v.face)
+                }
+            }else if(attack){
                 const h=foe.height*(1+cut)
                 drawCounter(this.marks,attack,now,foe.body.x,foe.body.y+h*.5,h,foe.face)
             }
@@ -899,7 +929,10 @@ export default class DuelStage {
                 lines[1-seat]=target.charge(e.targetMeter,e.targetBonus,!!(e.block||avoided(e)))
                 if(this.showMeters)this.showMeters(lines,e)
             }
-            target.hit(against(e,cue.hit.target),cue.hit,this.fighters[e.hero])
+            const incoming=against(e,cue.hit.target)
+            if(spread(e)&&incoming.target!==e.target&&incoming.hits[0]===cue.hit)
+                target.charge(incoming.targetMeter,0,!!(incoming.block||avoided(incoming)))
+            target.hit(incoming,cue.hit,this.fighters[e.hero])
         }
         if(this.active&&this.now>=this.active.end)this.finish()
         this.paint()

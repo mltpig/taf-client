@@ -31,6 +31,40 @@ const wash=[
 // allocation, random state or history that can survive a seek or a rematch.
 export class DuelWash {
     private readonly pen=new InkPen()
+
+    // A single release splits into brush strokes. Every tip reaches its
+    // own seat on the first beat, then each remaining beat bursts locally.
+    spread(g:cc.Graphics,s:InkScene,e:Attack,face:number,from:cc.Vec2,foot:cc.Vec2,h:number,alpha:number){
+        if(s.index>=e.hits.length||s.end>=175||!alpha)return
+        const p=this.pen,dye=score[s.id]||dyes[e.hits[0].fx]||dyes.echo
+        const flight=s.flight,fade=1-ease(s.age/118),arc=44
+        if(flight&&fade){
+            const x=from.x+face*h*.37,y=from.y+h*.54
+            const dx=foot.x-x,dy=foot.y+h*.51-y
+            const t=flight,u=clamp(1+s.age/s.flightMs-.67)
+            const ax=x+u*dx,ay=y+u*dy+4*u*(1-u)*arc
+            const bx=x+t*dx,by=y+t*dy+4*t*(1-t)*arc
+            const cx=(ax+bx)*.5,cy=(ay+by)*.5+2*(t-u)**2*arc
+            p.bind(g,0,0,1,1,alpha*fade)
+            p.stroke(ax,ay,cx,cy,bx,by,16,dye.dark,.84,e.target)
+            p.stroke(ax,ay,cx,cy,bx,by,7,dye.light,.96,e.target)
+            p.stroke(ax,ay,cx,cy,bx,by,2,0xfff8e4)
+            p.dot(bx,by,6,dye.light)
+            p.dot(bx,by,3,0xffffff)
+        }
+        if(e.immune||e.dodge||s.index<0||s.dt>=144)return
+        const t=s.dt/144,r=11+42*ease(t)
+        p.bind(g,foot.x,foot.y+h*.51,h*.01,face,alpha*(1-t)*(e.block?.6:1))
+        for(let i=0;i<6;i++){
+            const a=i*Math.PI/3+s.index*.7+e.target
+            const x=Math.cos(a),y=Math.sin(a),size=i%2?1.24:.85
+            p.line(x*r*.5,y*r*.5,x*(r+22)*size,y*(r+22)*size,7,dye.dark)
+            p.line(x*r*.32,y*r*.32,x*(r+21)*size,y*(r+21)*size,4,dye.light)
+        }
+        p.dot(0,0,14*(1-t),dye.light,.74)
+        p.dot(0,0,9*(1-t),0xfff8e4)
+    }
+
     draw(g:cc.Graphics,s:InkScene,attack:Attack,face:number,foot:cc.Vec2,h:number,alpha:number,
         kick?:[number,number,number]){
         const lead=156,tail=175

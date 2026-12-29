@@ -3,9 +3,8 @@ import PlayerManager from "../../manager/PlayerManager"
 import {checkDuel,Formation,Profile,Room} from "./DuelService"
 import type {Encounter} from "./DuelPages"
 
-type Stage=Encounter&{foes:number[]}
 type RematchProfile=Profile&{
-    difficulty?:{hpPct:number,damagePct:number}[],rev:number,stage:number,stages:Stage[],beasts:string[],best:number[],
+    difficulty?:{hpPct:number,damagePct:number}[],rev:number,stage:number,stages:Encounter[],beasts:string[],best:number[],
     loadoutRev:number,nextFormation:Formation,room?:Room&{stage:number,forecast?:string},rewardDust:number,dust:number
 }
 export type RematchOp="profile"|"start"|"order"|"leave"
