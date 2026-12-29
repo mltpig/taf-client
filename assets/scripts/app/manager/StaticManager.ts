@@ -20,22 +20,46 @@ class StaticManager {
             if (err) return callback(err)
             try {
                 const raw = Object.create(null)
-                for (const asset of jsonAsset as cc.JsonAsset[]) raw[asset.name] = asset.json
+                for (const asset of jsonAsset as cc.JsonAsset[]) {
+                    if (asset.name === "bootTables") Object.assign(raw, asset.json)
+                    else raw[asset.name] = asset.json
+                }
                 installTables(raw)
                 // Both online and offline startup wait for this before PlayerManager.init.
                 resetOldProgress(cc.sys.localStorage,tables)
+                for (const name of Object.keys(raw)) {
+                    if (!name.startsWith("modu_")) self.file[name] = SecretManager.secret(name, raw[name])
+                }
             } catch (error) {
                 return callback(error)
-            }
-            for (const key in jsonAsset) {
-                const element = <any>jsonAsset[key];
-                if (element.name.indexOf("modu_") === 0) continue
-                let newData = SecretManager.secret(element.name, element.json)
-                self.file[element.name] = newData
             }
             callback()
         });
     };
+
+    // Editor builds include these in json/. Web builds request them only
+    // when entering a mode that uses the tiled battlefield.
+    private stageLoad: Promise<void>
+    prepareStages(): Promise<void> {
+        if (this.file["static_pve_stage"]) return Promise.resolve()
+        if (!this.stageLoad) {
+            this.stageLoad = new Promise<void>((resolve, reject) => {
+                cc.resources.load<cc.JsonAsset>("pveTables", cc.JsonAsset, (err, asset) => {
+                    if (err || !asset) return reject(err || new Error("pveTables"))
+                    try {
+                        const rows = {}
+                        for (const name of ["static_pve_stage","static_special_pve_stage","static_special_pve_stage_2"]) {
+                            if (!asset.json[name]) throw new Error("Missing " + name)
+                            rows[name] = SecretManager.secret(name, asset.json[name])
+                        }
+                        Object.assign(this.file, rows)
+                        resolve()
+                    } catch (error) { reject(error) }
+                })
+            }).catch(error => { this.stageLoad = undefined; throw error })
+        }
+        return this.stageLoad
+    }
 
     // 获取静态表数据
     getStaticValue (name: string, key: string) {

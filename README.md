@@ -4,7 +4,16 @@
 
 [账号登录](docs/modu/journey/07-account.md) · 输入 2–24 位英文字母和数字组合，首次使用自动建号。无需密码，知道账号即可进入该存档。
 
-**Web 发布**　在干净工作区执行 `npm ci && npm test`，再用 Cocos Creator 2.4.6 执行 `sh scripts/build-online.sh build/online`。请使用尚无 `web-mobile` 的输出目录。将生成的 `build/online/web-mobile` 交给服务端 [Docker 部署流程](https://github.com/mltpig/taf-server/blob/main/deploy/README.md)。发布版通过页面所在地址访问 `/api/v1` 和聊天 WebSocket，本地预览地址保持不变。
+**Web 发布**　在干净工作区使用 Cocos Creator 2.4.6 和 Python 3.10+，选择尚无 `web-mobile` 的输出目录。
+
+```sh
+npm ci && npm test
+python3 -m venv build/web-tools
+build/web-tools/bin/python -m pip install -r scripts/web-requirements.txt
+PYTHON="$PWD/build/web-tools/bin/python" sh scripts/build-online.sh build/online
+```
+
+构建脚本只在临时副本中合并启动表、拆分关卡表并裁剪登录字库。编辑器仍使用原表和原字体。将完整的 `build/online/web-mobile` 交给服务端 [Docker 部署流程](https://github.com/mltpig/taf-server/blob/main/deploy/README.md)，保留带版本号的文件名、预压缩文件和字体副本。发布版通过页面所在地址访问 `/api/v1` 和聊天 WebSocket，本地预览地址保持不变。
 
 [新版庭院与操作说明](docs/modu/ui/README.md) · 联网后从左侧切换主线、深渊、塔防和论剑。离线可直接进入塔防。
 

@@ -205,7 +205,19 @@ export default class LoginScene extends GameView {
     private openGame() {
         this.busy=true
         this.loginBtn.active=this.lineBtn.active=false
-        GameUtils.loadScene({name:"main",type:SCENETYPE.none})
+        // The reward panel is required by MainScene, not by account entry.
+        // Wait here on both routes, without repeating a successful login.
+        AssetManager.init(error=>{
+            if(!cc.isValid(this,true))return
+            if(error){
+                this.busy=false
+                this.retry=()=>this.openGame()
+                this.txtLoad.string=uiCopy.LoginScene.ready
+                this.loginBtn.active=true
+                return
+            }
+            GameUtils.loadScene({name:"main",type:SCENETYPE.none})
+        })
     }
 
     private resetSession() {
@@ -278,19 +290,13 @@ export default class LoginScene extends GameView {
     loadFile () {
         this.loginBtn.active = false
         this.txtLoad.string = uiCopy.LoginScene.loading
-        // Both routes into MainScene synchronously instantiate the reward panel.
-        let pending = 2, failed = false
-        const ready = (error?: Error) => {
-            if (!cc.isValid(this, true)) return
-            if (error) {
-                failed = true
-                cc.warn("启动资源加载失败", error)
-            }
-            if (--pending) return
-            if (failed) {
-                this.retry = () => this.loadFile()
-                this.txtLoad.string = uiCopy.LoginScene.ready
-                this.loginBtn.active = true
+        StaticManager.loadFile((error?:Error)=>{
+            if(!cc.isValid(this,true))return
+            if(error){
+                cc.warn("Startup",error)
+                this.retry=()=>this.loadFile()
+                this.txtLoad.string=uiCopy.LoginScene.ready
+                this.loginBtn.active=true
                 return
             }
             this.resetSession()
@@ -302,9 +308,9 @@ export default class LoginScene extends GameView {
             this.showHint()
             this.txtLoad.string=uiCopy.LoginScene.start
             this.lineBtn.active=this.loginBtn.active=true
-        }
-        AssetManager.init(ready)
-        StaticManager.loadFile(ready)
+            // Start the optional warm-up only after the form is interactive.
+            AssetManager.init(()=>{})
+        })
     }
 
     onTouchEnd (name: string) {

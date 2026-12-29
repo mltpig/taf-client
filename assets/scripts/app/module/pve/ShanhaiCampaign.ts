@@ -64,9 +64,21 @@ export default class ShanhaiCampaign {
         button(this.dock,"inspectBoss",0,0,404,388,details)
     }
 
+    private warmTimer: ReturnType<typeof setTimeout>
     show(on:boolean){
         this.page.active=this.dock.active=on
-        if(on&&this.service)this.refresh()
+        clearTimeout(this.warmTimer)
+        if(on&&this.service){
+            this.refresh()
+            // Avoid pulling a whole battle when the player just crosses the hall.
+            const net=typeof navigator==="undefined"?null:(navigator as any).connection
+            if (!this.playing && !net?.saveData && !/2g/.test(net?.effectiveType||"")) {
+                this.warmTimer=setTimeout(()=>{
+                    if (!cc.isValid(this.page,true)||!this.page.activeInHierarchy||this.arena||!this.data) return
+                    cc.resources.preload(this.data.formation.team.map(id=>"inkFilms/"+id+"_0"),cc.Texture2D)
+                },1500)
+            }
+        }
     }
 
     private get shownStage(){return this.data.room?.stage??this.data.stage}

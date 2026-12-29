@@ -18,6 +18,8 @@ import PvePossessScene from "../module/pvePossess/PvePossessScene"
 import { SCENETYPE } from "../other/FightEnum"
 import { TSCENE } from "../other/Tool"
 import GameManager from "./GameManager"
+import StaticManager from "./StaticManager"
+import {uiCopy} from "../module/pve/ModuTables"
 
 // Keep each rule set next to its matching screen. Resolve lazily because
 // Creator screen components also import GameManager through their base classes.
@@ -46,7 +48,19 @@ export default class SceneManager {
             cc.director.preloadScene(data.name)
             const label = cc.find("Canvas/desTxt")?.getComponent(cc.Label)
             const caption = label?.string
-            fm.loadPrefabs(callback, (done, total) => {
+            const waitForTables = () => {
+                StaticManager.prepareStages().then(() => callback(), error => {
+                    cc.warn("pveTables", error)
+                    if (!label || !cc.isValid(label, true)) return
+                    label.string = uiCopy.LoginScene.ready
+                    label.node.once(cc.Node.EventType.TOUCH_END, () => {
+                        label.string = caption
+                        waitForTables()
+                    })
+                })
+            }
+            StaticManager.prepareStages().catch(() => {}) // Join or retry below.
+            fm.loadPrefabs(waitForTables, (done, total) => {
                 if (label && cc.isValid(label, true)) label.string = caption + "  " + done + "/" + total
             })
         })

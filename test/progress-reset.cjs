@@ -87,6 +87,38 @@ function startup(){
     resetOldProgress(interrupted,ModuTables.tables)
     assert.equal(interrupted.getItem(k.heroData),'future')
 }
+async function packedStartup(){
+    const boot=ModuTables.readAssets()
+    const text=boot.modu_text
+    delete boot.modu_text
+    const stageNames=['static_pve_stage','static_special_pve_stage','static_special_pve_stage_2']
+    const stages=Object.fromEntries(stageNames.map(name=>[name,[{id:1}]]))
+    for(const key of stageNames)delete boot[key]
+    const localStorage=memory({...kept,[marker]:'5'})
+    let requests=0,complete
+    const resources={
+        loadDir:(_,ready)=>ready(null,[{name:'bootTables',json:boot},{name:'modu_text',json:text}]),
+        load:(path,_,ready)=>{assert.equal(path,'pveTables');requests++;complete=ready}
+    }
+    const manager=load('manager/StaticManager',{
+        ProgressReset:{resetOldProgress},ModuTables,Paths:{PATHS:{json:'json'}},
+        SecretManager:{default:{secret:(_,data)=>data}}
+    },{sys:{localStorage},resources}).default
+    await new Promise((resolve,reject)=>manager.loadFile(e=>e?reject(e):resolve()))
+    assert.equal(requests,0)
+    const pending=manager.prepareStages()
+    assert.equal(manager.prepareStages(),pending)
+    complete(null,{json:{static_pve_stage:[]}})
+    await assert.rejects(pending,/Missing static_special_pve_stage/)
+    assert.equal(manager.file.static_pve_stage,undefined)
+    const retry=manager.prepareStages()
+    complete(null,{json:stages})
+    await retry
+    await manager.prepareStages()
+    assert.equal(requests,2)
+    for(const key of stageNames)assert.deepEqual(manager.file[key],stages[key])
+    assert.deepEqual(localStorage.snapshot(),{...kept,[marker]:'5'})
+}
 function client(storage,statuses,observe=()=>{}){
     const calls=[],player={isOutLine:false,refreshNaturalDay(){}}
     class XHR {
@@ -149,5 +181,5 @@ async function accounts(){
     assert.equal(race.lastAccount(),'Second43')
 }
 startup()
-accounts().then(()=>console.log('Progress reset, named login, renewal and retry isolation passed'))
+packedStartup().then(accounts).then(()=>console.log('Packed startup, progress reset, named login, renewal and retry isolation passed'))
     .catch(e=>{console.error(e);process.exitCode=1})

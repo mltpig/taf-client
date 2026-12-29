@@ -193,6 +193,9 @@ class FightManager {
         this.ink.tide.install(this.current)
         this.ink.tide.breathEffect=this.breathPaint
         this.ink.tide.installBreath(this.drawings)
+        // A hunt has its own actor films and hit tracks. The extra tower
+        // pigment sheets can join mid-replay without blocking the first turn.
+        if (this.customData?.brush?.hunt) this.streamPigment(this.ink)
         this.tiledNode = tiledNode
         this.battleList = []
         this.uniqueId_ = 0
@@ -586,6 +589,20 @@ class FightManager {
 
     /****************************** 资源加载 ******************************/
 
+    private streamPigment(stage: InkStage) {
+        for (const key of ["riverArts", "current"]) {
+            cc.resources.load<cc.Texture2D>("inkFx/" + key, cc.Texture2D, (err, texture) => {
+                if (err || !texture || stage !== this.ink || !cc.isValid(stage, true) || stage.fm !== this) return
+                if (key === "current") this.current = texture.addRef() as cc.Texture2D
+                else this.drawings = texture.addRef() as cc.Texture2D
+                if (this.current && this.drawings) {
+                    stage.tide.install(this.current)
+                    stage.tide.installBreath(this.drawings)
+                }
+            })
+        }
+    }
+
     // 加载
     loadPrefabs (callback: Function, progress?: (done:number, total:number) => void) {
         // The prefabs, effects and projectile atlases are independent.
@@ -605,33 +622,49 @@ class FightManager {
                 ready()
             })
         }
-        ink("riverArts", cc.Texture2D, a => this.drawings = a)
-        ink("current", cc.Texture2D, a => this.current = a)
+        const hunt = !!this.customData?.brush?.hunt
+        if (!hunt) {
+            ink("riverArts", cc.Texture2D, a => this.drawings = a)
+            ink("current", cc.Texture2D, a => this.current = a)
+        }
         ink("river", cc.EffectAsset, a => this.breathPaint = a)
         ink("tide", cc.EffectAsset, a => this.tidePaint = a)
         ink("edge", cc.EffectAsset, a => this.edgePaint = a)
         ink("contact", cc.EffectAsset, a => this.contactPaint = a)
         ink("stroke", cc.SpriteAtlas, a => this.strokes = a)
-        pending++
-        cc.resources.load(PATHS.plist + "/skillDrag", cc.SpriteAtlas, (err, atlas) => {
-            if (err) cc.warn("skillDrag", err)
-            else this.spriteAtlas.set("skillDrag", atlas as cc.SpriteAtlas)
-            ready()
-        })
-        pending++
-        cc.resources.loadDir("animation/bullet", cc.SpriteAtlas, (err, atlases) => {
-            if (err) cc.warn("animation/bullet", err)
-            for (const a of atlases || []) {
-                this.inkBullets.set(a.name.replace(/\.plist$/, ""), a.addRef() as cc.SpriteAtlas)
+        if (hunt) {
+            // BrushScene replays server hits. It never creates tower enemies,
+            // fires local projectiles, or opens the classic drag/shop panels.
+            for (const key of ["heroItem", "bloodItem", "flyAttr", "flyItem"]) {
+                pending++
+                cc.resources.load<cc.Prefab>(PATHS.fight + "/" + key, cc.Prefab, (err, asset) => {
+                    if (err) cc.warn(key, err)
+                    else this.prefabs.set(key, asset)
+                    ready()
+                })
             }
-            ready()
-        })
-        pending++
-        cc.resources.loadDir<cc.Prefab>(PATHS.fight, cc.Prefab, (err, assets) => {
-            if (err) cc.warn(PATHS.fight, err)
-            for (const asset of assets || []) this.prefabs.set(asset.name, asset)
-            ready()
-        })
+        } else {
+            pending++
+            cc.resources.load(PATHS.plist + "/skillDrag", cc.SpriteAtlas, (err, atlas) => {
+                if (err) cc.warn("skillDrag", err)
+                else this.spriteAtlas.set("skillDrag", atlas as cc.SpriteAtlas)
+                ready()
+            })
+            pending++
+            cc.resources.loadDir("animation/bullet", cc.SpriteAtlas, (err, atlases) => {
+                if (err) cc.warn("animation/bullet", err)
+                for (const a of atlases || []) {
+                    this.inkBullets.set(a.name.replace(/\.plist$/, ""), a.addRef() as cc.SpriteAtlas)
+                }
+                ready()
+            })
+            pending++
+            cc.resources.loadDir<cc.Prefab>(PATHS.fight, cc.Prefab, (err, assets) => {
+                if (err) cc.warn(PATHS.fight, err)
+                for (const asset of assets || []) this.prefabs.set(asset.name, asset)
+                ready()
+            })
+        }
         // Some resources may already be cached. Count only outstanding groups.
         total = pending - 1
         ready()
