@@ -1,8 +1,10 @@
 import {box} from "./BrushUi"
 import {InkScene,ease} from "./HuntInk"
 import {originalSheet,guardSheet,fieldSheet} from "./HuntPaper"
-import {strips,exposure,crop,cell,layout,guardIndex,fields} from "./HuntSheets"
+import {strips,exposure,crop,cell,layout,guardIndex,fields,weaponPin} from "./HuntSheets"
 import HuntField from "./HuntField"
+import {PaperMesh} from "./PaperMesh"
+import {CastJoints} from "./CastJoints"
 
 // The launcher and weapon are one drawing. A ranged caster keeps the
 // original foot, while a melee swing closes on the registered contact.
@@ -10,9 +12,11 @@ export default class HuntPigment {
     readonly node:cc.Node
     readonly receiver:cc.Node
     private readonly counter:cc.Sprite
+    private readonly guardJoints=new PaperMesh(10)
     private readonly reactions=new Map<number,cc.SpriteFrame[]>()
     reaction=-1
     private readonly sprite:cc.Sprite
+    private readonly joints=new CastJoints()
     private readonly bank=new Map<number,cc.SpriteFrame[]>()
     ready=true
     frame=-1
@@ -48,7 +52,7 @@ export default class HuntPigment {
             this.revision++
         }
         this.frame=index
-        this.contact=s.dt<104
+        this.contact=!s.avoided&&s.dt<104
         const [mx,my]=strip.marks[Math.max(0,Math.min(4,index-5))]
         const [ex,base]=strip.feet[index],[cx,cy]=cell(id,index)
         const k=height/strip.height,dash=fields[id].dash
@@ -74,13 +78,13 @@ export default class HuntPigment {
         n.setScale(flip,1)
         n.opacity=255
         n.active=true
-        // Projectiles keep a fixed origin once airborne. The mirror is
-        // tethered, so its threads follow the changing grip instead.
-        const hand=id===10021&&index>=5&&index<=9?{x:this.tipX,y:this.tipY}:
-            id>0&&fields[id].flight?
-                {x:home.x+flip*reach,y:home.y+(strip.feet[5][1]-strip.marks[0][1])*k}:
-                {x:home.x+dir*height*.32,y:home.y+height*.62}
-        this.field.draw(s,total,dir,opacity,hand,target,unit)
+        const pinned=index>=(id>0?2:5)&&index<=9
+        const [px,py]=weaponPin(id,index)
+        this.joints.draw(this.sprite,s,index,w/h,(ex+cx-u)/w,(base+cy-v)/h,
+            pinned?(px+cx-u)/w:undefined,pinned?(py+cy-v)/h:undefined)
+        const hand=id>0?{x:left+flip*px*k,y:top-py*k}:
+            {x:home.x+dir*height*.32,y:home.y+height*.62}
+        this.field.draw(s,total,dir,opacity,hand,target,unit,home,k)
     }
     respond(s:InkScene,id:number,dir:number,x:number,y:number,height:number,alpha:number,dead:boolean,
         actor=this.node,col=guardPose(s,dead)){
@@ -96,6 +100,22 @@ export default class HuntPigment {
         const [px,py]=sheet.feet[index],k=height/sheet.height
         target.setContentSize(w*k,h*k)
         target.setAnchorPoint((cx+px-u)/w,1-(cy+py-v)/h)
+        // Transfer weight into the waist before the shoulders catch up.
+        // The recovery drawing takes the weight low. Keep both feet on
+        // their registered line, including for the taller Shen sheet.
+        const hip=(cx+px-u)/w,ground=(cy+py-v)/h,body=sheet.height/h
+        const brace=col===0?ease(1+s.age/138)*(1-ease((s.age+32)/32)):0
+        const impact=(.36+.64*ease(s.dt/34))*(1-ease((s.dt-34)/84))
+        const settle=ease((s.end-92)/30)*(1-ease((s.end-122)/44))
+        const twist=brace*.035+(col===1?.072:col===2?-.086:0)*impact+.046*settle
+        const fold=(col===1?.026:col===2?.009:0)*impact+.024*settle
+        const sn=Math.sin(twist),cs=Math.cos(twist)
+        this.guardJoints.apply(this.counter,(a,b,out)=>{
+            const y=(b-ground)/body+.41,x=(a-hip)*w/sheet.height
+            const spine=ease((.19-y)/.36)
+            out.x=a+spine*((cs-1)*x-sn*y)*sheet.height/w
+            out.y=b+spine*((cs-1)*y+sn*x+fold)*body
+        })
         target.setScale(-dir,1)
         target.setPosition(x,y)
         target.opacity=Math.round(255*alpha)
@@ -112,9 +132,11 @@ export default class HuntPigment {
         if(!this.ready)return
         this.ready=false
         this.field.dispose()
+        this.joints.clear(this.sprite)
         if(cc.isValid(this.sprite,true))this.sprite.spriteFrame=null
         this.bank.forEach(frames=>frames.forEach(frame=>frame.destroy()))
         this.bank.clear()
+        this.guardJoints.clear(this.counter)
         if(cc.isValid(this.counter,true))this.counter.spriteFrame=null
         this.reactions.forEach(frames=>frames.forEach(frame=>frame.destroy()))
         this.reactions.clear()

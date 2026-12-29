@@ -1,4 +1,5 @@
-// Requires an isolated Web Mobile build and server. Each run creates a new guest.
+// Requires an isolated Web Mobile build and server. Each run creates a new account.
+const {freshAccount,loginPage}=require('./account-login.cjs')
 const {chromium}=require('./jade-roster.cjs')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const url=process.env.BRUSH_URL||'http://127.0.0.1:19404/'
@@ -18,23 +19,25 @@ async function setup(){
         assert.equal(status,0,route+' '+data.error)
         return data
     }
-    const {guestKey,token}=await post('login')
-    if(story){
-        let state=await post('story/profile',{},token)
-        const send=async(op,body)=>{state=await post('story/'+op,{requestId:crypto.randomUUID(),rev:state.rev,...body},token)}
-        for(let stage=0;stage<3;stage++){
-            await send('start',{stage})
-            while(state.room.phase==='playing')await send('order',{id:state.room.id,round:state.room.battle.round,skill:0,target:0})
-            assert.equal(state.room.battle.winner,0)
-            if(stage<2)await send('leave',{id:state.room.id})
-        }
-        assert.equal(state.detour.entry,'jade')
+    const account=freshAccount()
+    const {uid,token}=await post('login',{account})
+    const request=(route,body)=>post(route,body,token)
+    let state=await request('story/profile')
+    const send=async(op,body)=>{state=await request('story/'+op,{requestId:crypto.randomUUID(),rev:state.rev,...body})}
+    const stages=story?3:2
+    for(let stage=0;stage<stages;stage++){
+        await send('start',{stage})
+        while(state.room.phase==='playing')await send('order',{id:state.room.id,round:state.room.battle.round,skill:0,target:0})
+        assert.equal(state.room.battle.winner,0)
+        if(stage<2)await send('leave',{id:state.room.id})
+        if(stage===1)await require('./jade-recruit.cjs')(request)
     }
-    return guestKey
+    if(story)assert.equal(state.detour.entry,'jade')
+    return {account,uid}
 }
 
 async function run(){
-    const guestKey=await setup()
+    const prepared=await setup()
     const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']})
     const page=await browser.newPage({viewport:{width:667,height:375},isMobile:true,hasTouch:true})
     page.setDefaultTimeout(60000)
@@ -48,8 +51,7 @@ async function run(){
         }
     })
     await page.route('**/*',route=>[url,api+'/'].some(prefix=>route.request().url().startsWith(prefix))?route.continue():route.abort())
-    await page.addInitScript(({api,guestKey})=>{
-        localStorage.setItem('due.guestKey.'+api,guestKey)
+    await page.addInitScript(()=>{
         window.find=function find(name,n=cc.find('Canvas')){
             if(!n?.activeInHierarchy)return
             if(n.name===name)return n
@@ -58,7 +60,7 @@ async function run(){
         window.scene=()=>__require('GameManager').default.getFM()?.brush
         window.ink=()=>__require('InkEvolution')
         window.jsvc=()=>__require('JadeService')
-    },{api,guestKey})
+    })
     const wait=k=>page.waitForFunction(k=>!!find(k),k)
     async function tap(k){
         await wait(k)
@@ -85,13 +87,63 @@ async function run(){
     })
     try{
         await page.goto(url)
-        await page.waitForFunction(()=>window.cc&&cc.find&&window.__require&&find('loginBtn')&&ink().onlineJade()&&__require('AssetManager').default.getPrefab('awardPanel'))
+        await page.waitForFunction(()=>window.cc&&cc.find&&window.__require&&find('loginBtn')&&__require('AssetManager').default.getPrefab('awardPanel'))
         assert.equal(await page.evaluate(()=>__require('CloudCommand').apiBase),api)
         await page.evaluate(()=>{
             window.milestones=[]
             cc.systemEvent.on("jade-milestone",event=>milestones.push(event))
         })
-        await tap('loginBtn')
+        await loginPage(page,prepared)
+        if(process.env.JADE_TIDE){
+            await tap('turnHome')
+            await tap('huntMenu')
+            await wait('huntAdvice')
+            await shot('tide-preview')
+            await tap('huntFormation')
+            const draft=await page.evaluate(()=>({
+                ...jsvc().savedHunt(),numbers:__require('ModuTables').tables.board[0].numbers,
+                path:jsvc().huntRules().regions[0].tide.paths.slice(0,3)
+            }))
+            // Place these three starters on the path. Keep all five original members.
+            for(const [i,hero] of [10002,10010,10001].entries()){
+                const k=draft.team.indexOf(hero),from=draft.cells[k],to=draft.numbers.indexOf(draft.path[i])
+                assert(k>=0&&to>=0)
+                if(from===to)continue
+                await tap('formationCell'+from)
+                await tap('formationCell'+to)
+                const other=draft.cells.indexOf(to)
+                if(other!==-1)draft.cells[other]=from
+                draft.cells[k]=to
+            }
+            assert((await label('formationCondition')).includes('沈照红'))
+            await shot('tide-path')
+            await tap('formationGo')
+            let previous
+            for(const n of [1,2]){
+                await page.waitForFunction(old=>!!find('huntTide')&&scene().plan.hunt.id!==old,previous)
+                const battle=await page.evaluate(()=>scene().plan.hunt)
+                assert.deepEqual(battle.team,draft.team)
+                assert.deepEqual(battle.cells,draft.cells)
+                assert.deepEqual(battle.tide.path,draft.path)
+                const crack=battle.events.find(e=>e.tide?.stage==='break')
+                assert.equal(crack.hero,10001)
+                assert.equal(crack.round,3)
+                const storm=battle.events.find(e=>e.tide?.stage==='surge')
+                assert(storm.at>crack.at&&storm.tide.pct===50)
+                if(n===1)await shot('tide-open')
+                await wait('huntTideSummary')
+                const note=await label('huntTideSummary')
+                assert(note.includes('破甲')&&note.includes(crack.tide.pct+'%'))
+                await shot('tide-result-'+n)
+                console.log('Tide wave',n,'break',crack.round,'cut',storm.tide.pct,'clear',battle.durationMs,'ms')
+                previous=battle.id
+                if(n===1)await tap('huntAgain')
+            }
+            await tap('huntExit')
+            await wait('storyDeploy')
+            assert.deepEqual(errors,[])
+            return
+        }
         if(story){
             await tap('storyDeploy')
             await wait('storyDetour')
@@ -108,7 +160,9 @@ async function run(){
         if(deferred)await tap('journeyDefer')
         await shot('worn-667')
         await tap('journeyHunt')
+        await wait('huntTide')
         await wait('huntSupplement')
+        assert((await label('huntTideSummary')).length>0)
         await shot('reward-667')
         const first=await results[0]
         assert(first.win&&first.review.extra.item)

@@ -6,7 +6,7 @@ import DisUtils from "../../../framework/utils/DisUtils";
 import PlayerManager from "../../manager/PlayerManager";
 import { setAttackRange } from "../../model/hero/AttackRange";
 import { DS } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { towerIcon } from "../../other/Paths";
 
 @ccclass
 export default class HeroIcon extends ListItem {
@@ -22,7 +22,7 @@ export default class HeroIcon extends ListItem {
     
     setData (data: HEROINFO) {
         this.data = data
-        DisUtils.replaceSprite(PATHS.hero + "/" + data.res, this.headIcon)
+        DisUtils.replaceSprite(towerIcon(data), this.headIcon)
 
         // 几阶几级
         let heroLocalData = PlayerManager.getHeroData(this.data.id)

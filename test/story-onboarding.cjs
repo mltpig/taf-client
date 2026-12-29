@@ -1,13 +1,14 @@
 // Real Web Mobile builds only. Touch the visible controls, observe public
 // data and actual frames. No fabricated turns, animation or clock changes.
+const {loginPage}=require('./account-login.cjs')
 const assert=require("node:assert/strict")
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os")
 const {chromium}=require(require.resolve("playwright-core",{paths:[
     __dirname,path.join(os.homedir(),".cache/codex-runtimes/codex-primary-runtime/dependencies/node")
 ]}))
+const recruitArenaParty=require("./arena-recruit.cjs")
 const base=Number(process.env.PVP_BASE_PORT||19111)
 assert(Number.isInteger(base)&&base>=1024&&base<=65533)
-const url="http://127.0.0.1:"+(base+1)+"/"
 const small=process.argv.includes("--restore")
 const width=small?667:844,height=small?375:390
 const out=path.resolve("build","pvp-preview-"+base,"lessons",width+"x"+height)
@@ -15,6 +16,7 @@ fs.mkdirSync(out,{recursive:true})
 const metrics={width,height}
 async function run(browser,clockWidth=0){
     const width=clockWidth||metrics.width,height=width===667?375:390
+    const url="http://127.0.0.1:"+(base+(clockWidth===844?2:1))+"/"
     const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
     const errors=[]
     p.on("pageerror",e=>{errors.push(e.message);console.error(e.stack.slice(0,450))})
@@ -63,8 +65,7 @@ async function run(browser,clockWidth=0){
             }
             window.words=k=>control(k)?.getComponentsInChildren(cc.Label).filter(l=>l.node.activeInHierarchy).map(l=>l.string).join("|")
         })
-        await p.waitForFunction(()=>control("loginBtn")&&__require("ShanhaiService").currentStory()?.data)
-        await tap("loginBtn")
+        await loginPage(p)
         await wait("storyDeploy")
     }
     async function order(k,fast=false){
@@ -86,15 +87,14 @@ async function run(browser,clockWidth=0){
     }
     try{
         await login()
-        assert.match(await word("storyDeploy"),/护住陆横舟/)
         if(clockWidth){
-            if(width===667){
-                await tap("storySkip")
-                assert((await data()).skipped)
-            }
+            assert((await data()).skipped&&!await has("storySkip"),"automatic story still shows the old tutorial")
+            await recruitArenaParty(p,base)
             await tap("duelMenu")
+            await wait("duelMatch")
             return {tap,wait,has,word,errors,shot,uid:await p.evaluate(()=>__require("PlayerManager").default.uid)}
         }
+        assert.match(await word("storyDeploy"),/护住陆横舟/)
         if(process.argv.includes("--jade")){
             // Build a real, settled third battle and reload its report. No
             // local save editing or shortcut to an unearned stage.
@@ -264,6 +264,7 @@ async function clock(browser){
     await Promise.all([a,b].map(client=>client.wait("duelOrders")))
     const time=async client=>Number((await client.word("duelClock")).match(/\d+/)?.[0])
     const before=await time(a)
+    assert(before>0&&before<=30)
     await a.tap("duelPass")
     await a.wait("duelLocked")
     await new Promise(resolve=>setTimeout(resolve,2300))

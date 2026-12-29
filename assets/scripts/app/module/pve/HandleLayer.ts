@@ -11,7 +11,7 @@ import Events from "../../other/Events";
 import { MONSTERTYPE, PVESTATE, SCENETYPE, SEASONTYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
 import { DS, ES, random1 } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -207,7 +207,7 @@ export default class HandleLayer extends GameView {
                 this.autoNode.addChild(node)
             }
             let icon = node.getChildByName("heroIcon")
-            DisUtils.replaceSprite(PATHS.hero + "/" + heros[i].data.res, icon)
+            DisUtils.replaceSprite(towerIcon(heros[i].data), icon)
 
             let toggle = node.getChildByName("heroToggle").getComponent(cc.Toggle)
             toggle.node.on('toggle', this.changeAuto, this);

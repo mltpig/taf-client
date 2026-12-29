@@ -4,7 +4,7 @@ import {glyph} from "./BrushGlyph"
 import type {Formation,Rules} from "./DuelService"
 import {uiCopy,formatCopy as fmt} from "./ModuTables"
 
-// Use the very same nine cells, guardian picker and drag controls as a duel.
+// Use the same nine cells, medium roster and drag controls as a duel.
 // Only the save destination differs from a room on the server.
 export function arrange(parent:cc.Node,rules:Rules,party:Formation,onSave:(party:Formation)=>void,
     danger?:number[],compact=false,launch=false){

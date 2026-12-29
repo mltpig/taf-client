@@ -1,4 +1,5 @@
 import {onTables,tables,contract,uiCopy,formatCopy} from "./ModuTables"
+import * as saves from "../../../framework/utils/LocalDataManager"
 // All positions are in Canvas space. Durations use the unpaused battle clock.
 import type {RiverSave} from "./BrushWorkshop"
 import HeroActor from "../../model/hero/HeroActor"
@@ -33,9 +34,14 @@ export function challenge(chapter:number){
 export function medalCount(score:BrushBest){
     return [1,2,4].filter(bit=>(score.medals||0)&bit).length
 }
+// Resolve at use time, since an account can change without a process restart.
+export function towerKey(key:string){return (saves?.progressPrefix||"")+key}
+export function saveBest(chapter:number,score:BrushBest){
+    cc.sys.localStorage.setItem(towerKey("modu.brush.1."+chapter),JSON.stringify(score))
+}
 export function best(chapter:number):BrushBest {
     try {
-        const record=JSON.parse(cc.sys.localStorage.getItem("modu.brush.1."+chapter)||"null")
+        const record=JSON.parse(cc.sys.localStorage.getItem(towerKey("modu.brush.1."+chapter))||"null")
         if (record && typeof record.wave==="number") return record
     } catch (_) {}
     return {wave:0,kills:0,wins:0}
@@ -44,14 +50,15 @@ type Loadout = Pick<BrushPlan,"team"|"pact">
 const local="modu.lamp."
 export function loadout():Loadout|null {
     try {
-        const saved=JSON.parse(cc.sys.localStorage.getItem(local+"team")||"null")
+        const teamKey=towerKey(local+"team")
+        const saved=JSON.parse(cc.sys.localStorage.getItem(teamKey)||"null")
         const legacy=saved && (saved.pact==="mirror"||saved.pact==="book"||saved.pact==="ghost")
         if(legacy)saved.pact=saved.pact==="mirror"?"resolve":"none"
         const a:Loadout=saved&&{team:saved.team,pact:saved.pact}
         if(a && pacts.some(x=>x.id===a.pact) &&
             Array.isArray(a.team) && a.team.length===contract(a.pact).seats &&
             a.team.every((id,i)=>Number.isInteger(id)&&!!tables.roster[id]&&a.team.indexOf(id)===i)){
-            if(legacy || "pens" in saved)try {cc.sys.localStorage.setItem(local+"team",JSON.stringify(a))} catch (_) {}
+            if(legacy || "pens" in saved)try {cc.sys.localStorage.setItem(teamKey,JSON.stringify(a))} catch (_) {}
             return a
         }
     } catch (_) {}
@@ -59,7 +66,7 @@ export function loadout():Loadout|null {
 }
 export function preferred() {
     try {
-        const id=Number(cc.sys.localStorage.getItem(local+"chapter"))
+        const id=Number(cc.sys.localStorage.getItem(towerKey(local+"chapter")))
         if(Number.isInteger(id)&&books[id-1])return id
     } catch (_) {}
     const index=books.findIndex((_,i)=>!best(i+1).ticket)
@@ -69,8 +76,8 @@ export function remember(plan:BrushPlan) {
     if(plan.checkpoint||plan.hunt)return
     const {team,pact}=plan
     try {
-        cc.sys.localStorage.setItem(local+"team",JSON.stringify({team,pact}))
-        if(!plan.trial)cc.sys.localStorage.setItem(local+"chapter",String(plan.chapter))
+        cc.sys.localStorage.setItem(towerKey(local+"team"),JSON.stringify({team,pact}))
+        if(!plan.trial)cc.sys.localStorage.setItem(towerKey(local+"chapter"),String(plan.chapter))
     } catch (_) {}
 }
 export function onward(plan:BrushPlan):BrushPlan {

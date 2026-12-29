@@ -1,5 +1,6 @@
-// A real local guest against Kui. All five heroes act after the boss. Lu
+// A real local account against Kui. All five heroes act after the boss. Lu
 // guards the centre until the third round, leaving Tang next in that lane.
+const {loginPage}=require('./account-login.cjs')
 const {chromium}=require('./jade-roster.cjs')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const url=process.env.BRUSH_URL||'http://127.0.0.1:18282/'
@@ -116,13 +117,12 @@ async function main(){
             }
             window.flower={find,scene:()=>__require('GameManager').default.getFM()?.brush}
         })
-        await page.waitForFunction(()=>flower.find('loginBtn')&&__require('InkEvolution').onlineJade())
-        await tap('loginBtn')
+        await loginPage(page)
         await tap('turnHome')
         await page.waitForFunction(()=>!!flower.find('huntMenu'))
         const saved=await page.evaluate(async f=>{
             const jade=__require('JadeService')
-            if(jade.pendingBattle()||__require('InkEvolution').ledger().bag.some(x=>x.owner))throw Error('Expected a fresh guest')
+            if(jade.pendingBattle()||__require('InkEvolution').ledger().bag.some(x=>x.owner))throw Error('Expected a fresh account')
             return jade.saveHunt({...f,rev:jade.savedHunt().rev})
         },formation)
         assert.deepEqual(saved,{...formation,rev:2})
@@ -135,6 +135,8 @@ async function main(){
         assert.equal(start.request().postDataJSON().loadoutRev,saved.rev)
         const b=(await start.json()).data.battle
         const {u,cast,hit,next}=verify(b)
+        await tap('huntReport')
+        await page.waitForFunction(id=>!!flower.find('huntMeter'+id),tang)
         await page.waitForFunction(()=>flower.after||flower.error||flower.scene()?.ended,null,{timeout:90000})
         const {bloom,before,after,error,png}=await page.evaluate(()=>{
             const {bloom,before,after,error,png}=flower

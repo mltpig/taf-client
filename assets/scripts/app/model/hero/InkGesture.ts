@@ -72,12 +72,8 @@ export class InkGesture {
             }
         } else if (this.mode === "walk" && !walking) {
             this.play("idle", .12, true)
-        } else if (this.mode === "idle" || this.mode === "poise") {
-            if (walking) this.play("walk", .075, true)
-            else if (!this.monster && this.state.currentPlayTimes >= 1) {
-                this.seed = 0
-                this.play(this.mode === "idle" ? "poise" : "idle", .16, true)
-            }
+        } else if (this.mode === "idle" && walking) {
+            this.play("walk", .075, true)
         }
         // Pace feet from actual distance so slows and haste keep strides on the ground.
         const advance = this.mode === "walk" && stride > 0

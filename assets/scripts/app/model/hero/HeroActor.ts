@@ -170,7 +170,9 @@ export default class HeroActor extends ActorBase {
 
     private faceX (x: number) {
         const dx = x - this.node.x
-        if (dx) this.headIcon.scaleX = dx < 0 ? -1 : 1
+        // A launch samples the hand before InkTerrace projects the next
+        // frame. Flip the current projection without resetting its scale.
+        if (dx) this.headIcon.scaleX = (dx < 0 ? -1 : 1) * Math.abs(this.headIcon.scaleX)
     }
 
     addLaunchStart (id: string, arg: ActorBase | cc.Vec2, special = false) {

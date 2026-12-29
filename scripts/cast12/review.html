@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122525">
+<title>墨渡 · 侠客审片</title>
+<link rel="icon" href="sealRed.png">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2V7M12 17V22M2 12H7M17 12H22"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12L6 20Z"/></symbol>
+  <symbol id="previous" viewBox="0 0 24 24"><path fill="currentColor" d="M18 5L8 12L18 19Z"/><path d="M5 5V19" stroke-width="2.5"/></symbol>
+</svg>
+<header>
+  <div class="brand"><span class="seal" aria-hidden="true">墨</span>墨渡<span class="line"></span><h1>侠客审片</h1></div>
+  <div class="progress"><span id="summary"></span><span id="count"></span><span class="meter"></span></div>
+</header>
+<div class="shell">
+  <aside>
+    <div class="listhead"><strong>侠客录</strong><button id="only" aria-pressed="false">只看已接入</button></div>
+    <nav id="cast" aria-label="选择侠客"></nav>
+  </aside>
+  <main>
+    <div class="title">
+      <div class="name"><h2 id="name"></h2><span id="skill"></span></div>
+      <div class="tools">
+        <select id="compare" aria-label="左侧对照角色" title="切换左侧对照角色">
+          <option value="">对照原版</option>
+          <option value="previousIdle">简化前待机</option>
+          <option value="seated">悬坐初稿</option>
+          <option value="idle">对照待机</option>
+          <optgroup label="通灵师"></optgroup>
+        </select>
+        <button id="pins" aria-pressed="false" title="显示待机身高线、足底、握点与出手点"><svg><use href="#pin"/></svg>锚点</button>
+        <div class="paper"><button aria-pressed="true">宣纸</button><button aria-pressed="false">夜墨</button></div>
+      </div>
+    </div>
+    <nav id="actions" aria-label="选择动作"></nav>
+    <div id="views"></div>
+    <section id="player" aria-label="动作播放">
+      <div class="timeline">
+        <div id="phases"></div>
+        <div id="time"></div>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button id="prev" aria-label="上一帧" title="上一帧（←）"><svg><use href="#previous"/></svg></button>
+          <button id="toggle" aria-label="暂停" title="播放或暂停（空格）"><svg><use href="#pause"/></svg></button>
+          <button id="next" aria-label="下一帧" title="下一帧（→）"><svg><use href="#previous"/></svg></button>
+        </div>
+        <input type="range" id="seek" min="0" step="1" value="0" aria-label="定位画面">
+        <output id="frame" for="seek"></output>
+        <div id="rates" aria-label="播放速度">
+          <button data-speed=".25">¼ 倍</button><button data-speed=".5">半速</button><button data-speed="1" aria-pressed="true">原速</button>
+        </div>
+      </div>
+      <div id="strip" aria-label="动作缩略图"></div>
+    </section>
+    <footer>
+      <span id="caption"></span>
+      <span id="legend" hidden><i></i>足底<i></i>握点<i></i>出手点</span>
+      <span class="shortcuts">↑ ↓ 换人<span id="keys">　← → 逐帧　空格 播放或暂停</span></span>
+    </footer>
+  </main>
+</div>
+<script>
+const library = /*DATA*/
+/*PLAYER*/
+</script>
+</body>
+</html>

@@ -1,12 +1,15 @@
+import {prepareView,arenaView} from "./BattleView"
+import {openRoster} from "./RosterPanel"
+import {rosterProfile,refreshRoster} from "./RosterService"
 import PlayerManager from "../../manager/PlayerManager"
-import {box,plaque,text} from "./BrushUi"
+import {box,plaque,text,theme} from "./BrushUi"
 import {plate} from "./AtlasUi"
 import {preparePaper} from "./HuntPaper"
 import {uiCopy} from "./ModuTables"
 import {DuelService,Op} from "./DuelService"
 import DuelField from "./DuelField"
 import DuelPractice from "./DuelPractice"
-import {clear,formation,ink,key,lobby,paper} from "./DuelPages"
+import {adjustDuel,clear,formation,ink,key,lobby,paper} from "./DuelPages"
 
 export function openDuel(root:cc.Node){
     if(root.getChildByName("duel")||PlayerManager.isOutLine)return
@@ -23,12 +26,13 @@ export function openDuelPractice(root:cc.Node):boolean{
 class DuelRoom {
     private readonly service=new DuelService()
     private readonly c=uiCopy.Duel
-    private readonly root=plate(box(this.parent,"duel",0,0,5600,4000),"#FCF9F3",null,0)
+    private readonly root=plate(box(this.parent,"duel",0,0,5600,4000),theme.paper,null,0)
     private readonly timer=this.root.addComponent(cc.BlockInputEvents)
     private page:cc.Node
     private field:DuelField
     private drill:DuelPractice
     private arenaId:string
+    private adjusting:string
     private updateClock:(seconds:number)=>void
     private pollAt=0
     private note:cc.Node
@@ -46,13 +50,13 @@ class DuelRoom {
     private tick=()=>{
         const seconds=this.service.remaining
         if(this.updateClock)this.updateClock(seconds)
-        if(this.field||this.drill){
+        if(this.field||this.drill||this.adjusting){
             this.field?.tick(seconds)
             const screen=this.parent.parent
             this.page.scale=Math.min(screen.width/1280,screen.height/720)/this.parent.scale
         }
         const queued=this.service.data?.queue
-        if(this.service.data&&!this.room&&!queued||this.room?.phase==="done"||this.service.reading||this.service.writing)return
+        if(this.service.data&&!this.room&&!queued||this.room?.phase==="done"&&!this.room.again||this.service.reading||this.service.writing)return
         if(Date.now()<this.pollAt)return
         this.pollAt=Date.now()+(this.room?850:queued?queued.pollMs:3500)
         this.send("profile")
@@ -74,6 +78,7 @@ class DuelRoom {
         this.drill?.destroy()
         this.drill=undefined
         this.arenaId=undefined
+        this.adjusting=undefined
         clear(this.page)
         return this.page=box(this.root,name,0,0,1,1)
     }
@@ -95,7 +100,7 @@ class DuelRoom {
     private async send(op:Op,body:object={},afterCancel=false){
         if(this.service.writing)return
         const old=this.room,queue=this.service.data?.queue
-        const wait=op==="profile"&&!this.drill&&!this.service.data?.archive?null:box(this.root,"duelSending",0,0,5000,4000)
+        const wait=op==="order"||op==="profile"&&!this.drill&&!this.service.data?.archive?null:box(this.root,"duelSending",0,0,5000,4000)
         if(wait){
             wait.addComponent(cc.BlockInputEvents)
             const badge=plaque(wait,0,0,312,72)
@@ -122,6 +127,7 @@ class DuelRoom {
             return
         }finally{clear(wait)}
         if(!changed||!this.alive)return
+        if(op==="drillOrder"||op==="leave"||old?.again&&old.id!==this.room?.id)refreshRoster().catch(()=>{})
         const enter=this.directPractice||afterCancel
         this.directPractice=false
         const data=this.service.data
@@ -130,7 +136,10 @@ class DuelRoom {
             return
         }
         if(data.queue){
-            if(queue?.id!==data.queue.id)this.home()
+            if(queue?.id!==data.queue.id){
+                clear(this.note)
+                this.home()
+            }
             return
         }
         if(!this.room){
@@ -139,7 +148,14 @@ class DuelRoom {
             if(op==="save")this.notice(this.c.saved)
             if(old?.phase==="waiting"&&op==="profile")this.notice(this.c.expired)
         }else if(this.room.phase==="waiting")this.home()
-        else if(this.arenaId!==this.room.id)this.arena()
+        else if(this.room.again?.accepted.every(v=>v)){
+            if(this.adjusting!==this.room.id){
+                const page=this.fresh("duelBlind")
+                this.adjusting=this.room.id
+                this.updateClock=adjustDuel(page,()=>this.service.data,(cells,spirit)=>this.send("adjust",{id:this.room.id,cells,spirit}),this.leave)
+                this.tick()
+            }
+        }else if(this.arenaId!==this.room.id)this.arena()
         else this.field?.update()
     }
 
@@ -161,6 +177,10 @@ class DuelRoom {
             this.editing=true
             formation(editor,this.service.data,draft=>this.send("save",draft),this.home)
         },()=>this.send("create"),code=>this.send("join",{code}),this.leave,{
+            recruit:()=>{
+                this.close()
+                openRoster(this.parent,rosterProfile()?.signin===0?"tasks":"draw")
+            },
             practice:()=>this.send("drill"),match:()=>this.send("match"),record:()=>this.send("record"),
             cancel:enter=>this.send("cancel",{id:this.service.data.queue.id},enter),now:()=>this.service.now
         })
@@ -171,7 +191,7 @@ class DuelRoom {
         const data=this.service.data
         this.loading(this.c.film)
         try{
-            await preparePaper(data.drill.battle.units.map(u=>Math.abs(u.id)),[])
+            await Promise.all([prepareView(arenaView),preparePaper(data.drill.battle.units.map(u=>Math.abs(u.id)),[])])
         }catch(_){
             if(this.alive&&this.service.data===data)this.loading(this.c.filmError,()=>this.practice(play))
             return
@@ -185,7 +205,7 @@ class DuelRoom {
         this.loading(this.c.film)
         const id=this.arenaId=this.room.id
         try{
-            await preparePaper(this.room.battle.units.map(u=>Math.abs(u.id)),[])
+            await Promise.all([prepareView(arenaView),preparePaper(this.room.battle.units.map(u=>Math.abs(u.id)),[])])
         }catch(_){
             if(this.alive&&this.arenaId===id)this.loading(this.c.filmError,this.arena)
             return
@@ -196,7 +216,7 @@ class DuelRoom {
         this.field=new DuelField(p,this.service,o=>{
             const r=this.room
             this.send("order",{id:r.id,round:r.battle.round,...o})
-        },this.leave)
+        },this.leave,undefined,()=>this.send("again",{id:this.room.id}))
         this.tick()
     }
 }

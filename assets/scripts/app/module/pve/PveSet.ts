@@ -7,7 +7,7 @@ import PlayerManager from "../../manager/PlayerManager";
 import { TIPSTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
 import GameUtils from "../../other/GameUtils";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -58,7 +58,7 @@ export default class PveSet extends GameView {
                 this.heroNode.addChild(node)
             }
 
-            DisUtils.replaceSprite(PATHS.hero + "/" + heros[i].data.res, node.getChildByName("heroIcon"))
+            DisUtils.replaceSprite(towerIcon(heros[i].data), node.getChildByName("heroIcon"))
             node.name = heros[i].data.id
             node.on(cc.Node.EventType.TOUCH_END, this.onTouchClick, this)
         }

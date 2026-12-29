@@ -46,7 +46,7 @@ export function route(parent:cc.Node,bar:cc.Node,prefix:string,items:RouteCard[]
     glyph(record,"trophy",-73,0,32,teal)
     text(record,uiCopy.BrushBook.home4+" "+items.filter(t=>t.cleared).length+"/"+items.length,21,0,139,27,ink,false,true)
     const preview=box(parent,"chapterPreview",-337,0,666,456)
-    surface(preview,0,0,666,456,ivory,16)
+    surface(preview,0,0,666,456,theme.panel,16,line)
     // The whole description is tappable, including the boss and the hint.
     const more=button(preview,"brushInfo",0,-72,634,134,info)
     glyph(more,"info",284,28,35,teal)
@@ -79,8 +79,8 @@ export function route(parent:cc.Node,bar:cc.Node,prefix:string,items:RouteCard[]
             current=i
             update()
         })
-        surface(n,0,0,208,h,ivory)
-        const seal=surface(n,0,0,208,h,teal)
+        surface(n,0,0,208,h,theme.panel,12,line)
+        const seal=surface(n,0,0,208,h,theme.strong,12,teal)
         seal.name="moonSeal"
         const check=offline||cleared?glyph(n,offline?"lock":"check",72,29,26,"#FFFFFF"):null
         const number=text(n,"0"+(i+1),-54,28,52,26,muted,false,true)
@@ -91,7 +91,7 @@ export function route(parent:cc.Node,bar:cc.Node,prefix:string,items:RouteCard[]
         const {seal,number,title,check}=tiles[i]
         seal.active=active
         if(check)check.color=new cc.Color().fromHEX(active?ivory:teal)
-        number.node.color=new cc.Color().fromHEX(active?ivory:muted)
+        number.node.color=new cc.Color().fromHEX(active?theme.gold:muted)
         title.node.color=new cc.Color().fromHEX(active?ivory:ink)
     }
     tiles.forEach((_,i)=>mark(i,i===current))
@@ -102,7 +102,7 @@ export function route(parent:cc.Node,bar:cc.Node,prefix:string,items:RouteCard[]
 // silhouette and a red pennant so the canopy stays legible on the water.
 function skiff(p:cc.Node){
     const g=box(p,"boat",135,-58,160,84).addComponent(cc.Graphics)
-    g.fillColor=new cc.Color().fromHEX(ink)
+    g.fillColor=new cc.Color().fromHEX(theme.deep)
     g.moveTo(-73,-9);g.bezierCurveTo(-40,-18,42,-15,71,-6)
     g.lineTo(51,-23);g.lineTo(-51,-23);g.close();g.fill()
     g.rect(-27,-15,5,22);g.rect(20,-15,5,22);g.rect(44,-15,4,53);g.fill()
@@ -128,8 +128,8 @@ export function voyage(paper:cc.Node,chapter:number,life:number,waves:number){
 export function routeDialog(parent:cc.Node,key:string,back:string,title:string,height=570){
     const layer=box(parent,key,0,0,6000,4000)
     layer.addComponent(cc.BlockInputEvents)
-    surface(layer,0,0,6000,4000,ink,0,null,169)
-    const page=surface(layer,0,0,1070,height,ivory,16)
+    surface(layer,0,0,6000,4000,theme.deep,0,null,169)
+    const page=surface(layer,0,0,1070,height,theme.panel,16,line)
     const close=()=>{layer.active=false;layer.removeFromParent(false);layer.destroy()}
     text(page,title,-44,height/2-68,864,42,ink,true,true)
     const quit=button(page,back,465,height/2-66,94,92,close)

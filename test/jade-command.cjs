@@ -1,5 +1,6 @@
 // The retired four-hero strategy flow may only resume historical reports.
 // Use one fresh local account and let the game start and settle a real hunt.
+const {loginPage}=require('./account-login.cjs')
 const {chromium}=require('./jade-roster.cjs'),fs=require('node:fs'),assert=require('node:assert/strict')
 const url=process.env.BRUSH_URL||'http://127.0.0.1:18480/'
 const out=process.env.BRUSH_OUT||'/tmp/brush-flow'
@@ -23,7 +24,7 @@ function observe(){
 async function rejectLegacy(){
     const {request}=__require('CloudCommand')
     const {profile,battle}=await request('jade/profile')
-    if(battle)throw Error('Expected a fresh guest before the first hunt')
+    if(battle)throw Error('Expected a fresh account before the first hunt')
     const saved=profile.loadout||jade.huntRules()
     const {team,cells,rev}=saved
     const party=rev?{loadoutRev:rev}:{team,cells}
@@ -130,8 +131,7 @@ async function main(){
         await page.waitForFunction(()=>window.__require&&window.cc&&cc.find&&cc.find('Canvas/lineBtn')?.activeInHierarchy&&
             __require('AssetManager').default.getPrefab('awardPanel'))
         await page.evaluate(observe)
-        await page.waitForFunction(()=>find('loginBtn')&&__require('InkEvolution').onlineJade())
-        await tap('loginBtn')
+        await loginPage(page)
         await tap('turnHome')
         await wait('huntMenu')
         return page.evaluate(()=>__require('PlayerManager').default.uid)
@@ -194,7 +194,7 @@ async function main(){
         assert.deepEqual(await page.evaluate(()=>balance()),before)
 
         // A cold login invalidates the in-memory playback cursor. The same
-        // guest must recover the immutable report from jade/profile.
+        // account must recover the immutable report from jade/profile.
         assert.equal(await home(),guest)
         assert.deepEqual(await page.evaluate(()=>jade.pendingBattle()),battle)
         await enter()

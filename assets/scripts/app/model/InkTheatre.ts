@@ -2,7 +2,7 @@ import {clips,registration,apex} from './SmithFrames'
 import {UI_ZORDER} from '../../framework/utils/Enumer'
 import {Beat,Cue,repertoire,swift} from './InkRepertoire'
 import {sheet,showPixel} from './PixelClips'
-import {gripPosition} from './InkRelease'
+import {gripPosition,InkHand} from './InkRelease'
 
 type Actor={node:cc.Node,uid:string}
 type Enemy=Actor & {isDead:boolean,nsize:cc.Size}
@@ -11,7 +11,7 @@ type Point={x:number,y:number}
 type Volley={field:Point,ox:number,oy:number,side:number}
 type Layer={node:cc.Node,sprite:cc.Sprite,design:Cue,age:number,life:number,
     x:number,y:number,dx:number,dy:number,alpha:number,
-    follow:Actor,uid:string,origin:cc.Node,grip:dragonBones.ArmatureDisplay,owner:Actor,ownerUid:string,impactAt:number,
+    follow:Actor,uid:string,origin:cc.Node,grip:InkHand,owner:Actor,ownerUid:string,impactAt:number,
     volley?:Volley,wind?:number,blows?:number}
 const stages=new WeakMap<cc.Node,InkTheatre>()
 function present(e:Enemy){
@@ -74,7 +74,7 @@ export default class InkTheatre {
     // One line per hand motion, independent of projectile speed or number
     // of hurt ticks. A ground aim stays on that point. A locked aim follows
     // the actor. Neither reads the RNG or retargets a pending attack.
-    static draw(stage:Stage,id:number,caster:Actor,aim:Point,target?:Actor,grip?:dragonBones.ArmatureDisplay){
+    static draw(stage:Stage,id:number,caster:Actor,aim:Point,target?:Actor,grip?:InkHand){
         const thread=swift.get(id%900000000)
         if(!thread||!stage?.visible||!aim)return
         const theatre=stages.get(stage.node),origin=caster.node
@@ -118,7 +118,7 @@ export default class InkTheatre {
         sprite.sizeMode=cc.Sprite.SizeMode.CUSTOM
         return {node,sprite} as Layer
     }
-    place(d:Cue,p:Point,target?:Point,delay=0,extent=0,secondary=0,colour?:cc.Color,receiver?:Actor,grip?:dragonBones.ArmatureDisplay,volley?:Volley){
+    place(d:Cue,p:Point,target?:Point,delay=0,extent=0,secondary=0,colour?:cc.Color,receiver?:Actor,grip?:InkHand,volley?:Volley){
         if(!this.tex)return
         // Enemy-bound arts have their own limits. Even a full 90-enemy
         // brush wave keeps its transient contact flashes.

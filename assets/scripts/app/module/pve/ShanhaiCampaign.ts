@@ -2,14 +2,16 @@ import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {lineup,secondary,startButton} from "../main/HomeUi"
 import {glyph} from "./BrushGlyph"
 import {uiCopy,formatCopy as fmt} from "./ModuTables"
+import {ownsHero,refreshRoster} from "./RosterService"
 import {currentStory,StoryOp} from "./ShanhaiService"
 import {clear,guide,veil,key} from "./DuelPages"
+import {teamField} from "./MediumGuide"
 import {arrange} from "./ShanhaiFormation"
 import ShanhaiArt from "./ShanhaiArt"
 import ShanhaiBattle from "./ShanhaiBattle"
 import {openNotebook} from "./StoryNotebook"
 
-const {ink,muted,jade:teal,red,white:paper}=theme
+const {ink,muted,jade:teal,gold,white:paper}=theme
 
 export default class ShanhaiCampaign {
     private c=uiCopy.Shanhai
@@ -42,7 +44,7 @@ export default class ShanhaiCampaign {
         this.skip=button(p,"storySkip",34,278,148,68,()=>this.send("skip"))
         text(this.skip,uiCopy.StoryGuide.skip,0,0,144,24,teal,true)
         this.number=text(p,"",0,176,552,27,teal,true,true)
-        this.title=text(p,"",0,104,552,68,ink,true,true)
+        this.title=text(p,"",0,104,552,68,gold,true,true)
         const inspect=button(p,"storyMechanic",0,2,552,112,details)
         this.lord=text(inspect,"",0,31,552,29,ink,true,true)
         glyph(inspect,"info",253,31,29,teal)
@@ -68,7 +70,7 @@ export default class ShanhaiCampaign {
 
     private refresh(){
         const stage=this.shownStage
-        const {formation:{team,spirit},best,rules,stages,beasts,room}=this.data,s=stages[stage],id=s.foes[0]
+        const {formation:{team},best,rules,stages,beasts,room}=this.data,s=stages[stage],id=s.foes[0]
         const c=uiCopy.StoryGuide,goal=this.data.goal?.copy
         const guard=team.find((hero,i)=>rules.numbers[this.data.formation.cells[i]]===rules.guardSeat&&
             rules.heroes.find(u=>u.id===hero)?.guard)
@@ -76,7 +78,9 @@ export default class ShanhaiCampaign {
         const subject=goal==="defend"?name:room?room.battle.round:goal==="lord"||goal==="restrain"?beasts[id]:s.name
         this.deployText.string=goal==="defend"&&!name?c.noGuard:c[goal]?fmt(c[goal],subject):room?this.c.rejoin:this.c.deploy
         this.skip.active=!!this.data.canSkip
-        this.number.string=fmt(c.fixed,stage+1)
+        const guests=team.filter(id=>!ownsHero(id))
+        this.number.string=fmt(room&&!room.equipped?c.fixed:c.growth,stage+1)+
+            (guests.length?"  ·  "+fmt(uiCopy.RosterCombat.borrowed,guests.length):"")
         this.title.string=s.name
         this.lord.string=fmt(this.c.lord,beasts[id],s.mechanic)
         // Fit short rules on one line so the final word never sits on its own.
@@ -86,12 +90,12 @@ export default class ShanhaiCampaign {
         if(id!==this.boss){
             this.portrait?.destroy()
             this.boss=id
-            const p=this.portrait=box(this.dock,"storyBoss",id===0?-28:0,-145,1,1)
-            ShanhaiArt.draw(p,-id-1,id===4||id===5?249:302).catch(()=>{
+            const p=this.portrait=box(this.dock,"storyBoss",id===0?-22:0,-145,1,1)
+            ShanhaiArt.draw(p,-id-1,id===4||id===5?268:334).catch(()=>{
                 if(this.portrait===p)this.boss=-1
             })
         }
-        lineup(this.bar,team,this.c.team,rules.spirits.find(s=>s.id===spirit).name)
+        lineup(this.bar,team,this.c.team,teamField(team)?.name||uiCopy.Medium.free)
         this.face(team[0])
     }
 
@@ -112,41 +116,48 @@ export default class ShanhaiCampaign {
         const close=()=>clear(mask)
         text(p,c.heading,-469,279,307,40,ink,true,true)
         const hint=text(p,"",-51,279,501,26,teal)
+        hint.enableWrapText=true
+        hint.node.height=94
         key(p,"storyNotebook",uiCopy.StoryPractice.book,373,279,306,()=>openNotebook(mask,stages))
         glyph(button(p,"storyMapClose",591,279,96,84,close),"close",0,0,40,ink)
         const perPage=6,count=Math.ceil(stages.length/perPage)
+        // Reserve a full touch target for each arrow outside the page keys.
+        const pitch=Math.min(118,972/count),arrow=count*pitch/2+78
         let list:cc.Node
         const draw=(page:number)=>{
             clear(list)
             list=box(p,"storyList",0,0,1,1)
             hint.string=fmt(c.progress,best.length,stages.length)
-            const start=page*perPage
-            stages.slice(start,start+perPage).forEach((s,j)=>{
+            const start=page*perPage,visible=stages.slice(start,start+perPage)
+            const tall=visible.length<=3,h=tall?408:199
+            visible.forEach((s,j)=>{
                 const i=start+j,id=s.foes[0],locked=i>best.length
-                const tile=button(list,"storyStage"+i,(j%3-1)*424,j<3?124:-85,412,199,()=>{
+                const x=(tall?j-(visible.length-1)/2:j%3-1)*424
+                const tile=button(list,"storyStage"+i,x,tall?19:j<3?124:-85,412,h,()=>{
                     if(locked){hint.string=fmt(c.sealed,i,s.mechanic,s.hint);return}
                     close()
                     this.send("select",{stage:i})
                 })
-                surface(tile,0,0,400,184,i===stage?theme.tint:paper,14,i===stage?teal:theme.line)
+                surface(tile,0,0,400,h-15,i===stage?theme.tint:theme.panel,14,i===stage?teal:theme.line)
                 const color=locked?muted:ink,mark=locked?muted:teal
-                const image=box(tile,"beast",-105,-60,1,1)
-                ShanhaiArt.draw(image,-id-1,id===4||id===5?100:124,true).catch(()=>{if(cc.isValid(image,true))image.active=false})
+                const image=box(tile,"beast",tall?0:-105,tall?-40:-60,1,1)
+                ShanhaiArt.draw(image,-id-1,tall?172:id===4||id===5?100:124,true).catch(()=>{if(cc.isValid(image,true))image.active=false})
                 if(locked)image.opacity=150
-                glyph(tile,locked?"lock":best[i]?"check":"flag",5,61,24,mark)
-                text(tile,fmt(c.level,i+1),83,61,124,24,mark,true)
-                text(tile,s.name,76,21,213,32,color,true)
-                text(tile,fmt(c.vs,beasts[id],s.mechanic),76,-21,215,23,color,true)
-                text(tile,best[i]?fmt(c.best,best[i]):locked?c.locked:c.open,76,-60,220,23,mark)
+                const levelY=tall?161:61,labelX=tall?0:76
+                glyph(tile,locked?"lock":best[i]?"check":"flag",tall?-61:5,levelY,24,mark)
+                text(tile,fmt(c.level,i+1),tall?17:83,levelY,124,24,mark,true)
+                text(tile,s.name,labelX,tall?-73:21,213,tall?38:32,color,true)
+                text(tile,fmt(c.vs,beasts[id],s.mechanic),labelX,tall?-119:-21,215,23,color,true)
+                text(tile,best[i]?fmt(c.best,best[i]):locked?c.locked:c.open,labelX,tall?-160:-60,220,23,mark)
             })
             for(let i=0;i<count;i++){
-                const n=button(list,"storyPage"+i,(i-(count-1)/2)*118,-258,109,86,()=>draw(i))
+                const n=button(list,"storyPage"+i,(i-(count-1)/2)*pitch,-258,pitch-8,86,()=>draw(i))
                 if(i===page)plaque(n,0,0,91,67,"jade")
                 text(n,String(i+1),0,0,80,32,i===page?paper:ink,true)
             }
             for(const d of [-1,1]){
                 const next=page+d
-                const n=button(list,d<0?"storyPageBack":"storyPageNext",d*378,-258,126,91,()=>{
+                const n=button(list,d<0?"storyPageBack":"storyPageNext",d*arrow,-258,126,91,()=>{
                     if(next>=0&&next<count)draw(next)
                 })
                 glyph(n,d<0?"back":"arrow",0,0,48,teal)
@@ -173,6 +184,7 @@ export default class ShanhaiCampaign {
         }
         const wait=veil(this.root,"storySending",70)
         wait.zIndex=150
+        if(op==="order")wait.opacity=0
         const badge=plaque(wait,0,0,420,80,"ink")
         text(badge,this.c.sync,0,0,377,28,paper,true)
         const previous=this.data.room
@@ -180,6 +192,7 @@ export default class ShanhaiCampaign {
             await this.service.send(op,body)
         }catch(e){
             if(!cc.isValid(this.root,true))return
+            wait.opacity=255
             clear(badge)
             wait.name="storyInterrupted"
             plaque(wait,0,0,812,255,"paper")
@@ -194,6 +207,7 @@ export default class ShanhaiCampaign {
         if(!cc.isValid(this.root,true))return
         clear(wait)
         const room=this.data.room
+        if(previous?.phase==="playing"&&room?.phase==="done"&&room.battle.winner===0)refreshRoster().catch(()=>{})
         if(room&&this.arena&&room.id===previous?.id){
             this.arena.update()
             return

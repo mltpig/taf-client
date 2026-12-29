@@ -8,7 +8,7 @@ const {readAssets,createRuntime,tables} = require('../scripts/load-modu.cjs')
 require('../scripts/check-modu.cjs')(tables)
 const raw=readAssets()
 const api=createRuntime(raw)
-const cache={ModuTables:api,MartialKit:{rankOf:()=>2,pathOf:()=>0},FightEnum:{},BrushField:{}}
+const cache={ModuTables:api,LocalDataManager:{progressPrefix:""},MartialKit:{rankOf:()=>2,pathOf:()=>0},FightEnum:{},BrushField:{}}
 function load(name){
     if(cache[name])return cache[name]
     const src=fs.readFileSync('assets/scripts/app/module/pve/'+name+'.ts','utf8')

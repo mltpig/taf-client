@@ -144,17 +144,24 @@ export class InkScene {
     art:string
     hits:number[]
     age:number;end:number
+    startAge:number;finishAge:number
     index:number;dt:number
     flight:number
     flightMs:number
+    avoided=false
+    blocked=false
     private action:{at:number,hits:{kind:string,at:number}[]}
 
-    time(id:number,art:string,action:{at:number,hits:{kind:string,at:number}[]},now:number,flight:number){
+    time(id:number,art:string,action:{at:number,end?:number,hits:{kind:string,at:number}[],dodge?:boolean,immune?:boolean,block?:boolean},now:number,flight:number){
+        this.avoided=!!(action.dodge||action.immune)
+        this.blocked=!this.avoided&&!!action.block
         if(action!==this.action){
             this.action=action
             this.id=id;this.art=art
             this.hits=action.hits.filter(h=>h.kind==="ultimate").map(h=>h.at-action.hits[0].at)
             if(!this.hits.length)this.hits.push(0)
+            this.startAge=action.at-action.hits[0].at
+            this.finishAge=(action.end??action.hits[action.hits.length-1].at)-action.hits[0].at
         }
         const age=this.age=now-action.hits[0].at
         this.flightMs=Math.max(1,flight)

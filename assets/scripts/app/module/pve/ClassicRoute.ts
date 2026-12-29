@@ -10,7 +10,7 @@ import {route,routeDialog,routeKey} from "./BrushRoute"
 import {box,button,picture,plaque,surface,text,theme} from "./BrushUi"
 import {formatCopy,tables,uiCopy} from "./ModuTables"
 
-const {ink,red,jade:teal,white:ivory,muted,tint}=theme
+const {ink,coral,jade:teal,white:ivory,muted,tint}=theme
 
 function progress(map:MAPDATA){
     return PlayerManager.mapData.find(row=>+row.id===+map.id)
@@ -134,14 +134,14 @@ export default class ClassicRoute {
             const n=button(page,"wave_"+wave.id,x,y,232,83,()=>{
                 if(disabled){
                     hint.string=wave.unlock_des||uiCopy.MapSelectLayer.onTouchEnd2
-                    hint.node.color=new cc.Color().fromHEX(red)
+                    hint.node.color=new cc.Color().fromHEX(coral)
                     return
                 }
                 this.difficulties.set(+map.id,wave)
                 close()
                 update()
             })
-            surface(n,0,0,228,74,active?teal:disabled?theme.paper:tint)
+            surface(n,0,0,228,74,active?theme.strong:disabled?theme.paper:tint,12,active?teal:theme.line)
             const color=active?ivory:disabled?muted:teal
             if(disabled||active)glyph(n,disabled?"lock":"check",-80,0,29,color)
             text(n,wave.name,disabled||active?17:0,0,155,28,color,!disabled)

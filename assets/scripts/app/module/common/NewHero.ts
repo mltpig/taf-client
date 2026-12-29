@@ -3,7 +3,7 @@ import DisUtils from "../../../framework/utils/DisUtils";
 import LayerManager from "../../manager/LayerManager";
 import StaticManager from "../../manager/StaticManager";
 import GameUtils from "../../other/GameUtils";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -30,7 +30,7 @@ export default class NewHero extends GameView {
     showComplete_ () {
         this.heroId = this.cusData_
         let heroData = StaticManager.getStaticValue("static_hero", this.heroId) as HEROINFO
-        DisUtils.replaceSprite(PATHS.hero + "/" + heroData.res, this.heroIcon)
+        DisUtils.replaceSprite(towerIcon(heroData), this.heroIcon)
         this.nameTxt.string = heroData.name
         this.desTxt.string = heroStory(+heroData.id,heroData.des)
     }

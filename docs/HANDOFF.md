@@ -1,6 +1,10 @@
 # 墨渡 · 双仓开发与 AI 接手手册
 
-2026-12-26　适用版本为五人猎首、山海三十阵、真人论剑和离线塔防并存的客户端。下文以 `ta/` 为客户端根目录，`due-server/` 为同级服务端。GitHub 仓库名分别为 taf-client、taf-server。
+**本轮重构**　[六阵通灵](modu/journey/README.md)已接入主线、带玉再战、深渊和真人论剑。[真人论剑](modu/journey/05-arena.md)每回合暗选一道灵令，其他三种常规对局继续自动战斗。客户端本地清档版本为 5。
+
+[五套战场与出手顺序](modu/journey/battle-views.md)记录背景资源、战斗内操作和实机截图验收。场景切换只改变显示，保留本轮账号进度。
+
+适用版本为侠客招募、五人猎首、山海破阵、真人论剑和离线塔防并存的客户端。下文以 `ta/` 为客户端根目录，`due-server/` 为同级服务端。GitHub 仓库名分别为 taf-client、taf-server。
 
 ## 目录
 
@@ -54,14 +58,19 @@ make run
 
 ## 玩法与数据归属
 
+**重构清档约定**　玩法重构时按[服务端步骤](../../due-server/docs/HANDOFF.md#重构清档)清理本机旧账号与进度。[ProgressReset.ts](../assets/scripts/app/manager/ProgressReset.ts) 在首次加载版本 5 时一次性清理本项目旧在线和离线进度，以及默认本机地址的旧账号预填。普通构建、热修复和重登不递增。新号获得[五名侠客和 50 张招募帖](modu/journey/06-roster.md)，江听澜默认上阵，重登必须保留之后的招募和养成。
+
 | 模式 | 运行链路 | 必须守住的边界 |
 |---|---|---|
-| 山海破阵 | `ShanhaiCampaign → ShanhaiService → ShanhaiBattle`，教学看 `StoryTeaching`，复练看 `StoryPracticeService` | 30 阵，五侠对阵主及四兽。普通首通用统一属性。教学暂停恢复到原局。复练只改已揭示的一轮，不回写正式结果。带玉困难另走 `JadeRematchService` |
-| 深渊猎首 | `JadeService → HuntFormation → HuntPlayback`，首胜看 `JadeJourney` | 五侠对一神，五区三档，带玉，无守护和灵令。旧四人战术只用于兼容。开局和结算分开，暂停退出不能发奖 |
-| 渡口论剑 | `DuelService → DuelRoom / DuelPractice → DuelStage` | 五对五，同步暗选，双方锁定或超时才揭令。演练、房号、快配、棋谱彼此隔离。统一属性，不继承魂玉 |
+| [侠客收集](modu/journey/06-roster.md) | `RosterService → RosterPanel → RosterDraw`，服务端 `internal/roster` | 25 人含六位通灵师。初始五人含一位通灵师，建号送 50 帖，签到送一名新人，第二阵首通送十帖，首次累计十抽可自选新人，六星封顶。塔防资产单独保存 |
+| 山海破阵 | `ShanhaiCampaign → ShanhaiService → ShanhaiBattle`，战报看 `StoryPracticeService` | 阵主与四兽默认各带 50 怒。普通破阵开局锁定自有侠客的修炼与魂玉，助战使用基础属性。新房间返回 `room.equipped` 表示可出现己方追击和合招，旧局沿用原战报。困难再战使用自有深渊队，另走 `JadeRematchService` |
+| 深渊猎首 | `JadeService → HuntFormation → HuntPlayback`，首胜看 `JadeJourney` | 五侠对一神，五区三档，自有侠客、星级、魂玉和通灵阵法生效。旧四人战术只用于兼容。开局和结算分开，暂停退出不能发奖 |
+| 渡口论剑 | `DuelService → DuelRoom → DuelField / DuelOrders → DuelStage` | 真人使用自有五侠、星级和魂玉，双方暗选，齐令或超时同时揭令。未操作的一方自动留手。三段演练使用教学队，和真人局共用四令、留手及逐招战报。版本 1 的演练存档首次续练时升级，不清档 |
 | 塔防 | `BrushScene → BrushChapter / BrushField → BrushArts / MartialBattle`，经典另看 `ClassicRoute / ClassicManuals` | 离线可玩，本地进度。第 3、6、9、12、15 波清场研习，第 6、12 波兼顾护灯与追击。不要把局内加成带进在线对战 |
 
-游客身份按 API 地址分开保存，换地址可能像新号。三种在线阵容分别存储。跨模式复制看 `FormationCopy.ts` 和 `formation/preview`，只把兼容字段放入草稿。取消时不落盘，确认后走目标模式保存。不要调用其他模式的 profile 代替预览，可能推进超时或匹配。
+**通灵配表**　每队最多上阵一名通灵师，占一个站位。服务端[规则与战报](../../due-server/docs/journey/medium-game.md)说明六阵触发条件。修改 Luban 源表后，在 `due-server/` 执行 `sh scripts/generate-medium.sh`，再从 `ta/` 执行 `node scripts/sync-medium.cjs` 同步 `channel`、`medium`、`field`、`spread` 四表。仅校验时运行 `node scripts/sync-medium.cjs --check`。不要手改生成的 JSON。
+
+[免密登录](modu/journey/07-account.md)首次输入自动建号。预填按 API 地址分开，联机塔防按 UID 存本机，离线塔防独立。三种在线阵容分别存储。跨模式复制看 `FormationCopy.ts` 和 `formation/preview`，只把兼容字段放入草稿。取消时不落盘，确认后走目标模式保存。不要调用其他模式的 profile 代替预览，可能推进超时或匹配。
 
 ## 美术生产与验收
 
@@ -69,23 +78,36 @@ make run
 
 ### 山海异兽
 
-1. 在 [三十阵索引](modu/shanhai/README.md) 定位物种。用 [原画记录](modu/shanhai/art.md) 和 [提示词](modu/shanhai/ultimate-prompts.json) 对照。待机朝左，轮廓清晰，墨线有粗细，黑金甲饰、有限色阶和透明留白。选关、实战、战报共用 `ShanhaiArt.ts` 的裁切和纹理。
-2. 25 个专属动作页在 `inkOriginals/shanhaiCast/<编号>.png`，每页 1536×1024，四行四列。上两行 8 格角色，下两行 8 格特效。保留透明沟槽和统一脚点，避免逐格缩放。另五只沿用妖神原画。替换后执行 `node scripts/shanhai-cels.cjs`，检查生成的 `ShanhaiCels.ts` 和 .meta。
-3. 在 `ShanhaiMoves.ts` 调蓄力、路径、受力方向和停顿，在 `ShanhaiCast.ts` 调角色和特效遮挡。二者共用战报时钟。用 `node test/shanhai-casts.cjs` 检查 30 招及提前击退，实机看最后一次有效命中后是否立即收招。
+1. 在 [五十阵索引](modu/shanhai/README.md) 定位物种。用 [原画记录](modu/shanhai/art.md) 和 [前 30 关提示词](modu/shanhai/ultimate-prompts.json)、[后 20 关提示词](modu/shanhai/kings-prompts.json) 对照。待机朝左，轮廓清晰，墨线有粗细，黑金甲饰、有限色阶和透明留白。选关、实战、战报共用 `ShanhaiArt.ts` 的裁切和纹理。
+2. 45 个专属动作页在 `inkOriginals/shanhaiCast/<编号>.png`，每页 1536×1024，四行四列。上两行 8 格角色，下两行 8 格特效。保留透明沟槽和统一脚点，避免逐格缩放。另五只沿用妖神原画。替换后执行 `node scripts/shanhai-cels.cjs`，检查生成的 `ShanhaiCels.ts` 和 .meta。
+3. 在 `ShanhaiMoves.ts` 调蓄力、路径、受力方向和停顿，在 `ShanhaiCast.ts` 调角色和特效遮挡。二者共用战报时钟。用 `node test/shanhai-casts.cjs` 检查 50 招及提前击杀，实机看最后一次有效命中后是否立即收招。
+4. 45 种异兽在 `ShanhaiRig.ts` 登记颈部和附肢关节。坐标相对于裁切后的朝左原画，以左上角为原点，宽高分别按 100 计。换图时检查头、角、尾、翼根及脚底，尤需观察回到待机的接缝。图鉴缩略图保持静态。战场上每轮待机 32 个姿势，普攻 16 个姿势，第 8 个姿势落在战报首击。
 
 ### 侠客、妖神和塔防
+
+[侠客技能特效与验收](modu/journey/skill-fx.md)列出 25 人表现配表、透明贴图与战报回放入口。调参后执行 `npm run test:skill-fx`，再看左右镜像、提前退场和关特效后的收招。
+
+常规战斗接入演示的月夜场景和六阵绘制。`MediumActions.ts` 校验整招战报，`DuelStage.ts` 和 `HuntPlayback.ts` 共用 `MediumStage.ts` 播放通灵师动作、觉醒与阵效。优化普攻时检查近战接敌、远程离手、命中与回位，确保多目标攻击只播一次施法。
+
+[侠客 39 式普攻制作与验收](modu/brush/jade/normal/implementation.md)使用整人序列帧。调整普攻后，在本地 Web Mobile 构建上运行 `BRUSH_URL=http://127.0.0.1:19833/ npm run test:duel:normal`，端口替换为当前预览。该用例包含镜像、跨排、倍速、离手和回座。
+
+论剑和山海的待机周期、纸偶帧数取自 Luban 的 `configs/jade/Datas/stage.csv`。完整绝技沿用下列原画，WebGL 下由 `PaperMesh.ts` 和 `CastJoints.ts` 驱动原画内部的关节。改出招图也要校对每格的颈肩位置、武器接触点及脚底。沈照红用原有 24 格剑招。`DuelFeedback.ts` 的 16 个笔触关键姿势随战报时钟推进。受击时看承力、回弹和脚点，格挡减小幅度，闪避与免疫跳过命中反馈。
+
+提交序列帧时统一画布、朝向和脚点，保留透明边距，分开交付本体和场上特效。用角色编号、动作名和连续帧号命名，附上首击、后续命中和收招的时间。待机 2.1 秒循环 32 格，末尾不重复首帧。侠客普攻按蓄势 12 格、出手 5 格、收招 10 格分段。绝技的原画格数按下方各类图集约定，补间由客户端生成。Canvas 兼容路径保留原画播放，异兽动作简化为肩部带动。
+
+在本地 Web Mobile 构建上运行 `BRUSH_URL=http://127.0.0.1:19322/ npm run test:duel:motion` 可检查 69 个角色的待机、50 种怪物的普攻和 68 招原画绝技。将端口改为本次构建地址。测试按 60 Hz 读取本体的裁切框与局部网格，忽略角色整体位移。测试使用同级服务端的 Luban 输出，不连接账号。`node test/cast-joints.cjs` 检查可见区域、脚点、武器定位和网格翻折，`node test/duel-feedback.cjs` 检查画面镜像、命中停顿与格挡。
 
 - **回合角色**　`HuntPaper.ts` 加载 `inkFilms/<id>.json` 和分页 PNG。每帧记录页、裁切矩形、脚点、握点和武器尖。原稿与场上效果在 `inkOriginals/` 和 `inkOriginals/field/`。`HuntSheets` 定裁切，`HuntCastScore` 定节奏，`HuntPigment / HuntCast` 合成。18 位侠客和五神各用 12 格出手、8 格场上效果。沈照红走血雨万剑专用演出，八面佛另有合掌层。近战看突进与回位，远程看原地出手和弹道。
 - **制作与复核**　先查 [绝招与制作记录](modu/brush/jade/README.md) 和 [五人实测](modu/brush/jade/five/README.md)。改骨骼先核对 `docs/modu/cast/motion.json`、`inkCast` 与 `InkBeats.ts`。执行 `node scripts/jade-rigs.cjs --check`、`node scripts/jade-edges.cjs --check`、`node scripts/jade-halos.cjs --check`。需要重烘单个角色时执行 `node scripts/jade-films.cjs 10002`，再带 `--check` 比对同一 ID，审阅变化的 PNG、JSON、.meta。无需用视频反推帧。
 - **塔防**　看 [手绘流程](modu/hand-runtime/README.md)、[逐人招式](modu/hand-runtime/角色与技能.md) 与 [声音设计](modu/sound-design/README.md)。塔防用 DragonBones 动作和接触事件，`model/InkTheatre.ts`、`InkContact.ts`、`InkHitSound.ts` 管表现。分开检查常驻地面层、释放、命中、消散。暂停时不能继续命中，重用节点须清理旧特效和计时。历史原包已清理，从现有图集和配置开始。旧脚本若直接读取 ZIP 需另备原包。
-- **验收**　关闭特效或立绘、开启加速、左右镜像、同名对战、连续多击、中途击退、掉线续播和二次进场各跑一次。检查血条与飘字、脚点、前后景、音效去重、释放纹理后再次加载。美术变更不应改变 Go 战报。
+- **验收**　确认旧档即使保存过开启设置，战斗中也不显示技能立绘或开关。关闭特效、开启加速、左右镜像、同名对战、连续多击、中途击退、掉线续播和二次进场各跑一次。检查血条与飘字、脚点、前后景、音效去重、释放纹理后再次加载。美术变更不应改变 Go 战报。
 
 ## 从配表到命中
 
 **例子一，改秦听雨的十针落雨。** 先确定只改动作、只调竞技倍率，还是改所有回合模式的段数。这三项的入口不同。
 
 1. 在服务端 `configs/jade/Datas/skill.csv` 找 `10003`，目前为远程、`fx=venom`、`damage=0.8`、`beats=10`。竞技倍率在 `configs/pvp/Datas/scale.csv`，基础值在 `rule.csv`。当前竞技整招基础值为 `round(0.8 × 0.97 × 110 × 10) = 854`。改段数同时改变总威力，保持总威力时要联调每段倍率并复算。
-2. `internal/pvp/rules.go` 读表，`battle.go` 中 `Resolve → resolve → actions → strike` 处理揭令、选敌、出手和命中。先判被动和模式修正，免疫或闪避为零，护卫、格挡、暴击按整招组合取整。依累计伤害之差拆到每击，先扣盾再扣血。无减免且目标存活时，十次之和应为 854。击退后停止，不补齐动画里剩余的伤害。
+2. `internal/pvp/rules.go` 读表，`battle.go` 中 `Resolve → resolve → actions → strike` 处理选敌、出手和命中。先判被动和模式修正，免疫或闪避为零，护卫、格挡、暴击按整招组合取整。依累计伤害之差拆到每击，先扣盾再扣血。无减免且目标存活时，十次之和应为 854。击退后停止，不补齐动画里剩余的伤害。
 3. 只改表现就从 `HuntMotion.ts` 的 `timeline / stageClock / beatTime` 和 `HuntPlayback.ts` 入手，核对 `hero、target、kind、hits[].at、hp、damage、absorbed`。动画帧数与战报击数独立。保持原顺序，回怒按整招处理，不能从飘字反算血量。专项检查镜像同名、护盾全吸收、多段中途击退和追击。
 4. 如果改了公共规则，跑 Go 战斗测试、Luban 比对、两边新局和旧局回放。山海有自己的物种表与机制，深渊用 `internal/jade/five.go` 和 `internal/pvp/encounter.go`，分别验证模式差异。
 
@@ -93,13 +115,13 @@ make run
 
 ## 调参与基准
 
-每次留存双仓提交号、原始表、种子、队伍与站位、先手、装备、操作策略、样本数和改前改后结果。一次只动一个可解释的参数组，先抽查一条战报，再批跑。以下是可复现实验，不能替代玩家胜率或留存。
+每次留存双仓提交号、原始表、种子、队伍与站位、先手、装备、操作策略、样本数和改前改后结果。一次只动一个可解释的参数组，先抽查一条战报，再批跑。以下基准含旧手令版对照。真人论剑以服务端 `internal/pvp/tactics_test.go` 和 `web/app/pvp_tactics_test.go` 为准。
 
 | 模式 | 先改哪里 | 对照方法 |
 |---|---|---|
-| 普通山海 | `configs/story/Datas/stage.csv` 管单阵，`beast.csv` 管物种，`story_effects.go` 管机制 | 服务端 `go run ./docs/journey/baseline.go`。全留手、点阵主、点最低血量分别 12、19、18 胜，首次留手失败第 9 阵。另测两条连续通关路线。客户端旧 TS 夹具输出属于迁移对照 |
+| 普通山海 | `configs/story/Datas/stage.csv` 管单阵，`beast.csv` 管物种，`story_effects.go` 管机制 | 服务端 `go run ./docs/journey/baseline.go`。全留手、点阵主、点最低血量分别 14、22、22 胜，首次留手失败第 9 阵。另测两条连续通关路线。客户端旧 TS 夹具输出属于迁移对照 |
 | 带玉困难 | `story/Datas/rematch.csv`，垂直分五档 | 单测 `internal/jade/rematch_routes_test.go`，核对普通首通无变化。旧快照与新局分开比 |
-| 论剑 | `pvp/Datas/scale.csv`、`passive.csv`、`spirit.csv` | `go run ./scripts/pvp-balance.go -quick` 初筛，再用 `-compare` 对照。固定队友、敌手、先手和令，检查换位、镜像、被动触发和超时 |
+| 论剑 | `pvp/Datas/tactics.csv`、`tactic_skill.csv`、`rule.csv` | `go test ./internal/pvp -run TestTactics`。固定队友、敌手、先手和令，检查换位、镜像、被动触发和超时 |
 | 五人深渊 | `abyss/Datas/boss.csv` 单区倍率、`jade/Datas/jadeproc.csv` 追击 | 逐区逐档对比相同站位、两种同速优先权、0/2/4/6 件。参照[五人回归](https://github.com/mltpig/taf-server/blob/main/configs/abyss/README.md)，不要沿用旧四人胜率 |
 | 塔防 | `modu_waves / balance / trials / pacts / progression`、`BrushBalance / BrushGrowth / ClassicBalance` | 同一开局分别看出怪间隔、血量、有效 DPS、普通怪击杀时间中位数、负载 P95、积压、升级收益。再用 `BrushTelemetry / BrushMonitor` 看实机 |
 
@@ -132,7 +154,7 @@ Luban 的安装、七组检查和数据库迁移见[服务端手册](https://git
 PVP_BASE_PORT=19321 sh scripts/pvp-preview.sh
 ```
 
-看到 `{"ok":true}` 和两个网址后打开 `http://127.0.0.1:19322/` 与 `http://127.0.0.1:19323/`。端口隔离两个游客身份。`--built` 只适用于同端口且源码没变化的现有包。
+看到 `{"ok":true}` 和两个网址后打开 `http://127.0.0.1:19322/` 与 `http://127.0.0.1:19323/`。两个页面用不同账号约战，输入同一账号则读取相同在线进度。`--built` 只适用于同端口且源码没变化的现有包。
 
 ```sh
 # 终端 B，按任务选一项，或串行跑 all
@@ -143,13 +165,17 @@ PVP_BASE_PORT=19321 sh scripts/accept-journey.sh all
 
 `journey` 跨玩法 HTTP，`campaign` 教学与连续通关，`reports` 复练与残局，`hunt` 魂玉与困难，`arena` 两账号、快配和真人时钟，`side` 首页与离线塔防。匹配用例串行，测试期间不手动排队。日志、截图在 `build/pvp-preview-19321/`。历史验收数据和脚本边界见[联合验收](modu/journey/acceptance.md)。旧文档中的固定地址通常没有运行中的服务。
 
+**预览磁盘管理**　构建脚本使用 Python 3 和端口目录锁。同端口正在构建或预览时，新构建会退出。要更新当前预览，先停掉旧会话。每次构建用独立的临时工程，结束时删除副本、library 和 temp。构建失败时仍可使用上一次通过校验的网页包。每次完整构建都要重新导入资源，只重启服务端时可在同端口使用 `sh scripts/pvp-preview.sh --built`。
+
+每次成功发布后保留本次和最近另一个端口的网页包。其他带 `.pvp-generated` 标记的旧包会被回收，使用中的包跳过，等下一次成功构建再检查。未标记的历史目录不参与跨端口清理。日志、截图和验收结果请放在端口目录下，避免放入 `web-mobile/` 或 `.build.*` 内。运行 `sh test/pvp-build.sh` 可在临时目录检查回收、失败恢复和并发保护，无需启动 Creator。
+
 结束时在终端 A 按 Ctrl+C，等待脚本清理。用 `docker compose ls -a` 和 `docker volume ls` 复核。如异常退出，先核对预览日志中的随机项目名与容器的 Compose 工作目录，再到 `due-server` 按[清理步骤](https://github.com/mltpig/taf-server/blob/main/docs/HANDOFF.md#临时库与常驻库)处理。共享开发库 `taf` 与部署库 `taf-server` 均须保留。
 
 ## 发布与问题定位
 
 | 现象 | 检查顺序 |
 |---|---|
-| 登录失败或新游客 | `/healthz` → [CloudCommand.ts](../assets/scripts/app/net/CloudCommand.ts) 的 apiBase → 构建内 URL → 端口与 Origin → token 过期。聊天另取一次性票据 |
+| 登录失败或进度异常 | `/healthz` → [CloudCommand.ts](../assets/scripts/app/net/CloudCommand.ts) 的 apiBase → 构建内 URL → 端口与 Origin → token 过期。聊天另取一次性票据 |
 | 画面和伤害不一致 | 记录模式、阵号、回合、双方带符号 ID 与命中数组。先核 Go 战报，再查 `HuntMotion` 的时间映射、对象复用和受击层 |
 | 改了数值没变化 | 核源表归属、生成脚本、内嵌二进制、Creator 包、是否打开旧局、是否错用测试夹具 |
 | 保存冲突或重复结算 | 拉取当前档案和 rev，检查同一操作是否沿用 requestId。不得用清卷或改玩家数据处理版本冲突 |

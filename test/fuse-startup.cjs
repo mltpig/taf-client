@@ -17,8 +17,9 @@ for (const slow of ['panel','tables']) {
         HeroManager:{init:()=>calls.push('heroes')}
     }
     const scope={}
-    new Function("require","exports","cc",outputText)(key=>key.endsWith("/ModuTables")?require("../scripts/load-modu.cjs"):({default:deps[key.split('/').pop()]}),scope,cc)
+    new Function("require","exports","cc",outputText)(key=>key.endsWith("/CloudCommand")?{lastAccount:()=>"Hero8"}:key.endsWith("/ModuTables")?require("../scripts/load-modu.cjs"):({default:deps[key.split('/').pop()]}),scope,cc)
     const login=Object.assign(new scope.default(),{alive:true,txtLoad:{},loginBtn:{},lineBtn:{active:false},
+        resetSession:()=>calls.push('reset'),account:{},field:{},showHint(){},
         connect:()=>calls.push('connected')})
     login.loadFile()
     const fast=slow==='panel'?'tables':'panel'
@@ -31,7 +32,11 @@ for (const slow of ['panel','tables']) {
     assert(!login.lineBtn.active && !login.loginBtn.active && !calls.length)
     pending[slow]()
     assert(login.lineBtn.active)
-    assert.deepEqual(calls,['player','heroes','connected'])
+    assert.deepEqual(calls,['reset','heroes'])
+    assert.equal(login.account.string,'Hero8')
+    assert(login.field.active&&login.loginBtn.active)
+    login.onTouchEnd("loginBtn")
+    assert.deepEqual(calls,['reset','heroes','connected'])
     login.loadFile()
     login.alive=false
     pending[fast](); pending[slow]()

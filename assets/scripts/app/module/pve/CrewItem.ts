@@ -9,7 +9,7 @@ import { FIGHTPANELTYPE, REFRESHINFOTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
 import { ATTRTYPE, SKILLTYPE } from "../../other/FightEnum";
 import { DS, numStr, toDecimal } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -125,13 +125,13 @@ export default class CrewItem extends GameView {
         this.hero = hero
         this.heroId = this.hero.uid
         this.deputyId = (this.hero as PossessHeroActor).deputyId
-        DisUtils.replaceSprite(PATHS.hero + "/" + this.hero.data.res, this.heroIcon)
+        DisUtils.replaceSprite(towerIcon(this.hero.data), this.heroIcon)
         
         this.heroIcon.scale = 1
         this.deputyIcon.active = !!this.deputyId
         if (this.deputyId) {
             let heroInfo = HeroManager.getHeroDataById(this.deputyId)
-            DisUtils.replaceSprite(PATHS.hero + "/" + heroInfo.res, this.deputyIcon)
+            DisUtils.replaceSprite(towerIcon(heroInfo), this.deputyIcon)
         }
 
         this.refreshLevel()

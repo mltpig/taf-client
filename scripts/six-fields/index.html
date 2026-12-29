@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>墨渡 · 六阵演武</title>
+<style>
+@font-face{font-family:Ferry;src:url(data:font/ttf;base64,/*FONT*/)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--teal:#94ead8;--gold:#f9d48c;--ink:#06151e;--paper:#fff0cf;--line:#ad966652;--dim:#acc4c5;--red:#ffac96;--kai:Ferry,STKaiti,KaiTi,"Songti SC",serif}
+body{background:radial-gradient(ellipse at 38% 0,#17404a 0,transparent 70%),var(--ink);color:var(--paper);margin:0;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:1320px;margin:auto;padding:12px 20px}
+header,.row,nav,.play,.group,.teams,footer,.marks{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:10px}
+header{margin-bottom:12px}
+h1{margin:0;color:var(--gold);font:32px var(--kai);letter-spacing:.08em;white-space:nowrap}
+h1 small{font:17px var(--kai);border:1px solid #c87555;background:#8a3b2c;color:#ffe0b8;vertical-align:4px;padding:3px 1px 2px 4px;margin-right:12px}
+button,select{font:inherit;cursor:pointer;touch-action:manipulation;padding:6px 12px;border-radius:4px;border:1px solid #7ca6ac57;color:var(--paper);background:#102933;white-space:nowrap}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.38;cursor:default}
+select{color:var(--gold);font-size:14px}
+.group,.play,.marks{gap:7px}
+.teams{display:grid;grid-template-columns:1fr 62px 1fr;padding:9px 0 12px;border-top:1px solid var(--line)}
+nav{justify-content:space-between;gap:4px;--tint:var(--teal)}
+#away{--tint:var(--red)}
+nav button{display:grid;justify-items:center;flex:1;padding:4px 1px 1px;font-size:13px;color:var(--dim);background:transparent;border-color:transparent}
+nav img,nav span{width:45px;height:45px;border-radius:50%;object-fit:contain;background:radial-gradient(#245059,#071b26);box-shadow:0 0 0 1px #f7dda553}
+nav span{font:23px/45px var(--kai);color:var(--dim)}
+nav button[aria-pressed=true]{color:var(--tint);background:linear-gradient(0deg,#38707944,#16354003);border-bottom-color:var(--tint)}
+nav button[aria-pressed=true] img,nav button[aria-pressed=true] span{box-shadow:0 0 0 2px var(--tint),0 0 16px #d4cc8755}
+#swap{justify-self:center;font-size:22px;padding:0 9px;color:var(--gold);border-color:var(--line)}
+.stage{position:relative;border:1px solid #998760;background:#091d29;box-shadow:0 10px 34px #04101960}
+canvas{width:100%;height:auto;display:block}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#081c25ee;font:22px var(--kai);text-align:center}
+#loading[hidden]{display:none}
+#seek{width:100%;height:16px;margin:0;accent-color:var(--gold);cursor:pointer;position:relative;display:block;top:-8px}
+#play{background:#d9b270;color:#122327;border-color:#f0cc83;min-width:4.8em;font-weight:600}
+#time,footer,.hint{font-size:13px;color:var(--dim)}
+#time{font-variant-numeric:tabular-nums;margin-left:5px}
+.marks button{color:var(--teal);background:transparent}
+.marks button[data-side="1"]{color:var(--red)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;border-block:1px solid var(--line);padding:12px 0;margin:14px 0 9px}
+.notes b{font:21px var(--kai);color:var(--teal);margin-right:12px}
+#note1 b{color:var(--red)}
+summary{cursor:pointer;font-size:13px;color:var(--gold);margin-top:4px}details[open]{padding-bottom:4px}.notes p{margin:4px 0 0;color:#cfdfdf;font-size:14px}
+#version{white-space:nowrap;color:var(--gold)}
+@media(max-width:1050px){main{padding:9px 12px}.row{flex-wrap:wrap}.marks,.play{flex-wrap:wrap}button,select{padding:5px 8px}.notes{gap:20px}.teams{grid-template-columns:1fr 45px 1fr}}
+@media(max-width:800px){main{padding:6px}header{margin-bottom:6px}h1{font-size:23px}h1 small{font-size:14px;margin-right:6px}.teams{padding:5px 0 7px;grid-template-columns:1fr 35px 1fr}nav{gap:0}nav button{font-size:11px}nav img,nav span{width:33px;height:33px;line-height:33px}#swap{font-size:16px;padding:0 4px}.marks,.play,.group{gap:5px}button,select{font-size:13px}.row{gap:6px}.notes b{font-size:18px}.notes p{font-size:12px}}
+@media(max-width:610px){.teams{display:flex;flex-flow:column;align-items:stretch;gap:3px;position:relative;padding-right:32px}#swap{position:absolute;right:0;top:38%;transform:rotate(90deg)}nav button{font-size:12px}nav img,nav span{width:37px;height:37px;line-height:37px}header,footer{flex-wrap:wrap}.notes{grid-template-columns:1fr;gap:10px}.group{flex-wrap:wrap}.play,.marks{width:100%}.marks button{flex:1;padding:6px 4px}#time{margin-left:auto}.notes{margin-top:10px}}
+@media(max-height:480px) and (orientation:landscape){header,.teams{display:none}main{padding:0}.stage{margin:auto;width:min(100%,calc((100dvh - 96px)*2.327))}body{padding:0 4px}.row{justify-content:center}#seek{height:13px}.notes{margin-top:8px}body:has(#setup[aria-expanded=true]) header{display:flex}body:has(#setup[aria-expanded=true]) .teams{display:grid}body:has(#setup[aria-expanded=true]) .stage{width:min(100%,calc((100dvh - 214px)*2.327))}#setup{display:inline-block!important}}
+#setup{display:none}
+.cinema .row{flex-wrap:wrap}
+.cinema #loading{align-content:center;gap:12px;background:#081c25}
+.cinema #retry{font-size:16px;color:var(--gold)}
+.cinema #review{color:var(--teal)}
+.cinema #review[aria-expanded=true]{background:#164149}
+.cinema .marks[hidden]{display:none}
+.cinema #chapters{width:5.5em}
+.cinema #camera,.cinema #cast-sound{color:var(--gold);border-color:var(--line)}
+@media(min-width:801px) and (max-width:1200px){.cinema .row{gap:6px}.cinema .row :is(button,select){font-size:14px;padding:5px 7px}}
+@media(max-width:610px){.cinema .marks{display:grid;grid-template-columns:repeat(4,1fr)}.cinema #chapters{width:auto;min-width:0;grid-column:span 2}.cinema .play{justify-content:space-between}.cinema .play button{padding-inline:6px}}
+@media(max-height:480px) and (orientation:landscape){.cinema .row{gap:5px}.cinema .play,.cinema .marks{gap:4px}.cinema .row :is(button,select){font-size:13px;padding:5px 7px}}
+</style>
+<main>
+<header><h1><small>墨渡</small>六阵演武</h1><div class="group"><label>双方换入 <select id="slot" aria-label="双方替换位置"></select></label><select id="move" aria-label="单方调整站位"><option value="0">保持原位</option><option value="1">我方换位</option><option value="2">敌方换位</option></select><select id="priority" aria-label="同速首段优先方"><option value="0">同速首段 · 我方先</option><option value="1">同速首段 · 敌方先</option></select></div></header>
+<div class="teams"><nav id="home" aria-label="我方通灵师"></nav><button id="swap" aria-label="双方换边并交换同速优先权" title="双方换边并交换同速优先权">⇄</button><nav id="away" aria-label="敌方通灵师"></nav></div>
+<div class="stage"><canvas id="movie" width="1920" height="825" aria-label="五对五自动战斗"></canvas><div role="status" id="loading">正在准备演武…</div></div>
+<input id="seek" type="range" aria-label="回放进度" min="0" step="1" value="0">
+<div class="row">
+<div class="play"><button id="setup" aria-expanded="false">布阵</button><button id="restart">从头</button><button id="play">暂停</button><button id="prev">上招</button><button id="next">下招</button><button id="speed">1×</button><span id="time"></span></div>
+<div id="marks" class="marks"></div>
+</div>
+<div class="notes"><section id="note0"></section><section id="note1"></section></div>
+<footer><div id="rules"></div><span id="version"></span></footer>
+</main>
+<script>
+/*ARCHIVE*/
+/*SIX*/
+</script>
+</html>

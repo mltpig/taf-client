@@ -1,22 +1,22 @@
-import {box,text} from "./BrushUi"
+import {prepareView} from "./BattleView"
+import {box,text,theme} from "./BrushUi"
 import {plate} from "./AtlasUi"
 import {formatCopy as fmt,tables,uiCopy} from "./ModuTables"
 import {keepPartyForRetry,preparePaper} from "./HuntPaper"
 import type {ShanhaiService,StoryOp} from "./ShanhaiService"
 import DuelField,{CampaignDuel} from "./DuelField"
-import {clear,key,ink,paper,wine} from "./DuelPages"
+import {clear,key,ink} from "./DuelPages"
 import ShanhaiArt from "./ShanhaiArt"
 import StoryTeaching from "./StoryTeaching"
-import {absorbedClips,openReport,resultReview} from "./StoryPractice"
-import type {Highlight} from "./StoryPracticeService"
+
 
 // Playback owns only the scene and the speed setting. The server owns the
 // timer, opponent, history, outcomes and progress, including on reconnect.
 export default class ShanhaiBattle implements CampaignDuel {
     readonly bodies:Record<number,cc.Node>={}
     private readonly index=this.room.stage
+    get sceneIndex(){return this.index}
     readonly encounter=this.service.data.stages[this.index]
-    get forecast(){return this.room.forecast}
     private readonly team=this.service.data.formation.team
     private readonly c=uiCopy.Shanhai
     private readonly page:cc.Node
@@ -29,7 +29,7 @@ export default class ShanhaiBattle implements CampaignDuel {
 
     constructor(private root:cc.Node,private service:ShanhaiService,
         private send:(op:StoryOp,body?:object,edit?:boolean,onHome?:()=>void)=>void){
-        const p=this.page=plate(box(root,"shanhaiBattle",0,0,5000,4000),paper,null,0)
+        const p=this.page=plate(box(root,"shanhaiBattle",0,0,5000,4000),theme.panel,null,0)
         p.zIndex=100
         this.timer=p.addComponent(cc.BlockInputEvents)
         this.resize()
@@ -51,10 +51,10 @@ export default class ShanhaiBattle implements CampaignDuel {
         try{
             await Promise.all(enemies.map(u=>{
                 const n=this.bodies[u.id]=box(p,"body"+u.id,0,-1800,1,1)
-                return ShanhaiArt.draw(n,u.id,tables.stage[0].heroHeight*.86,false,true)
+                return ShanhaiArt.draw(n,u.id,tables.stage[0].heroHeight*1.22,false,true)
             }))
             if(!cc.isValid(p,true))return
-            await preparePaper(this.team,[],p)
+            await Promise.all([prepareView(this.sceneIndex),preparePaper(this.team,[],p)])
             if(!cc.isValid(p,true))return
             this.field=new DuelField(p,this.service,o=>{
                 if(!this.choosing)return
@@ -100,18 +100,11 @@ export default class ShanhaiBattle implements CampaignDuel {
         return n
     }
 
-    get canPractice(){return !!(this.room as {review?:Highlight}).review}
-    practice(p:cc.Node,round:number){
-        openReport(p,this.room,round,this.room.battle.rounds[round-1],(t,clip)=>{
-            this.field.playPractice(clip?absorbedClips(t,this.service.data.rules.ultimateHoldMs):[t])
-        })
-    }
-
     results(p:cc.Node,review:()=>void){
         const c=this.c,i=this.index,stages=this.service.data.stages,b=this.room.battle,won=b.winner===0
         const last=i===stages.length-1,next=won&&!last
-        const summary=won?last?c.clear:fmt(c.unlocked,stages[i+1].name):this.encounter.tip
-        resultReview(p,this.room,summary,n=>this.practice(p,n))
+        const summary=won?last?fmt(c.clear,stages.length):fmt(c.unlocked,stages[i+1].name):this.encounter.tip
+        text(p,summary,0,147,988,26,theme.gold,true).node.name="storyOutcome"
         if(b.rounds.length)key(p,"duelReview",uiCopy.Duel.history,-368,-222,222,review)
         key(p,"duelFinish",c.home,-126,-222,208,()=>this.leave(),"ink")
         key(p,"storyRetry",c.retry,108,-222,208,()=>this.restart(i))

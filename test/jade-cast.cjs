@@ -1,6 +1,7 @@
 // BRUSH_OUT=build/cast CAST_IDS=10001,10003,-1 CAST_MODE=clean,full node test/jade-cast.cjs
 // Omit CAST_IDS for the entire cast. Each directory contains consecutive
 // 0.jpg ... N.jpg and samples.json. The shots are already trimmed.
+const {loginPage}=require('./account-login.cjs')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {gods,god,clipFor,posesFor}=require('./jade-gods.cjs')
 const {chromium}=require('./jade-roster.cjs')
@@ -65,11 +66,11 @@ function report(actors,formation,opponent=actors.find(id=>id<0)??-1){
 // before the first cue, preserving all stage motion and contact plateaus.
 function record({mode,fps,actors}){
     const proto=name=>__require(name).default.prototype
-    const player=proto('HuntPlayback'),advance=player.advance,portrait=proto('HuntPortrait')
+    const player=proto('HuntPlayback'),advance=player.advance
     const draw=player.tick
     player.tick=function(){
         const done=draw.call(this)
-        // Keep the portrait (a separate screen child) and the damage tally.
+        // Keep the damage tally.
         // Remove the control strip and bars even during the two short fades.
         this.s.hud.root.opacity=0
         for(const actor of this.lineup)actor.gauge.node.active=actor.ready.active=false
@@ -77,21 +78,13 @@ function record({mode,fps,actors}){
     }
     const film=window.film={takes:[],started:false,done:false,pending:0,index:0,wait:'battle'}
     if(mode==='clean'){
-        proto('HuntRift').effects=player.light=portrait.wipe=()=>{}
+        proto('HuntRift').effects=player.light=()=>{}
         player.dash=function(){this.trails.length=0}
         proto('HuntFighter').showTally=function(){this.tally.node.active=false}
-        portrait.inscribe=function(){
-            this.stamp.active=false
-            for(const label of this.title)label.node.opacity=0
-        }
-        const tick=portrait.tick
-        portrait.tick=function(p){tick.call(this,p);this.wash.clear()}
     }
     player.advance=function(){
         if(!film.started){
-            const art=this.s.hud.portrait
-            if(!actors.every(id=>art.frames.has(id)))film.wait='portraits'
-            else if(actors.includes(10001)&&!(this.rift?.blade.ready&&this.rift.tip.spriteFrame&&this.rift.frames.length===4&&this.rift.halo.ready))film.wait='Shen effects'
+            if(actors.includes(10001)&&!(this.rift?.blade.ready&&this.rift.tip.spriteFrame&&this.rift.frames.length===4&&this.rift.halo.ready))film.wait='Shen effects'
             else if(this.cast&&actors.some(id=>id!==10001&&!this.cast.ready(id)))film.wait='cast stage'
             else{
                 // The gesture and effect are a single original. Both cuts retain it.
@@ -130,14 +123,13 @@ function record({mode,fps,actors}){
         const attack=pose&&artId>0&&!rain?pose.frame:-1
         const quell=pose&&artId===-1?pose.frame:-1
         const summon=pose&&artId< -1?pose.frame:-1
-        const art=s.hud.portrait
-        const opening=p.cutIn>=0&&art.root.opacity?art.frames.get(artId).indexOf(art.painting.spriteFrame):-1
+        const portrait=!!s.screen.getChildByName('inkPortrait')
         const halo=stage?.halo?.root.activeInHierarchy?stage.halo.id:0
         const t=Math.round(delta),cel=pose?.cel??-1
         const field=pose&&!rain?stage.pigment.field:null
         const guardian=field?.spirit.node.active?field.spirit.spriteFrame.getRect():null
         const palms=guardian?4*Math.floor(guardian.y/313)+Math.floor(guardian.x/313):-1
-        samples.push({n,t,cel,field:field?.frame??-1,palms,attack,ritual,quell,summon,opening,halo,ci:+p.cutIn.toFixed(3),black:p.blackout,clip:f.paper.clip,
+        samples.push({n,t,cel,field:field?.frame??-1,palms,attack,ritual,quell,summon,portrait,halo,ci:+p.cutIn.toFixed(3),black:p.blackout,clip:f.paper.clip,
             pose:f.paper.index,x:f.node.x,y:f.node.y,z:s.canvas.scaleX,vX:v.node.x,vY:v.node.y,
             angle:v.node.angle,hp:v.hp,hits:p.hits,label:v.tally.node.active?v.tally.string:'',
             tipX:pose?.tipX,tipY:pose?.tipY,actorX:pose?.x,actorY:pose?.y})
@@ -156,16 +148,10 @@ function verify({samples,e,illustrated,artId:id,animated},mode){
         assert(samples.every(s=>s.z<=samples[0].z*1.05),id+' close-up covered the board')
         assert(animated,id+' missing cel changes in wide shot')
     }
-    const opening=samples.filter((s,i)=>s.opening>=0&&s.opening!==samples[i-1]?.opening).map(s=>s.opening)
-    assert.equal(opening.length,7,id+' incomplete portrait')
-    assert.deepEqual(opening.filter(i=>i!==6),[0,1,2,3,4,5],id+' portrait out of order')
+    assert(samples.every(s=>!s.portrait&&s.ci<0),'unexpected portrait '+id)
     if(id<0){
         assert.equal(e.hero,-1)
-        assert.deepEqual(opening,god(id).order,id+' incorrect closeup')
         assert.equal(e.hits.length,god(id).beats)
-        const hold=samples.filter(s=>s.ci>=0)
-        assert(Math.abs(hold.length-fps*1.05)<=1,'incorrect giant opening length')
-        assert(hold.every(s=>s.t===hold[0].t&&s.hp===hold[0].hp),'report advanced during the giant opening')
     }
     const active=mode==='full'&&id===10001
     assert(samples.every(s=>!s.halo||active&&s.halo===id),id+' stale halo')
@@ -234,8 +220,8 @@ async function shoot(browser,actors,opponent,mode){
                 for(const child of n.children){const v=find(name,child);if(v)return v}
             }
         })
-        await page.waitForFunction(()=>castButton('loginBtn')&&__require('InkEvolution').onlineJade())
-        for(const name of ['loginBtn','turnHome','huntMenu','region'+battle.region,'tier2','huntStart']){
+        await loginPage(page)
+        for(const name of ['turnHome','huntMenu','region'+battle.region,'tier2','huntStart']){
             await page.waitForFunction(k=>!!castButton(k),name)
             if(name==='huntStart')await page.evaluate(record,{mode,fps,actors})
             const [x,y]=await page.evaluate(k=>{

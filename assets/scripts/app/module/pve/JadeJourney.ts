@@ -9,6 +9,9 @@ import {Jade,ledger,onlineJade,setProgress,turnBonuses} from "./InkEvolution"
 import {jadeCharm} from "./JadeCharm"
 import {action,claimFirst,firstReward,huntPlan,pendingBattle,refreshJade,savedHunt,startHunt} from "./JadeService"
 import {openFormation} from "./HuntFormation"
+import {ownsHero,rosterProfile,rosterRules} from "./RosterService"
+import {deployable} from "./MediumGuide"
+import {openRoster} from "./RosterPanel"
 import {openJadeRematch} from "./JadeRematch"
 
 const {ink,white,muted,jade,red,line,tint}=theme
@@ -31,7 +34,7 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
     const n=box(parent,"jadeJourneyPanel",0,0,6000,4000),c=uiCopy.JadeJourney
     n.zIndex=125
     n.addComponent(cc.BlockInputEvents)
-    surface(n,0,0,6000,4000,white,0)
+    surface(n,0,0,6000,4000,theme.panel,0)
     surface(n,-1610,0,3000,4000,deep,0)
     let page:cc.Node,busy=false,defer=false,confirm=-1
     const valid=()=>cc.isValid(n,true)&&n.activeInHierarchy
@@ -71,7 +74,7 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
         const name=(id:number)=>tables.units.find(v=>v.id===id)?.name||""
         const row=j.sets[set],p=setProgress(hero,set,grade),kit=turnBonuses(hero)
         const left=-407,right=295,party=savedHunt(),pending=pendingBattle()
-        const deployed=party.team.includes(hero),claim=first.status==="available"
+        const deployed=party.team.every(ownsHero)&&party.team.includes(hero),claim=first.status==="available"
         const edit=()=>manage(n,hero,()=>draw())
         text(page,fmt(c.title,name(hero),row.name),-369,290,422,40,white,true)
         portrait(page,hero,left,141,152)
@@ -94,7 +97,7 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
             if(item)jadeCharm(tile,0,34,75,slot,item.grade,worn?tint:theme.paper)
             else glyph(tile,"drop",0,34,48,muted)
             text(tile,pos,0,-20,82,28,ink,true)
-            text(tile,worn?c.wear:!item?c.missing:item.owner?fmt(c.other,name(item.owner)):c.free,0,-59,dx-13,22,worn?jade:!item?muted:red,true)
+            text(tile,worn?c.wear:!item?c.missing:item.owner?fmt(c.other,name(item.owner)):c.free,0,-59,dx-13,22,worn?jade:!item?muted:theme.coral,true)
         })
         const missing=slots.find(k=>p.missing.some(x=>x.slot===k))
         const gap=p.missing.length?fmt(p.needed?c.gap:c.enough,p.missing.length,p.needed):p.worn===j.slots.length?c.full:c.complete
@@ -120,6 +123,17 @@ export function showJadeJourney(parent:cc.Node,onClose:()=>void,manage:(p:cc.Nod
             GameUtils.loadScene({name:"pve",type:SCENETYPE.pve,mapId:String(book.mapId),waveId:String(book.waveId),customData:{brush}})
             return true
         })
+        if(!pending&&!party.team.every(ownsHero)){
+            const c=uiCopy.RosterCombat,signup=rosterProfile()?.signin===0
+            const count=deployable(rosterRules().pool.filter(ownsHero)).length
+            text(page,fmt(c.waiting,count,party.team.length),right,-305,710,24,red,true)
+            if(count>=party.team.length)key("journeySyncTeam",c.refresh,right,-224,430,sync,true)
+            else key("journeyRecruit",signup?c.signin:c.draw,right,-224,466,()=>{
+                close()
+                openRoster(parent,signup?"tasks":"draw")
+            },true)
+            return
+        }
         const hunt=fmt(pending?c.pending:c.again,a.regions[pending?.region??region].name,a.tiers[pending?.tier??tier].name)
         key("journeyHunt",!pending&&!deployed?uiCopy.Formation.open:hunt,right-179,-224,336,()=>{
             if(pending||deployed)launch()

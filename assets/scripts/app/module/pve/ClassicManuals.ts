@@ -5,11 +5,11 @@ import {RUNETYPE} from "../../other/FightEnum"
 import {PATHS} from "../../other/Paths"
 import {glyph} from "./BrushGlyph"
 import {routeKey} from "./BrushRoute"
-import {box,button,picture,plaque,text} from "./BrushUi"
+import {box,button,picture,plaque,text,theme} from "./BrushUi"
 import {runeText,upgradeText} from "./FerryRuneText"
 import {formatCopy,uiCopy} from "./ModuTables"
 
-const ink="#223338",red="#AD392C",teal="#285D58",ivory="#FBF6EA"
+const {ink,coral:red,jade:teal,white:ivory}=theme
 const columns=5,perPage=columns*3
 type Entry={row:RUNEDATA,state?:string}
 type Options={back?:()=>void,choose:(volume:number)=>void}|{back:()=>void,fight:FightManager}
@@ -69,7 +69,7 @@ export function openManuals(parent:cc.Node,volume:number,options:Options){
     glyph(button(layer,"manualBack",-637,296,94,88,back),"back",0,0,50,ink)
     text(layer,c.title,-475,296,221,42,ink,true)
     const lines=box(layer,"rules",0,0,1,1).addComponent(cc.Graphics)
-    lines.strokeColor=cc.color(178,137,85,150)
+    lines.strokeColor=new cc.Color().fromHEX(theme.line)
     lines.lineWidth=1.5
     for(const y of [244,-241]){lines.moveTo(-664,y);lines.lineTo(664,y)}
     lines.stroke()
@@ -92,7 +92,7 @@ export function openManuals(parent:cc.Node,volume:number,options:Options){
         const tab=(key:string,title:string,x:number,active:boolean,select:()=>void,edition=false)=>{
             const n=button(page,key,x,296,177,88,()=>{if(!active)select()})
             if(active)plaque(n,0,edition?-35:0,edition?138:172,edition?7:66,edition?"red":"jade")
-            text(n,title,0,0,149,edition?36:30,active?(edition?red:ivory):ink,true)
+            text(n,title,0,0,149,edition?36:30,active?(edition?theme.gold:ivory):theme.muted,true)
         }
         const name=volume===1?route.first:route.second
         if("choose" in options){

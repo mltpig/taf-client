@@ -1,0 +1,27 @@
+{
+  "version": "MR8",
+  "matches": 1470,
+  "mirrors": 180,
+  "empty": 30,
+  "actions": 89346,
+  "hits": 207636,
+  "zero": 22284,
+  "multi": 3560,
+  "openings": 2502,
+  "double": 102,
+  "procs": 4306,
+  "linger": 844,
+  "absorbedOnly": 0,
+  "excluded": {
+    "herb": 1198,
+    "light": 818,
+    "extinguish": 66
+  },
+  "levels": [
+    14290,
+    13910,
+    12516,
+    9134,
+    6960
+  ]
+}

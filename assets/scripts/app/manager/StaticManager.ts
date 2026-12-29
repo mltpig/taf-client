@@ -1,4 +1,5 @@
-import { installTables } from "../module/pve/ModuTables"
+import { installTables,tables } from "../module/pve/ModuTables"
+import { resetOldProgress } from "./ProgressReset"
 import {playable} from "../model/SmithRoster"
 import {ITEMTYPE} from "../other/Enum"
 import { JOBTYPE, SEASONTYPE } from "../other/FightEnum";
@@ -21,6 +22,8 @@ class StaticManager {
                 const raw = Object.create(null)
                 for (const asset of jsonAsset as cc.JsonAsset[]) raw[asset.name] = asset.json
                 installTables(raw)
+                // Both online and offline startup wait for this before PlayerManager.init.
+                resetOldProgress(cc.sys.localStorage,tables)
             } catch (error) {
                 return callback(error)
             }

@@ -5,6 +5,8 @@ import {formatCopy as fmt,uiCopy} from "./ModuTables"
 import type {Attack,Order,Round} from "./DuelService"
 import type {ShanhaiService,StoryOp} from "./ShanhaiService"
 import {openJadeJourney} from "./BrushEvolution"
+import {openRoster} from "./RosterPanel"
+import {rosterRules,rosterProfile} from "./RosterService"
 import {openDuelPractice} from "./DuelRoom"
 
 type Send=(op:StoryOp,body?:object,edit?:boolean,onHome?:()=>void)=>void
@@ -97,13 +99,13 @@ export default class StoryTeaching {
         if(!message&&!l?.paused)return false
         const action=(op:"ack"|"skip",label:string,x:number)=>{
             const n=button(hud,op==="ack"?"storyAck":"storySkip",x,-217,157,55,()=>this.send(op,{id:this.room.id}))
-            if(op==="ack")surface(n,0,0,150,48,teal,9)
+            if(op==="ack")surface(n,0,0,150,48,theme.strong,9)
             text(n,label,0,0,145,24,op==="ack"?paper:teal,true)
         }
         if(l?.paused)action("ack",c.resumeClock,381)
         if(l)action("skip",c.skip,548)
         const w=l?.paused?912:l?1070:1240
-        text(hud,message,-620+w/2,-217,w,26,l?.level==="warning"?wine:ink,true).node.name="storyHint"
+        text(hud,message,-620+w/2,-217,w,26,l?.level==="warning"?theme.coral:ink,true).node.name="storyHint"
         return true
     }
 
@@ -126,18 +128,37 @@ export default class StoryTeaching {
         const g=mark.addComponent(cc.Graphics)
         for(const width of [9,4]){
             g.lineWidth=width
-            g.strokeColor=tone(width===9?teal:paper)
+            g.strokeColor=tone(width===9?theme.strong:paper)
             g.moveTo(a.x,a.y)
             g.lineTo(b.x,b.y)
             g.stroke()
         }
-        const chip=surface(mark,(a.x+b.x)/2,(a.y+b.y)/2+28,149,44,teal,12)
+        const chip=surface(mark,(a.x+b.x)/2,(a.y+b.y)/2+28,149,44,theme.strong,12)
         text(chip,this.c.guardLine,0,0,140,25,paper,true)
         cc.tween(mark).delay(.78).to(.24,{opacity:0}).call(()=>mark.destroy()).start()
     }
 
     detour(panel:cc.Node){
         const d=this.service.data.detour,c=this.c
+        const rules=rosterRules(),owner=rosterProfile()
+        if(!d&&this.room.equipped&&this.room.battle.winner!==0){
+            const action=(name:string,label:string,x:number,open:()=>void)=>{
+                const n=button(panel,name,x,-322,308,66,()=>this.send("leave",{id:this.room.id},false,open))
+                surface(n,0,0,300,60,theme.tint,12)
+                text(n,label,0,0,284,26,teal,true)
+            }
+            action("storyTrain",c.train,-166,()=>openRoster(this.root,"heroes"))
+            action("storyHunt",c.hunt,166,()=>openJadeJourney(this.root))
+            return
+        }
+        if(!d&&rules&&owner&&this.room.battle.winner===0&&this.room.stage+1===rules.firstStage&&owner.draws===0){
+            const b=button(panel,"storyRecruit",0,-322,564,66,()=>{
+                this.send("leave",{id:this.room.id},false,()=>openRoster(this.root,"draw"))
+            })
+            surface(b,0,0,556,60,theme.tint,12)
+            text(b,fmt(uiCopy.RosterCombat.gift,rules.firstTickets),0,0,536,27,teal,true)
+            return
+        }
         if(!d||!c[d.copy])return
         const arena=d.entry==="arena"
         const open=arena?openDuelPractice:d.entry==="jade"?openJadeJourney:undefined

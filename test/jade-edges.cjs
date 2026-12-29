@@ -65,9 +65,82 @@ function checkCast(id,film){
     return new Set(poses)
 }
 
-// Preserve the original rigid prop lengths for every existing attack.
+// Hand-inked prop spans can change with foreshortening and the position
+// of the guide hand. Check the actual paint and the held-to-empty handoff.
+const spans={
+    rain:[104,106],hammer:[87,89],fist:[6,14],lance:[51,80],
+    halberd:[55,76],sheath:[16,73],arrow:[5,68],needle:[22,24],wheel:[20,22],seal:[13,16]
+}
+const launches=new Set(['arrow','needle','wheel','seal'])
+// These two objects are cut rigidly from the neutral drawing. The others
+// use the same painted hand / emitting triangles as the existing ritual.
+const rods={spear:Math.hypot(3,56),brush:Math.hypot(55,64)}
+const stages=require('../assets/resources/json/modu_stage.json')[0].normalFrames
+let normals=0,ordinary=0
+function checkNormal({art,id,routine},film){
+    const images=[],drawn=new Set(),strikes=new Set()
+    for(const name of routine){
+        const phases=[0,1,2].map(i=>film.clips[name+i]),ids=phases.flat()
+        assert.deepEqual(phases.map(a=>a.length),stages,name)
+        assert.equal(ids[0],film.clips.breath[0],name+' changed costume on entry')
+        assert.equal(ids.at(-1),film.clips.breath[0],name+' changed costume on exit')
+        const before=film.frames[phases[0].at(-1)],hit=film.frames[phases[1][0]]
+        assert(!strikes.has(phases[1][0]),name+' reused the previous contact')
+        strikes.add(phases[1][0])
+        assert(new Set(ids).size>=ids.length-3,name+' repetitive attack')
+        assert.equal(phases[1].at(-1),phases[2][0],name+' broken follow-through')
+        if(launches.has(art)){
+            assert.notEqual(phases[0].at(-1),phases[1][0],name+' prop never leaves the hand')
+            for(let j=7;j<11;j++){
+                const k=j%2?5:6
+                assert(Math.abs(before[j]-before[k]-hit[j]+hit[k])<.02,name+' jump on release')
+            }
+        }else assert.equal(phases[0].at(-1),phases[1][0],name+' gap before contact')
+        if(spans[art]&&!launches.has(art)){
+            assert(Math.abs((hit[6]-hit[10])/film.height-.55)<.01,name+' strike height')
+            assert(hit[9]-hit[5]>.4*film.height,name+' short strike')
+        }
+        for(const [n,i] of ids.entries()){
+            const [p,x,y,w,h,px,py,gx,gy,tx,ty]=film.frames[i]
+            if(n===0||n===ids.length-1)continue
+            assert(!film.clips.breath.includes(i),name+' placeholder idle at '+n)
+            assert([px,py,gx,gy,tx,ty].every(Number.isFinite),name+' missing pin '+n)
+            const span=Math.hypot(tx-gx,ty-gy)
+            if(spans[art]){
+                const [lo,hi]=spans[art]
+                assert(span>=lo&&span<=hi,name+' painted span '+span)
+            }else if(rods[art]){
+                assert(Math.abs(span-rods[art])<.02,name+' bent shaft')
+            }else{
+                const [,,,,,,,u,v,a,b]=film.frames[film.clips.ritual[0]]
+                const length=Math.hypot(a-u,b-v)
+                // The plucking hand travels along the strings. The other
+                // emitters only move by the flex of a hand or a short chain.
+                if(art==='lute')assert(span>=length*.65&&span<length*1.6,name+' off strings')
+                else assert(Math.abs(span-length)<2,name+' changed painted prop span '+span)
+            }
+            drawn.add(i)
+            const page=images[p]??=PNG.sync.read(fs.readFileSync('assets/resources/inkFilms/'+id+'_'+p+'.png'))
+            function near(u,v,r){
+                for(let a=Math.max(0,Math.floor(u-r));a<Math.min(w,u+r);a++)
+                    for(let b=Math.max(0,Math.floor(v-r));b<Math.min(h,v+r);b++)
+                        if(page.data[4*((b+y)*page.width+a+x)+3]>30)return true
+                return false
+            }
+            assert(near(gx,gy,2),name+' grip off drawing '+n)
+            if(!launches.has(art))assert(near(tx,ty,3),name+' tip off drawing '+n)
+            else if(n===stages[0]-1)assert(near(tx,ty,art==='wheel'?9:4),name+' missing loaded prop')
+        }
+        normals++
+        ordinary+=ids.length
+    }
+    return drawn
+}
+
+// Keep the rigid prop test for all unmodified attacks and original costumes.
 let checked=0,rituals=0
-for(const {id,folio,routine,finisher} of styles){
+for(const style of styles){
+    const {id,folio,routine,finisher}=style
     const film=require('../assets/resources/inkFilms/'+id+'.json')
     const sizes=id>0?lengths.get(roster[id].costume||id).slice():[]
     for(const kind of [folio,id===-1&&enemies.find(e=>-e.id===id)?.skin].filter(Boolean)){
@@ -80,9 +153,51 @@ for(const {id,folio,routine,finisher} of styles){
     }
     const newlyBaked=checkCast(id,film)
     rituals+=film.clips[clipFor(id)].length
+    if(film.edition==='ink12'){
+        // Whole poses use perspective and hand changes. The source of truth
+        // for the painted grip and edge is the registered drawing itself.
+        assert(id>0&&require('../scripts/cast12/marks.json')[id])
+        const used=new Set(),paint=[]
+        for(const index of film.frames.keys()){
+            const [p,x,y,w,h,,,gx,gy,tx,ty]=film.frames[index]
+            const img=paint[p]??=PNG.sync.read(fs.readFileSync('assets/resources/inkFilms/'+id+'_'+p+'.png'))
+            for(const [u,v] of [[gx,gy],[tx,ty]]){
+                assert(Number.isInteger(u)&&u>=0&&u<w&&Number.isInteger(v)&&v>=0&&v<h,id+' invalid point '+index)
+                assert(img.data[4*((y+v)*img.width+x+u)+3]>60,id+' registration off paint '+index)
+            }
+        }
+        for(const key of routine){
+            const [a,b,c]=[0,1,2].map(i=>film.clips[key+i])
+            assert.deepEqual([a.length,b.length,c.length],stages)
+            assert.equal(a[0],film.clips.breath[0])
+            assert.equal(c.at(-1),a[0])
+            assert.equal(a.at(-1)!==b[0],launches.has(style.art),key+' release')
+            assert.equal(b.at(-1),c[0])
+            const frames=a.slice(1).concat(b,c.slice(0,-1))
+            const drawings=new Set(frames)
+            assert.equal(drawings.size,8,key+' requires eight attack drawings')
+            for(const j of drawings){
+                assert(!film.clips.breath.includes(j)&&!used.has(j),key+' reused idle or another attack')
+                used.add(j)
+            }
+            const [,,,,,px,py,,,tx,ty]=film.frames[b[0]]
+            assert(tx>px,key+' release behind actor')
+            if(['rain','hammer','lance','halberd','sheath','fist'].includes(style.art)){
+                assert((tx-px)/film.height>.35,key+' insufficient reach')
+                assert(Math.abs((py-ty)/film.height-.56)<.24,key+' strike outside torso')
+            }
+            normals++
+            ordinary+=a.length+b.length+c.length
+        }
+        continue
+    }
     if(id< -1)continue
+    const drawn=id>0?checkNormal(style,film):new Set()
+    for(const i of drawn)newlyBaked.add(i)
     for(const [name,frames] of Object.entries(film.clips)){
-        if(name!=='ritual')for(const i of frames)newlyBaked.delete(i)
+        if(name==='ritual')continue
+        const regular=routine.some(k=>[k+'0',k+'1',k+'2'].includes(name))
+        for(const i of frames)if(!regular||!drawn.has(i))newlyBaked.delete(i)
     }
     for(const [index,frame] of film.frames.entries()){
         if(newlyBaked.has(index))continue
@@ -96,3 +211,5 @@ for(const {id,folio,routine,finisher} of styles){
     }
 }
 console.log('Verified',props,'source prop vectors,',checked,'rigid weapon spans and',rituals,'casting poses.')
+
+console.log('Verified',normals,'hero attacks with',ordinary,'exposures.')

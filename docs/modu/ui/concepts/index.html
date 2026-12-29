@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>墨渡 · 小妖修仙｜五款大厅设计</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffce83;--dim:#b9b4ad;--line:#ffffff20}
+body{margin:0;background:#121315;color:#f7f4ed;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1660px;width:94%;margin:auto;padding:22px 0 30px}
+header,nav,figcaption,.meta,.title,.caption,footer{display:flex;align-items:center;gap:14px}
+header,figcaption,footer{justify-content:space-between}
+header{margin-bottom:20px}
+h1,h2,p,figure{margin:0}
+h1{font-size:22px;letter-spacing:.04em}
+h2{font-size:24px}
+header small,footer{font-size:13px;color:var(--dim)}
+nav{gap:2px;padding:4px;border-radius:12px;background:#232528}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:none;padding:0;line-height:1.4}
+nav button{color:var(--dim);font-weight:600;border-radius:8px;padding:8px 16px;font-size:14px}
+nav button[aria-pressed=true]{background:#f1dfbc;color:#241f18}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#deck{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+figure{min-width:0}
+figure>a{display:block;cursor:zoom-in}
+img{width:100%;aspect-ratio:1672/941;object-fit:contain;display:block;border-radius:12px}
+body:not(.compare) figure{width:100%;max-width:max(760px,calc((100svh - 300px) * 1.777));margin:auto}
+figcaption{padding-top:13px;align-items:flex-start}
+.caption{flex-wrap:wrap;gap:0 16px}
+p{color:var(--dim);font-size:15px}
+.meta{flex:none;gap:10px}
+.index{color:var(--gold);font-size:14px;letter-spacing:.09em;font-weight:700;font-variant-numeric:tabular-nums}
+.full{font-size:14px;text-decoration:none;color:#f1dfbc;white-space:nowrap;padding:5px 0}
+.full:hover{text-decoration:underline}
+#choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.25vw,20px);max-width:1120px;margin:22px auto 0}
+#choices button{border:2px solid transparent;background:#212326;border-radius:10px;overflow:hidden;color:#ddd8ce;text-align:center;transition:background .16s}
+#choices button[aria-pressed=true]{border-color:var(--gold);background:#3a3026;color:#ffdda7}
+#choices button:hover{background:#373431}
+#choices img{border-radius:7px 7px 0 0;aspect-ratio:2.5;object-fit:cover}
+#choices span{display:block;padding:7px 1px;font-size:14px;font-weight:600}
+#choices b{font-variant-numeric:tabular-nums;color:var(--gold);margin-right:8px}
+footer{padding-top:12px;border-top:1px solid var(--line);margin:20px auto 0;flex-wrap:wrap;gap:5px}
+.compare #deck{grid-template-columns:1fr 1fr;gap:20px}
+.compare figure{padding:6px;border-radius:17px;border:2px solid transparent}
+.compare .active{border-color:var(--gold)}
+.compare figcaption{padding:12px 6px 4px}
+.compare h2{font-size:20px}
+.compare p{width:100%}
+.adjust{display:none}
+.compare .adjust{display:inline-flex;border-radius:6px;color:#fbdea6;background:#34302a;padding:6px 10px;font-size:13px}
+.compare .active .adjust{background:var(--gold);color:#1c1e22}
+@media(max-width:920px){
+  body:not(.compare) figure{max-width:none}
+  .compare #deck{grid-template-columns:1fr;gap:6px}
+  .compare figure img{max-height:34svh}
+  .caption{display:block}
+  .title small{display:none}
+  h1{font-size:18px} h2{font-size:20px}
+  main{padding-top:14px}header{margin-bottom:14px}
+  #choices b{display:block;margin:0}
+  #choices span{font-size:12px}
+}
+@media(max-width:580px){
+  main{width:95%}header{gap:4px}h1{font-size:16px;letter-spacing:0}
+  nav button{font-size:12px;padding:7px 9px}
+  #choices{gap:4px;margin-top:14px}
+  #choices span{font-size:11px}
+  #choices img{aspect-ratio:1.2}
+  figcaption{gap:5px}.caption p{font-size:13px;margin-top:4px}
+  .meta{gap:6px}h2,.compare h2{font-size:18px}
+  footer{font-size:12px}.keys{display:none}
+  .compare .adjust{font-size:12px;padding:4px 6px}
+  .compare figcaption{padding:6px 2px 0}
+}
+</style>
+<main>
+<header>
+  <div class="title"><h1>墨渡 · 小妖修仙</h1><small>第 1 阵　青丘迷阵　／　大厅概念图</small></div>
+  <nav aria-label="查看方式">
+    <button id="single" type="button">单张</button>
+    <button id="pair" type="button">并排对比</button>
+  </nav>
+</header>
+<section id="deck" aria-live="polite" aria-label="大厅设计"></section>
+<section id="choices" aria-label="五款方案"></section>
+<footer><span id="tip"></span><span class="keys">按 1–5 或 ← → 切换　·　点击大图查看原图</span></footer>
+</main>
+<script>
+const works=[
+  ['灵果小院','小熊猫和九尾狐争灵果。左侧选玩法，底部布阵，院子中央留给小妖修炼。'],
+  ['百妖灯市','四个摊位对应四种玩法。糖葫芦和小妖摊主让大厅像一条能逛的仙街。'],
+  ['葫芦丹房','九尾狐从丹炉里蹦出来。右侧木柜把选关、换阵和开战放在一起。'],
+  ['灵兽擂台','木剑对上狐爪，观众在台下助威。五名侠客紧挨开战按钮，方便临战换人。'],
+  ['星铃仙宫','小熊猫御剑送铃，九尾狐踏光而来。左右各挂两枚玉牌，阵容围着星盘展开。']
+]
+const deck=document.querySelector('#deck'),choices=document.querySelector('#choices')
+const single=document.querySelector('#single'),pair=document.querySelector('#pair')
+const num=i=>String(i+1).padStart(2,'0')
+const src=i=>num(i)+'.png'
+const labels=['左图','右图']
+let both=false,slot=0,shown=[0,3]
+const thumbs=works.map(([name],i)=>{
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.innerHTML='<img src="'+src(i)+'" alt=""><span><b>'+num(i)+'</b>'+name+'</span>'
+  btn.onclick=()=>select(i)
+  choices.append(btn)
+  return btn
+})
+function render(){
+  document.body.classList.toggle('compare',both)
+  single.setAttribute('aria-pressed',String(!both))
+  pair.setAttribute('aria-pressed',String(both))
+  deck.replaceChildren()
+  shown.slice(0,both?2:1).forEach((i,j)=>{
+    const [name,describe]=works[i]
+    const figure=document.createElement('figure')
+    if(slot===j)figure.className='active'
+    const label=matchMedia('(max-width:920px)').matches?['上图','下图'][j]:labels[j]
+    figure.innerHTML='<a target="_blank" rel="noopener" href="'+src(i)+'"><img src="'+src(i)+'" alt="墨渡 · '+name+'大厅原图"></a>'+
+      '<figcaption><div class="caption"><div class="meta"><span class="index">'+num(i)+'</span><h2>'+name+'</h2>'+
+      '<button type="button" class="adjust" aria-pressed="'+(slot===j)+'">'+(slot===j?'正在选':'切换到')+label+'</button></div><p>'+describe+'</p></div>'+
+      '<a target="_blank" rel="noopener" class="full" href="'+src(i)+'">原图 ↗</a></figcaption>'
+    figure.querySelector('button').onclick=()=>{slot=j;render()}
+    deck.append(figure)
+  })
+  thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shown[slot])))
+  document.querySelector('#tip').textContent=both?'先选要替换的图，再点下方缩略图。':'五版均为设计稿，切换方案不会改变游戏。'
+  const hash='#'+shown.slice(0,both?2:1).map(num).join('-')
+  if(location.hash!==hash)history.replaceState(null,'',hash)
+}
+function select(i){
+  if(shown[1-slot]===i)shown.reverse()
+  else shown[slot]=i
+  render()
+}
+single.onclick=()=>{if(slot)shown.reverse();both=false;slot=0;render()}
+pair.onclick=()=>{both=true;slot=1;render()}
+function read(){
+  const ids=location.hash.slice(1).split('-').map(x=>Number(x)-1).filter(i=>!!works[i])
+  both=ids.length===2&&ids[0]!==ids[1]
+  shown=both?ids:[ids[0]??0,ids[0]===3?0:3]
+  slot=both?1:0
+  render()
+}
+window.addEventListener('hashchange',read)
+window.addEventListener('resize',()=>{if(both)render()})
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(/^[1-5]$/.test(e.key))select(Number(e.key)-1)
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault()
+    select((shown[slot]+(e.key==='ArrowRight'?1:4))%5)
+  }
+})
+read()
+</script>
+</html>

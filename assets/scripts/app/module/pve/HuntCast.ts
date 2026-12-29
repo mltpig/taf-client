@@ -30,10 +30,10 @@ export default class HuntCast {
         actor.node.opacity=0
         this.pigment.draw(s,total,dir,fade,actor.foot,target.foot,actor.height,id>0?172:155)
         const body=target.node
-        if(target.artId<0||target.miss){
-            // Keep the boss's live flinch and fall between the ground wash
-            // and the stroke. An avoided cast keeps the live hero, too:
-            // the substitute reaction sheet depicts a landed blow.
+        const falling=target.hp<=0&&target.paper.illustrated
+        if(target.artId<0||target.miss||falling){
+            // The four reaction drawings end in a guard.
+            // Keep the live fall, dodge or boss between the wash and stroke.
             this.pigment.receiver.active=false
             body.zIndex=this.pigment.receiver.zIndex
         }else{

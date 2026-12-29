@@ -1,5 +1,6 @@
 // JADE_API=http://127.0.0.1:19104/api/v1 node test/jade-rematch.cjs
 // Set BRUSH_URL to an isolated Web Mobile build for both phone sizes.
+const {freshAccount,loginPage}=require('./account-login.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
@@ -33,8 +34,9 @@ function load(name,imports){
 const imports={
     '../../net/CloudCommand':{request},
     '../../manager/PlayerManager':{default:{isOutLine:false}},
-    './ModuTables':{tables:{units:require('../assets/resources/json/modu_units.json')}}
+    './ModuTables':require('../scripts/load-modu.cjs')
 }
+imports['./MediumActions']=load('MediumActions',imports)
 const duel=load('DuelService',imports)
 const {JadeRematchService}=load('JadeRematchService',{...imports,'./DuelService':duel})
 const pass=({id,battle})=>({id,round:battle.round,skill:0,target:0})
@@ -61,21 +63,21 @@ async function clearThrough(count){
     return story
 }
 async function setup(){
-    const login=await request('login')
+    const account=freshAccount()
+    const login=await request('login',{account})
     token=login.token
     const service=new JadeRematchService()
     await service.send('profile')
     assert.deepEqual(service.data.stages,[])
     assert.deepEqual(service.data.difficulty,[])
     await assert.rejects(service.send('start',{stage:0}),{status:409})
-    const {first:{rule:f},profile:{loadout}}=await request('jade/profile')
+    const story=await clearThrough(2)
+    const {first:{rule:f},profile:{loadout}}=await require('./jade-recruit.cjs')(request)
     const fit=()=>request('jade/action',{requestId:id(),op:'fit',set:f.set,id:f.hero})
     await fit()
     const {battle}=await request('jade/start',{requestId:id(),region:f.region,tier:f.tier,loadoutRev:loadout.rev})
     assert(battle.win)
-    const ready=Date.now()+battle.durationMs+100
-    const story=await clearThrough(2)
-    await new Promise(done=>setTimeout(done,Math.max(0,ready-Date.now())))
+    await new Promise(done=>setTimeout(done,battle.durationMs+100))
     await request('jade/finish',{battleId:battle.id})
     const {profile,bonuses}=await fit()
     assert(!!bonuses[f.hero].effects.length)
@@ -89,7 +91,9 @@ async function setup(){
     lost=true
     await assert.rejects(service.send('order',pass(room)),/lost response/)
     assert.equal(service.data.room.battle.round,1)
-    token=(await request('login',{guestKey:login.guestKey})).token
+    const resumed=await request('login',{account})
+    assert.equal(resumed.uid,login.uid)
+    token=resumed.token
     const rejoin=new JadeRematchService()
     await rejoin.send('profile')
     assert.equal(rejoin.data.room.id,room.id)
@@ -100,8 +104,11 @@ async function setup(){
     assert.equal(win.dust,win.rewardDust)
     assert.equal(first,win.room.battle.rounds.length)
     assert(hits(win).length>0)
-    // The ordinary unified-stat validator must reject these same extra hits.
+    // Unmarked legacy campaign rooms must still reject extra hits.
     assert.throws(()=>duel.checkDuel(win,undefined,win.stages[1].foes),/hit/)
+    const campaign=structuredClone(win)
+    campaign.room.equipped=true
+    duel.checkDuel(campaign,undefined,win.stages[1].foes)
     const corrupt=structuredClone(win)
     hits(corrupt)[0].damage++
     assert.throws(()=>duel.checkDuel(corrupt,undefined,win.stages[1].foes,'jadeRematch'),/hit/)
@@ -115,10 +122,10 @@ async function setup(){
     const now=await request('story/profile')
     for(const key of ['rev','best','formation','stage'])assert.deepEqual(now[key],story[key])
     console.log('Jade rematch API passed',{first,bonus:win.dust,hits:hits(win).length,damage:hits(win).reduce((a,h)=>a+h.damage,0)})
-    return {guestKey:login.guestKey,dust,rewardDust:win.rewardDust}
+    return {account,uid:login.uid,dust,rewardDust:win.rewardDust}
 }
 
-async function web({guestKey,dust,rewardDust},url){
+async function web({account,uid,dust,rewardDust},url){
     const {chromium}=require('./jade-roster.cjs')
     const out=process.env.BRUSH_OUT||'/tmp/jade-rematch'
     fs.mkdirSync(out,{recursive:true})
@@ -133,14 +140,13 @@ async function web({guestKey,dust,rewardDust},url){
             if(r.url().startsWith(api+'/story/')&&!r.url().endsWith('/profile'))foreign.push(r.url().split('/').pop())
         })
         await page.route('**/*',r=>r.request().url().startsWith(api+'/')||r.request().url().startsWith(url)?r.continue():r.abort())
-        await page.addInitScript(({api,guestKey})=>{
-            localStorage.setItem('due.guestKey.'+api,guestKey)
+        await page.addInitScript(()=>{
             window.find=function find(name,n=cc.find('Canvas')){
                 if(!n?.activeInHierarchy)return
                 if(n.name===name)return n
                 for(const child of n.children){const match=find(name,child);if(match)return match}
             }
-        },{api,guestKey})
+        })
         const wait=async k=>{
             try{await page.waitForFunction(k=>!!find(k),k)}
             catch(e){throw Error('missing '+k+' '+errors.join(' / '))}
@@ -166,7 +172,7 @@ async function web({guestKey,dust,rewardDust},url){
         try{
             await page.goto(url)
             await page.waitForFunction(()=>window.cc&&cc.find&&window.__require&&find('loginBtn')&&
-                __require('InkEvolution').onlineJade()&&__require('AssetManager').default.getPrefab('awardPanel'))
+                __require('AssetManager').default.getPrefab('awardPanel'))
             assert.equal(await page.evaluate(()=>__require('CloudCommand').apiBase),api)
             // Observe each contact immediately after the real renderer
             // applies it, before the next round's full state can mask skips.
@@ -186,7 +192,8 @@ async function web({guestKey,dust,rewardDust},url){
                     return play.apply(this,args)
                 }
             })
-            for(const k of ['loginBtn','turnHome','inkMenuBtn','jadeJourney','jadeRematch'])await tap(k)
+            await loginPage(page,{account,uid})
+            for(const k of ['turnHome','inkMenuBtn','jadeJourney','jadeRematch'])await tap(k)
             await wait('rematchStage1')
             assert(!await page.evaluate(()=>!!find('rematchStage2')))
             await shot('map-667')

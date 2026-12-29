@@ -16,8 +16,24 @@ async function sample(){
     const {box,picture}=__require('BrushUi')
     const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
     const check=(v,msg)=>{if(!v)throw Error(msg)}
-    const heroes=[...tables.units].sort((a,b)=>a.id-b.id)
+    // This suite checks Shen's blade and the 18 shared painted sheets.
+    const {fields}=__require('HuntSheets')
+    const heroes=tables.units.filter(u=>u.id===10001||fields[u.id]).sort((a,b)=>a.id-b.id)
     check(heroes.length===19&&new Set(heroes.map(u=>u.id)).size===19,'Expected the 19-hero cast')
+    // A saved opt-in must not restore the control, including after returning
+    // from room entry. This uses the same lobby and buttons as an online room.
+    localStorage.setItem('modu.duel.illustrations.1','on')
+    const lobby=box(cc.find('Canvas'),'lobbyTest',0,0,1440,720),noop=()=>{}
+    try{
+        const profile={rules:{},formation:{team:heroes.slice(0,5).map(v=>v.id)}}
+        __require('DuelPages').lobby(lobby,profile,'123456',noop,noop,noop,noop,noop,{})
+        const desk=lobby.getChildByName('duelDesk')
+        check(!lobby.getChildByName('duelPortraits'),'legacy portrait control')
+        desk.getChildByName('duelJoin').emit('click')
+        check(!desk.active,'room keypad did not open')
+        lobby.getChildByName('duelKeypad').getChildByName('duelJoinBack').emit('click')
+        check(desk.active&&lobby.getChildByName('duelHelp').active&&!lobby.getChildByName('duelPortraits'),'failed to restore lobby')
+    }finally{lobby.destroy()}
     const report={mode:'Cocos DuelStage fixtures, offline playback only',casts:[],outcomes:[],interruptions:[],slowFrames:[],shots:[]}
     const page=box(cc.find('Canvas'),'stageTest',0,0,1280,720)
     page.zIndex=30000
@@ -53,13 +69,13 @@ async function sample(){
     async function exercise(team,side){
         const start=makeTeam(team)
         await preparePaper(team.map(u=>u.id),[])
-        const stage=new Stage(page,start,side,100,()=>{},{},side===0)
+        const stage=new Stage(page,start,side,100,()=>{})
         // Only this stage is stepped by hand. Canvas drawing, resources and
         // other Cocos components continue ticking on the real director.
         stage.fx.unschedule(stage.tick)
         const ink=stage.pigment,field=ink.field,rift=stage.rift
         const shen=team.some(u=>u.id===10001)
-        const ready=()=>stage.atlases.length===2&&(side===1||stage.portrait.frames.size===team.length)&&(!shen||rift?.blade.ready&&
+        const ready=()=>stage.atlases.length===2&&(!shen||rift?.blade.ready&&
             rift.tip.spriteFrame?.textureLoaded()&&rift.frames.length===4&&rift.halo.ready)
         let context='side '+side
         const expect=(v,msg)=>check(v,context+' @ '+stage.now+' ms: '+msg)
@@ -68,7 +84,7 @@ async function sample(){
             expect(!ink.node.active&&!ink.receiver.active&&layers.every(v=>!v.node.active),'paint still visible')
             expect(!rift?.root.active&&!rift?.flare.active,'sword tide still visible')
             expect(!stage.title.node.active,'stale move title')
-            expect(!stage.portrait?.root.active,'stale portrait')
+            expect(!page.getChildByName('inkPortrait'),'stale portrait')
         }
         function sync(){
             stage.sync(start)
@@ -91,12 +107,7 @@ async function sample(){
             while(!done){
                 stage.tick(.025)
                 elapsed+=25
-                if(side===0&&full&&elapsed===250){
-                    const photo=stage.portrait
-                    expect(photo.root.active&&photo.painting.node.scaleX*face>0&&
-                        photo.frames.get(id).includes(photo.painting.spriteFrame),'wrong optional portrait')
-                    if(hero===-10001)await shot('portrait-right-10001')
-                }
+                expect(!page.getChildByName('inkPortrait'),'skill portrait mounted during battle')
                 expect(elapsed<=round.playbackMs+1000,'clock failed to finish')
                 if(full&&id!==10001&&ink.node.active)cells.add(ink.frame)
                 if(full&&id===10001&&rift.root.active)cells.add(rift.blade.seated.index)
@@ -109,7 +120,7 @@ async function sample(){
                 if(before===i)continue
                 const label=victim.tally
                 tally=label.string
-                expect(label.node.activeInHierarchy&&label.node.opacity>0&&!stage.portrait?.root.active,'hidden tally')
+                expect(label.node.activeInHierarchy&&label.node.opacity>0,'hidden tally')
                 for(const flag of labels){
                     const word=uiCopy.Duel[flag]
                     expect(word&&tally.includes(word),'missing '+flag+' in '+tally)

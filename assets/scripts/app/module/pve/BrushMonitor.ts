@@ -1,5 +1,5 @@
 import {OPENING_TTK} from "./BrushBalance"
-import {art, box, picture, text} from "./BrushUi"
+import {art, box, picture, text, theme} from "./BrushUi"
 
 // All values come from the battle clock. A negative measurement means
 // "not observed", whereas a zero rate is a valid observation.
@@ -23,7 +23,7 @@ export interface MeterData {
 }
 
 const w=494, h=352, tab=236, bar=64
-const gold="#FFDA93", ivory="#FFF6D8", pine="#10504B", ink="#382719", red="#9A261A"
+const {gold,white:ivory,jade:pine,ink,coral:red}=theme
 const stages="一二三四五六"
 const valid=(n:number)=>Number.isFinite(n)&&n>=0
 const pad=(n:number)=>n<10?"0"+n:String(n)
@@ -94,7 +94,7 @@ export default class BrushMonitor {
         text(n,"预设波强",-151,57,160,24,pine,true)
         this.graph=box(n,"monitorWaveform",78,48,1,1).addComponent(cc.Graphics)
         const rule=box(n,"rules",0,0,1,1).addComponent(cc.Graphics)
-        rule.fillColor=cc.color(106,65,31,90)
+        rule.fillColor=cc.color(237,193,129,110)
         for(const y of [27,-51,-95])rule.rect(-227,y,454,1.5)
         for(const x of [-80,80])rule.rect(x,-41,1.4,59)
         rule.fill()
@@ -173,12 +173,12 @@ export default class BrushMonitor {
         if(!pressure.length)return
         const dx=300/pressure.length
         if(phase>=1&&phase<=6){
-            g.fillColor=cc.color(128,54,25,34)
+            g.fillColor=cc.color(255,152,128,44)
             g.rect(-150+(phase-1)*50,-9,50,85)
             g.fill()
         }
         g.lineWidth=1.4
-        g.strokeColor=cc.color(93,71,28,101)
+        g.strokeColor=cc.color(237,193,129,110)
         for(let i=0;i<=6;i++){
             const x=-150+i*50
             g.moveTo(x,-9);g.lineTo(x,76)
@@ -186,19 +186,19 @@ export default class BrushMonitor {
         g.moveTo(-150,-9);g.lineTo(150,-9);g.stroke()
         const x=(i:number)=>-150+(i+.5)*dx
         const y=(i:number)=>Math.max(0,Math.min(1.5,pressure[i]))*50-7
-        g.fillColor=cc.color(25,100,88,60)
+        g.fillColor=cc.color(133,225,203,60)
         g.moveTo(x(0),-9)
         for(let i=0;i<pressure.length;i++)g.lineTo(x(i),y(i))
         g.lineTo(x(pressure.length-1),-9)
         g.close();g.fill()
         g.lineWidth=4
-        g.strokeColor=cc.color(18,87,81)
+        g.strokeColor=colors[pine]
         g.moveTo(x(0),y(0))
         for(let i=1;i<pressure.length;i++)g.lineTo(x(i),y(i))
         g.stroke()
         if(wave>0&&wave<=pressure.length){
             const i=wave-1
-            g.fillColor=cc.color(163,37,19)
+            g.fillColor=colors[red]
             g.circle(x(i),y(i),7);g.fill()
         }
     }

@@ -22,11 +22,24 @@ async function run(browser) {
         window.battle=()=>M('GameManager').getFM()?.brush
         window.checkRoster=()=>{
             const s=battle()
-            const rigs=s.canvas.getComponentsInChildren(dragonBones.ArmatureDisplay)
-                .filter(d=>d.node.activeInHierarchy&&/^h\d+$/.test(d.armatureName))
-            if(rigs.length!==s.heroes.length||s.heroes.some(h=>
-                rigs.filter(d=>d.armatureName==='h'+__require('SmithRoster').costumeId(+h.pid)&&d.node.isChildOf(h.node)).length!==1))
-                throw Error('unexpected hero rigs '+rigs.map(d=>d.armatureName).join(','))
+            const rigs=s.canvas.getComponentsInChildren(M('TowerFigure')).filter(g=>g.enabledInHierarchy)
+            if(rigs.length!==s.heroes.length||s.canvas.getComponentsInChildren(dragonBones.ArmatureDisplay)
+                .some(d=>d.node.activeInHierarchy&&/^h\d+$/.test(d.armatureName)))
+                throw Error('unexpected hero rigs '+rigs.length)
+            for(const h of s.heroes){
+                const g=h.cast.tower,p=g?.paper,id=+h.pid
+                const rig=cc.find('headIcon/inkRig',h.node)
+                if(h.cast.gesture||!rigs.includes(g)||g.node!==rig||!p?.illustrated||p.film.id!==id||
+                    p.node!==rig.getChildByName('hero'+id)||!p.sprite.enabledInHierarchy||
+                    !p.sprite.spriteFrame?.textureLoaded()||rig.children.filter(c=>c.activeInHierarchy).length!==1)
+                    throw Error('unexpected hero body '+id)
+                // InkTerrace compensates for the board's perspective on the
+                // parent. Measure the final drawing in screen coordinates.
+                const point=(x,y)=>p.node.convertToWorldSpaceAR(cc.v2(x,y)),base=point(0,0)
+                const length=q=>Math.hypot((q.x-base.x)*cc.view.getScaleX(),(q.y-base.y)*cc.view.getScaleY())
+                const ratio=length(point(100,0))/length(point(0,100))
+                if(!(Math.abs(ratio-1)<.005))throw Error('stretched hero '+id+' '+ratio)
+            }
             if(s.canvas.getChildByName('brushEcho'))throw Error('unexpected player copy')
         }
         const units=M('UnitManager')
@@ -62,12 +75,17 @@ async function run(browser) {
         },{chapter,team})
         await page.waitForFunction(chapter=>cc.director.getScene()?.name==='pve' &&
             battle()?.plan?.chapter===chapter && !!battle().hud,chapter)
-        const lineup=await page.evaluate(()=>{
+        await page.evaluate(()=>{
             const s=battle()
             window.trace={}
             if(s.shadows||s.echoCast||s.place)throw Error('player copy controls still present')
             // This isolated launcher probe brings all four arrivals forward.
             s.deploy(6)
+        })
+        await page.waitForFunction(()=>battle().heroes.length===4&&battle().heroes.every(h=>
+            h.cast.tower?.paper?.sprite?.spriteFrame?.textureLoaded()))
+        const lineup=await page.evaluate(()=>{
+            const s=battle()
             s.startFight()
             if(!s.started)throw Error('startFight blocked')
             // Keep the first real spawn alive through all four heroes' cast animations.

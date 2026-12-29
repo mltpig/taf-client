@@ -1,0 +1,8 @@
+mirror 1 [{"x":577.8666666666667,"y":311.7708333333333},{"x":577.8666666666667,"y":311.7708333333333},{"x":530.0354166666667,"y":324.2},{"x":532.9791666666666,"y":305.8179166666667}]
+mirror 0 [{"x":702.1333333333333,"y":311.7708333333333},{"x":702.1333333333333,"y":311.7708333333333},{"x":749.9645833333333,"y":324.2},{"x":747.0208333333334,"y":305.8179166666667}]
+edge 50380 1103.8900880261058 1264.5719630261058
+minimum margin 15.266000000000076 maximum retreat step per ms 5.804216705035742
+edge 54533 16.521075994708724 177.20295099470871
+minimum margin 15.266000000000098 maximum retreat step per ms 5.804216705035628
+{"sample":[10034,10038,3,1,0],"runs":[{"fps":30,"speed":1,"first":14,"blind":224,"combined":2,"hits":133},{"fps":30,"speed":2,"first":14,"blind":224,"combined":15,"hits":133},{"fps":30,"speed":4,"first":14,"blind":224,"combined":13,"hits":133},{"fps":60,"speed":1,"first":14,"blind":224,"combined":0,"hits":133},{"fps":60,"speed":2,"first":14,"blind":224,"combined":2,"hits":133},{"fps":60,"speed":4,"first":14,"blind":224,"combined":15,"hits":133}],"winner":1,"end":44100}
+{"cels":176,"matches":1470,"actions":89346,"hits":207636,"opens":2502,"normal":12544,"rain":[224,246,54,3418],"guard":15420,"block":9952,"break":230,"absorbed":814,"retreat":10452,"miss":386,"combined":12,"guardPins":9758,"maxError":0.030416666666667425}

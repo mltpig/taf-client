@@ -1,10 +1,10 @@
 import {box,surface,text,theme} from "./BrushUi"
-import {clear,key,ink,wine,teal,paper,faded} from "./DuelPages"
-import {formatCopy as fmt,uiCopy} from "./ModuTables"
+import {clear,key,ink,teal,faded} from "./DuelPages"
+import {formatCopy as fmt,tables,uiCopy} from "./ModuTables"
+import {fieldFor} from "./MediumGuide"
 import type {Order} from "./DuelService"
-import {Cadence,Entry,PuzzleState,notebook,puzzle} from "./StoryPracticeService"
-import {openReport} from "./StoryPractice"
-import {sheet,load,choices,orderName,showLog,totals} from "./StoryPracticePanel"
+import {Cadence,Entry,PuzzleState,historyRound,notebook,puzzle} from "./StoryPracticeService"
+import {sheet,load,choices,orderName,showLog,totals,unitName,move,damage} from "./StoryPracticePanel"
 
 export function openNotebook(parent:cc.Node,stages:{name:string}[]){
     const p=sheet(parent,"practiceNotebook"),c=uiCopy.StoryPractice
@@ -20,18 +20,12 @@ export function openNotebook(parent:cc.Node,stages:{name:string}[]){
         const start=page*4,max=Math.ceil(entries.length/4)
         entries.slice(start,start+4).forEach((e,i)=>{
             const y=116-i*96
-            surface(list,0,y,1117,90,i%2?theme.tint:paper,10)
-            text(list,stages[e.stage].name,-434,y,225,28,ink,true)
-            for(const type of ["official","trial"] as const){
-                const proof=e[type],x=type==="official"?-173:108,id="practice"+type+e.stage
-                if(proof)key(list,id,fmt(c[type],proof.name),x,y,250,()=>{
-                    showLog(p,proof.turn,proof.skills,fmt(c[type],proof.name),fmt(c.challenge,proof.next))
-                },type==="official"?"jade":"ink",71)
-                else text(list,fmt(c[type],c.unearned),x,y,242,23,faded)
-            }
-            if(e.id)key(list,"practiceHistory"+e.stage,c.history+"  ›",406,y,218,()=>{
-                openReport(p,e,e.official?.id===e.id?e.official.turn.log.round:1,undefined,undefined,()=>refresh(page))
-            },"plain")
+            surface(list,0,y,1117,90,i%2?theme.tint:theme.panel,10)
+            const stage=stages[e.stage]
+            text(list,fmt(uiCopy.Shanhai.level,e.stage+1),-444,y,193,24,teal,true)
+            text(list,stage.name,-164,y,342,29,ink,true)
+            text(list,uiCopy.Medium.auto,122,y,183,24,faded)
+            key(list,"practiceHistory"+e.stage,c.history+"  ›",397,y,246,()=>history(p,stage.name,e),"jade",70)
         })
         if(max>1){
             text(list,fmt(c.page,page+1,max),0,-267,150,27,teal,true)
@@ -40,12 +34,47 @@ export function openNotebook(parent:cc.Node,stages:{name:string}[]){
             }
         }
     }
-    const refresh=(page:number)=>load(p,notebook,entries=>draw(entries,page),()=>refresh(page))
+    const refresh=(page:number)=>load(p,notebook,entries=>draw(entries.filter(e=>e.id&&stages[e.stage]),page),()=>refresh(page))
     refresh(0)
 }
 
+// One row per action, including multi-target ultimates. A read-only report
+// must never send a player command or replace the current campaign state.
+function history(parent:cc.Node,title:string,entry:Entry){
+    const page=sheet(parent,"practiceLog"),c=uiCopy.StoryPractice,m=uiCopy.Medium
+    let body:cc.Node
+    const read=(round:number)=>load(page,()=>historyRound(entry,round),data=>{
+        clear(body)
+        body=box(page,"historyRound",0,0,1,1)
+        const t=data.log,actions=t.actions
+        text(body,title,-171,281,438,35,ink,true)
+        text(body,fmt(uiCopy.Duel.playing,round,data.rounds),267,281,427,27,teal,true)
+        const name=(id:number)=>unitName(t.start,id)
+        actions.forEach((a,i)=>{
+            const y=201-i*39,e=a.events[0]
+            const opened=(a.opened||[]).concat(a.preOpened||[])
+            const target=a.events.length>1?fmt(m.splash,a.events.length):name(e.target)
+            const hit=a.events.reduce((n,event)=>n+damage(event),0)
+            const note=opened.length?fmt(m.opened,fieldFor(opened[0]).name):
+                e.guard?uiCopy.Duel.guarded:e.dodge?uiCopy.Duel.dodge:e.immune?uiCopy.Duel.immune:
+                e.block?uiCopy.Duel.block:e.crit?uiCopy.Duel.crit:""
+            surface(body,0,y,1108,38,i%2?theme.panel:theme.tint,4)
+            text(body,fmt(c.strike,name(a.actor),move(e,t.start),target),-299,y,470,24,a.actor>0?teal:theme.coral,true,true)
+            text(body,fmt(c.castDamage,hit),46,y,193,23,ink)
+            text(body,note,253,y,212,23,theme.gold,true)
+            text(body,fmt(m.channeling,m.energy,a.value[0],tables.channel[0].threshold),453,y,187,22,faded)
+        })
+        const survivors=actions[actions.length-1].after.filter(u=>u.hp>0)
+        const allies=survivors.filter(u=>u.id>0).length
+        text(body,fmt(c.remaining,allies,survivors.length-allies),0,-266,504,25,ink,true)
+        if(round>1)key(body,"practicePrevious",c.previous,-413,-266,239,()=>read(round-1),"ink")
+        if(round<data.rounds)key(body,"practiceNext",c.next,413,-266,239,()=>read(round+1),"jade")
+    },()=>read(round))
+    read(1)
+}
+
 function openPuzzle(parent:cc.Node,mode:Cadence){
-    const p=sheet(parent,"practicePuzzle"),c=uiCopy.StoryPractice
+    const p=sheet(parent,"practicePuzzle",undefined,mode==="daily"?2:4),c=uiCopy.StoryPractice
     let panel:cc.Node
     const refresh=()=>load(p,()=>puzzle(mode),draw,refresh)
     const draw=(state:PuzzleState)=>{
@@ -57,11 +86,12 @@ function openPuzzle(parent:cc.Node,mode:Cadence){
         }
         const name=fmt(c.puzzle,c[mode],v.title,v.date)
         text(panel,name,0,287,800,31,ink,true)
+        p.getChildByName("battleScenery").active=!state.newPeriod
         if(state.newPeriod)key(panel,"puzzleCurrent",c.current,488,285,179,()=>send("current"),"ink",70)
         const openers=state.openers.map(o=>orderName(b.units,b.skills,o))
         const record=openers.length?fmt(c.openers,openers.length,openers.slice(-3).join("、")):c.try
         if(!v.done){
-            text(panel,v.goal,-288,228,530,27,wine,true)
+            text(panel,v.goal,-288,228,530,27,theme.coral,true)
             text(panel,fmt(c.budget,b.round,v.budget-v.used,v.alive),278,228,555,25,teal,true)
             choices(panel,b.units,v.numbers,b.skills,b.mana[0],o=>send("order",o),v.hint,uiCopy.Duel.lock,v.lord)
             const recent=v.used?fmt(c.lastOrders,...last.orders.map(o=>orderName(last.start,b.skills,o)),totals(last)):undefined
@@ -70,7 +100,7 @@ function openPuzzle(parent:cc.Node,mode:Cadence){
             if(v.used)key(panel,"puzzleRestart",c.restart,-162,-262,228,()=>send("restart"))
             return
         }
-        text(panel,v.won?c.won:c.lost,0,170,620,54,v.won?teal:wine,true)
+        text(panel,v.won?c.won:c.lost,0,170,620,54,v.won?teal:theme.coral,true)
         text(panel,v.goal,0,95,940,31,ink,true)
         text(panel,fmt(c.complete,v.used,v.alive,b.units.find(u=>u.id===v.lord).hp),0,38,1000,28,teal,true)
         text(panel,record,0,-42,1060,27,ink,true)

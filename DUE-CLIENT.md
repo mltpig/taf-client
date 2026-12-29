@@ -1,22 +1,27 @@
 # TAF 客户端联调
 
-Cocos Creator 2.4.6 的构建入口为 `assets/res/scene/login.fire`。启动时 `StartGame` 初始化管理器，`LoginScene` 读取本地存档后请求时间，网络层按需登录。用 Creator 从源码预览或重新构建。仓库不包含本地生成的构建目录和旧 CloudBase 插件。
+Cocos Creator 2.4.6 的构建入口为 `assets/res/scene/login.fire`。启动时 `StartGame` 初始化管理器，`LoginScene` 等待输入[英文数字账号](docs/modu/journey/07-account.md)，成功后按 UID 读取本地存档并校时。用 Creator 从源码预览或重新构建。仓库不包含本地生成的构建目录和旧 CloudBase 插件。
 
 ## 回合制与养成联调
 
-在线登录在校时后并行请求 `story/profile` 和 `jade/profile`。山海破阵、深渊猎首、侠客约战、魂玉管理都使用服务端档案。塔防、秘籍、船票和普通道具保持原有存档范围。详见[主线](docs/modu/shanhai/README.md)和[魂玉联调](docs/modu/brush/jade/README.md)。
+在线登录在校时后并行请求 `story/profile`、`jade/profile` 和 `roster/profile`。山海破阵、深渊猎首、侠客约战、魂玉管理都使用服务端档案。塔防、秘籍、船票和普通道具按 UID 分开保存在本机。离线塔防沿用独立的离线存档。详见[主线](docs/modu/shanhai/README.md)和[魂玉联调](docs/modu/brush/jade/README.md)。
 
-客户端提交选关、布阵、灵令和装备操作。对局断线后读取服务端最新版本和战报。断线期间服务端计时继续，超时按原截止时间补算。旧本机主线成绩和魂玉不会自动导入，避免覆盖服务端记录。切换账号后当前用户只能读取自己的档案。
+服务端按回合裁决。主线、带玉再战的 `order` 仍传双零。[真人论剑](docs/modu/journey/05-arena.md)以 `battle.tactics` 开启暗选，`skill` 取自 `battle.skills`，`target` 是带正负号的战斗编号。双零表示主动留手。双方都锁定或到期再结算。重连读取 `mine` 和已揭战报，连续未下令也不判负。三段演练也读 `battle.tactics` 和 `battle.skills`，用 `drillOrder` 结算首轮。第三段只公开两名 `candidates`，锁定后才能看到对手的目标。固定残局沿用原题，塔防单独运行。
+
+[通灵联调](docs/HANDOFF.md#玩法与数据归属)时，核对 25 名侠客中有六名 `profession=medium`，同队最多一位。主线、再战和论剑读取 `battle.rounds[].actions`，同轮的 `queue` 是服务端排好的行动顺序，包含轮初存活、途中可能退场的角色。深渊读取 `battle.actions`。每招按 `events` 合并多目标命中，用 `after` 同步血量、护盾和怒气。镜像对局用带正负号的角色 ID 区分双方。运行 `node scripts/sync-medium.cjs --check` 校验客户端通灵四表。
 
 ## 配置与行为
 
 - 在 `assets/scripts/app/net/CloudCommand.ts` 修改 `apiBase`，默认值为 `http://127.0.0.1:18080/api/v1`，末尾不加斜杠。真机使用可访问的主机地址，HTTPS 页面使用 HTTPS 服务。Web 跨域需要放行 POST、OPTIONS、Authorization 和 Content-Type。
-- 首次登录发送空对象。游客密钥按服务地址持久化在 cc.sys.localStorage，令牌只留在内存。切换地址会切换在线游客，普通本地进度和兑换记录仍共用。主线、约战、深渊阵容和养成按服务器游客分开存储。
-- 单次请求超时 6 秒，网络错误和 5xx 自动重试一次，401 重新登录一次。登录失败可点击重试或离线进入塔防。离线不请求排行和兑换码。在线上传失败仍可退出结算页。
+- 登录发送 `{"account":"<账号>"}`，账号为 2–24 位英文字母与数字的组合，不区分大小写。首次使用自动建号。按 API 地址在 cc.sys.localStorage 预填上次账号，令牌只留在内存。知道账号的人即可进入该存档，请勿公开账号。
+- 本轮本地清档版本为 5。首次加载时清理本项目旧进度和默认本机地址的旧账号预填。普通登录、重启和重新构建保留新进度。
+- 单次请求超时 6 秒。登录后业务请求的网络错误和 5xx 自动重试一次，401 用原账号续期一次。登录失败可点击重试或离线进入塔防。离线不请求排行和兑换码。在线上传失败仍可退出结算页。
 - 兑换码请求串行执行，同一会话内超时或 5xx 后再点相同兑换码沿用 requestId。单码和 666 共用原本地已领列表。服务时间使用毫秒，跨日按设备本地时区计算。
 - 自选瓜摊五档均可直接重复领，250 毫秒内合并连点。两种 PVE 结算只要有基础奖励，每场就可再领一次，无胜负、波次和每日次数限制。在线、离线均累计原每日任务和成就。领取不调用广告 SDK 或网络接口，不读取 adMode。保留旧广告存档字段以兼容已有存档。
 
 ## 验证记录
+
+最新验收见[账号登录](docs/modu/journey/07-account.md)。下方游客流程保留为历史记录。
 
 在项目根目录执行以下命令。TypeScript 检查范围限定为游戏脚本和 Creator 类型声明，以排除 Tiled 地图使用的同名 `.tsx` 文件。
 

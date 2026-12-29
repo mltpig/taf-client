@@ -2846,5 +2846,109 @@
     "referencedBy": [
       "main"
     ]
+  },
+  "inkStage/moonFerry.png": {
+    "source": "../ui/night.md · imagegen",
+    "uuid": [
+      "c5b846ea-7d77-4aca-a1d1-865948483f82",
+      "e7b9bdfd-41db-40b9-8119-d1fc175161ab"
+    ],
+    "referencedBy": [
+      "HomeUi",
+      "NightPassage"
+    ]
+  },
+  "inkStage/ferryTools.png": {
+    "source": "../ui/night.md · imagegen",
+    "uuid": [
+      "7b4d5ba7-1608-4d3d-b490-c359a46fd74e",
+      "db456911-ba93-4d74-a5cf-9ff23e7e3483"
+    ],
+    "referencedBy": [
+      "HomeUi"
+    ]
+  },
+  "inkStage/battle_mist.png": {
+    "source": "../../../assets/resources/inkStage/battle_mist.png",
+    "uuid": [
+      "769f6d5a-fe89-4b2f-8c15-92fcde59fa51",
+      "b85b060d-29aa-4a87-8f74-0253a67c4f6e"
+    ],
+    "referencedBy": [
+      "BattleView"
+    ]
+  },
+  "inkStage/battle_snow.png": {
+    "source": "../../../assets/resources/inkStage/battle_snow.png",
+    "uuid": [
+      "4c243b38-4802-4755-8a60-2a3d310b6499",
+      "69efbf17-0488-4862-839a-6b3fa684166c"
+    ],
+    "referencedBy": [
+      "BattleView"
+    ]
+  },
+  "inkStage/battle_bamboo.png": {
+    "source": "../../../assets/resources/inkStage/battle_bamboo.png",
+    "uuid": [
+      "cb055fd3-72a9-433c-af35-ec21af2c3a4e",
+      "1aebdf13-9a7f-46fd-b585-8d5a96919cc0"
+    ],
+    "referencedBy": [
+      "BattleView"
+    ]
+  },
+  "inkStage/battle_ochre.png": {
+    "source": "../../../assets/resources/inkStage/battle_ochre.png",
+    "uuid": [
+      "8bcdacc5-ca42-49f5-b3dc-733ce403f61f",
+      "d41f0d28-9ca7-4747-a9b1-237d0c869d2d"
+    ],
+    "referencedBy": [
+      "BattleView"
+    ]
+  },
+  "inkStage/battle_moon.png": {
+    "source": "../../../assets/resources/inkStage/battle_moon.png",
+    "uuid": [
+      "ae442388-60dc-4434-9ad5-c52be05c6d41",
+      "590c74bd-1cc3-4166-a37d-ba7cbdcc36db"
+    ],
+    "referencedBy": [
+      "BattleView"
+    ]
+  },
+  "inkStage/cutWash.png": {
+    "source": "终结演出半透明墨晕原图",
+    "uuid": [
+      "0fd241e2-031f-47be-8b63-e99151b21277",
+      "003fd454-b8c0-415f-ac5d-c1b2e0efa018"
+    ],
+    "referencedBy": [
+      "BattleView",
+      "FinalCut"
+    ]
+  },
+  "inkStage/cutWriting.png": {
+    "source": "scripts/final-cut.cjs",
+    "uuid": [
+      "d826004e-d529-4812-82cb-ec7979c171c2",
+      "d48caa70-32fb-48b3-86ec-5adcf1ca6c72"
+    ],
+    "referencedBy": [
+      "BattleView",
+      "FinalCut"
+    ]
+  },
+  "inkStage/finalCut.png": {
+    "source": "终结演出书法原图",
+    "uuid": [
+      "24251714-a43c-4388-9b02-787210e30cf7",
+      "dd5fa516-e5b4-4ea9-8efe-11276b425638"
+    ],
+    "referencedBy": [
+      "BattleView",
+      "FinalCut"
+    ]
   }
 }

@@ -1,5 +1,6 @@
 // Exercise the two real Cocos clients through touch input. Only observe network
 // responses and the stage. No injected sessions, combat choices or fake clocks.
+const {loginPage}=require('./account-login.cjs')
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {chromium}=require(require.resolve('playwright-core',{paths:[
     __dirname,path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node')
@@ -50,7 +51,7 @@ function observe(){
     proto.paint=function(){
         paint.call(this)
         const e=this.active
-        if(this.portrait?.root.active&&this.now-e.at>=230)capture('portrait')
+        if(this.root.parent?.getChildByName('inkPortrait'))throw Error('Skill portrait mounted in duel')
         if(!e||this.now<e.hits[0].at||this.now>e.hits.at(-1).at+135)return
         const victim=this.fighters[e.target],words=__require('ModuTables').uiCopy.Duel
         if(e.kind==='ultimate'&&Math.abs(e.hero)===10025&&!e.immune&&!e.dodge&&
@@ -92,7 +93,7 @@ async function client(browser,i){
     const allowed=[base,base+1,base+2].map(port=>'http://127.0.0.1:'+port)
     await p.route('**/*',r=>allowed.includes(new URL(r.request().url()).origin)?r.continue():r.abort())
     await p.exposeFunction('captureOutcome',(name,url)=>{
-        assert([...effects,'bonus','bloom','ink','rift','portrait',...newHeroes.map(id=>'proc'+id)].includes(name))
+        assert([...effects,'bonus','bloom','ink','rift',...newHeroes.map(id=>'proc'+id)].includes(name))
         assert(url.startsWith('data:image/png;base64,'))
         fs.writeFileSync(path.join(out,name+'-'+i+'.png'),Buffer.from(url.split(',')[1],'base64'))
     })
@@ -136,13 +137,9 @@ async function client(browser,i){
         await p.goto('http://127.0.0.1:'+port+'/')
         await p.waitForFunction(()=>window.__require&&window.cc&&cc.find&&cc.find('Canvas/lineBtn')?.activeInHierarchy&&__require('AssetManager').default.getPrefab('awardPanel'))
         await p.evaluate(observe)
-        await p.waitForFunction(()=>find('loginBtn')&&__require('InkEvolution').onlineJade())
-        const id=await p.evaluate(()=>__require('PlayerManager').default.uid)
-        assert(id)
-        if(user.id)assert.equal(user.id,id)
-        user.id=id
-        await user.tap('loginBtn')
+        user.id=await loginPage(p)
         await user.wait('duelMenu')
+        if(!i)await p.evaluate(()=>localStorage.setItem('modu.duel.illustrations.1','on'))
         assert(await p.evaluate(()=>!!find('storyRoute')&&!find('huntMenu')))
         await user.shot('home')
         await user.tap('duelMenu')
@@ -220,10 +217,10 @@ async function run(players){
     const [a,b]=players
     await both(players,u=>u.start())
     assert.notEqual(a.id,b.id)
-    console.log('Two authenticated guests',a.id.slice(-6),b.id.slice(-6))
+    console.log('Two authenticated accounts',a.id.slice(-6),b.id.slice(-6))
     await both(players,async(u,i)=>{
         await u.wait('duelEdit')
-        if(!i)await u.tap('duelPortraits')
+        assert(await u.p.evaluate(()=>!find('duelPortraits')))
         await u.shot('lobby')
         await u.tap('duelHelp');await u.shot('guide')
         await u.tap('duelPassiveHelp');await checkRoster(u);await u.shot('list');await u.tap('duelSpiritBack')
@@ -378,8 +375,6 @@ async function run(players){
     }
     const last=a.data.room.battle
     assert(['wipe','limit'].includes(last.reason))
-    assert(report.clients[0].visible.includes('portrait'))
-    assert(!report.clients[1].visible.includes('portrait'))
     assert(last.rounds.flatMap(t=>t.events).some(e=>e.kind==='ultimate'))
     report.result={reason:last.reason,winner:last.winner,units:last.units.map(v=>[v.id,v.hp,v.rage])}
     const events=last.rounds.flatMap(t=>t.events)

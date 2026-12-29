@@ -9,13 +9,13 @@ const url=process.env.BRUSH_URL||'http://127.0.0.1:18272/'
 const out=process.env.BRUSH_OUT
 assert(['127.0.0.1','localhost','[::1]'].includes(new URL(url).hostname),'Use a loopback BRUSH_URL')
 
-// Compile fresh copies of the two embedded rulesets as in shanhai-server.cjs.
+// Jade also loads the roster tables when building a five-hero report.
 // The last parties exercise immunity and dodges against actual boss ultimates.
 function reports(){
     const root=process.env.DUE_SERVER||path.join(__dirname,'../../due-server')
     const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'jade-five-stage-'))
     try{
-        for(const name of ['jade','pvp'])fs.cpSync(path.join(root,'internal',name),path.join(tmp,'internal',name),{recursive:true})
+        for(const name of ['jade','pvp','roster'])fs.cpSync(path.join(root,'internal',name),path.join(tmp,'internal',name),{recursive:true})
         fs.copyFileSync(path.join(root,'go.mod'),path.join(tmp,'go.mod'))
         fs.writeFileSync(path.join(tmp,'main.go'),`package main
 import ("encoding/json"; "os"; "taf-server/internal/jade")
@@ -126,8 +126,33 @@ async function sample(games){
     return {...stats,actors:actors.size,bosses:bosses.size}
 }
 
+// Run the same wire validator against Go reports without a browser build.
+function checkReports(games){
+    const ts=require('typescript')
+    const data=require('../scripts/load-modu.cjs')
+    const source=fs.readFileSync(path.join(__dirname,'../assets/scripts/app/module/pve/JadeService.ts'),'utf8')
+    const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2018}}).outputText
+    const api={}
+    new Function('exports','require',js)(api,id=>id==='./ModuTables'?data:{})
+    for(const b of games){
+        const before=JSON.stringify(b)
+        assert.equal(api.checkBattle(b),b)
+        assert.equal(JSON.stringify(b),before)
+        if(b.region!==0)assert.equal(b.tide,undefined)
+    }
+    const b=games[0],steps=b.events.filter(e=>e.tide)
+    assert.deepEqual(b.tide.path,[1,4,5])
+    assert.equal(steps.find(e=>e.tide.stage==='break').hero,10001)
+    assert.equal(steps.find(e=>e.tide.stage==='surge').round,b.tide.firstRound)
+    const corrupt=structuredClone(b)
+    corrupt.events.find(e=>e.tide).tide.stage='bad'
+    assert.throws(()=>api.checkBattle(corrupt),/invalid tide step/)
+    assert.throws(()=>api.checkBattle({...b,tide:undefined}),/invalid tide step|invalid encounter action/)
+    console.log('Go / JadeService replay checks passed',games.length)
+}
 async function main(){
     const games=reports()
+    if(process.argv.includes('--reports'))return checkReports(games)
     const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
     try{
         const page=await browser.newPage({viewport:{width:1280,height:720},hasTouch:true,isMobile:true})

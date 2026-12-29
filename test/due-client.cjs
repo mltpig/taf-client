@@ -49,7 +49,7 @@ function load(file) {
     return modules[file.split('/').pop()] = exports
 }
 const ok = data => [200,data]
-const login = token => ok({uid:'guest',guestKey:'key',token,expiresAt:1700003600000})
+const login = token => ok({uid:'player1',account:'hero007',token,expiresAt:1700003600000})
 // A timeout and its retry can span multiple timer turns under build load.
 async function flush() {
     const deadline = Date.now()+2500
@@ -60,17 +60,20 @@ async function flush() {
 async function run() {
     load('app/manager/CloundKey')
     const api = load('app/net/CloudCommand')
+    await assert.rejects(api.request('getServerTime'),/请先登录/)
+    assert.equal(calls.length,0)
     responses.push(login('a'),ok({verNum:1149}),ok({}))
+    await api.loginAccount('Hero007')
     await Promise.all([api.request('getServerTime'),api.request('getServerRank',{index:1,runeType:1})])
-    assert.deepEqual(calls[0],['login',{},undefined])
+    assert.deepEqual(calls[0],['login',{account:'Hero007'},undefined])
     assert.deepEqual(calls[1],['getServerTime',{},'Bearer a'])
-    assert.equal(player.uid,'guest')
+    assert.equal(player.uid,'player1')
     responses.push([401,{}],login('b'),ok({list:[{wave:1,score:9},{wave:2,score:2},{wave:2,score:7}]}))
     const rank = new (load('app/module/main/RankLayer').default)()
     Object.assign(rank,{tabType:2,mapData:[{index:15}],rankList:{},scrollView:{stopAutoScroll(){}},noRankTxt:{}})
     rank.showTab(0)
     await flush()
-    assert.deepEqual(calls[4],['login',{guestKey:'key'},undefined])
+    assert.deepEqual(calls[4],['login',{account:'Hero007'},undefined])
     assert.deepEqual(calls[5],['getServerRank',{index:15,runeType:2},'Bearer b'])
     assert.deepEqual(rank.mapArray.map(r=>r.score),[7,2,9])
     const play = new (load('app/module/common/PlayLayer').default)()

@@ -5,7 +5,7 @@ import FightManager from "../../model/FightManager";
 import HeroActor from "../../model/hero/HeroActor";
 import { ATTRTYPE, SKILLTYPE } from "../../other/FightEnum";
 import { DS, numStr, toDecimal } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 
 const {ccclass, property} = cc._decorator;
@@ -53,7 +53,7 @@ export default class HurtLayer extends GameView {
                 this.heroList.addChild(node)
             }
 
-            DisUtils.replaceSprite(PATHS.hero + "/" + hero.data.res, node.getChildByName("heroIcon"))
+            DisUtils.replaceSprite(towerIcon(hero.data), node.getChildByName("heroIcon"))
             node.getChildByName("lvTxt").getComponent(cc.Label).string = "lv." + DS(hero._level).toString() 
             node.getChildByName("jobNameTxt").getComponent(cc.Label).string = hero.jobData ? hero.jobData.name : ""
 

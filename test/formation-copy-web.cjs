@@ -1,5 +1,7 @@
-// Run against an isolated PVP_BASE_PORT preview. Use only the visible controls
-// to change an account, and check the three confirmed formations after reload.
+// Run against an isolated PVP_BASE_PORT preview. Play two real story battles
+// through the client service and edit all three parties with touch controls.
+const {loginPage}=require('./account-login.cjs')
+const starters=require("./turn-starters.cjs")
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {chromium}=require(require.resolve('playwright-core',{paths:[
     __dirname,path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node')
@@ -16,7 +18,14 @@ async function play(browser,width,height){
     const profiles={},errors=[],writes=[],previews=[]
     page.on('pageerror',e=>errors.push(e.message))
     const allowed=[url,'http://127.0.0.1:'+base+'/']
-    await page.route('**/*',r=>allowed.some(host=>r.request().url().startsWith(host))?r.continue():r.abort())
+    await page.route('**/*',r=>{
+        const request=r.request(),path=new URL(request.url()).pathname
+        if(path.startsWith('/api/v1/pvp/')&&!['/api/v1/pvp/profile','/api/v1/pvp/save'].includes(path)){
+            errors.push('Unexpected PvP request '+path)
+            return r.abort()
+        }
+        return allowed.some(host=>request.url().startsWith(host))?r.continue():r.abort()
+    })
     let observation=Promise.resolve()
     page.on('response',r=>{
         if(r.request().method()!=='POST')return
@@ -26,7 +35,7 @@ async function play(browser,width,height){
             previews.push(r.request().postDataJSON().source)
             return
         }
-        if(!['story','pvp','jade'].includes(mode))return
+        if(!['story','pvp','jade','roster'].includes(mode))return
         if(!r.ok())return errors.push([mode,op,r.status()])
         if(op==='save'||op==='loadout')writes.push(mode)
         const body=r.json().catch(()=>null)
@@ -72,8 +81,7 @@ async function play(browser,width,height){
                 for(const child of n.children){const x=find(k,child);if(x)return x}
             }
         })
-        await page.waitForFunction(()=>find('loginBtn')&&__require('ShanhaiService').currentStory()?.data)
-        await tap('loginBtn')
+        await loginPage(page)
         await wait('storyTeam')
     }
     async function copy(from,confirm){
@@ -86,23 +94,135 @@ async function play(browser,width,height){
         await gone('copyParty')
         assert.equal(writes.length,n,'draft wrote to server')
     }
+    async function recruit(){
+        at='fresh guest and first two story stages'
+        await starters.checkFresh(page)
+        await starters.signin(page)
+        await starters.opening(page)
+        await starters.drawFirst(page)
+        const guest=await page.evaluate(async()=>{
+            const rs=__require('RosterService'),rules=rs.rosterRules(),drawn=rs.rosterProfile()
+            const mediums=__require('ModuTables').tables.medium.map(u=>u.id)
+            // Recruit a second medium for the formation limit test.
+            const candidates=rules.pool.filter(id=>!rs.ownsHero(id)&&drawn.heroes[id].shards<rules.compose)
+            const id=candidates.find(id=>mediums.includes(id))??candidates[0]
+            await rs.rosterAction({op:'choose',id})
+            await __require('JadeService').refreshJade()
+            return {owned:rules.pool.filter(rs.ownsHero),missing:rules.pool.filter(id=>!rs.ownsHero(id)),mediums,id}
+        })
+        assert(guest.owned.length>=7&&guest.owned.includes(guest.id))
+        await observation
+        return guest
+    }
+    async function blocked(mode,guests){
+        const n=writes.length
+        await tap('formationCopy')
+        await tap('copyFromstory')
+        await page.waitForFunction(ids=>{
+            const {rules}=__require('ShanhaiService').currentStory().data
+            const {formatCopy,uiCopy}=__require('ModuTables')
+            const names=ids.map(id=>rules.heroes.find(h=>h.id===id).name)
+            const missing=formatCopy(uiCopy.RosterCombat.missing,names.join('、'))
+            return find('copyParty')?.getComponentsInChildren(cc.Label).some(l=>l.string===missing)
+        },guests)
+        assert(!await page.evaluate(()=>!!find('copyApply')),'invalid party can be applied')
+        await shot(mode+'-blocked')
+        await tap('copyCancel')
+        await gone('copyParty')
+        assert.equal(writes.length,n,'blocked preview saved a party')
+    }
     try{
         await login()
+        await tap('turnHome')
+        await tap('turnTeam')
+        await wait('formationCopy')
+        assert(!await page.evaluate(()=>!!find('huntRecruit')))
+        starters.checkParty(await page.evaluate(()=>__require('JadeService').savedHunt()))
+        await shot('initial-team')
+        await tap('formationBack')
+        await tap('inkBack')
+        await tap('storyMenu')
+        const {owned,mediums,missing}=await recruit()
         await observation
         const original=profiles.story
-        assert(original)
+        starters.checkParty(original)
         await tap('storyTeam')
-        await tap('duelCell6')
-        await tap('duelCell4')
-        await tap('duelSpiritMenu')
-        await tap('duelSpirit4')
+        if(await page.evaluate(()=>!!find('storyRoster')))await tap('storyRoster')
+        const ordinary=owned.filter(id=>!mediums.includes(id))
+        const caster=mediums.find(id=>owned.includes(id))
+        assert(caster&&ordinary.length>=4)
+        const reserve=mediums.find(id=>!owned.includes(id))
+        const borrowedId=reserve??missing[0]
+        assert(borrowedId)
+        const members=original.team.slice()
+        const target=ordinary.slice(0,4).concat(borrowedId)
+        for(const id of target.filter(id=>!members.includes(id))){
+            const k=members.findIndex(v=>!target.includes(v))
+            await tap('duelCell'+original.cells[k])
+            await tap('duelHero'+id)
+            members[k]=id
+        }
+        await tap('duelMediumGuide')
+        for(const id of mediums)await wait('mediumField'+id)
+        await shot('medium-guide')
+        await tap('mediumGuideBack')
+        if(reserve){
+            const ordinarySlot=members.findIndex(v=>v!==reserve)
+            await tap('duelCell'+original.cells[ordinarySlot])
+            await tap('duelHero'+caster)
+            await page.waitForFunction(()=>{
+                const hint=__require('MediumGuide').limitHint()
+                return find('duelFormation').getComponentsInChildren(cc.Label).some(l=>l.string===hint)
+            })
+        }
+        // A second guest, even an ordinary hero, must be refused before
+        // any save request. Restore the valid one-guest formation in place.
+        const second=missing.find(id=>id!==borrowedId&&!mediums.includes(id))
+        const slot=members.findIndex(v=>v!==borrowedId)
+        assert(second&&slot>=0)
+        await tap('duelCell'+original.cells[slot])
+        await tap('duelHero'+second)
+        await tap('duelSave')
+        await page.waitForFunction(()=>{
+            const msg=__require('ModuTables').uiCopy.RosterCombat.limit
+            return find('duelFormation')?.getComponentsInChildren(cc.Label).some(l=>l.string===msg)
+        })
+        assert.deepEqual(writes,[])
+        await tap('duelHero'+members[slot])
+        await tap('duelCell'+original.cells[0])
+        await tap('duelCell'+Array.from({length:9},(_,i)=>i).find(i=>!original.cells.includes(i)))
         await shot('story')
         await tap('duelSave')
         await gone('duelFormation')
         await saved('story',1)
-        assert.equal(profiles.story.spirit,4)
+        assert.deepEqual(profiles.story.team,members)
         assert.notDeepEqual(profiles.story.cells,original.cells)
+        const borrowed=profiles.story
+        const guests=borrowed.team.filter(id=>!owned.includes(id))
+        assert.deepEqual(guests,[borrowedId])
+        await tap('turnHome')
+        await tap('turnTeam')
+        await blocked('jade',guests)
+        await tap('formationBack')
+        await tap('inkBack')
+        await tap('duelMenu')
+        await tap('duelEdit')
+        await blocked('pvp',guests)
+        await tap('duelBack')
+        await wait('duelLobby')
+        await tap('duelBack')
+        await tap('storyMenu')
+        await tap('storyTeam')
+        if(await page.evaluate(()=>!!find('storyRoster')))await tap('storyRoster')
+        await tap('duelCell'+borrowed.cells[borrowed.team.indexOf(borrowedId)])
+        await tap('duelHero'+caster)
+        await tap('duelSave')
+        await gone('duelFormation')
+        await saved('story',2)
         const story=profiles.story
+        assert(story.team.every(id=>owned.includes(id)))
+        assert(story.team.includes(caster))
+        assert.deepEqual(story.cells,borrowed.cells)
         await tap('turnHome')
         await tap('turnTeam')
         await shot('hunt')
@@ -112,7 +232,7 @@ async function play(browser,width,height){
         await copy('story',true)
         await tap('formationSave')
         await gone('formationPanel')
-        await saved('jade',2)
+        await saved('jade',3)
         assert.deepEqual(same(profiles.jade),same(story))
         assert.equal(profiles.jade.spirit,undefined)
         assert.equal(profiles.jade.rev,jade.rev+1)
@@ -122,16 +242,17 @@ async function play(browser,width,height){
         await copy('story',true)
         await tap('duelSave')
         await gone('duelFormation')
-        await saved('pvp',3)
-        assert.deepEqual(profiles.pvp,story)
+        await saved('pvp',4)
+        assert.deepEqual(same(profiles.pvp),same(story))
         await tap('duelEdit')
-        await tap('duelSpiritMenu')
-        await tap('duelSpirit2')
+        await tap('duelMediumGuide')
+        await wait('mediumField'+caster)
+        await tap('mediumGuideBack')
         await copy('jade',true)
         await tap('duelSave')
         await gone('duelFormation')
-        await saved('pvp',4)
-        assert.equal(profiles.pvp.spirit,2,'source without guardian replaced target guardian')
+        await saved('pvp',5)
+        assert.deepEqual(same(profiles.pvp),same(story))
         await tap('duelBack')
         await tap('storyMenu')
         await tap('storyTeam')
@@ -142,12 +263,12 @@ async function play(browser,width,height){
         await wait('duelEdit')
         await observation
         assert.deepEqual(profiles.story,story,'discarded copy changed story')
-        assert.equal(profiles.pvp.spirit,2)
+        assert.deepEqual(same(profiles.pvp),same(story))
         assert.deepEqual(same(profiles.jade),same(story))
-        assert.deepEqual(previews,['story','story','story','jade','pvp'])
-        assert.deepEqual(writes,['story','jade','pvp','pvp'])
+        assert.deepEqual(previews,['story','story','story','story','story','jade','pvp'])
+        assert.deepEqual(writes,['story','story','jade','pvp','pvp'])
         assert.deepEqual(errors,[])
-        console.log(width+'x'+height,'copy preview, cancellation, saves, reload and mode isolation passed')
+        console.log(width+'x'+height,'blocked missing heroes, owned party copy, cancellation, saves, reload and mode isolation passed',{owned,guests})
     }catch(e){
         await shot('error').catch(()=>{})
         console.error('at',at,errors,writes,await page.evaluate(()=>find('Canvas')?.getComponentsInChildren(cc.Label)

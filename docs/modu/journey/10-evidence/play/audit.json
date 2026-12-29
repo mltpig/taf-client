@@ -1,0 +1,167 @@
+[
+  {
+    "id": 10035,
+    "name": "凤离歌",
+    "opponent": -10036,
+    "route": "plume",
+    "version": "MR6",
+    "events": 78,
+    "contacts": 184,
+    "effects": 7,
+    "gains": 3,
+    "lingering": [
+      2,
+      1
+    ],
+    "shown": {
+      "gain": 13526,
+      "awake": 18457,
+      "group": 19811,
+      "field": 20189,
+      "fall": 41645,
+      "linger": 46189
+    },
+    "seq": {
+      "normal": 4,
+      "gain": 21,
+      "awake": 25,
+      "group": 26,
+      "field": 26,
+      "fall": 56,
+      "linger": 61
+    },
+    "gallery": 96
+  },
+  {
+    "id": 10036,
+    "name": "夜无眠",
+    "opponent": -10037,
+    "route": "eclipse",
+    "version": "MR6",
+    "events": 72,
+    "contacts": 183,
+    "effects": 10,
+    "gains": 4,
+    "lingering": [
+      2,
+      1
+    ],
+    "shown": {
+      "gain": 6276,
+      "awake": 18457,
+      "group": 19811,
+      "field": 32069,
+      "fall": 43802,
+      "linger": 51389
+    },
+    "seq": {
+      "normal": 4,
+      "gain": 10,
+      "awake": 25,
+      "group": 26,
+      "field": 41,
+      "fall": 58,
+      "linger": 68
+    },
+    "gallery": 96
+  },
+  {
+    "id": 10037,
+    "name": "苏长生",
+    "opponent": -10038,
+    "route": "leaf",
+    "version": "MR6",
+    "events": 80,
+    "contacts": 148,
+    "effects": 9,
+    "gains": 4,
+    "lingering": [
+      1,
+      3
+    ],
+    "shown": {
+      "gain": 4416,
+      "awake": 14557,
+      "group": 22961,
+      "field": 20189,
+      "fall": 28815,
+      "linger": 32689
+    },
+    "seq": {
+      "normal": 7,
+      "gain": 7,
+      "awake": 22,
+      "group": 29,
+      "field": 26,
+      "fall": 36,
+      "linger": 42
+    },
+    "gallery": 96
+  },
+  {
+    "id": 10038,
+    "name": "楚惊雷",
+    "opponent": -10039,
+    "route": "thunder",
+    "version": "MR6",
+    "events": 74,
+    "contacts": 167,
+    "effects": 7,
+    "gains": 3,
+    "lingering": [
+      2,
+      1
+    ],
+    "shown": {
+      "gain": 2556,
+      "awake": 14987,
+      "group": 20241,
+      "field": 20619,
+      "fall": 38115,
+      "linger": 40129
+    },
+    "seq": {
+      "normal": 4,
+      "gain": 4,
+      "awake": 22,
+      "group": 26,
+      "field": 26,
+      "fall": 51,
+      "linger": 54
+    },
+    "gallery": 96
+  },
+  {
+    "id": 10039,
+    "name": "洛九幽",
+    "opponent": -10035,
+    "route": "lantern",
+    "version": "MR6",
+    "events": 72,
+    "contacts": 154,
+    "effects": 5,
+    "gains": 2,
+    "lingering": [
+      2,
+      1
+    ],
+    "shown": {
+      "gain": 18476,
+      "awake": 20557,
+      "group": 21911,
+      "field": 26489,
+      "fall": 39355,
+      "linger": 46189
+    },
+    "seq": {
+      "normal": 6,
+      "gain": 25,
+      "awake": 27,
+      "group": 28,
+      "field": 32,
+      "fall": 53,
+      "linger": 61
+    },
+    "gallery": 96
+  }
+]

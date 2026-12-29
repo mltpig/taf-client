@@ -2,7 +2,7 @@ import { art, bodyFont, box, button, plaque, surface, theme } from "../pve/Brush
 import { glyph } from "../pve/BrushGlyph"
 import type SelectButton from "../../../framework/creator/SelectButton"
 
-export const ink=theme.ink, rust=theme.red, muted=theme.muted, cream=theme.white
+export const ink=theme.ink, rust=theme.coral, muted=theme.muted, cream=theme.white
 
 export function hideArt(n:cc.Node){
     const sprite=n.getComponent(cc.Sprite)
@@ -40,7 +40,7 @@ export function lettering(node:cc.Node,x:number,y:number,width:number,size:numbe
 export function inputField(edit:cc.EditBox){
     const {node,background,textLabel,placeholderLabel}=edit
     if(background)background.enabled=false
-    surface(node,0,0,node.width,node.height,cream,9,"#95B6AE").setSiblingIndex(0)
+    surface(node,0,0,node.width,node.height,theme.deep,9,theme.line).setSiblingIndex(0)
     for(const label of [textLabel,placeholderLabel]){
         bodyFont(label)
         label.node.color=new cc.Color().fromHEX(label===textLabel?ink:muted)
@@ -71,7 +71,7 @@ export function paperTab(tab:SelectButton){
     const duplicate=mark.getComponentInChildren(cc.Label)
     if(duplicate)duplicate.node.active=false
     lettering(label,0,0,tab.node.width-10,26)
-    return plaque(mark,0,-24,Math.min(125,tab.node.width-32),5,"jade")
+    return surface(mark,0,-24,Math.min(125,tab.node.width-32),5,theme.gold,0)
 }
 
 export function sideTabs(root:cc.Node,tabs:SelectButton[]){

@@ -1,12 +1,19 @@
 import {tables,uiCopy} from "./ModuTables"
-import { box, button, picture, plaque, text } from "./BrushUi"
+import { box, button, picture, plaque, text, theme } from "./BrushUi"
 import { glyph, brushWash } from "./BrushGlyph"
-import { costumeId } from "../../model/SmithRoster"
+import { costumeId,playable } from "../../model/SmithRoster"
+import TowerFigure from "../../model/hero/TowerFigure"
 
 // Index exactly as the combat rig does, including the retired #10014.
 // A still cropped from the atlas would be missing hands, hair and clothing.
 export function figure(p:cc.Node,id:number,x:number,y:number,w:number,h:number){
     const n=box(p,"inkFigure"+id,x,y,w,h)
+    if(playable(id)){
+        n.addComponent(TowerFigure).dress(id,Math.min(w,h),0,true).catch(()=>{
+            if(cc.isValid(n,true))picture(n,"icon/hero/cast"+id,0,0,Math.min(w,h),Math.min(w,h))
+        })
+        return n
+    }
     id=costumeId(id)
     const index=id-(id>10014?10002:10001)
     const src="inkCast/riverPlayers"+(1+Math.floor(index/2))+"_ske"
@@ -70,22 +77,22 @@ export function detailPage(p:cc.Node,title:string,desc:string[],diagram?:Diagram
     wash.fill()
     const frame=plaque(layer,0,0,1090,550,"paper")
     const close=()=>{layer.removeFromParent();layer.destroy()}
-    text(frame,title,0,204,886,43,"#962E27",true)
+    text(frame,title,0,204,886,43,theme.gold,true)
     const lines=Array.from(new Set(desc.filter(Boolean)))
     if(diagram){
         draw(frame,diagram,-269,32,461,185)
-        text(frame,lines.shift(),-269,-88,408,30,"#962E27",true)
+        text(frame,lines.shift(),-269,-88,408,30,theme.jade,true)
     }else{
         const kind=choice?.icon||"shield"
-        glyph(frame,kind,-269,0,141,kind==="boss"?"#962E27":"#1B534B")
+        glyph(frame,kind,-269,0,141,kind==="boss"?theme.coral:theme.jade)
     }
     lines.forEach((line,i)=>text(frame,line,240,8+(lines.length-1-2*i)*25,
-        505,i===0?32:28,i===0?"#962E27":"#182640",i===0,true))
+        505,i===0?32:28,i===0?theme.gold:theme.ink,i===0,true))
     const action=(id:string,label:string,x:number,kind:string,act:()=>void)=>{
         const b=button(frame,id,x,-196,268,83,act)
         plaque(b,0,0,268,83,kind==="check"?"red":"ink")
-        glyph(b,kind,-78,0,39,"#FFE29D")
-        text(b,label,28,0,161,32,"#FFF1C6",true)
+        glyph(b,kind,-78,0,39,theme.gold)
+        text(b,label,28,0,161,32,theme.white,true)
     }
     action("brushDetailBack",uiCopy.BrushPreview.back,choice?-156:0,"back",close)
     if(choice)action("brushDetailTake",choice.label,156,"check",()=>{close();choice.confirm()})
@@ -131,6 +138,9 @@ function draw(p:cc.Node,d:Diagram,x:number,y:number,w:number,h:number) {
     const {form,symbol,status}=d,number=d.count
     const hue=hues[symbol]||"#AA431B",colour=color(hue),ink=color("#2C303D",115)
     const under=page.addComponent(cc.Graphics)
+    // Dark silhouettes and attack trails need a lighter field than the surrounding panel.
+    under.fillColor=color("#AEC8C7")
+    under.roundRect(-150,-59,300,118,6);under.fill()
     shape(under,[-149,-40,-70,-34,5,-36,150,-40,57,-40,-73,-41],ink)
     const src:XY=[-102,0],aim:XY=[62,-4]
     const points:XY[]=form==="Flurry"?[[60,-5]]:

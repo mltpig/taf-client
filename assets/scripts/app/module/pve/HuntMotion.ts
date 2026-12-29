@@ -6,7 +6,7 @@ const chainLengths=new Map<string,number>()
 onTables(data=>{
     chainLengths.clear()
     for(const style of data.styles){
-        if(!style.folio)continue
+        if(!style.folio||data.medium?.some(h=>h.id===style.id))continue
         const actors:{id:number,beats:number}[]=style.id>0?data.units:data.enemies
         const row=actors.find(u=>u.id===Math.abs(style.id))
         chainLengths.set(style.finisher,row.beats)
@@ -24,7 +24,11 @@ export function homePoint(unit:BattleUnit){
     const [x,y]=tables.abyss.enemy,board=tables.board[0],stage=tables.stage[0]
     const row=board.lanes[Math.floor(unit.cell/board.columns.length)]
     const column=board.columns[unit.cell%board.columns.length]*(unit.id<0?-1:1)
-    return cc.v2(x+column*(1+stage.spanBoost/100)+(row-board.lanes[1])*stage.depthShift/100,y+row)
+    // Leave the turn rail to the left and allow clear space for the
+    // nameplates above each rank. Spawn, hit and cast use the same pivot.
+    const depth=row-board.lanes[1]
+    return cc.v2(x+column*(1+stage.spanBoost/100)+depth*stage.depthShift/100+32,
+        y+row-32+depth*.16)
 }
 
 export function spawnPoint(unit:BattleUnit){
@@ -102,19 +106,23 @@ export function stageClock(events:BattleAction[],duration:number,enemyArt=-1,win
     }
     for(const e of events){
         point(e.at)
-        const beats=accents(e),major=e.kind==="ultimate"
-        const stops=pauses?.(e.hero)??holds[e.hero===-1?enemyArt:e.hero]
+        const major=e.kind==="ultimate",custom=pauses?.(e.hero)
+        // A score with more than four authored pauses includes the quick
+        // inner contacts as well. Never stretch a knockout to a full score.
+        const beats=major&&custom?.length>4?e.hits.filter(h=>h.kind===e.kind):accents(e)
+        const stops=custom??holds[e.hero===-1?enemyArt:e.hero]
+        const normalStop=e.dodge||e.immune?0:32
         for(let i=0;i<beats.length;i++){
             const at=beats[i].at,final=i===beats.length-1
             if(i&&at===report)continue
             const gap=at-report
             point(at,major&&i?Math.max(gap,(final?230:190)-18):gap)
-            if(at<e.end)point(at,major?stops?.[i]??(final?58:18):32)
+            if(at<e.end)point(at,major?stops?.[i]??(final?58:18):normalStop)
         }
         // Borrow normal hit-stop from the long recovery. Leave the last
         // 250 ms of an ultimate intact for the target's fall and return.
         const tail=e.end-report
-        point(e.end,major?tail:tail-Math.min(32,Math.max(0,tail-250)))
+        point(e.end,major?tail:tail-Math.min(normalStop,Math.max(0,tail-250)))
     }
     point(duration)
     // A run of early knockouts can leave long recovery tails in a timed

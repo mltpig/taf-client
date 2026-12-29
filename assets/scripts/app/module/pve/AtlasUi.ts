@@ -1,17 +1,20 @@
-import {uiCopy} from "./ModuTables"
-import type {BrushPlan} from "./BrushTypes"
+import {tables,uiCopy} from "./ModuTables"
+import {BrushPlan,towerKey} from "./BrushTypes"
 import HeroManager from "../../manager/HeroManager"
-import {bodyFont,box,button,picture,plaque,surface,text,theme} from "./BrushUi"
+import {PATHS,towerIcon} from "../../other/Paths"
+import {bodyFont,box,button,medallion,picture,plaque,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 
 // A return from the first placement screen keeps a draft for one transition.
 // Persisting progress still belongs to startFight.
 let selection:Pick<BrushPlan,"chapter"|"pact"|"team">
+let origin:string
 export function rememberSelection({chapter,pact,team}:BrushPlan){
+    origin=towerKey("modu.lamp.team")
     selection={chapter,pact,team:team.slice()}
 }
 export function takeSelection(){
-    const previous=selection
+    const previous=selection&&origin===towerKey("modu.lamp.team")?selection:undefined
     selection=undefined
     return previous
 }
@@ -56,15 +59,30 @@ export function action(p:cc.Node,key:string,value:string,x:number,y:number,w:num
 }
 
 export function portrait(p:cc.Node,id:number,x:number,y:number,size:number){
+    if(tables?.medium?.some(u=>u.id===id))return medallion(p,"portrait"+id,"icon/hero/hero"+id,x,y,size)
+    // Select the turn portrait independently of the active tower costume.
+    const path="icon/hero/cast"+id
+    if(cc.resources.getInfoWithPath?.(path,cc.SpriteFrame))return medallion(p,"portrait"+id,path,x,y,size)
+    return towerPortrait(p,id,x,y,size)
+}
+
+export function towerPortrait(p:cc.Node,id:number,x:number,y:number,size:number){
     const h=HeroManager.getHeroDataById(String(id))
-    return picture(p,"icon/hero/"+h.res,x,y,size,size)
+    const original=PATHS.hero+"/"+h.res,path=towerIcon(h)
+    if(path===original)return picture(p,original,x,y,size,size)
+    // Legacy seals were round PNGs. Keep the same silhouette and retain the
+    // costume name on the sprite so a slot can be tracked across a swap.
+    const rim=box(p,"towerPortrait"+id,x,y,size,size)
+    rim.addComponent(cc.Mask).type=cc.Mask.Type.ELLIPSE
+    picture(rim,path,0,0,size,size).name=original
+    return rim
 }
 
 export function help(parent:cc.Node,tower=false){
-    const mask=plate(box(parent,"atlasGuide",0,0,5000,4000),ink,null,0,169)
+    const mask=plate(box(parent,"atlasGuide",0,0,5000,4000),theme.deep,null,0,169)
     mask.zIndex=80
     mask.addComponent(cc.BlockInputEvents)
-    const page=surface(mask,0,0,1070,568,cream,16)
+    const page=surface(mask,0,0,1070,568,theme.paper,16)
     const close=()=>{mask.active=false;mask.destroy()}
     const story=uiCopy.Shanhai
     text(page,tower?uiCopy.AtlasUi.howTo:story.guide,-222,219,500,42,ink,true,true)
@@ -86,23 +104,25 @@ export function help(parent:cc.Node,tower=false){
 }
 
 // Editing uses a draft until confirmation. The original roster and stored loadout stay intact.
-export function chooseTeam(parent:cc.Node,team:number[],done:(ids:number[])=>void,reset=false){
+export function chooseTeam(parent:cc.Node,team:number[],done:(ids:number[])=>void,reset=false,
+    viewer?:(parent:cc.Node,x:number,y:number)=>(hero:HEROINFO)=>void){
     const draft=team.slice()
-    const mask=plate(box(parent,"atlasTeam",0,0,5000,4000),ink,null,0,169)
+    const mask=plate(box(parent,"atlasTeam",0,0,5000,4000),theme.deep,null,0,169)
     mask.addComponent(cc.BlockInputEvents)
     mask.zIndex=85
-    const page=surface(mask,0,0,1216,650,cream,16)
+    const page=surface(mask,0,0,1216,650,theme.paper,16)
     const close=()=>{mask.active=false;mask.destroy()}
     text(page,uiCopy.AtlasUi.switchTeam,-460,263,180,42,ink,true,true)
     text(page,reset?uiCopy.AtlasUi.chooseTeam:uiCopy.AtlasUi.chooseTeam2,32,262,730,26,theme.muted,false,true)
     glyph(button(page,"atlasTeamBack",544,262,94,92,close),"close",0,0,39,theme.muted)
     const roster=box(page,"slots",0,0,1,1)
+    const inspect=viewer?.(page,-449,-252)
     // Keep portraits mounted while switching slots. Replacing a hero affects only
     // that slot and the old slot of a teammate, if they were already selected.
     let slot=0
     const seats=draft.map((id,i)=>{
         const n=button(roster,"atlasSlot"+i,(i-(draft.length-1)/2)*268,160,252,96,()=>refresh(i))
-        surface(n,0,0,252,96,theme.paper)
+        surface(n,0,0,252,96,theme.panel)
         const selected=surface(n,0,0,252,96,theme.tint,12,jade)
         const name=text(n,"",40,0,125,28,ink,true)
         return {n,selected,name,hero:0,face:null as cc.Node}
@@ -116,23 +136,24 @@ export function chooseTeam(parent:cc.Node,team:number[],done:(ids:number[])=>voi
             const old=draft.indexOf(id)
             if(old!==-1)draft[old]=draft[slot]
             draft[slot]=id
-            refresh((slot+1)%draft.length)
+            refresh((slot+1)%draft.length,id)
         })
-        portrait(n,id,0,16,size)
-        const mark=plate(box(n,"checked",28,36,31,31),jade,null,15)
+        towerPortrait(n,id,0,16,size)
+        const mark=plate(box(n,"checked",28,36,31,31),theme.strong,null,15)
         glyph(mark,"check",0,0,22,cream)
         text(n,h.name,0,-size/2-5,105,24,ink)
         return {id,mark}
     })
-    function refresh(next:number){
+    function refresh(next:number,shown=draft[next]){
         slot=next
+        inspect?.(HeroManager.getHeroDataById(String(shown)))
         seats.forEach((seat,i)=>{
             seat.selected.active=i===slot
             if(seat.hero===draft[i])return
             seat.hero=draft[i]
             seat.name.string=HeroManager.getHeroDataById(String(seat.hero)).name
             if(seat.face){seat.face.active=false;seat.face.destroy()}
-            seat.face=portrait(seat.n,seat.hero,-75,0,72)
+            seat.face=towerPortrait(seat.n,seat.hero,-75,0,72)
         })
         portraits.forEach(({id,mark})=>mark.active=draft.includes(id))
     }

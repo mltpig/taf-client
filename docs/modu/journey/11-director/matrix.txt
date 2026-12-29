@@ -1,0 +1,13 @@
+Identical MR8 config and 1470 compressed responses
+Director 1/2/4x at 30/60 fps {
+  games: 1470,
+  actions: 89346,
+  contacts: 207636,
+  batches: 169658,
+  zero: 19940,
+  stops: 40140,
+  ticks: 10916364,
+  double: 102,
+  afterExit: 844,
+  assist: 8
+}

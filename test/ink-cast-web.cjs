@@ -223,8 +223,9 @@ async function smoke(browser) {
                 }
                 for(let frame=0;frame<90;frame++) {
                     c.update(.1)
-                    if(g.mode==='poise'){actions.rest++;break}
+                    if(g.mode!=='idle')throw Error('idle interrupted by '+g.mode+' '+key)
                 }
+                actions.rest++
                 moved()
                 if(+h.normalSkill) {
                     for(const mode of ['strike','returnCut']){

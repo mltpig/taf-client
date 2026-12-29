@@ -1,0 +1,76 @@
+Director 1/2/4x at 30/60 fps {
+  games: 1470,
+  actions: 89346,
+  contacts: 207636,
+  batches: 169658,
+  zero: 19940,
+  stops: 40140,
+  ticks: 10916364,
+  double: 102,
+  afterExit: 844,
+  assist: 8
+}
+Online [ 'motion', 'field', 'cast', 'hud' ] {
+  stops: 31,
+  zero: 4,
+  runs: [
+    { speed: 1, fps: 30, ticks: 1381, hits: 141 },
+    { speed: 1, fps: 60, ticks: 2761, hits: 141 },
+    { speed: 2, fps: 30, ticks: 691, hits: 141 },
+    { speed: 2, fps: 60, ticks: 1381, hits: 141 },
+    { speed: 4, fps: 30, ticks: 346, hits: 141 },
+    { speed: 4, fps: 60, ticks: 691, hits: 141 }
+  ],
+  keys: 133,
+  end: 46010
+}
+Draw hooks {
+  calls: [
+    'field.background',
+    'cast.background',
+    'motion.pose',
+    'motion.sprite',
+    'motion.foreground',
+    'field.foreground',
+    'cast.foreground',
+    'hud.hud'
+  ],
+  paints: 268
+}
+Offline [ 'motion', 'field', 'cast', 'hud' ] {
+  stops: 31,
+  zero: 4,
+  runs: [
+    { speed: 1, fps: 30, ticks: 1381, hits: 141 },
+    { speed: 1, fps: 60, ticks: 2761, hits: 141 },
+    { speed: 2, fps: 30, ticks: 691, hits: 141 },
+    { speed: 2, fps: 60, ticks: 1381, hits: 141 },
+    { speed: 4, fps: 30, ticks: 346, hits: 141 },
+    { speed: 4, fps: 60, ticks: 691, hits: 141 }
+  ],
+  keys: 133,
+  end: 46010
+}
+Draw hooks {
+  calls: [
+    'field.background',
+    'cast.background',
+    'motion.pose',
+    'motion.sprite',
+    'motion.foreground',
+    'field.foreground',
+    'cast.foreground',
+    'hud.hud'
+  ],
+  paints: 268
+}
+Formation switch OK {
+  audio: { start: 1, stop: 1 },
+  scenarios: [
+    'delay / 503 / retry',
+    'late success after new error',
+    'late failure after new success',
+    'late success after new success'
+  ]
+}
+Cinema OK [ 'motion', 'field', 'cast', 'hud' ] live = offline

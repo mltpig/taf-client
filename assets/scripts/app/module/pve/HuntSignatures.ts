@@ -389,3 +389,58 @@ export function signature(g:cc.Graphics,art:string,from:cc.Vec2,to:cc.Vec2,u:num
     }
     p.release()
 }
+
+// The four thrown props leave the painted hand on the first hit exposure.
+// The flight uses the same design units as its complete body drawing.
+export function hasMissile(art:string){
+    return art==="arrow"||art==="needle"||art==="wheel"||art==="seal"
+}
+
+export function missile(g:cc.Graphics,art:string,x:number,y:number,a:number,t:number,k:number){
+    const p=pen
+    const side=Math.cos(a)<0?-1:1
+    p.place(g,x,y,a,k,1)
+    const trail=Math.min(1,t*6)
+    if(art==="arrow"){
+        // Register the head at the contact, with the full nocked shaft behind.
+        p.stroke(-86,0,-68*trail,0,0,4,amber,.4*trail)
+        for(const j of [-1,1]){
+            p.move(-70,0);p.line(-83,5*j);p.line(-91,5*j);p.line(-86,0);p.finish(paper)
+            p.stroke(-85,4*j,6,-4*j,0,1,ochre)
+        }
+        p.move(-90,-1.6);p.line(-9,-1.6);p.line(-9,1.6);p.line(-90,1.6);p.finish(0x391f1d)
+        p.stroke(-90,0,86,0,0,1.65,0xe5aa44)
+        p.facet(0,0,-14,0,4,0x391f1d)
+        p.facet(-1,0,-12,0,3,0xe5aa44)
+        p.stroke(-1,0,-9,1,0,1.3,paper)
+    }else if(art==="needle"){
+        const fan=Math.sin(Math.PI*t)*8
+        for(const j of [-1,0,1]){
+            const v=j*(4+fan)
+            p.stroke(-22,v,-55*trail,0,-j*fan*.5,2.1,ice,.55*trail)
+            p.facet(0,v,-24,-j*2,1.8,blue)
+            p.facet(0,v,-23,-j*2,1,0xddf0f9)
+            p.dot(-22,v-j*2,1.65,0xd8a350)
+        }
+    }else if(art==="wheel"){
+        for(const j of [-1,1])p.stroke(-5,j*9,-52*trail,-j*5,j*9,4,amber,.52*trail)
+        for(let i=0;i<12;i++){
+            p.place(g,x,y,side*(i*turn/12+turn*t),k,1)
+            p.move(6,-3);p.line(12,-4);p.line(17,4);p.line(11,2);p.line(7,3);p.finish(0x7d2e19)
+            p.move(7,-2);p.line(12,-3);p.line(16,3);p.line(11,1);p.line(7,2);p.finish(0xf4a736)
+            p.facet(9,-3,0,6,1.1,paper)
+        }
+    }else if(art==="seal"){
+        p.stroke(-4,0,-42*trail,0,5,6,red,.68*trail)
+        p.place(g,x,y,side*.26*Math.sin(turn*t),k,1)
+        for(let i=0;i<4;i++){
+            const w=6-i*.75,h=10.5-i*.75
+            p.move(-w,h);p.line(w,h);p.line(w,-h);p.line(-w,-h)
+            p.finish([0x601514,0xffcc66,0x882019,0xae231d][i])
+        }
+        p.facet(-3,5,6,0,1.1,0xffcc66)
+        p.move(0,7);p.line(1,2);p.line(3,2);p.line(-1,-3);p.line(2,-6)
+        p.line(-3,-4);p.line(0,1);p.line(-2,0);p.finish(0xffcc66)
+    }
+    p.release()
+}

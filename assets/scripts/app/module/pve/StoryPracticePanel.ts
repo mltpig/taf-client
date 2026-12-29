@@ -1,13 +1,24 @@
 import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {clear,key,veil,ink,wine,teal,paper,faded} from "./DuelPages"
-import {formatCopy as fmt,uiCopy} from "./ModuTables"
+import {formatCopy as fmt,tables,uiCopy} from "./ModuTables"
+import {portrait} from "./AtlasUi"
+import {BattleView} from "./BattleView"
+import ShanhaiArt from "./ShanhaiArt"
 import type {Attack,Order,Round,Skill,Unit} from "./DuelService"
+import {orderCards,orderTargets} from "./OrderDrag"
 import type {EventTurn} from "./StoryPracticeService"
 
-export function sheet(parent:cc.Node,name:string,back?:()=>void){
+export function sheet(parent:cc.Node,name:string,back?:()=>void,scene?:number){
     const p=veil(parent,name)
     p.zIndex=180
-    plaque(p,0,0,1220,674,"paper")
+    if(scene==null)plaque(p,0,0,1220,674,"paper")
+    else{
+        // The notebook lives in FerryMap's 1440-wide safe area. In-round
+        // practice uses the campaign's narrower 1280-wide presentation.
+        const view=new BattleView(p,scene,name==="practicePuzzle"?1440:1280)
+        surface(p,0,0,1260,675,"#091D29",18,undefined,165)
+        if(name==="practicePuzzle")view.switcher(p,490,285)
+    }
     key(p,"practiceBack",uiCopy.Duel.back,-512,278,145,()=>{clear(p);back?.()},"plain",80)
     return p
 }
@@ -59,6 +70,22 @@ export function totals(t:Round){
         incoming.reduce((n,e)=>n+damage(e),0),incoming.reduce((n,e)=>n+shield(e),0))
 }
 
+// Practice can use a signed hero or a campaign species. Their IDs index
+// different atlases. All portraits stay inside the original drop targets.
+function face(tile:cc.Node,u:Unit,color:string){
+    surface(tile,-68,-13,49,49,theme.deep,24,color)
+    const clip=box(tile,"practicePortrait",-68,-13,44,44)
+    clip.addComponent(cc.Mask).type=cc.Mask.Type.ELLIPSE
+    const id=Math.abs(u.id)
+    if(tables.units.some(h=>h.id===id))portrait(clip,id,0,0,54)
+    else{
+        const anchor=box(clip,"beastPortrait",0,-27,1,1)
+        ShanhaiArt.draw(anchor,u.id,55,true).catch(()=>{
+            if(cc.isValid(anchor,true))text(clip,u.name[0],0,0,45,28,color,true)
+        })
+    }
+}
+
 // Both past-turn practice and timed questions select only an intent. Server
 // unit ids (including negative enemies), positions and costs stay intact.
 export function choices(p:cc.Node,units:Unit[],numbers:number[],skills:Skill[],mana:number,
@@ -68,28 +95,44 @@ export function choices(p:cc.Node,units:Unit[],numbers:number[],skills:Skill[],m
     const draw=(s?:Skill,target=0)=>{
         clear(content)
         const panel=content=box(p,"practiceOrders",0,0,1,1)
-        const color=(id:number)=>id>0?teal:wine
+        const tiles:Record<number,cc.Node>={},available=orderTargets(units,0,mana,s)
         for(const side of [1,-1]){
             const allies=side===1
+            const color=allies?teal:theme.coral,selected=allies?theme.strong:wine
             const y=allies?62:159
-            text(panel,allies?d.ally:d.enemy,-539,y,71,24,color(side),true)
+            text(panel,allies?d.ally:d.enemy,-539,y,71,24,color,true)
             units.filter(u=>side*u.id>0).sort((a,b)=>numbers[a.cell]-numbers[b.cell]).forEach((u,i)=>{
-                const can=!!s&&u.hp>0&&(s.aim==="ally")===allies,active=target===u.id
-                const tile=button(panel,"practiceUnit"+u.id,-395+i*215,y,206,89,()=>{if(can)draw(s,active?0:u.id)})
-                surface(tile,0,0,201,85,active?color(side):can?theme.tint:paper,10,can?color(side):undefined)
+                const can=available.includes(u.id),active=target===u.id
+                const tile=tiles[u.id]=button(panel,"practiceUnit"+u.id,-395+i*215,y,206,89,()=>{if(can)draw(s,active?0:u.id)})
+                surface(tile,0,0,201,85,active?selected:can?theme.tint:theme.panel,10,can?color:undefined,active?255:218)
+                face(tile,u,color)
                 const name=fmt(c.seat,numbers[u.cell],u.name)
-                text(tile,u.id===lord?fmt(c.lord,name):name,0,18,191,25,active?paper:color(side),true)
-                text(tile,u.hp?fmt(c.stats,u.hp,u.rage):c.fallen,0,-17,194,22,active?paper:ink)
-                if(!u.hp)tile.opacity=116
+                text(tile,u.id===lord?fmt(c.lord,name):name,0,23,192,23,active?paper:color,true)
+                text(tile,u.hp?fmt(c.stats,u.hp,u.rage):c.fallen,27,-9,136,21,active?paper:ink)
+                surface(tile,28,-26,125,6,theme.deep,3)
+                if(u.hp>0&&u.maxHp>0){
+                    const w=125*Math.min(1,u.hp/u.maxHp)
+                    surface(tile,28-(125-w)/2,-26,w,6,color,3).name="practiceHealth"
+                }else if(!u.hp)tile.opacity=116
             })
         }
         const info=s?fmt(c.selected,s.hint,target?unitName(units,target):s.aim==="ally"?fmt(d.target,d.ally):c.foe):help
         text(panel,info,0,-19,1114,25,s?teal:ink,true)
         text(panel,fmt(c.mana,mana),-479,-96,173,26,teal,true)
+        const card=orderCards(panel,{
+            targetNode:id=>tiles[id],
+            select:(ids,hover)=>{
+                for(const u of units){
+                    const tile=tiles[u.id]
+                    tile.scale=hover===u.id?1.04:1
+                    tile.opacity=!u.hp?116:ids.length&&!ids.includes(u.id)?145:255
+                }
+            }
+        },{units,side:0,mana,selected:s,target,send})
         skills.forEach((v,i)=>{
             const on=v===s,ok=v.cost<=mana,w=944/skills.length
-            const n=button(panel,"practiceSkill"+v.id,96+(i-(skills.length-1)/2)*w,-96,w-12,85,()=>{if(ok)draw(on?undefined:v)})
-            surface(n,0,0,w-15,79,on?teal:paper,13,ok?teal:theme.line)
+            const n=card(v,"practiceSkill"+v.id,96+(i-(skills.length-1)/2)*w,-96,w-12,85,()=>{if(ok)draw(on?undefined:v)})
+            surface(n,0,0,w-15,79,on?theme.strong:theme.panel,13,ok?teal:theme.line)
             text(n,fmt(c.cost,v.name,v.cost),0,0,w-23,27,on?paper:ok?ink:faded,true)
             if(!ok)n.opacity=128
         })
@@ -120,10 +163,10 @@ export function showLog(parent:cc.Node,turn:EventTurn,skills:Skill[],heading:str
     text(p,fmt(c.log,t.round,...orders),0,222,1120,25,teal,true)
     t.events.forEach((e,i)=>{
         const y=174-i*38,on=i===turn.seal?.index,origin=turn.protected?.[i]
-        if(on||!(i%2))surface(p,0,y,1110,38,on?theme.tint:paper,4)
+        if(on||!(i%2))surface(p,0,y,1110,38,on?theme.tint:theme.panel,4)
         const name=(id:number)=>unitName(t.start,id)
         const defense=origin?fmt(c.protected,name(origin)):e.guard?uiCopy.Duel.guarded:""
-        text(p,fmt(c.strike,name(e.hero),move(e,t.start),name(e.target)),-313,y,453,24,e.hero>0?teal:wine,true,true)
+        text(p,fmt(c.strike,name(e.hero),move(e,t.start),name(e.target)),-313,y,453,24,e.hero>0?teal:theme.coral,true,true)
         text(p,defense,42,y,217,22,faded,true)
         text(p,fmt(c.impact,damage(e),shield(e),last(e).hp?fmt(c.rage,last(e).rage):c.out),337,y,399,24,ink,true)
     })

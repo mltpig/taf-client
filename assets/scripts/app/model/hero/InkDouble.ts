@@ -28,9 +28,16 @@ export default class InkDouble {
         const cast = this.cast = n.addComponent(InkCast)
         cast.players = original.players
         cast.costumes = original.costumes
+        n.once("ink-body",this.tint,this)
         cast.dress(owner.pid,owner.nsize,owner.fm)
 
-        const rig = this.head.getComponentInChildren(dragonBones.ArmatureDisplay)
+        this.place()
+        owner.node.on(cc.Node.EventType.POSITION_CHANGED,this.place,this)
+        this.source.on(cc.Node.EventType.SCALE_CHANGED,this.align,this)
+        this.source.on(cc.Node.EventType.POSITION_CHANGED,this.align,this)
+    }
+
+    private tint(rig:cc.RenderComponent) {
         rig.node.color = cc.color(54,128,125)
         if (cc.game.renderType !== cc.game.RENDER_TYPE_CANVAS) {
             cc.resources.load("inkFx/double",cc.EffectAsset,(err,effect:cc.EffectAsset)=>{
@@ -40,10 +47,6 @@ export default class InkDouble {
                 rig.node.color = cc.Color.WHITE
             })
         }
-        this.place()
-        owner.node.on(cc.Node.EventType.POSITION_CHANGED,this.place,this)
-        this.source.on(cc.Node.EventType.SCALE_CHANGED,this.align,this)
-        this.source.on(cc.Node.EventType.POSITION_CHANGED,this.align,this)
     }
 
     // Choose once per placement. Turning toward a new target never swaps sides.

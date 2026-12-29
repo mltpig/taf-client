@@ -39,6 +39,11 @@ for(const [id,m] of Object.entries(manifest)){
     }
     lines.push('    '+id+':{'+beats.join(',')+'},')
 }
+lines.push('}', 'export const inkLengths:Record<number,{strike?:number,returnCut?:number,cast:number}> = {')
+for(const id of rigs.keys()){
+    const {strike,returnCut,cast}=manifest[id].actions
+    lines.push('    '+id+':'+JSON.stringify({strike,returnCut,cast})+',')
+}
 const path=directory+'InkBeats.ts',content=[...lines,'}',''].join('\n')
 if(process.argv.includes('--write'))fs.writeFileSync(path,content)
 assert.equal(fs.readFileSync(path,'utf8'),content,'Run node test/jade-gesture.cjs --write')
@@ -86,7 +91,8 @@ class Node{
 }
 const cc={Node,Component:class {},isValid:()=>true,v2:()=>({x:0,y:0}),
     _decorator:{ccclass:c=>c,property:()=>()=>{}}}
-const deps={'../SmithRoster':{costumeId}}
+// Keep exercising the DragonBones fallback independently of the shared film player.
+const deps={'../SmithRoster':{costumeId,playable:()=>false}}
 function load(key,file){
     const code=fs.readFileSync(base+file+'.ts','utf8')
     const js=ts.transpileModule(code,{compilerOptions:{experimentalDecorators:true,
@@ -136,6 +142,9 @@ for(const {id} of units){
         cast.update(.01)
         assert.equal(current().name,'idle')
     }
+    const resting=current()
+    for(let i=0;i<48;i++)cast.update(resting.totalTime/16)
+    assert.equal(current(),resting,'idle interrupted by another stance '+id)
     cast.hit()
     assert.equal(current().name,'hurt')
     factory._dragonBones.advanceTime(0)

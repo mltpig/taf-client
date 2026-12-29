@@ -1,7 +1,7 @@
 // Build-time only. Rasterise each whole figure in its authored draw order.
 // No mesh, per-part sprites or animation runtime are shipped in a film.
 const fs=require('node:fs'),assert=require('node:assert/strict'),{PNG}=require('pngjs')
-const {bindPaper,matrices,brace}=require('./jade-ritual.cjs')
+const {bindPaper,matrices,poseMatrices,brace}=require('./jade-ritual.cjs')
 const db=require(process.env.DRAGONBONES_RUNTIME||'/Applications/CocosCreator.app/Contents/Resources/engine/extensions/dragonbones/lib/dragonBones.js')
 const proxy={dbInit(){},dbClear(){},dbUpdate(){},hasDBEventListener(){return false}}
 class ArtSlot extends db.Slot { static toString(){return 'ArtSlot'} }
@@ -116,16 +116,26 @@ function source(skel,tex,name,height,edges){
         for(const slot of arm.getSlots()){
             if(slot.displayIndex<0)continue
             const d=slot.rawDisplayDatas[slot.displayIndex]
-            if(d)layers.push(mesh(matrix,d,atlas,X,Y))
+            if(d)layers.push({name:d.name,slot:slot.name,...mesh(matrix,d,atlas,X,Y)})
         }
         return layers
     }
     const base=key=>arm.getBone(key).globalTransformMatrix
-    function frame(clip,ratio){
+    function seek(clip,ratio){
         const time=Math.min(.9999999,Math.max(0,ratio)+1e-7)*clips[clip].duration
         if(previous!==clip){state=arm.animation.gotoAndStopByTime(clip,time);previous=clip}
         else state.currentTime=time
         arm.advanceTime(0)
+    }
+    // Normals are built from a fresh copy of the weighted idle drawing.
+    // Angles are clockwise deltas in image space, not local joint rotations.
+    function pose(ratio=0,angles){
+        seek('idle',ratio)
+        const layers=layersAt(angles?poseMatrices(arm,angles):base)
+        return {layers,texture:atlas.texture,anchors:[0,0,null,null,null,null],arm,scale}
+    }
+    function frame(clip,ratio){
+        seek(clip,ratio)
         const layers=layersAt(base)
         const id=arm.getSlot(hero?'turnHand':'paper').displayIndex
         const point=(key,x=0,y=0)=>{
@@ -148,7 +158,7 @@ function source(skel,tex,name,height,edges){
             return draw(pose,atlas.texture,[0,0,...grip(pose),...tip(pose)])
         }
     }
-    return {clips,frame,ritual}
+    return {clips,frame,ritual,rest:pose,pose}
 }
 module.exports=source
 module.exports.draw=draw

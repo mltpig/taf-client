@@ -1,0 +1,12 @@
+{
+  "audio": {
+    "start": 1,
+    "stop": 1
+  },
+  "scenarios": [
+    "delay / 503 / retry",
+    "late success after new error",
+    "late failure after new success",
+    "late success after new success"
+  ]
+}

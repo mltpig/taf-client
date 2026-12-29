@@ -2,12 +2,12 @@ import { CLOUDFUN } from "../manager/CloundKey"
 import GameManager from "../manager/GameManager"
 import PlayerManager from "../manager/PlayerManager"
 import GameUtils from "../other/GameUtils"
+import {tables} from "../module/pve/ModuTables"
 
 export const apiBase = "http://127.0.0.1:18080/api/v1"
-const guestStorage = "due.guestKey." + apiBase
-let token = ""
-let expiry = 0
-let loginTask: Promise<void>
+const accountStorage = "due.account." + apiBase
+type Session = {account:string, uid?:string, token?:string, expiry?:number, renew?:Promise<void>}
+let session: Session
 let pending = 0
 let redeeming = false
 const pendingCodes = new Map<string, string>()
@@ -45,42 +45,82 @@ function post(path: string, body: any, bearer: string): Promise<any> {
     })
 }
 
-async function login() {
-    const storage = cc.sys.localStorage
-    const guestKey = storage.getItem(guestStorage)
-    const data = await post("login", guestKey ? {guestKey} : {}, "")
-    if (PlayerManager.isOutLine) throw new Error("已离线")
-    if (!data.uid || !data.guestKey || !data.token || !(data.expiresAt > data.time)) {
+export function validAccount(value:string) {
+    const rule = tables.account[0]
+    return typeof value === "string" && value.length >= rule.minLength && value.length <= rule.maxLength &&
+        !/[^A-Za-z0-9]/.test(value) && /[A-Za-z]/.test(value) && /[0-9]/.test(value)
+}
+
+export function lastAccount() {
+    try {
+        const value = cc.sys.localStorage.getItem(accountStorage)
+        if (validAccount(value)) return value
+    } catch (_) {}
+    return ""
+}
+
+export function resetLogin() {
+    session = undefined
+    pendingCodes.clear()
+    PlayerManager.uid = ""
+}
+
+// Only the explicitly selected account may renew its session. Another tab
+// can change the prefilled field, but cannot redirect an in-flight command.
+async function authenticate(s:Session) {
+    const data = await post("login", {account:s.account}, "")
+    if (s !== session || PlayerManager.isOutLine) throw new Error("登录已取消")
+    if (!data.uid || data.account !== s.account.toLowerCase() || !data.token ||
+        !(data.expiresAt > data.time) || (s.uid && s.uid !== data.uid)) {
         throw new Error("登录信息无效")
     }
-    storage.setItem(guestStorage, data.guestKey)
-    PlayerManager.uid = data.uid
-    token = data.token
-    expiry = Date.now() + (data.expiresAt - data.time)
+    s.token = data.token
+    s.expiry = Date.now() + (data.expiresAt - data.time)
+    if (!s.uid) {
+        s.uid = data.uid
+        PlayerManager.uid = data.uid
+        try { cc.sys.localStorage.setItem(accountStorage, s.account) } catch (_) {}
+    }
+}
+
+async function ensureToken(s:Session) {
+    if (s.token && Date.now() < s.expiry) return
+    const task = s.renew || (s.renew = authenticate(s))
+    try { await task } finally { if (s.renew === task) s.renew = undefined }
+}
+
+export async function loginAccount(account:string) {
+    if (!validAccount(account)) throw new Error("账号格式不正确")
+    resetLogin()
+    const next:Session = {account}
+    session = next
+    try { await ensureToken(next) } catch (error) {
+        if (session === next) resetLogin()
+        throw error
+    }
 }
 
 export async function request(path: string, body: any = {}) {
+    const selected = session
     let renewed = false
     let retries = 0
     while (!PlayerManager.isOutLine) {
+        if (!selected || selected !== session) throw new Error("请先登录")
         let bearer = ""
         try {
-            if (!token || Date.now() >= expiry) {
-                if (!loginTask) loginTask = login()
-                const task = loginTask
-                try { await task } finally { if (loginTask === task) loginTask = null }
-            }
-            if (PlayerManager.isOutLine) break
-            bearer = token
+            await ensureToken(selected)
+            if (PlayerManager.isOutLine || selected !== session) break
+            bearer = selected.token
             const data = await post(path, body, bearer)
-            if (PlayerManager.isOutLine) break
+            if (PlayerManager.isOutLine || selected !== session) break
             GameManager.setServerTime(data.time)
             PlayerManager.refreshNaturalDay(data.time)
             return data
         } catch (e) {
+            if (selected !== session) break
             if (bearer && e.status === 401 && !renewed) {
                 renewed = true
-                if (bearer === token) token = ""
+                if (bearer === selected.token) selected.token = ""
                 continue
             }
             if (!(e.status === 0 || e.status >= 500) || retries >= 1) throw e

@@ -1,24 +1,36 @@
-# 墨渡 · 庭院与操作
+# 墨渡 · 月夜渡口
 
-![庭院主线](home.png)
+![主线破阵，九尾狐立于月下石岸](home.png)
 
-联网后从左侧进入四种玩法。点左上角头像或名字打开设置。图鉴、灯市、任务、聊天放在底部，兑换、排行、说明和设置收在「更多」里。
+登录与大厅共用一幅渡口夜景。左侧切换玩法，右侧查看关卡和阵容。点左上角头像或名字可打开设置。[美术参考、原图和生成提示词](night.md)
 
 | 玩法 | 常用操作 |
 | --- | --- |
-| 主线破阵 | 点阵主看机制，点阵容调整站位与守护。点「选关」翻阅各阵，每页六关。 |
-| 深渊猎首 | 点阵容换人，点「魂玉」查看装备。若有未完成的战斗，直接点「继续」。 |
-| 塔防守渡 | 选数字切换关卡，点「编队」换人，再点「去布阵」。试炼、固定阵位和秘籍也在这里。 |
-| 渡口论剑 | 点击阵容调整侠客和守护。和朋友对战时，一人创建房间，另一人输入六位房号。 |
+| 主线破阵 | 点阵主看机制，点「布阵」换位或调整通灵。点「选关」翻看全部 50 阵，每页最多六阵。 |
+| 深渊猎首 | 点「布阵」换人，点「魂玉」查看装备。有未完成的战斗时可以继续。 |
+| 渡口论剑 | 正式出战需要招募五名侠客。约战时一人创建房间，另一人输入六位房号。 |
+| 塔防手册 | 点数字切换关卡，点「编队」换人，再点「去布阵」。试炼、固定阵位和秘籍也在这里。 |
+
+主线和深渊的底栏有侠客、招募、点睛、任务和更多。聊天、战报簿、新手帮助和设置在「更多」里。切到塔防后，底栏换成图鉴、灯市、兑换、任务、排行和更多。
 
 选择「离线塔防」会直接进入守渡。主线、深渊和论剑需要联网，离线不会发放魂玉。
 
-## 横屏预览
+## Web Mobile 实机截图
 
-[登录](login.png) · [小屏庭院](small.png) · [主线选关](stages.png) · [布阵](formation.png) · [深渊猎首](hunt.png) · [魂玉](jade.png) · [塔防守渡](tower.png) · [论剑大厅](duel.png)
-
-截图来自 Cocos Creator 的 Web Mobile 构建。背景与按钮由 [BrushUi](../../../assets/scripts/app/module/pve/BrushUi.ts) 绘制，[HomeUi](../../../assets/scripts/app/module/main/HomeUi.ts) 统一庭院分栏、阵容和出战操作。深墨底衬托角色，青绿标记选中项，朱砂色突出下一步。
+| 页面 | 预览 |
+| --- | --- |
+| 渡口 | [登录](login.png) · [主线大厅](home.png) · [667 × 375 小屏](small.png) |
+| 主线 | [选关](stages.png) · [布阵](formation.png) · [战斗选敌](battle.png) |
+| 养成 | [侠客](heroes.png) · [魂玉点睛](jade.png) |
+| 其他玩法 | [深渊猎首](hunt.png) · [渡口论剑](duel.png) · [塔防手册](tower.png) |
 
 ## 检查入口
 
-启动独立本地预览后，将 `BRUSH_URL` 指向第一个客户端。运行 `node test/home-ui-web.cjs` 可逐项打开并关闭常用面板。运行 `node test/brush-icons-web.cjs` 可检查小屏图标和离线塔防。主线、深渊与双人约战分别由 `test/shanhai-web.cjs`、`test/jade-online.cjs` 和 `test/pvp-online.cjs` 覆盖。双人测试使用预览服务的 `PVP_BASE_PORT`。
+启动独立本地预览后，将 `PVP_BASE_PORT` 设为预览服务端口，`BRUSH_URL` 指向第一个客户端，`JADE_API` 指向该服务的 `/api/v1`。以下检查只用于隔离预览。
+
+- `node test/home-ui-web.cjs` 检查夜景覆盖范围、宽高比、图标加载和菜单点击。可用 `BRUSH_SIZE` 指定 `667x375`、`844x390` 或 `1280x720`。
+- `node test/brush-icons-web.cjs` 检查小屏图标和离线塔防。
+- `node test/shanhai-web.cjs` 检查主线选关、布阵与首战。
+- `node test/roster-web.cjs --via-gates` 检查招募和侠客养成。
+- `JADE_STORY=1 JADE_DEFER=1 node test/jade-journey.cjs` 用新账号从主线进入深渊，检查首胜、装配和再战。
+- `node test/roster-duel-web.cjs` 用两个账号检查约战和匹配。

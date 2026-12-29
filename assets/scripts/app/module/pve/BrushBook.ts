@@ -2,6 +2,8 @@ import {tables,contract,startLife,onTables,uiCopy,formatCopy} from "./ModuTables
 import {availableTeam} from "../../model/SmithRoster"
 import {school} from "./BrushSchools"
 import {heroGlyph} from "./BrushPreview"
+import {towerPortrait} from "./AtlasUi"
+import RosterDraw from "./RosterDraw"
 import {glyph} from "./BrushGlyph"
 import {route,routeDialog,routeKey,round,voyage,embark} from "./BrushRoute"
 import ClassicRoute from "./ClassicRoute"
@@ -145,7 +147,7 @@ export default class BrushBook {
         const p=this.sheet(mode)
         const bar=box(p,"mapHead",0,296,1440,90)
         const dock=box(p,"mapFoot",0,-295,1440,110)
-        surface(dock,0,0,1340,102,ivory,14)
+        surface(dock,0,0,1340,102,theme.panel,14,theme.line)
         glyph(button(bar,"brushBack",-628,0,94,88,()=>this.close()),"back",0,0,40,ink)
         const tab=(key:string,page:Catalogue,x:number,label:string)=>{
             const active=mode===page
@@ -201,7 +203,7 @@ export default class BrushBook {
         })
 
         const group=button(dock,"brushTeam",-436,0,458,92,()=>this.roster())
-        team.forEach((id,i)=>picture(group,"icon/hero/"+hero(id).res,-174+i*69,0,61,61))
+        team.forEach((id,i)=>towerPortrait(group,id,-174+i*69,0,61))
         const end=-157+team.length*69
         glyph(group,"swap",end,0,30,teal)
         text(group,uiCopy.AtlasUi.switchTeam,end+68,0,93,27,teal,true)
@@ -240,7 +242,7 @@ export default class BrushBook {
         // Leaf through the tickets without changing the active voyage.
         let selected=this.chapter-1
         let panel:cc.Node
-        const ledger=surface(p,-317,-10,698,468,ivory,16)
+        const ledger=surface(p,-317,-10,698,468,theme.panel,16,theme.line)
         rulings(ledger,[-111,111],[-73,73],660,427)
         const seals=books.map((book,i)=>{
             const id=i+1, earned=scores[i].ticket
@@ -260,7 +262,7 @@ export default class BrushBook {
             })
             if(panel){panel.active=false;panel.destroy()}
             panel=box(p,"halfTicket",364,-10,604,468)
-            surface(panel,0,0,604,468,ivory,16)
+            surface(panel,0,0,604,468,theme.panel,16,theme.line)
             const done=scores[i].ticket
             const card=box(panel,"landscape",0,119,574,200)
             card.addComponent(cc.Mask).type=cc.Mask.Type.RECT
@@ -292,7 +294,7 @@ export default class BrushBook {
                 this.pact=item.id
                 this.home()
             })
-            surface(n,0,0,248,358,current?tint:ivory,16,current?teal:null)
+            surface(n,0,0,248,358,current?tint:theme.panel,16,current?teal:theme.line)
             glyph(n,icons[item.id],0,98,56,current?teal:ink)
             text(n,item.name,0,25,212,32,current?teal:ink,true)
             const description=text(n,item.desc.replace("，","\n"),0,-59,223,24,pine)
@@ -305,17 +307,18 @@ export default class BrushBook {
 
     private roster() {
         const p=this.sheet("roster")
+        const inspect=RosterDraw.towerViewer(p,-579,267)
         routeKey(p,"brushDefault","reset",uiCopy.BrushBook.roster,411,267,164,76,()=>{
             this.team=starters.slice()
             refresh(0)
         })
-        surface(p,0,-18,1340,440,ivory,16)
+        surface(p,0,-18,1340,440,theme.panel,16,theme.line)
         // Keep every portrait and name alive while reordering. Only the four
         // stamps move, including when an existing party member swaps seats.
         let slot=0
         const seats=this.team.slice(0,this.count).map((_,i)=>{
             const n=button(p,"slot"+i,(i-(this.count-1)/2)*192-92,267,182,92,()=>refresh(i))
-            surface(n,0,0,182,92,ivory)
+            surface(n,0,0,182,92,theme.panel,12,theme.line)
             const focus=surface(n,0,0,182,92,tint,12,teal)
             const name=text(n,"",35,17,97,27,ink,true)
             text(n,this.rivers?formatCopy(uiCopy.BrushBook.roster2, (i+1)):arrivals[i],35,-17,95,23,pine)
@@ -328,7 +331,7 @@ export default class BrushBook {
                 refresh(dest)
             })
             const face=box(n,"face",-49,0,64,64)
-            const seal=round(p,0,0,18,teal,ivory)
+            const seal=round(p,0,0,18,theme.strong,teal)
             text(seal,String(i+1),0,0,33,25,ivory,true)
             return {focus,face,name,seal,n}
         })
@@ -340,19 +343,20 @@ export default class BrushBook {
             const pitch=cols<=7?142:106
             const n=button(p,"hero"+id,(i%cols-(width-1)/2)*Math.min(184,1296/cols),124-row*pitch,150,pitch-3,()=>{
                 assign(this.team,slot,id)
-                refresh((slot+1)%this.count)
+                refresh((slot+1)%this.count,id)
             })
             const size=cols<=7?88:68
-            picture(n,"icon/hero/"+h.res,0,16,size,size)
-            const skill=round(n,-size*.41,-7,16,ink)
+            towerPortrait(n,id,0,16,size)
+            const skill=round(n,-size*.41,-7,16,theme.deep)
             glyph(skill,heroGlyph(id,0,0),0,0,23,ivory)
             portraits[id]=text(n,h.name,0,-size/2,139,26,ink)
         })
         const guide=text(p,"",-338,-296,582,27,ink)
         const tip=text(p,"",310,-296,660,26,teal)
         const plain=new cc.Color().fromHEX(ink), marked=new cc.Color().fromHEX(teal)
-        const refresh=(next:number)=>{
+        const refresh=(next:number,shown=this.team[next])=>{
             slot=next
+            inspect(hero(shown))
             const selected=this.team.slice(0,this.count)
             for (const id in portraits) portraits[id].node.color=plain
             seats.forEach(({focus,face,name,seal},i)=>{
@@ -365,7 +369,7 @@ export default class BrushBook {
                     // Do not let a late asynchronous frame replace a new seat.
                     const old=face.getChildByName("portrait")
                     if(old){old.removeFromParent(false);old.destroy()}
-                    const thumb=picture(face,"icon/hero/"+hero(selected[i]).res,0,0,64,64)
+                    const thumb=towerPortrait(face,selected[i],0,0,64)
                     thumb.name="portrait"
                 }
                 seal.setPosition(n.x+41,n.y+35)

@@ -1,10 +1,10 @@
 import type HuntPlayback from "./HuntPlayback"
 import {Battle,Command,Intent,commandHunt} from "./JadeService"
 import {formatCopy as fmt,Spell,tables,uiCopy} from "./ModuTables"
-import {box,button,plaque,text} from "./BrushUi"
+import {box,button,plaque,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 
-const ink="#152E31",red="#972F22",gold="#F8D596",mint="#95EAD9",paper="#FFF4D9"
+const {ink,coral:red,gold,jade:mint,white:paper}=theme
 const spell=(id:number)=>tables.spells.find(v=>v.id===id)
 
 // Only decisions returned by the server enable buttons. Never predict the

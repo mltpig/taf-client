@@ -1,12 +1,20 @@
 // BRUSH_URL points at the Web Mobile build. Set BRUSH_SIZE=844x390 for a phone viewport.
 // The default run plays the opening battle from a fresh save. SHANHAI_ALL=1
-// clears stages 1–29 via real API commands, then plays one round on each map.
+// clears all but the finale via real API commands, then plays one round on each map.
 // SHANHAI_BALANCE=1 or 2 plays a complete server route, then checks live hints.
+// SHANHAI_BRIDGE=1 checks the old finale → first expansion stage and reconnect.
 // SHANHAI_LAST=1 checks defeat, retry, all-clear and best-time persistence.
+// SHANHAI_STATS=1 logs texture and decoder usage during the 50-stage run.
+const {loginPage}=require('./account-login.cjs')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
 const os=require('node:os')
+const expansion=require('./fixtures/shanhai/ShanhaiExpansion.json')
+const total=50,last=total-1,perPage=6,pages=Math.ceil(total/perPage)
+const bridge=process.env.SHANHAI_BRIDGE==='1'
+const stats=process.env.SHANHAI_STATS==='1'
+const destination=bridge?total-expansion.length-1:last
 const {chromium}=require(require.resolve('playwright-core',{paths:[
     __dirname,path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node')
 ]}))
@@ -23,7 +31,25 @@ async function play(browser,width,height){
         if(m.type()==='error'&&!m.text().includes('ERR_FAILED'))errors.push(m.text().slice(0,300))
     })
     await page.route('**/*',r=>r.request().url().startsWith(url)||/^http:\/\/127\.0\.0\.1:\d+\//.test(r.request().url())?r.continue():r.abort())
+    page.on('requestfailed',r=>{
+        if(r.url().startsWith(url))console.error('Asset request failed',new URL(r.url()).pathname,r.failure()?.errorText)
+    })
+    if(stats)await page.addInitScript(()=>{
+        // Cumulative Blob input can exhaust Chromium's temporary storage
+        // even when the JS heap and the live texture count are stable.
+        const load=window.createImageBitmap
+        window.storyBytes={input:0,collected:0}
+        const released=new FinalizationRegistry(size=>storyBytes.collected+=size)
+        window.createImageBitmap=function(source,...rest){
+            if(source instanceof Blob){
+                storyBytes.input+=source.size
+                released.register(source,source.size)
+            }
+            return load.call(this,source,...rest)
+        }
+    })
     const balance=Number(process.env.SHANHAI_BALANCE||0)
+    let winPlan,contacts=0
     let step='login'
     async function wait(key,timeout){
         step='waiting for '+key
@@ -66,7 +92,30 @@ async function play(browser,width,height){
             window.words=key=>control(key)?.getComponentsInChildren(cc.Label)
                 .filter(l=>l.node.activeInHierarchy).map(l=>l.string).join('|')
         })
-        await page.waitForFunction(()=>control('loginBtn')&&__require('ShanhaiService').currentStory()?.data)
+        await loginPage(page)
+        await wait('storyDeploy')
+        const names=await page.evaluate(()=>__require('ShanhaiService').currentStory().data.beasts)
+        assert.equal(names.length,total)
+        assert.deepEqual(names.slice(total-expansion.length),expansion.map(b=>b.name))
+        // Observe the real seat after each impact. A final unit sync must
+        // never hide dropped hits, repeated hits, or a wrong target.
+        await page.evaluate(()=>{
+            const proto=__require('DuelStage').default.prototype,play=proto.play
+            proto.play=function(round,...rest){
+                window.storyHits=[]
+                window.storyRound=round.round
+                for(const f of this.seats){
+                    if(f.observed)continue
+                    f.observed=true
+                    const hit=f.hit
+                    f.hit=function(e,h,a){
+                        hit.call(this,e,h,a)
+                        window.storyHits.push([e.hero,this.unit.id,h.at,h.kind,this.unit.hp,this.unit.rage])
+                    }
+                }
+                return play.call(this,round,...rest)
+            }
+        })
         // Forged local saves must have no effect on the selected stage or progression.
         await page.evaluate(()=>{
             const uid=__require('PlayerManager').default.uid
@@ -75,7 +124,9 @@ async function play(browser,width,height){
         if(clearStages){
             const root=process.env.DUE_SERVER||path.join(__dirname,'../../due-server')
             const paths=JSON.parse(fs.readFileSync(path.join(root,'internal/pvp/testdata/story-routes.json'),'utf8'))
-            const plans=paths.slice(0,balance?30:29).map(pair=>pair[balance===2?1:0])
+            assert.equal(paths.length,total)
+            winPlan=paths[destination][0]
+            const plans=paths.slice(0,balance?total:destination).map(pair=>pair[balance===2?1:0])
             const wins=await page.evaluate(async plans=>{
                 const service=__require('ShanhaiService').currentStory()
                 if(!__require('CloudCommand').apiBase.startsWith('http://127.0.0.1:')||service.data.best.length)
@@ -90,6 +141,8 @@ async function play(browser,width,height){
                     if(spirit!==old.spirit||cells.some((v,i)=>v!==old.cells[i]))
                         await service.send('save',{team:initial.team,cells,spirit})
                     await service.send('start',{stage})
+                    if(service.data.room.stage!==stage||service.data.stages[stage].foes[0]!==stage)
+                        throw Error('Unexpected lord or stage '+stage)
                     for(let i=0;i<20&&service.data.room.phase==='playing';i++){
                         const {battle:b,id,forecast}=service.data.room
                         if(forecast&&/[{}]/.test(forecast))throw Error('Unresolved forecast at '+stage)
@@ -99,6 +152,8 @@ async function play(browser,width,height){
                     const {id,battle}=service.data.room
                     if(battle.winner!==0||service.data.best[stage]!==battle.rounds.length)
                         throw Error('API playthrough lost at stage '+(stage+1))
+                    if(service.data.stage!==Math.min(stage+1,service.data.stages.length-1))
+                        throw Error('Unexpected next stage after '+(stage+1))
                     await service.send('leave',{id})
                 }
                 await service.send('profile')
@@ -107,24 +162,31 @@ async function play(browser,width,height){
             assert.equal(wins.length,plans.length)
             console.log('Story progression',wins.length,'wins in',wins.reduce((a,b)=>a+b,0),'rounds')
         }
-        await tap('loginBtn')
-        await wait('storyDeploy')
         await wait('storyRoute')
         await wait('storyMenu')
         await absent('towerManuals','worldBtn','ferryDeploy','inkMenuBtn')
     }
     async function grid(){
-        const cells=await page.evaluate(()=>Array.from({length:30},(_,i)=>{
-            const n=control('storyStage'+i)
-            if(!n)return null
-            const p=n.convertToWorldSpaceAR(cc.v2())
-            return [i,Math.round(p.x),Math.round(p.y)]
-        }).filter(Boolean))
-        assert.equal(cells.length,6,'each map page should have six stages')
-        assert.equal(new Set(cells.map(c=>c[1])).size,3)
-        assert.equal(new Set(cells.map(c=>c[2])).size,2)
+        const {cells,keys}=await page.evaluate(()=>{
+            const list=control('storyList').children
+            return {
+                cells:list.filter(n=>/^storyStage\d+$/.test(n.name)).map(n=>[Number(n.name.slice(10)),n.x,n.y]),
+                keys:list.filter(n=>n.name.startsWith('storyPage')).map(n=>
+                    [n.name,n.x-n.width/2,n.x+n.width/2,n.getComponent(cc.Button).interactable]).sort((a,b)=>a[1]-b[1])
+            }
+        })
         const first=cells[0][0]
-        assert.deepEqual(cells.map(c=>c[0]),Array.from({length:6},(_,i)=>first+i))
+        const count=Math.min(perPage,total-first)
+        assert.equal(first%perPage,0)
+        assert.equal(new Set(cells.map(c=>c[1])).size,Math.min(3,count))
+        assert.equal(new Set(cells.map(c=>c[2])).size,Math.ceil(count/3))
+        assert.deepEqual(cells.map(c=>c[0]),Array.from({length:count},(_,i)=>first+i))
+        assert.deepEqual(keys.map(k=>k[0]),['storyPageBack',...Array.from({length:pages},(_,i)=>'storyPage'+i),'storyPageNext'])
+        assert.equal(keys[0][3],first>0)
+        assert.equal(keys.at(-1)[3],first+count<total)
+        keys.slice(1).forEach((k,i)=>assert(k[1]>=keys[i][2],k[0]+' overlaps '+keys[i][0]))
+        await page.waitForFunction(()=>control('storyList').children.filter(n=>/^storyStage\d+$/.test(n.name))
+            .every(n=>n.getChildByName('beast').getComponentsInChildren(cc.Sprite).some(s=>s.spriteFrame?.textureLoaded())))
         return first
     }
     async function choose(index){
@@ -132,17 +194,37 @@ async function play(browser,width,height){
         await wait('storyMap')
         // Some entries reopen the previously selected page.
         const pageStart=await grid()
-        const distance=Math.floor(index/6)-pageStart/6
-        for(let i=0;i<Math.abs(distance);i++)await tap(distance>0?'storyPageNext':'storyPageBack')
+        const pageIndex=Math.floor(index/perPage),distance=pageIndex-pageStart/perPage
+        if(Math.abs(distance)>1)await tap('storyPage'+pageIndex)
+        else if(distance)await tap(distance>0?'storyPageNext':'storyPageBack')
+        if(distance)assert.equal(await grid(),pageIndex*perPage)
         await tap('storyStage'+index)
         await absent('storyMap')
         await wait('storyDeploy')
         const name=await page.evaluate(i=>__require('ShanhaiService').currentStory().data.stages[i].name,index)
         assert((await labels('storyRoute')).includes(name),'selected wrong stage, expected '+name)
     }
+    async function verifyContacts(){
+        const [actual,expected]=await page.evaluate(()=>{
+            const b=__require('ShanhaiService').currentStory().data.room.battle
+            const round=b.rounds[window.storyRound-1]
+            return [window.storyHits,round.events.flatMap(e=>e.hits.map(h=>[e.hero,h.target,h.at,h.kind,h.hp,h.rage]))]
+        })
+        assert(expected.length)
+        assert.deepEqual(actual,expected,'rendered impacts differ from the server report')
+        contacts+=actual.length
+    }
     async function guide(button,name){
         await tap(button)
         await wait('duelGuide')
+        const readable=await page.evaluate(()=>{
+            const {stages,stage,room}=__require('ShanhaiService').currentStory().data
+            const {hint,tip}=stages[room?.stage??stage]
+            const lines=control('duelGuide').getComponentsInChildren(cc.Label).map(l=>l.string)
+            return lines.some(l=>l.includes(hint))&&lines.some(l=>l.includes(tip))&&
+                (hint.length+tip.length<=42||!lines.some(l=>l.includes(hint)&&l.includes(tip)))
+        })
+        assert(readable,'long encounter rule and counter should be on separate lines')
         await shot(name)
         await tap('duelUnderstood')
         await absent('duelGuide')
@@ -171,16 +253,34 @@ async function play(browser,width,height){
         step='waiting for orders or result'
         await page.waitForFunction(()=>!!control('duelOrders')||!!control('duelResult'),null,{timeout:60000})
         await absent('duelReveal')
+        await verifyContacts()
     }
     async function retreat(){
         await tap('duelResign')
         await tap('duelSurrender')
         await page.waitForFunction(()=>!control('shanhaiBattle')&&!!control('storyDeploy'))
     }
+    async function victory(){
+        assert(!winPlan.move&&!winPlan.spirit,'first route must use the default formation')
+        let rounds=0
+        while(rounds<20&&!await visible('duelResult')){
+            const [,skill=0,id=0]=winPlan.orders?.find(o=>o[0]===rounds+1)||[]
+            if(skill){
+                await tap('duelSkill'+skill)
+                await tap('duelUnit'+id)
+                await tap('duelLock')
+            }else await tap('duelPass')
+            await reveal(!rounds,rounds===2?'third':null)
+            rounds++
+        }
+        await wait('duelResult')
+        assert.equal((await save()).best[destination],rounds)
+        return rounds
+    }
     try{
         const all=process.env.SHANHAI_ALL==='1'
         const finale=process.env.SHANHAI_LAST==='1'
-        await login(all||finale||balance)
+        await login(all||finale||balance||bridge)
         if(balance){
             const index=balance===1?9:23
             await choose(index)
@@ -198,54 +298,85 @@ async function play(browser,width,height){
             await reveal(true)
             assert.notEqual(await read(2),first)
             await retreat()
-            assert.equal((await save()).best.length,30)
+            assert.equal((await save()).best.length,total)
             assert.deepEqual(errors,[])
             console.log(width+'×'+height+' route '+balance+' and two live forecasts passed')
             return
         }
-        if(finale){
-            await choose(29)
+        if(bridge){
+            await choose(destination)
             await tap('storyDeploy')
-            await ready(29)
+            await ready(destination)
+            await victory()
+            await wait('storyNext')
+            await shot('yinglong')
+            await tap('storyNext')
+            await ready(destination+1)
+            await tap('duelPass')
+            await reveal(true)
+            const saved=await save()
+            await login()
+            await ready(destination+1)
+            assert.deepEqual(await save(),saved)
+            await shot('resumed')
+            await retreat()
+            assert.equal((await save()).best.length,destination+1)
+            assert.deepEqual(errors,[])
+            console.log('Yinglong victory, Hujiao unlock and round 2 restore passed;',contacts,'contacts')
+            return
+        }
+        if(finale){
+            await choose(last)
+            await shot('final-home')
+            await guide('storyMechanic','final-mechanic')
+            await tap('storyDeploy')
+            await ready(last)
             for(let i=0;i<20&&!await visible('duelResult');i++){
                 await tap('duelPass')
                 await reveal(!i)
             }
             await wait('storyArrange')
             await absent('storyNext')
-            assert.equal((await save()).best.length,29)
+            assert.equal((await save()).best.length,last)
             assert((await labels('duelResult')).includes('负'))
             await shot('defeat')
             await tap('storyRetry')
-            await ready(29)
-            // The default team wards its guard and denies two early ultimates.
-            const plan=[[2,10002],[3,-27],[3,-27],[4,10007],[3,-27],[3,-30],[0,0],[4,10010],[3,-27]]
-            for(const [i,[skill,id]] of plan.entries()){
-                if(skill){
-                    await tap('duelSkill'+skill)
-                    await tap('duelUnit'+id)
-                    await tap('duelLock')
-                }else await tap('duelPass')
-                await reveal(!i,i===2?'third':null)
-            }
-            await wait('duelResult')
+            await ready(last)
+            const rounds=await victory()
             await absent('storyNext')
-            assert((await labels('duelResult')).includes('三十阵尽破'))
+            assert((await labels('duelResult')).includes(total+' 阵尽破'))
             await shot('victory')
+            const best=(await save()).best
+            assert.equal(best[last],rounds)
+            await tap('duelReview')
+            await wait('duelReportBack')
+            const target=await page.evaluate(()=>{
+                const {room}=__require('ShanhaiService').currentStory().data
+                return room.battle.rounds.findIndex(t=>t.events.some(e=>e.hero===-room.stage-1&&e.kind==='ultimate'))
+            })
+            assert(target>=0,'expected a lord ultimate to review')
+            for(let i=rounds-1;i>target;i--)await tap('duelPrevious')
+            assert((await labels('duelReviewSheet')).includes(expansion.at(-1).ultimate))
+            await shot('final-report')
+            await tap('duelReplay')
+            await wait('duelReveal')
+            await wait('duelReportBack',60000)
+            await verifyContacts()
+            await tap('duelReportBack')
             await tap('duelFinish')
             await login()
-            assert.equal((await save()).best[29],plan.length)
-            assert.equal((await save()).stage,29)
-            assert((await labels('storyProgress')).includes('30 / 30'))
+            assert.deepEqual((await save()).best,best)
+            assert.equal((await save()).stage,last)
+            assert((await labels('storyProgress')).includes(total+' / '+total))
             await tap('storyStages')
-            assert.equal(await grid(),24)
+            assert.equal(await grid(),(pages-1)*perPage)
             await shot('complete')
             assert.deepEqual(errors,[])
-            console.log('Stage 30 defeat, retry, victory and saved 30/30 passed')
+            console.log('Stage',total,'defeat, retry, victory, report replay and full save passed;',contacts,'contacts')
             return
         }
         if(all){
-            for(let i=0;i<30;i++){
+            for(let i=0;i<total;i++){
                 await choose(i)
                 await tap('storyDeploy')
                 await ready(i)
@@ -253,11 +384,21 @@ async function play(browser,width,height){
                 await tap('duelPass')
                 await reveal(true)
                 await wait('duelOrders')
+                if(stats)console.log('Stage',i+1,'MiB',await page.evaluate(()=>{
+                    let count=0,rgba=0
+                    cc.assetManager.assets.forEach(a=>{
+                        if(a instanceof cc.Texture2D){count++;rgba+=a.width*a.height*4}
+                    })
+                    const mib=n=>Math.round(n/1048576)
+                    return {textures:count,rgba:mib(rgba),heap:mib(performance.memory.usedJSHeapSize),
+                        decoded:mib(storyBytes.input),collected:mib(storyBytes.collected)}
+                }))
                 await retreat()
-                assert.equal((await save()).best.filter(Boolean).length,29,'retreat changed unlocks')
+                assert.equal((await save()).best.filter(Boolean).length,last,'retreat changed unlocks')
                 assert.deepEqual(errors,[])
                 console.log('Loaded and played one round at stage',i+1)
             }
+            console.log('All',total,'stages passed;',contacts,'contacts')
             return
         }
 
@@ -270,13 +411,19 @@ async function play(browser,width,height){
         assert.equal(await grid(),0)
         await tap('storyStage1')
         assert(await visible('storyMap'),'stage two opened before the first win')
-        for(let i=1;i<5;i++){
+        for(let i=1;i<pages;i++){
             await tap('storyPageNext')
-            assert.equal(await grid(),6*i)
+            assert.equal(await grid(),perPage*i)
+            if(i>=5)await shot('map-'+(i+1))
         }
         await shot('last-page')
-        await tap('storyStage29')
-        assert(await visible('storyMap'),'stage thirty opened before the first win')
+        await tap('storyStage'+last)
+        assert(await visible('storyMap'),'final stage opened before the first win')
+        await shot('locked')
+        await tap('storyPageBack')
+        assert.equal(await grid(),(pages-2)*perPage)
+        await tap('storyPage'+(pages-1))
+        assert.equal(await grid(),(pages-1)*perPage)
         await choose(0)
 
         // Cancel a roster edit, then change the guardian and persist the five seats.
@@ -298,7 +445,7 @@ async function play(browser,width,height){
         await absent('duelFormation')
         const draft=await save()
         assert.equal(draft.spirit,4)
-        assert.deepEqual(draft.team,[10001,10010,10006,10007,10002])
+        assert.deepEqual(draft.team,[10001,10010,10034,10007,10002])
         assert.deepEqual(draft.cells,[2,3,6,8,5])
 
         await tap('storyDeploy')
@@ -354,6 +501,7 @@ async function play(browser,width,height){
         await tap('duelReplay')
         await wait('duelReveal')
         await wait('duelReportBack',60000)
+        await verifyContacts()
         await tap('duelReportBack')
         await tap('storyNext')
         await wait('storyCoverage')
@@ -390,7 +538,9 @@ async function play(browser,width,height){
 async function main(){
     const [width,height]=(process.env.BRUSH_SIZE||'1280x720').split('x').map(Number)
     assert(width>0&&height>0,'BRUSH_SIZE must be widthxheight')
-    const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+    const args=['--enable-unsafe-swiftshader']
+    if(stats)args.push('--enable-precise-memory-info')
+    const browser=await chromium.launch({channel:'chrome',args})
     try{await play(browser,width,height)}
     finally{await browser.close()}
 }

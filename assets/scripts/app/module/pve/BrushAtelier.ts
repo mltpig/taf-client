@@ -9,11 +9,12 @@ import { glyph } from "./BrushGlyph"
 import { chapterStrip, sealIcon } from "./BrushHud"
 import { hearts, waveTrail, gateArrow } from "./BrushSignals"
 import { formation } from "./BrushBalance"
-import {caption, chooseTeam, plate, portrait, rememberSelection, tone} from "./AtlasUi"
-import { box, button, picture, plaque, text } from "./BrushUi"
+import {caption, chooseTeam, plate, towerPortrait as portrait, rememberSelection, tone} from "./AtlasUi"
+import RosterDraw from "./RosterDraw"
+import { box, button, picture, plaque, text, theme } from "./BrushUi"
 import { key, lines } from "./BrushSheets"
 import HeroManager from "../../manager/HeroManager"
-const cream="#FFF0CB",pink="#FFAB89",ink="#182640",red="#A7352F",green="#21635E",sand="#FFDA87"
+const {white:cream,coral:pink,ink,red,strong:green,gold:sand,deep}=theme
 function panel(n:cc.Node,kind:"paper"|"ink"|"red"|"jade"="ink"){
     plaque(n,0,0,n.width,n.height,kind)
     return n
@@ -80,10 +81,10 @@ export default class BrushAtelier {
         wave.string=formatCopy(uiCopy.BrushAtelier.create,this.w.next,WAVES)
         trail(this.w.next)
         const exit=button(top,"brushWorkExit",646,0,97,89,()=>this.modal(true))
-        sealIcon(exit,"rim",0,0,74,ink)
+        sealIcon(exit,"rim",0,0,74,deep)
         glyph(exit,"back",0,0,40,cream)
         const tools=button(top,"brushWorkHelp",556,0,83,84,()=>this.modal(false))
-        sealIcon(tools,"rim",0,0,74,ink)
+        sealIcon(tools,"rim",0,0,74,deep)
         glyph(tools,"info",0,0,44,cream)
         this.change=panel(button(top,"brushWorkTeam",402,0,190,78,()=>{
             if(this.panel||this.finger||s.started)return
@@ -91,7 +92,7 @@ export default class BrushAtelier {
                 if(team.every((id,i)=>id===s.plan.team[i]))return
                 s.plan.team=team
                 s.leave(true)
-            },!!s.heroes.length)
+            },!!s.heroes.length,RosterDraw.towerViewer)
         }))
         glyph(this.change,"swap",-43,0,42,sand)
         text(this.change,uiCopy.BrushAtelier.create2,20,0,84,32,cream,true)
@@ -130,14 +131,14 @@ export default class BrushAtelier {
     private reset(message:string){
         this.slot=null
         this.refresh()
-        this.say(message,green)
+        this.say(message,theme.jade)
     }
     private say(message:string,tint:string){
         this.note.node.parent.active=!!message
         this.note.string=message
         this.note.node.color=tone(tint)
     }
-    private warn(message:string){this.say(message,red)}
+    private warn(message:string){this.say(message,pink)}
     private hints(){
         const s=this.s,slot=this.slot
         if(slot!=null){
@@ -175,7 +176,7 @@ export default class BrushAtelier {
             w.undo()
             this.reset(uiCopy.BrushAtelier.refresh4)
         })
-        sealIcon(undo,"rim",0,0,84,ink)
+        sealIcon(undo,"rim",0,0,84,deep)
         glyph(undo,"reset",0,0,50,sand)
         undo.active=n>0
         undo.opacity=w.undoable?255:115
@@ -211,7 +212,7 @@ export default class BrushAtelier {
             if(!this.spots.length&&seats.length)this.spots.push(seats[0])
         }
         this.spots.forEach((p,i)=>{
-            const n=sealIcon(this.choices,"brushSpot"+i,p.x,p.y+6,45,this.slot==null?ink:green)
+            const n=sealIcon(this.choices,"brushSpot"+i,p.x,p.y+6,45,this.slot==null?deep:green)
             n.scaleY=world.scaleX/world.scaleY
             glyph(n,"plus",0,0,32,cream)
         })
@@ -221,7 +222,7 @@ export default class BrushAtelier {
         const x=world.x+p.x*world.scaleX,y=world.y+p.y*world.scaleY
         const mask=this.panel=box(this.root,"recruitHere",0,0,5000,4000)
         const close=()=>{mask.active=false;mask.destroy();this.panel=null}
-        plate(button(mask,"spotBack",0,0,5000,4000,close),"#0C2827",null,0,110)
+        plate(button(mask,"spotBack",0,0,5000,4000,close),deep,null,0,110)
         const cancel=button(mask,"spotCancel",x,y,83,83,close)
         sealIcon(cancel,"spot",0,0,65,red)
         glyph(cancel,"close",0,0,41,cream)
@@ -265,10 +266,10 @@ export default class BrushAtelier {
             this.wire(card,slot)
             const branch=ready&&s.schools.branches[index]
             const lift=selected?18:14
-            sealIcon(card,"portraitBase",0,lift,106,selected?red:ink)
+            sealIcon(card,"portraitBase",0,lift,106,selected?red:deep)
             const face=portrait(card,id,0,lift,94)
             plaque(card,0,-43,118,41,selected?"red":"ink")
-            text(card,hero(id).name,0,-43,96,24,selected?sand:cream,true)
+            text(card,hero(id).name,0,-43,96,24,cream,true)
             if(!ready&&price>w.silver)face.opacity=142
             if(ready){
                 const mark=sealIcon(card,"status",40,40,39,green)
@@ -280,17 +281,17 @@ export default class BrushAtelier {
         const s=this.s,index=this.actor(slot),id=s.plan.team[slot],h=hero(id),role=school(id)
         const branch=s.schools.branches[index],price=this.w.trainCost(index)
         this.note.node.parent.active=false
-        const mask=this.panel=plate(box(this.root,"upgradeSheet",0,0,5000,4000),"#10162D",null,0,213)
+        const mask=this.panel=plate(box(this.root,"upgradeSheet",0,0,5000,4000),deep,null,0,213)
         mask.addComponent(cc.BlockInputEvents)
         const close=()=>{mask.active=false;mask.destroy();this.panel=null;this.slot=null}
         const page=panel(box(mask,"paper",0,0,904,464),"paper")
         picture(page,"moonAction",0,166,564,100)
         text(page,h.name+" · "+role.name,0,166,374,40,cream,true)
-        glyph(button(page,"brushHeroes",381,167,94,88,()=>{close();this.refresh()}),"close",0,0,54,red)
+        glyph(button(page,"brushHeroes",381,167,94,88,()=>{close();this.refresh()}),"close",0,0,54,cream)
         portrait(page,id,-361,72,77)
         caption(page,role.desc,-46,71,516,24,ink)
-        caption(page,formatCopy(uiCopy.BrushAtelier.details, this.w.silver),296,72,204,26,red,true)
-        const hint=caption(page,branch?uiCopy.BrushAtelier.details2:formatCopy(uiCopy.BrushAtelier.details3, Math.round((TRAINED-1)*100)),0,-184,806,24,red,true)
+        caption(page,formatCopy(uiCopy.BrushAtelier.details, this.w.silver),296,72,204,26,sand,true)
+        const hint=caption(page,branch?uiCopy.BrushAtelier.details2:formatCopy(uiCopy.BrushAtelier.details3, Math.round((TRAINED-1)*100)),0,-184,806,24,pink,true)
         role.branches.forEach((b,i)=>{
             const selected=branch===i+1
             const n=button(page,"brushTrain"+(i+1),i?201:-201,-65,382,155,()=>{
@@ -328,7 +329,7 @@ export default class BrushAtelier {
             g.ellipse(0,-24,36,9);g.stroke()
             if(moving){
                 const data=hero(id)
-                picture(n,"icon/hero/"+data.res,0,15,66,66).opacity=210
+                portrait(n,id,0,15,66).opacity=210
                 this.say(data.name+" · "+role.name+" · "+(this.actor(slot)<0?cost(this.w.fee(slot)):uiCopy.BrushAtelier.point),ink)
             }
         }
@@ -404,7 +405,7 @@ export default class BrushAtelier {
                 this.warn(error)
             }else{
                 this.reset(hero(this.s.plan.team[slot]).name+(index<0?uiCopy.BrushAtelier.end:uiCopy.BrushAtelier.end2))
-                if(this.s.heroes.length===1)this.say(uiCopy.BrushAtelier.end3,green)
+                if(this.s.heroes.length===1)this.say(uiCopy.BrushAtelier.end3,theme.jade)
             }
         }
         n.on(ev.TOUCH_END,end)
@@ -419,7 +420,7 @@ export default class BrushAtelier {
         const close=()=>{n.active=false;n.destroy();this.panel=null}
         if(quit){
             const page=plaque(n,0,0,766,344,"paper")
-            text(page,this.s.started?uiCopy.BrushAtelier.modal:uiCopy.BrushAtelier.modal2,0,93,650,41,red,true)
+            text(page,this.s.started?uiCopy.BrushAtelier.modal:uiCopy.BrushAtelier.modal2,0,93,650,41,sand,true)
             text(page,this.s.started?uiCopy.BrushAtelier.modal3:uiCopy.BrushAtelier.modal4,0,12,662,30,ink)
             key(page,"brushWorkLeave",this.s.started?uiCopy.BrushAtelier.modal5:uiCopy.BrushAtelier.modal6,-154,-92,262,88,()=>{
                 if(!this.s.started)rememberSelection(this.s.plan)
@@ -430,7 +431,7 @@ export default class BrushAtelier {
             return
         }
         const page=plaque(n,0,0,1130,601,"paper")
-        text(page,uiCopy.BrushAtelier.modal8,0,224,300,41,red,true)
+        text(page,uiCopy.BrushAtelier.modal8,0,224,300,41,sand,true)
         hearts(page,-360,224)(this.s.life)
         plaque(page,347,224,290,49)
         waveTrail(page,347,224)(this.w.next)
@@ -444,11 +445,11 @@ export default class BrushAtelier {
         ]
         tips.forEach(([name,desc],i)=>{
             const y=99-i*51
-            glyph(page,["team","map","shield","up","move"][i],-487,y,34,red)
-            text(page,name,-399,y,121,29,red,true)
+            glyph(page,["team","map","shield","up","move"][i],-487,y,34,sand)
+            text(page,name,-399,y,121,29,theme.jade,true)
             text(page,desc,93,y,825,27,ink,false,true)
         })
-        text(page,this.trial?this.trial.name+" · "+this.trial.hint:formatCopy(uiCopy.BrushAtelier.modal19, tables.progression.repair),0,-154,1044,26,red,true)
+        text(page,this.trial?this.trial.name+" · "+this.trial.hint:formatCopy(uiCopy.BrushAtelier.modal19, tables.progression.repair),0,-154,1044,26,sand,true)
         key(page,"brushWorkClose",uiCopy.BrushAtelier.modal7,0,-223,267,80,close,true)
     }
     dispose(){

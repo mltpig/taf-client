@@ -6,7 +6,7 @@ import StaticManager from "../../manager/StaticManager";
 import { BOOKLOCKTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
 import { DS } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 import {lettering,ink,muted,rust} from "./PaperMenu"
 
@@ -69,7 +69,7 @@ export default class BookHeroItem extends GameView {
         this.hide = false
         this.node.opacity = 255
         this.heroData = StaticManager.getStaticValue("static_hero", this.id) as HEROINFO
-        DisUtils.replaceSprite(PATHS.hero + "/" + this.heroData.res, this.heroIcon)
+        DisUtils.replaceSprite(towerIcon(this.heroData), this.heroIcon)
         this.nameTxt.string = this.heroData.name
 
         // 锁

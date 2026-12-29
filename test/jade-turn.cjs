@@ -247,7 +247,11 @@ for(const size of [1,2]){
     const clipped={...heavy,hits:heavy.hits.slice(0,size)}
     for(let t=500;t<900;t++)assert.notEqual(motion(clipped,t,false,"lordTide").cel,10)
 }
-const motionSets=data.tables.styles.flatMap(s=>[...s.routine,s.finisher])
+// Mediums sample their own plain and awakened sheets. Only the original
+// brush actors use the three-part posing curves and the portrait atlas.
+const mediums=new Set(data.tables.medium.map(m=>m.id))
+const artists=data.tables.styles.filter(s=>!mediums.has(s.id))
+const motionSets=artists.flatMap(s=>[...s.routine,s.finisher])
 assert.equal(new Set(motionSets).size,motionSets.length)
 assert.equal(new Set(data.tables.styles.map(s=>s.art)).size,data.tables.styles.length)
 for(const n of [1,2,3,4,6,10,15]){
@@ -284,6 +288,37 @@ assert.equal(standard(750),750)
 // out-of-bounds foot pivots of poses in mid-air.
 const castScore=load('HuntCastScore'),{score}=castScore
 const sheets=new Map()
+const book=require('../assets/resources/inkFilms/motion/paper.json')
+sheets.set('inkFilms/motion/paper',book)
+assert.deepEqual(book.blades.map(b=>b.id),['rain','sweep','rise','thrust'])
+for(const key of ['sweepIn','riseIn','thrustIn','guard','lock','crack','recover','stand'])
+    assert(book.film.clips[key].every(i=>book.film.frames[i].length===11),'missing '+key)
+// Compare actual silhouettes in foot space. A plume finishing at a
+// different angle produces a large final jump even with distinct indices.
+function checkIdleLoop(source,sheet){
+    const {width,data}=PNG.sync.read(fs.readFileSync(source+'_0.png'))
+    const steps=sheet.clips.breath.filter((v,i,a)=>!i||v!==a[i-1])
+    if(steps.at(-1)===steps[0])steps.pop()
+    const clips=steps.map(i=>sheet.frames[i])
+    const left=Math.max(...clips.map(f=>f[5])),top=Math.max(...clips.map(f=>f[6]))
+    const stride=left+Math.max(...clips.map(f=>f[3]-f[5]))
+    const height=top+Math.max(...clips.map(f=>f[4]-f[6]))
+    const poses=clips.map(([,x,y,w,h,px,py])=>{
+        const mask=new Uint8Array(stride*height)
+        for(let j=0;j<h;j++)for(let i=0;i<w;i++)
+            mask[(top-py+j)*stride+left-px+i]=data[4*((y+j)*width+x+i)+3]
+        return mask
+    })
+    const jumps=poses.map((a,i)=>{
+        const b=poses[(i+1)%poses.length]
+        let delta=0
+        for(let j=0;j<a.length;j++)delta+=Math.abs(a[j]-b[j])
+        return delta
+    })
+    assert(Math.min(...jumps)>0,source+' frozen idle')
+    const seam=jumps.pop()
+    assert(seam<=Math.max(...jumps)*1.2,source+' discontinuous idle seam')
+}
 let frameCount=0
 for(const style of data.tables.styles){
     const path='inkFilms/'+style.id,source='assets/resources/'+path
@@ -294,6 +329,31 @@ for(const style of data.tables.styles){
         assert.equal(png[25],6,'RGBA atlas')
         return {width:png.readUInt32BE(16),height:png.readUInt32BE(20)}
     })
+    assert(pages.every(p=>p.width<=2048&&p.height<=2048),path+' oversized atlas')
+    const {breath,flinch,fall}=sheet.clips
+    const stage=data.tables.stage[0]
+    if(mediums.has(style.id)){
+        for(const key of ['breath','brightBreath','brightFlinch','brightFall','awaken']){
+            const seq=sheet.clips[key]
+            assert(seq.length>1&&seq.every(i=>sheet.frames[i]),path+'/'+key)
+        }
+        for(const [p,x,y,w,h] of sheet.frames){
+            assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=pages[p].width&&y+h<=pages[p].height)
+            frameCount++
+        }
+        continue
+    }
+    assert.deepEqual([breath.length,flinch.length,fall.length],stage.restFrames)
+    const ink=sheet.edition==='ink12'
+    assert.equal(new Set(breath).size,ink?16:32,path+' wrong number of idle drawings')
+    if(ink){
+        assert.deepEqual(breath,Array.from({length:32},(_,j)=>Math.round(j/2)%16))
+        assert.equal(new Set(flinch).size,4)
+        assert.equal(new Set(fall).size,4)
+    }
+    assert(breath.every(i=>sheet.frames[i][0]===0),path+' idle spills across textures')
+    assert.equal(sheet.frames.filter(row=>row[0]===0).length,new Set(breath).size,path+' preview loaded unrelated frames')
+    checkIdleLoop(source,sheet)
     const names=['breath','flinch','fall',...[...style.routine,style.finisher].flatMap(k=>[k+'0',k+'1',k+'2'])]
     for(const name of names){
         const seq=sheet.clips[name]
@@ -301,15 +361,19 @@ for(const style of data.tables.styles){
     }
     const seq=sheet.clips[clipFor(style.id)]
     assert.equal(seq?.length,posesFor(style.id),'missing casting poses '+style.id)
-    if(style.id< -1){
+    for(const name of [...style.routine,style.finisher]){
+        assert.deepEqual([0,1,2].map(i=>sheet.clips[name+i].length),
+            name===style.finisher?stage.ultimateFrames:stage.normalFrames,path+'/'+name)
+    }
+    if(ink){
+        const cast=new Set([0,1,2].flatMap(j=>sheet.clips[style.finisher+j]))
+        assert.equal(cast.size,17,'missing full-body special poses '+style.id)
+        assert.equal(seq[0],breath[0])
+        assert.equal(seq.at(-1),seq[0])
+        assert.equal(seq[14],sheet.clips[style.finisher+'1'][0])
+        assert(seq.every(i=>cast.has(i))&&new Set(seq).size>=16)
+    }else if(style.id< -1){
         // Held exposures are intentional on the illustrated gods.
-        const {breath,flinch,fall}=sheet.clips
-        const stage=data.tables.stage[0]
-        assert.deepEqual([breath.length,flinch.length,fall.length],stage.restFrames)
-        for(const name of [...style.routine,style.finisher]){
-            assert.deepEqual([0,1,2].map(i=>sheet.clips[name+i].length),
-                name===style.finisher?stage.ultimateFrames:stage.normalFrames)
-        }
         assert(new Set(seq).size>=4,'frozen casting motion '+style.id)
         // Kui strikes the drum twice, lifting its hoof between contacts.
         assert(new Set(seq.slice(14,25)).size>2,'unchanged contact poses '+style.id)
@@ -328,10 +392,10 @@ for(const style of data.tables.styles){
     }
 }
 
-const castRows=data.tables.styles.filter(s=>s.id!==10001)
+const castRows=artists.filter(s=>s.id!==10001)
 assert.equal(castRows.length,23)
 const haloPath='inkPortrait/heroHalo'
-const haloIds=data.tables.styles.map(s=>s.id).filter(id=>id>0).sort((a,b)=>a-b)
+const haloIds=artists.map(s=>s.id).filter(id=>id>0).sort((a,b)=>a-b)
 assert.equal(haloIds.length,19)
 assert.deepEqual(Object.keys(score).map(Number).sort((a,b)=>a-b),castRows.map(s=>s.id).sort((a,b)=>a-b))
 for(const {id} of castRows){
@@ -415,7 +479,7 @@ for(const {id} of castRows){
     originals.set(path,{width,height,drawings})
 }
 assert.equal(silhouettes.size,23*12)
-for(const {id} of data.tables.units){
+for(const id of haloIds){
     const path='inkOriginals/'+id
     const {width,height,data:pixels}=PNG.sync.read(fs.readFileSync('assets/resources/'+path+'.png'))
     assert.deepEqual([width,height],[1536,1024])
@@ -497,7 +561,7 @@ async function replayResources(){
             }
             destroy(){assert(!this.disposed);this.disposed=true}
         },Graphics:class {},Sprite:{SizeMode:{CUSTOM:0},Type:{SIMPLE:0}},
-        winSize:{width:1440,height:720},Color:{BLACK:{}},color:()=>({}),
+        winSize:{width:1440,height:720},Color:class {static BLACK={};fromHEX(hex){assert.match(hex,/^#[\da-f]{6}$/i);return this}},color:()=>({}),
         v2:(x=0,y=0)=>({x,y,set(p){this.x=p.x;this.y=p.y}}),
         rect:(x,y,w,h)=>[x,y,w,h],size:(width,height)=>({width,height}),isValid:value=>!!value&&!value.disposed,
         SpriteFrame:class{
@@ -512,7 +576,10 @@ async function replayResources(){
             }
             destroy(){assert(!this.disposed);this.disposed=true}
         },
-        resources:{load(path,type,done){
+        resources:{get(path,type){
+            if(type===cc.SpriteFrame&&calls.includes(path))return {path}
+            return null
+        },load(path,type,done){
             if(path.startsWith('inkPortrait/')&&!atlases.has(path))
                 assert.match(path,/^inkPortrait\/-?\d+$/,'unexpected effect sheet '+path)
             assert(!path.startsWith('inkFx/'),'staged casts requested a tower sheet '+path)
@@ -557,13 +624,14 @@ async function replayResources(){
         parent?.children.push(node)
         return node
     }
-    const paper=load('HuntPaper',{'./BrushUi':{box},'./HuntSheets':huntSheets},cc)
+    const paper=load('HuntPaper',{'./HuntMotion':load('HuntMotion'),'./BrushUi':{box},'./HuntSheets':huntSheets},cc)
     const replacement=data.tables.units.find(row=>!team.includes(row.id)).id
     const changed=[replacement,...team.slice(1)]
     const lineup={team:[...team,replacement],cells:[0,1,2,3,4],rev:1}
     let profile,remote=false
     const service=load('JadeService',{
         '../../manager/PlayerManager':{default:{isOutLine:false}},
+        './BattleView':load('BattleView',{},cc),
         './HuntPaper':paper,'./InkEvolution':{onlineJade:()=>remote,setRemote:v=>{remote=!!v}},
         '../../net/CloudCommand':{request:async(path,incoming)=>{
             if(path==='jade/profile')return {jade:data.tables.jade,abyss:data.tables.abyss,profile,
@@ -601,8 +669,34 @@ async function replayResources(){
         assert.equal(preview.node.name,skin)
         preview.node.sprite.tick(data.tables.stage[0].breathMs/4000)
         const film=sheets.get(path)
+        const count=film.clips.breath.length
+        assert.equal(preview.index,count/4)
+        for(let i=0;i<count;i++){
+            preview.sample('breath',(i+.01)/count)
+            assert.equal(preview.index,i)
+            preview.sample('breath',(i+.99)/count)
+            assert.equal(preview.index,i)
+        }
+        preview.node.sprite.tick(3*data.tables.stage[0].breathMs/4000)
+        assert.equal(preview.index,0,'idle loop did not wrap at the configured period')
         const pages=new Set([path,...film.clips.breath.map(i=>path+'_'+film.frames[i][0])])
         assert(pages.has(preview.node.sprite.spriteFrame.path))
+        // The main campaign also uses the first attack, without loading
+        // the raid's reactions and other attacks into a boss preview.
+        const actor=await paper.idleActor(box(null,'battle'),id,112,true)
+        const clip=data.tables.styles.find(s=>s.id===id).routine[0]
+        const combat=new Set(pages)
+        for(let phase=0;phase<3;phase++){
+            const key=clip+phase
+            for(const [n,k] of film.clips[key].entries()){
+                actor.sample(key,n/(film.clips[key].length-1))
+                const texture=path+'_'+film.frames[k][0]
+                combat.add(texture)
+                assert.equal(actor.node.sprite.spriteFrame.path,texture)
+            }
+        }
+        for(const [p,n] of refs)if(p.startsWith('inkFilms/'))assert.equal(n,combat.has(p)?1:0,'unexpected combat page '+p)
+        actor.dispose()
         preview.dispose()
         for(const [p,n] of refs)assert.equal(n,pages.has(p)?1:0,'stale or missing idle page '+p)
     }
@@ -628,6 +722,7 @@ async function replayResources(){
     assert.equal(service.pendingBattle(),b)
     assert.equal(await start(),b)
     assert.equal(starts,1)
+    assert.equal(calls.filter(path=>path.startsWith('inkStage/battle_')).length,1)
     assert(!calls.includes('inkFilms/'+replacement))
     const party=()=>b.units.map(u=>new paper.PaperActor(null,u.id,100))
     for(const id of [...team,-1]){
@@ -726,7 +821,8 @@ async function replayUltimates(cc,box,paper,spirit){
         '../../model/PixelClips':{sheet:()=>null},
         '../../model/InkRepertoire':{toneOf:()=>'rouge'},'../../model/SmithFrames':{clips:{},shades:{rouge:[0,1,2,3]}}
     }
-    for(const key of ['HuntMotion','HuntInk','HuntPainting','HuntField','HuntPigment','HuntFighter','HuntBrushwork',
+    for(const key of ['SkillFxProfiles','SkillFx','BattleAtmosphere','InkTitle','SpiritFx','SpellScene','InkLotus','InkLeaves','InkFirefall','SpiritBrush','HuntMotion','HuntInk','PaperMesh','CastJoints',
+                      'HuntPainting','HuntCastFx','HuntField','HuntPigment','SwordMotion','MediumStage','TurnMarks','HuntFighter','HuntBrushwork',
                       'HuntSignatures','HuntBlade','HuntHalo','HuntRift','HuntCast'])
         deps['./'+key]=load(key,deps,cc)
     const Playback=load('HuntPlayback',deps,cc).default,Portrait=load('HuntPortrait',deps,cc).default
@@ -865,6 +961,9 @@ async function replayUltimates(cc,box,paper,spirit){
         return {canvas:box(null,'canvas'),fm:{ink:{cues:[],cast(){}}},fx(){},
             heroes:battle.team.map(pid=>({pid,node:box(null,'hero'),bloodItem:{}}))}
     }
+    // Exercise the archived seven-frame artwork only in this fixture.
+    // The real battle player below must ignore legacy portrait preferences.
+    class GalleryPlayback extends Playback {get portraitsEnabled(){return true}}
     async function run(mode,n=4,hero=shen,unavailable=null,portraits=true,enemy=hero<0?hero:boss){
         const loads=spirit.calls.length
         const missing=mode==='missing'?unavailable:null,late=mode==='late'?unavailable:null
@@ -914,7 +1013,8 @@ async function replayUltimates(cc,box,paper,spirit){
         const scene=stageFor(battle)
         settings.isForbidEffect=mode==='disabled'
         settings.isForbidNumber=mode==='hidden'
-        const p=new Playback(scene,battle),overlay=new Portrait(scene.canvas,battle)
+        const Player=portraits?GalleryPlayback:Playback
+        const p=new Player(scene,battle),overlay=new Portrait(scene.canvas,battle)
         assert.equal(p.portraitsEnabled,portraits,'unexpected portrait preference')
         const uninterrupted=portraits?null:stageClock(battle.events,battle.durationMs,enemy)
         let elapsed=0
@@ -1374,36 +1474,19 @@ async function replayUltimates(cc,box,paper,spirit){
     })
     Object.assign(battle,{reason:'limit',win:false,roundLimit:1,durationMs:battle.events.at(-1).end})
     await paper.preparePaper(battle.team)
-    prefs.delete(portraitKey)
+    prefs.set(portraitKey,'on')
     prefs.set(modeKey,'short')
     const scene=stageFor(battle),p=new Playback(scene,checkBattle(battle)),overlay=new Portrait(scene.canvas,battle)
     assert(!p.portraitsEnabled&&!p.compact,'a retired stage preference must not affect playback')
-    p.togglePortraits()
-    assert.equal(prefs.get(portraitKey),'on')
-    let seen=0,done=false,cancelled=false,resumed=false
+    assert.equal(typeof p.togglePortraits,'undefined')
+    const uninterrupted=stageClock(battle.events,battle.durationMs,boss)
+    let seen=0,done=false
     for(let i=0;i<400&&!done;i++){
         scene.time=p.advance(.04)
         done=p.tick()
         overlay.tick(p)
-        if(p.cutIn>=.2&&!cancelled){
-            assert(!p.hits&&overlay.root.active&&p.current===battle.events[0])
-            const held=scene.time
-            p.togglePortraits()
-            assert.equal(p.cutIn,-1,'turning off a running portrait must release the hold immediately')
-            overlay.tick(p)
-            assert(!overlay.root.active&&!p.portraitsEnabled&&!p.compact&&!p.planted)
-            assert.equal(prefs.get(portraitKey),'off')
-            assert.equal(prefs.get(modeKey),'short')
-            assert.equal(p.advance(0),held,'cancellation skipped part of the attack')
-            p.togglePortraits()
-            assert.equal(prefs.get(portraitKey),'on')
-            assert(p.portraitsEnabled&&!p.compact)
-            cancelled=true
-        }else if(cancelled&&p.cutIn>=0){
-            assert.notEqual(p.current,battle.events[0],'cancelled portrait restarted')
-            if(p.current===battle.events[1]&&overlay.root.active&&overlay.painting.spriteFrame?.path==='inkPortrait/10007')
-                resumed=true
-        }
+        assert.equal(scene.time,uninterrupted((i+1)*40)/1000,'legacy portrait setting delayed a turn')
+        assert(!p.portraitsEnabled&&p.cutIn===-1&&!overlay.root.active&&!overlay.frames.size&&!p.planted)
         if(seen===p.hits)continue
         const id=battle.events[seen++].hero
         assert.equal(p.rift.root.active,id===shen)
@@ -1419,10 +1502,8 @@ async function replayUltimates(cc,box,paper,spirit){
         assert(p.cast.pigment.contact)
     }
     assert(done&&seen===battle.events.length)
-    assert(cancelled&&resumed,'next turn did not restore its own opening')
-    p.togglePortraits()
-    assert(!p.compact&&!p.portraitsEnabled)
-    assert.equal(prefs.get(portraitKey),'off')
+    assert.equal(prefs.get(portraitKey),'on')
+    assert.equal(prefs.get(modeKey),'short')
     const shared=spirit.requests.filter(path=>path!==haloPath)
     assert.equal(new Set(shared).size,shared.length,'reloaded a shared FX atlas')
     assert.deepEqual(shared.sort(),[...spirit.paths].sort(),'wrong effect sheets in combined battle')
@@ -1434,10 +1515,9 @@ async function replayUltimates(cc,box,paper,spirit){
     p.dispose()
     assert(spirit.frames.every(f=>f.disposed),'multi-turn scene retained an illustration')
 
-    // Reopen with the persisted preference. Run the very same full-stage
-    // assertions for all gods, the shared cast and Shen's separate stage.
+    // All heroes and gods keep their skill effects with an old opt-in present.
     for(const {id,beats} of gods)await run('full',beats,id,null,false)
-    for(const id of [10002,shen])await run('full',data.tables.units.find(u=>u.id===id).beats,id,null,false)
+    for(const {id,beats} of data.tables.units)if(!mediums.has(id))await run('full',beats,id,null,false)
 }
-replayResources().then(()=>console.log('Jade turns passed: serial contacts, migration, 24 seven-frame openings, independent portrait switch, 5 gods, 23 painted casts (276 action and 192 field cels), sword rain and halo, '+frameCount+' sprite frames, retry and release'))
+replayResources().then(()=>console.log('Jade turns passed: serial contacts, migration, 24 archived openings, combat portraits locked, 5 gods, 23 painted casts (276 action and 192 field cels), sword rain and halo, '+frameCount+' sprite frames, retry and release'))
     .catch(error=>{console.error(error);process.exitCode=1})

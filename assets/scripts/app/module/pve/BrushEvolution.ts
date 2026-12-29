@@ -1,5 +1,5 @@
 import {bossForRegion,tables,uiCopy,formatCopy as fmt} from "./ModuTables"
-import {box,button,inkStroke,plaque,surface,text,theme} from "./BrushUi"
+import {box,button,gradeInk,inkStroke,plaque,surface,text,theme} from "./BrushUi"
 import {plate,portrait,tone} from "./AtlasUi"
 import {deep,pale,spotlight} from "../main/HomeUi"
 import {jadeCharm} from "./JadeCharm"
@@ -7,7 +7,10 @@ import {showJadeJourney} from "./JadeJourney"
 import {previewParty} from "./HuntPaper"
 import {Formation,guardsFront,huntHeading,huntSheet,loadFormation,openFormation,openHuntRules} from "./HuntFormation"
 import {glyph} from "./BrushGlyph"
-import {pendingBattle,startHunt,huntPlan,huntRules,action,Action} from "./JadeService"
+import {ownsHero,ownedCount,rosterProfile,rosterRules,refreshRoster} from "./RosterService"
+import {openRoster} from "./RosterPanel"
+import {deployable,fieldFor,teamField} from "./MediumGuide"
+import {pendingBattle,refreshJade,startHunt,huntPlan,huntRules,action,Action} from "./JadeService"
 import {ledger,turnBonuses,growthSet,growthGoal,Jade,onlineJade} from "./InkEvolution"
 import type {BrushPlan} from "./BrushTypes"
 
@@ -43,9 +46,34 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
             text(cap,fmt(c.teamTitle,area.name,bossForRegion(i).name),0,0,step-64,26,ivory,true)
         })
         plaque(n,0,-139,1092,93,"paper")
-        glyph(n,"lock",-464,-139,44,red)
+        glyph(n,"lock",-464,-139,44,theme.coral)
         text(n,c.offline,31,-139,916,34,ink,true)
         tab(n,"huntBack",uiCopy.Jade.back,0,-257,290,()=>retire(n),true,85)
+        return
+    }
+    if(!current&&!formation.team.every(ownsHero)){
+        const use=uiCopy.RosterCombat,owner=rosterProfile()
+        const owned=deployable(rosterRules().pool.filter(ownsHero))
+        const title=text(n,fmt(use.waiting,owned.length,rules.team.length),0,143,1086,40,ivory,true)
+        owned.slice(0,rules.team.length).forEach((id,i)=>portrait(n,id,(i-(Math.min(owned.length,rules.team.length)-1)/2)*116,34,100))
+        text(n,owned.length<ownedCount()?fmt(uiCopy.Medium.check,tables.channel[0].maxCasters):
+            fmt(use.need,rosterRules().firstTickets),0,-78,1100,30,pale,true)
+        const enough=owned.length>=rules.team.length
+        tab(n,"huntRecruit",enough?use.refresh:owner.signin===0?use.signin:use.draw,0,-184,479,async()=>{
+            if(!enough){
+                retire(n)
+                openRoster(parent,owner.signin===0?"tasks":"draw")
+                return
+            }
+            try{
+                await refreshRoster()
+                await refreshJade()
+                if(!cc.isValid(n,true))return
+                if(!loadFormation().team.every(ownsHero)){title.string=use.failed;return}
+                retire(n)
+                openHunt(parent,_plan,enter,inspectFormation)
+            }catch{if(cc.isValid(n,true))title.string=use.failed}
+        },true,84)
         return
     }
     function show(message="",deployment=false){
@@ -55,7 +83,7 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
         const r=a.regions[region],t=a.tiers[tier],boss=bossForRegion(region),plan=rules.regions[region]
         const fc=uiCopy.Formation
         text(b,fmt(c.goal,formation.team.length,current?.roundLimit??rules.roundLimit),37,314,678,25,ivory,true)
-        const status=text(b,message||(current?c.rejoin:c.sub),37,273,678,23,pale)
+        const status=text(b,message||(current?c.rejoin:plan.tide?fmt(c.tidePreview,plan.tide.firstRound,plan.tide.windows[tier]):uiCopy.RosterCombat.hunt),37,273,678,23,pale)
         if(!legacy)tab(b,"huntRules",c.rules,539,293,231,()=>openHuntRules(b),false,73)
         const step=Math.min(104,531/a.regions.length)
         a.regions.forEach((area,i)=>{
@@ -63,7 +91,7 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
             const areaTab=button(b,"region"+i,-564,168-i*step,222,step-12,()=>{
                 if(!current&&!active){region=i;show()}
             })
-            if(active)surface(areaTab,0,0,222,step-18,"#A9DFCF")
+            if(active)surface(areaTab,0,0,222,step-18,theme.strong)
             glyph(areaTab,symbols[i],-55,0,37,active?ink:pale)
             text(areaTab,area.name,23,0,105,30,active?ink:ivory,true)
             if(current&&!active)areaTab.opacity=146
@@ -81,13 +109,13 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
         text(b,legacy?fc.legacy:plan.advice,center,-235,528,26,ivory,true).node.name="huntAdvice"
         const best=ledger().best[region]
         text(b,best&&a.tiers[best-1]?fmt(c.best,a.tiers[best-1].name):c.unbeaten,center,-294,284,24,pale)
-        surface(b,1628,-756,3000,2000,ivory,0)
+        surface(b,1628,-756,3000,2000,theme.panel,0)
         const w=500/a.tiers.length
         a.tiers.forEach((v,i)=>{
             const pick=button(b,"tier"+i,right+(i-(a.tiers.length-1)/2)*w,169,w-10,74,()=>{
                 if(!current&&tier!==i){tier=i;show()}
             })
-            surface(pick,0,0,w-10,70,i===tier?teal:paper)
+            surface(pick,0,0,w-10,70,i===tier?theme.strong:paper)
             text(pick,v.name,0,0,w-22,28,i===tier?ivory:muted,true)
             if(current&&tier!==i)pick.opacity=146
         })
@@ -100,7 +128,8 @@ export function openHunt(parent:cc.Node,_plan:BrushPlan,enter:(plan:BrushPlan)=>
         rule(b,right,-92,455)
         formation.team.forEach((id,i)=>portrait(b,id,333+(i-(formation.team.length-1)/2)*64,-141,58))
         const guard=legacy?fc.locked:fmt(guardsFront(formation)?fc.guard:fc.needGuard,rules.guardSeat)
-        text(b,guard,right,-201,468,23,muted).node.name="huntGuard"
+        const field=teamField(formation.team)
+        text(b,field?fmt(uiCopy.Medium.summary,field.name,guard):guard,right,-201,468,23,muted).node.name="huntGuard"
         function deploy(){
             if(b.getChildByName("loading"))return
             openFormation(b,formation,!!current,region,(next,play,saved)=>{
@@ -145,15 +174,14 @@ function link(p:cc.Node,key:string,label:string,x:number,y:number,w:number,fn:()
     return n
 }
 
-// A pale field keeps the paper cuts readable. The active item's teal border
-// are independent of the grade color and of the owner's portrait.
+// The selection rim stays independent of the grade and owner's portrait.
 function jadeTile(n:cc.Node,o?:Jade,selected=false){
-    const fill=selected?theme.tint:o?ivory:"#E7EFEC"
+    const fill=selected?theme.tint:o?theme.panel:theme.deep
     surface(n,0,0,116,150,fill,10,selected?teal:undefined)
     if(!o)return
     const j=tables.jade,grade=j.grades[o.grade]
     jadeCharm(n,0,8,90,o.slot,o.grade,fill)
-    text(n,"+"+o.level,33,54,41,21,grade.color,true)
+    text(n,"+"+o.level,33,54,41,21,gradeInk(grade.color),true)
     if(o.owner)portrait(n,o.owner,-36,53,32)
     text(n,j.sets[o.set].name+"·"+j.slots[o.slot],0,-54,110,24,ink,true)
 }
@@ -178,13 +206,13 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
     if(!onlineJade()||!parent.activeInHierarchy||parent.getChildByName("inkPanel"))return
     const n=plate(box(parent,"inkPanel",0,0,6000,4000),paper,null,0),j=tables.jade,c=uiCopy.Jade
     n.addComponent(cc.BlockInputEvents)
-    surface(n,0,496,6000,500,ivory,0)
+    surface(n,0,496,6000,500,theme.panel,0)
     rule(n,0,247,6000)
     // Use the turn roster for both identity and order, regardless of the
     // biography displayed for a legacy tower character with the same ID.
     const roster=new Map(tables.units.map(u=>[u.id,u] as const))
-    const heroes=Array.from(new Set(team.concat(tables.units.map(u=>u.id)))).filter(id=>roster.has(id))
-    let id=roster.has(first)?first:heroes[0],uid=0,pg=0,profile=0,confirm="",filter=0,shop=false,body:cc.Node
+    const heroes=Array.from(new Set(team.concat(tables.units.map(u=>u.id)))).filter(id=>roster.has(id)&&ownsHero(id))
+    let id=heroes.includes(first)?first:heroes[0],uid=0,pg=0,profile=0,confirm="",filter=0,shop=false,body:cc.Node
     let set=0,slot=0,grade=0,growth=false,focus=growthSet(id)
     const copy=uiCopy.Growth
     const name=(v:number)=>roster.get(v)?.name||""
@@ -223,10 +251,12 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
         let subtitle:cc.Label
         if(!shop){
             const lineup=team.includes(id)?copy.active:copy.reserve
-            const type=unit?.guard?uiCopy.Duel.shield:uiCopy.Formation[roster.get(id).role]
+            const field=fieldFor(id)
+            const type=field?uiCopy.Medium.job:unit?.guard?uiCopy.Duel.shield:uiCopy.Formation[roster.get(id).role]
             const role=unit?.passive?fmt(copy.roster,lineup,name(id),type,uiCopy.Duel[unit.passive.effect]):name(id)
             text(b,role,-145,314,410,27,teal,true)
-            const info=unit?.passive?fmt(uiCopy.Formation.skill,unit.passive.name,unit.passive.hint):copy.nextFight
+            const info=field?fmt(uiCopy.Medium.summary,field.name,unit.ultimate):
+                unit?.passive?fmt(uiCopy.Formation.skill,unit.passive.name,unit.passive.hint):copy.nextFight
             subtitle=text(b,notice||(pendingBattle()?copy.nextFight:info),-145,274,410,23,notice?ink:muted,true)
             link(b,"jadeGrowth",growth?copy.inventory:copy.detail,170,295,198,details,teal,28)
             glyph(b,"arrow",257,295,22,teal)
@@ -238,7 +268,7 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
             const choice=j.grades[grade],preview=-459
             jadeCharm(b,preview,89,235,slot,grade,paper)
             text(b,j.sets[set].name+" · "+j.slots[slot],preview,-79,414,40,ink,true)
-            text(b,choice.name+"　"+fmt(c.attack,choice.main),preview,-137,380,28,choice.color,true)
+            text(b,choice.name+"　"+fmt(c.attack,choice.main),preview,-137,380,28,gradeInk(choice.color),true)
             tab(b,"buyJade",fmt(c.exchange,choice.price),preview,-242,324,()=>{
                 if(d.dust<choice.price){show(c.low);return}
                 go({op:"craft",set,slot,grade})
@@ -261,7 +291,7 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
                     })
                     const selected=[set,slot,grade][k]===i
                     if(selected)plaque(pick,0,0,pick.width,67,"jade")
-                    text(pick,v,0,0,width-25,30,selected?ivory:k===2?j.grades[i].color:ink,true)
+                    text(pick,v,0,0,width-25,30,selected?ivory:k===2?gradeInk(j.grades[i].color):ink,true)
                 })
             })
             return
@@ -298,10 +328,10 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
             const seat=button(b,"inkHero"+v,0,-302,72,104,()=>{
                 id=v;uid=0;pg=0;confirm="";focus=growthSet(id);show()
             })
-            if(v===id)surface(seat,0,0,70,82,"#A9DFCF",12).name="picked"
+            if(v===id)surface(seat,0,0,70,82,theme.strong,12).name="picked"
             portrait(seat,v,0,0,58)
             if(team.includes(v)){
-                const badge=surface(seat,21,23,23,23,teal,12)
+                const badge=surface(seat,21,23,23,23,theme.strong,12)
                 badge.name="deployed"
                 glyph(badge,"check",0,0,16,ivory)
             }
@@ -312,7 +342,8 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
             const pitch=Math.min(90,(width-48)/heroes.length)
             seats.forEach((seat,i)=>{
                 seat.x=(i-(heroes.length-1)/2)*pitch
-                seat.width=pitch
+                seat.scale=Math.min(1,pitch/72)
+                seat.width=pitch/seat.scale
             })
         }
         resize()
@@ -345,7 +376,7 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
                 const item=d.bag.find(x=>x.owner===id&&x.set===focus&&x.slot===i)
                 if(item)jadeCharm(b,at,101,72,i,item.grade,paper)
                 else{
-                    const ring=plate(box(b,"missing"+i,at,101,53,53),ivory,theme.line,26)
+                    const ring=plate(box(b,"missing"+i,at,101,53,53),theme.panel,theme.line,26)
                     text(ring,s,0,0,42,24,muted,true)
                 }
             })
@@ -442,7 +473,7 @@ export function openEvolution(parent:cc.Node,team:number[],onClose?:()=>void,fir
             if(!notice&&!pendingBattle()&&x.owner!==id)subtitle.string=summary(id,x)
             jadeCharm(b,detail-141,149,152,x.slot,x.grade,paper)
             text(b,label(x),detail+72,195,273,36,ink,true,true)
-            text(b,g.name+" · "+(x.owner?fmt(c.held,name(x.owner)):c.idle),detail+72,146,273,25,g.color,true,true)
+            text(b,g.name+" · "+(x.owner?fmt(c.held,name(x.owner)):c.idle),detail+72,146,273,25,gradeInk(g.color),true,true)
             text(b,fmt(c.attack,g.main+x.level*j.boost),detail+72,101,273,30,ink,true,true)
             text(b,x.sub.map((v,i)=>(j.stats[v].id==="proc"?copy.proc:j.stats[v].name)+"+"+x.roll[i]+"%").join("  "),detail,47,425,25,teal,true)
             rule(b,detail,17,403)

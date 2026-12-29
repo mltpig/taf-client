@@ -6,6 +6,7 @@ const os=require('node:os')
 const path=require('node:path')
 const {execFileSync}=require('node:child_process')
 const ts=require('typescript')
+const expansion=require('./fixtures/shanhai/ShanhaiExpansion.json')
 
 const program=`package main
 
@@ -24,17 +25,18 @@ func must(err error) { if err!=nil {panic(err)} }
 
 func main() {
     r,err:=pvp.Load(); must(err)
-    var cases []match
-    must(json.NewDecoder(os.Stdin).Decode(&cases))
+    var input struct{ Legacy int; Cases []match }
+    must(json.NewDecoder(os.Stdin).Decode(&input))
     var games []pvp.Battle
     // The fixture represents the original campaign. Exercise the exact
     // recovery path used by saves that predate the story snapshot.
-    stages,beasts:=pvp.StoryStages(),pvp.StoryBeasts()
+    stages,beasts:=make([]pvp.StoryStage,input.Legacy),make([]string,input.Legacy)
     for i:=range stages {
         legacy,err:=r.RestoreStory(i); must(err)
         stages[i],beasts[i]=legacy.Story.StoryStage,legacy.Story.Beasts[0].Name
     }
-    for _,test:=range cases {
+    if _,err:=r.RestoreStory(input.Legacy);err==nil{panic("unexpected v1 stage")}
+    for _,test:=range input.Cases {
         r,err:=r.RestoreStory(test.Stage); must(err)
         b,err:=r.StartStory(test.Stage,test.Formation); must(err)
         for _,order:=range test.Orders {
@@ -45,6 +47,7 @@ func main() {
     }
     must(json.NewEncoder(os.Stdout).Encode(map[string]any{
         "stages":stages,"beasts":beasts,"games":games,
+        "live":pvp.StoryStages(),"names":pvp.StoryBeasts(),
     }))
 }
 `
@@ -57,7 +60,7 @@ function server(cases){
         fs.writeFileSync(path.join(tmp,'go.mod'),'module local\n\ngo 1.23\n')
         fs.writeFileSync(path.join(tmp,'main.go'),program)
         return JSON.parse(execFileSync('go',['run','.'],{cwd:tmp,env:{...process.env,GOWORK:'off'},
-            input:JSON.stringify(cases),maxBuffer:64*1024*1024}))
+            input:JSON.stringify({legacy:stages.length,cases}),maxBuffer:64*1024*1024}))
     }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 }
 const modules={}
@@ -100,6 +103,17 @@ for(const stage of stages.keys())for(let i=0;i<5;i++){
     expected.push(b)
 }
 const result=server(cases)
+assert.deepEqual(result.names,[...beasts,...expansion.map(b=>b.name)])
+assert.equal(result.live.length,result.names.length)
+assert.equal(new Set(result.live.map(s=>s.mechanic)).size,result.names.length)
+assert.deepEqual(expansion,JSON.parse(require('../scripts/shanhai-pvp.cjs').roster()))
+for(const [i,s] of result.live.entries()){
+    assert.equal(s.foes[0],i)
+    assert.equal(new Set(s.foes).size,5)
+    assert(s.foes.every(id=>result.names[id]))
+    assert(s.name&&s.hint&&s.tip&&!/[{}]/.test(s.hint+s.tip))
+}
+console.log('Story live map:',result.names.length,'stages and',expansion.length,'new lords')
 assert.deepEqual(result.stages,JSON.parse(JSON.stringify(stages)))
 assert.deepEqual(result.beasts,beasts)
 assert.equal(result.games.length,cases.length)

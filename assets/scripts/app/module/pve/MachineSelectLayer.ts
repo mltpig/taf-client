@@ -8,7 +8,7 @@ import { COMMONLOGICTYPE } from "../../other/Enum";
 import Events from "../../other/Events";
 import { RUNETYPE } from "../../other/FightEnum";
 import { checkArrayIn, DS, ES } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { PATHS, towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 import RuneSelectItem from "./RuneSelectItem";
 
@@ -88,7 +88,7 @@ export default class MachineSelectLayer extends GameView {
 
         DisUtils.replaceSprite(PATHS.rune + "/" + data.img, this.runeIcon)
         let hero = this.fm.getHeroByuid(data.heroUid)
-        DisUtils.replaceSprite(PATHS.hero + "/" + hero.data.res, this.heroIcon)
+        DisUtils.replaceSprite(towerIcon(hero.data), this.heroIcon)
 
         this.runeDes.string = runeText(data)
         this.runeDes2.string = upgradeText(data)

@@ -59,9 +59,6 @@ export default class HuntRift {
         this.flare.zIndex=UI_ZORDER.hitUpZoder+3
         this.flare.active=false
         this.detail=box(this.flare,"edgeCloseup",0,0,1,1)
-        const backing=this.detail.addComponent(cc.Graphics)
-        backing.fillColor=cc.Color.BLACK
-        backing.rect(-4096,-2048,8192,4096);backing.fill()
         this.tip=box(this.detail,"edge",0,0,1,1).addComponent(cc.Sprite)
         this.tip.sizeMode=cc.Sprite.SizeMode.CUSTOM
         this.detail.active=false

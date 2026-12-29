@@ -9,30 +9,33 @@ const ids=Object.keys(heroes).map(Number)
 const resources=__dirname+'/../assets/resources/'
 const meta=path=>JSON.parse(fs.readFileSync(resources+path+'.meta'))
 const digest=buffer=>crypto.createHash('sha256').update(buffer).digest('hex')
-const sheets=['','B','C','D'].map(suffix=>'inkCast/paperPlayers'+suffix+'_tex')
-const regions=Object.fromEntries(sheets.map(path=>{
-    const sheet=JSON.parse(fs.readFileSync(resources+path+'.json'))
-    return [path,Object.fromEntries(sheet.SubTexture.map(r=>[r.name,r]))]
-}))
-const manifest=Object.fromEntries(ids.map(id=>{
-    // The blade slot retains progression and skills, with Jin Li's costume.
-    const rigId=id===10002?10015:id,i=ids.indexOf(rigId)
+const slots=require('../assets/resources/json/modu_roster.json')
+const styles=require('../assets/resources/json/modu_styles.json')
+const manifest=Object.fromEntries(ids.filter(id=>slots[id].ultimate).map(id=>{
+    // Jin Li keeps the costume's display name and resource key. The shared
+    // portrait and painted actor are keyed by the original progression slot.
+    const rigId=slots[id].costume??id
     const {name,res}=heroes[rigId],{normalSkill,initiativeSkill}=heroes[id]
-    const portrait=meta('icon/hero/'+res+'.png').subMetas[res].uuid
-    const path=sheets[Math.floor(i/8)]
+    const portrait=meta('icon/hero/cast'+id+'.png').subMetas['cast'+id].uuid
+    const path='inkFilms/'+id,film=JSON.parse(fs.readFileSync(resources+path+'.json'))
+    const pages=Array.from({length:film.pages},(_,i)=>{
+        const key=path+'_'+i,{uuid,width,height}=meta(key+'.png')
+        return {path:key,uuid,width,height}
+    })
+    const {routine,finisher}=styles.find(s=>s.id===id)
     // The two former non-attackers now have dedicated enemy-facing basic moves.
     const normal=({10021:100212,10025:100253})[id]??normalSkill
-    return [id,{rigId,name,normalSkill:normal,hasStrike:!!normalSkill,initiativeSkill,res,portrait,
-        bones:meta('inkCast/riverPlayers'+(Math.floor(i/2)+1)+'_ske.json').uuid,
-        sheet:path,atlas:meta(path+'.json').uuid,texture:meta(path+'.png').uuid}]
+    return [id,{name,normalSkill:normal,initiativeSkill,res,portrait,
+        film,source:meta(path+'.json').uuid,pages,routine,finisher}]
 }))
+const pages=Object.values(manifest).flatMap(ref=>ref.pages)
 
 async function run(browser) {
     const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true})
     const errors=[],downloads=new Map()
     page.setDefaultTimeout(15000)
     page.on('pageerror',e=>errors.push(e.stack||e.message))
-    const wanted=new Set(Object.keys(regions).map(p=>meta(p+'.png').uuid))
+    const wanted=new Set(pages.map(p=>p.uuid))
     page.on('response',response=>{
         const path=response.url(),uuid=path.split('/').pop().split('.')[0]
         if(wanted.has(uuid)&&path.includes('.png'))downloads.set(path,response.body().then(digest,e=>e.message))
@@ -41,7 +44,7 @@ async function run(browser) {
     await page.goto(url)
     await page.waitForFunction(()=>window.__require&&window.cc&&cc.director.getScene()?.name==='login'&&
         __require('HeroManager').default.heroData.length>0&&__require('AssetManager').default.getPrefab('awardPanel'))
-    const roster=await page.evaluate(({table,regions})=>{
+    const roster=await page.evaluate(table=>{
         window.M=id=>__require(id).default
         window.scene=()=>M('GameManager').getFM()?.brush
         window.findNode=(name,n=cc.find('Canvas'))=>{
@@ -57,85 +60,97 @@ async function run(browser) {
             if(!card)return false
             const path='icon/hero/'+ref.res
             const image=findNode(path,card)?.getComponent(cc.Sprite)?.spriteFrame
-            if(!image)return false
+            if(!image?.textureLoaded())return false
             check(image._uuid===ref.portrait,key+' shows another portrait for '+id)
             if(!hud&&prefix!=='brushHire')check(card.getComponentsInChildren(cc.Label).some(l=>l.string===ref.name),key+' missing '+ref.name)
             return true
         })
         const slotTexture=s=>s.getTexture?.()||s._textureData?.spriteFrame?.getTexture()
-        // Several actors share a texture. Verify the mesh addresses its own cutout after each pose change.
-        const checkMesh=(slot,image,region)=>{
-            const vertices=slot._localVertices
-            check(region&&vertices.length>=12,'missing mesh '+slot.name)
-            for(let i=2;i<vertices.length;i+=4){
-                const x=vertices[i]*image.width-region.x,y=vertices[i+1]*image.height-region.y
-                check(x>=-.01&&x<=region.width+.01&&y>=-.01&&y<=region.height+.01,'stale UV '+region.name)
-            }
-        }
+        window.ready=(actors,n)=>actors.length===n&&actors.every(h=>
+            h.cast.tower?.paper?.sprite?.spriteFrame?.textureLoaded())
         const hasSwitch=n=>n.name==='heroStyle'||n.children.some(hasSwitch)
         window.checkHeroes=(actors,expected,animate=false)=>{
             check(!hasSwitch(cc.find('Canvas')),'retired hero style switch still present')
-            const rigs=cc.find('Canvas').getComponentsInChildren(dragonBones.ArmatureDisplay)
-                .filter(d=>d.node.activeInHierarchy&&/^h\d+$/.test(d.armatureName))
-            check(actors.length===expected.length&&rigs.length===expected.length,'unexpected active actors '+rigs.map(d=>d.armatureName))
+            const canvas=cc.find('Canvas')
+            const rigs=canvas.getComponentsInChildren(M('TowerFigure')).filter(g=>g.enabledInHierarchy)
+            check(!canvas.getComponentsInChildren(dragonBones.ArmatureDisplay)
+                .some(d=>d.node.activeInHierarchy&&/^h\d+$/.test(d.armatureName)),'legacy hero armature')
+            check(actors.length===expected.length&&rigs.length===expected.length,'unexpected active actors '+rigs.length)
             actors.forEach((h,i)=>{
-                const id=expected[i],ref=table[id],tag='h'+ref.rigId
+                const id=expected[i],ref=table[id],tag='hero'+id
                 check(+h.pid===id&&+h.data.id===id&&h.data.name===ref.name&&h.data.res===ref.res,tag+' wrong actor')
                 check(h.IdeIndex===i+1&&+h.heroIde.string===i+1,tag+' stale battle number')
                 check(+h.normalSkill===ref.normalSkill&&+h.initiativeSkill===ref.initiativeSkill&&
                     +h._skill.skillId===ref.initiativeSkill,tag+' stale skill assignment')
-                const cast=h.node.getComponent(M('InkCast')),g=cast.gesture,d=g.display,a=g.armature
-                check(cast.id===id&&a.name===tag&&d.armatureName===tag&&rigs.includes(d)&&d.node.isChildOf(h.node),tag+' wrong rig')
-                check(d.dragonAsset._uuid===ref.bones&&d.dragonAtlasAsset._uuid===ref.atlas,tag+' wrong skeleton or atlas')
-                const sheet='inkCast/'+d.dragonAtlasAsset.name
-                const base=d.dragonAtlasAsset.texture
-                check(sheet===ref.sheet&&base._uuid===ref.texture&&base.width===2048&&base.height===2048,
-                    tag+' wrong HD atlas '+sheet)
-                const previous=new Map()
+                const cast=h.node.getComponent(M('InkCast')),g=cast.tower,p=g.paper
+                const rig=cc.find('headIcon/inkRig',h.node),node=rig.getChildByName(tag)
+                check(cast===h.cast&&cast.id===id&&!cast.gesture&&rigs.includes(g)&&g.node===rig&&
+                    node===p.node&&node.getComponent(cc.Sprite)===p.sprite&&
+                    rig.children.filter(c=>c.activeInHierarchy).length===1,tag+' wrong rig')
+                check(p.illustrated&&p.film.id===id&&p.film.source._uuid===ref.source&&g.style.id===id&&
+                    p.film.pages.length===ref.pages.length,tag+' wrong painted actor')
+                ref.pages.forEach(({path,uuid,width,height},i)=>{
+                    const image=p.film.pages[i]
+                    check(image?._uuid===uuid&&image.width===width&&image.height===height,tag+' wrong atlas '+path)
+                    textures[path]=image.nativeUrl
+                })
+                // Every drawing has its own crop and registered foot, even when
+                // several attack phases use the same texture page.
                 const visible=()=>{
-                    let count=0
-                    for(const slot of a.getSlots()){
-                        if(slot.displayIndex<0){previous.delete(slot);continue}
-                        const t=slot._textureData,image=slotTexture(slot)
-                        check(t?.name.startsWith(tag+'_')&&slot._displayData?.name===t.name,tag+' foreign part '+slot.name+' '+t?.name+' during '+g.mode)
-                        check(image===base,tag+' wrong paper texture on '+slot.name+' during '+g.mode)
-                        if(previous.get(slot)!==t.name){
-                            checkMesh(slot,image,regions[sheet][t.name])
-                            previous.set(slot,t.name)
-                            textures[sheet]=image.nativeUrl
-                        }
-                        count++
-                    }
-                    check(count,tag+' empty pose during '+g.mode)
+                    const label=tag+' '+p.clip+'/'+p.index,frame=p.sprite.spriteFrame
+                    check(p.sprite.enabledInHierarchy&&node.opacity>0&&frame?.textureLoaded(),label+' empty pose')
+                    check(ref.film.clips[p.clip]?.[p.index]===p.frameIndex,label+' wrong drawing')
+                    const [page,x,y,w,height,px,py]=ref.film.frames[p.frameIndex]
+                    const r=frame.getRect(),texture=frame.getTexture()
+                    check(texture===p.film.pages[page]&&r.x===x&&r.y===y&&r.width===w&&r.height===height&&
+                        x>=0&&y>=0&&x+w<=texture.width&&y+height<=texture.height,label+' stale crop')
+                    check(node.width===w&&node.height===height&&Math.abs(node.anchorX*w-px)<.01&&
+                        Math.abs((1-node.anchorY)*height-py)<.01,label+' wrong size or foot')
                 }
                 visible()
                 if(!animate)return
-                if(g.mode==='cast')for(let f=0;f<60;f++){g.sample(1/30,false);visible()}
-                for(const major of [false,false,true]){
+                g.sample(g.duration+1)
+                const first=g.next
+                for(let move=0;move<=ref.routine.length;move++){
+                    const major=move===ref.routine.length
+                    const clip=major?ref.finisher:ref.routine[(first+move)%ref.routine.length]
                     cast.strike(1,major)
-                    const mode=major||!ref.hasStrike?'cast':g.alternate?'strike':'returnCut'
-                    check(g.mode===mode&&g.state.name===mode,tag+' expected '+mode+' got '+g.mode)
-                    for(let f=0;f<60;f++){g.sample(1/30,false);visible()}
-                    check(['idle','poise'].includes(g.mode),tag+' failed to return to idle')
+                    check(g.mode==='strike'&&g.major===major&&p.clip===clip+'0'&&p.index===0,tag+' expected '+clip)
+                    const times=[0,g.contact,g.contact+(g.duration-g.contact)*.4,g.duration]
+                    for(let phase=0;phase<3;phase++){
+                        const name=clip+phase,sequence=ref.film.clips[name]
+                        const span=times[phase+1]-times[phase]
+                        check(span>0&&sequence?.length,tag+' missing phase '+name)
+                        // Sample the middle of each cel instead of relying on browser frame rate.
+                        for(let j=0;j<sequence.length;j++){
+                            g.sample(times[phase]+span*(j+.5)/sequence.length-g.age)
+                            check(p.clip===name&&p.index===j,tag+' skipped '+name+'/'+j)
+                            visible()
+                        }
+                    }
+                    g.sample(g.duration-g.age+1/30)
+                    check(g.mode==='idle'&&p.clip==='breath',tag+' failed to return to idle')
+                    visible()
                 }
             })
         }
         // Take references and values with the combat clock stopped midway through a cast.
-        // Recreating an armature with the same name and pose must still fail this check.
+        // Recreating an actor with the same name and pose must still fail this check.
         window.pinBattle=()=>{
             const s=scene()
             for(const h of s.heroes){
                 h.cast.strike(1,true)
-                const g=h.cast.gesture
-                g.sample(g.state.totalTime*.4,false)
-                check(g.mode==='cast'&&g.progress>0&&g.progress<1,'missing cast in progress '+h.pid)
+                const g=h.cast.tower
+                g.sample(g.duration*.4)
+                check(g.mode==='strike'&&g.major&&g.progress>0&&g.progress<1,'missing cast in progress '+h.pid)
             }
             const snapshot=()=>({
                 scene:[cc.director.getScene(),scene(),s.canvas,s.fm,s.scroll,s.harbor,s.hud,s.life,s.time,s.wave,s.fm.isPause],
                 party:[...s.plan.team,...s.heroes.flatMap(h=>[h,h.pid,h.node,h.node.x,h.node.y,h.towerIndex,h._skill,h.initiativeSkill])],
                 animation:s.heroes.flatMap(h=>{
-                    const g=h.cast.gesture
-                    return [g,g.armature,g.display,g.mode,g.state,g.state.currentTime,g.progress,...g.armature.getSlots().map(k=>k.displayIndex)]
+                    const g=h.cast.tower,p=g.paper
+                    return [g,g.node,g.mode,g.age,g.duration,g.progress,g.idle,g.index,g.next,g.major,p,p.film,
+                        p.node,p.sprite,p.sprite.spriteFrame,p.clip,p.frameIndex,p.index,...p.film.pages]
                 }),
                 enemies:s.enemies.flatMap(m=>[m,m.pid,m.node,m.node.x,m.node.y,m.cast.gesture,m.cast.gesture?.display.dragonAtlasAsset,
                     ...(m.cast.gesture?.armature.getSlots().filter(k=>k.displayIndex>=0).map(slotTexture)||[])]),
@@ -151,7 +166,7 @@ async function run(browser) {
         M('PlayerManager').initOutLine()
         M('GameUtils').loadScene({name:'main',type:0})
         return M('HeroManager').heroData.map(h=>+h.id)
-    },{table:manifest,regions})
+    },manifest)
     assert.equal(roster.length,19)
     assert(roster.includes(10002)&&!roster.includes(10015))
     assert.equal(manifest[10002].name,'金砺')
@@ -186,6 +201,7 @@ async function run(browser) {
     assert.deepEqual(await page.evaluate(()=>scene().plan.team),team)
     for(const key of ['brushHire0',[-304,35],'brushUndo','brushHire3',[-304,35],'brushHire0',[-148,85],'brushGo'])await tap(key)
     await faces('brushSkill',team)
+    await page.waitForFunction(()=>ready(scene().heroes,2))
     await page.evaluate(()=>checkHeroes(scene().heroes,[10010,10017]))
     await tap('brushSkill3')
     assert.equal(await page.evaluate(()=>+scene().hud.tool.shift?.pid),10010)
@@ -200,9 +216,9 @@ async function run(browser) {
     await page.waitForFunction(t=>scene().time>t&&!scene().fm.isPause,time)
     await page.evaluate(()=>checkHeroes(scene().heroes,[10010,10017]))
 
-    // Use original atlas positions even when some heroes are not released.
-    const groups=sheets.map((_,i)=>ids.slice(8*i,8*i+8).filter(id=>roster.includes(id)))
-    assert(groups.every(group=>group.length))
+    // Exercise all four original roster groups, including slots after retired heroes.
+    const groups=Array.from({length:4},(_,i)=>ids.slice(8*i,8*i+8).filter(id=>roster.includes(id)))
+    assert(groups.every(group=>group.length)&&groups.flat().length===roster.length)
     for(let i=0;i<8;i++){
         const team=groups.map(group=>group[i%group.length]),chapter=i+2
         await page.evaluate(({chapter,team})=>{
@@ -213,9 +229,10 @@ async function run(browser) {
         },{chapter,team})
         await page.waitForFunction(n=>scene()?.plan?.chapter===n&&!!scene().hud&&!!scene().effects.texture,chapter)
         await faces('brushSkill',team)
+        await page.evaluate(()=>scene().deploy(6))
+        await page.waitForFunction(()=>ready(scene().heroes,4))
         await page.evaluate(team=>{
             const s=scene()
-            s.deploy(6)
             const [a,b]=s.heroes,first=a.towerIndex,second=b.towerIndex
             s.relocate(a,cc.v2(b.node.x,b.node.y))
             check(a.towerIndex===second&&b.towerIndex===first,'deployment swap failed')
@@ -253,13 +270,14 @@ async function run(browser) {
         })
         s.startFight()
     },classic)
+    await page.waitForFunction(()=>ready(M('GameManager').getFM().pveScene.heros,4))
     const loaded=await page.evaluate(team=>{
         check(!findNode('classicParry'),'retired guard present')
         checkHeroes(M('GameManager').getFM().pveScene.heros,team,true)
         return textures
     },classic)
     // UUIDs survive regenerated artwork. Check bytes too so an old package fails the test.
-    await Promise.all(Object.keys(regions).map(async path=>{
+    await Promise.all(pages.map(async ({path})=>{
         assert(loaded[path],'missing '+path)
         const hash=downloads.get(new URL(loaded[path],url).href)
         assert(hash,'missing download '+path)

@@ -61,7 +61,7 @@ export default class WorldChat {
     private first = ""
     private last = ""
 
-    constructor(private root: cc.Node) {
+    constructor(private root: cc.Node,private onUnread?:(active:boolean)=>void) {
         const strip = root.getChildByName("chatPanel")
         const entry = box(strip,uiCopy.WorldChat.create,0,0,158,93)
         entry.addComponent(cc.Button)
@@ -152,6 +152,7 @@ export default class WorldChat {
 
     private indicators() {
         const count = this.chat.unread
+        this.onUnread?.(count>0)
         this.badge.node.parent.active = count > 0
         this.badge.string = count > 99 ? "99+" : String(count)
         if (this.latest) {

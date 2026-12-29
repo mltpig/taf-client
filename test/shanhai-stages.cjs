@@ -1,5 +1,5 @@
-// Run each stage rule in isolation. The full replay and default-team
-// playthroughs live in shanhai-rules.cjs.
+// Keep the v1 simulator immutable. Rules for later stages live only in Go.
+// shanhai-server.cjs checks this roster against the live server tables.
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const ts=require('typescript')
@@ -13,6 +13,13 @@ function load(name){
 const {config,formation}=load('ShanhaiPvpConfig')
 const {beasts,stages,enemies,prepare,cast,aim,scale}=load('ShanhaiStages')
 const names='九尾狐 毕方 当康 旋龟 刑天 夔牛 穷奇 共工 烛龙 朱厌 狰 蛊雕 驳 猰貐 蠃鱼 赤鱬 巴蛇 相柳 狌狌 鹿蜀 天狗 讙 肥遗 长右 酸与 狍鸮 帝江 陆吾 开明兽 应龙'.split(' ')
+const expansion=require('./fixtures/shanhai/ShanhaiExpansion.json')
+assert.equal(new Set([...names,...expansion.map(b=>b.name)]).size,50)
+assert.equal(new Set(expansion.map(b=>b.ultimate)).size,20)
+for(const [i,b] of expansion.entries()){
+    assert.equal(b.id,names.length+i)
+    assert(b.name&&b.ultimate&&b.fx&&Number.isInteger(b.beats)&&b.beats>1)
+}
 assert.deepEqual(beasts,names)
 assert.equal(stages.length,names.length)
 const checked=new Set()

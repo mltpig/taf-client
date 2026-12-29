@@ -170,6 +170,13 @@ interface TurnUnit {
 }
 export type Spell={id:number,name:string,effect:string,cost:number,cooldown:number,target:"ally"|"fallen"|"pair"|"none",value:number,turns:number,extra:number,rule:string,desc:string}
 interface Tables {
+    channel:{id:number,version:string,threshold:number,act:number,bonus:number,maxCasters:number,openMs:number}[]
+    medium:(TurnUnit & {hp:number,profession:string,normalName:string,passive:string,effect:string,condition:string,initial:number,gain:number})[]
+    field:{id:number,name:string,trigger:string,effect:string,roundMax:number,duelMax:number,battleMax:number,
+        seat:number,shieldBP:number,damage:number,gateRage:number,drain:number,resistRounds:number,bossDamage:number,
+        hpBP:number,healBP:number,normalHealBP:number,normalMax:number,directBP:number}[]
+    spread:{id:number,totalBP:number,primaryBP:number}[]
+    account:{minLength:number,maxLength:number}[]
     jadeprocs:{mode:string,hint:string,cooldownRounds:number}[]
     spells:Spell[]
     intents:{id:number,name:string,effect:string,value:number,turns:number,extra:number,desc:string,counter:string,skills:number[]}[]
@@ -279,6 +286,9 @@ export function installJade(jade:Tables["jade"],abyss:Tables["abyss"]){
 }
 function validate(t:Tables,raw:Record<string,any>){
     const {progression:p,balance:b,chapters,waves,trials,pacts,roster}=t
+    const rule=t.account[0]
+    check(t.account.length===1&&count(rule?.minLength)&&count(rule.maxLength)&&
+        rule.minLength>=2&&rule.minLength<=rule.maxLength,"modu_account")
     check(unique(trials)&&unique(pacts),"modu_trials / modu_pacts · id")
     check(waves.length>1&&chapters.length&&chapters[b.defaultChapter-1],"modu_chapters / modu_waves")
     check(t.text.LoginScene?.loading&&t.text.BrushBook?.label&&t.text.BrushWorkshop?.go,"modu_text")
@@ -412,11 +422,25 @@ function validate(t:Tables,raw:Record<string,any>){
 }
 export function installTables(raw:Record<string,any>){
     const next={} as Tables
-    for(const name of ["jade","jadeprocs","martial","abyss","progression","balance","waves","chapters","trials","pacts","roster","schools","native","cues","poses","stage","styles","units","board","enemies","disciplines","wards","spirits","channels","spells","intents","conditions","presets","effects","combat","text"]){
+    for(const name of ["channel","medium","field","spread","account","jade","jadeprocs","martial","abyss","progression","balance","waves","chapters","trials","pacts","roster","schools","native","cues","poses","stage","styles","units","board","enemies","disciplines","wards","spirits","channels","spells","intents","conditions","presets","effects","combat","text"]){
         check(raw["modu_"+name],"缺少 modu_"+name)
         next[name]=raw["modu_"+name]
     }
     validate(next,raw)
+    // Turn-based formations include mediums. Never register them with the
+    // tower mode's separate roster or mutate the raw Creator JSON assets.
+    const rule=next.channel[0]
+    check(next.channel.length===1&&rule.version&&[rule.threshold,rule.act,rule.bonus,rule.maxCasters,rule.openMs].every(count),"modu_channel")
+    check(unique(next.medium)&&next.medium.every(h=>h.profession==="medium"&&h.role==="ranged"&&h.normalName&&h.ultimate&&
+        count(h.hp)&&count(h.speed)&&count(h.beats)&&!next.units.some(u=>u.id===h.id)),"modu_medium")
+    check(unique(next.field)&&next.field.length===next.medium.length&&next.medium.every(h=>
+        next.field.some(f=>f.id===h.id&&f.name&&f.effect&&f.trigger&&count(f.roundMax)&&count(f.duelMax))),"modu_field")
+    check(unique(next.spread)&&next.spread.every((row,i)=>row.id===i+1&&count(row.totalBP)&&count(row.primaryBP)),"modu_spread")
+    const style=next.styles.find(s=>s.art==="moon")
+    check(style,"modu_styles · medium")
+    next.units=next.units.concat(next.medium.map(({id,name,hp,rage,speed,role,normal,ultimate,fx,damage,beats})=>
+        ({id,name,hp,rage,speed,role,normal,ultimate,fx,damage,beats,combo:""})))
+    next.styles=next.styles.concat(next.medium.map(h=>({...style,id:h.id,art:"medium"+h.id})))
     setCopy(next.text,next)
     contracts=Object.create(null)
     for(const pact of next.pacts)contracts[pact.id]=pact

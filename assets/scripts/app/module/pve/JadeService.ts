@@ -1,3 +1,5 @@
+import {prepareView,huntViewIndex} from "./BattleView"
+import {MediumAction,newTrack,readActions} from "./MediumActions"
 import type {Passive,Unit} from "./DuelService"
 import {preparePaper} from "./HuntPaper"
 import {request} from "../../net/CloudCommand"
@@ -6,11 +8,14 @@ import {bossForRegion,installJade,tables} from "./ModuTables"
 import {setRemote,Jade,onlineJade,setProgress} from "./InkEvolution"
 import type {BrushPlan} from "./BrushTypes"
 
+export type TideRule={
+    firstRound:number,windows:number[],paths:number[],breakPct:number,weakenPct:number,guardRounds:number,guardPct:number
+}
 export type HuntRules={
     team:number[],cells:number[],guardSeat:number,guardHits:number,guardPct:number,spiritMax:number,
     roundLimit:number,rageMax:number,rageAttack:number,rageHit:number,blockReductionPct:number,critDamagePct:number,
     heroes:(Unit&{normalDamage:number,ultimateDamage:number})[],
-    regions:{id:number,team:number[],cells:number[],advice:string,attackPct:number[]}[]
+    regions:{id:number,team:number[],cells:number[],advice:string,attackPct:number[],tide?:TideRule}[]
 }
 let five:HuntRules
 export function huntRules(){return five}
@@ -43,12 +48,16 @@ export type BattleTactic={
     armor:number,resist:number,armorBreak:number,resistBreak:number,weaken:number,rally:number,open:boolean,guard?:boolean
 }
 export type BattleAction={
+    frame?:MediumAction
+    tide?:{stage:"guard"|"pass"|"brace"|"break"|"surge",pct?:number}
     heroMeter?:number,targetMeter?:number,guard?:boolean,crit?:boolean,immune?:boolean,dodge?:boolean,block?:boolean
     tactic?:BattleTactic
     channel?:Channel
     round:number,at:number,end:number,hero:number,target:number,kind:"normal"|"ultimate",rage:number,hits:BattleHit[]
 }
 export type Battle={
+    actions?:MediumAction[]
+    tide?:{firstRound:number,windows:number,path?:number[]}
     spiritMax?:number
     spirit?:number
     strategy?:Strategy
@@ -63,7 +72,7 @@ export type Action={op:string,id?:number,uid?:number,index?:number,set?:number,s
 export function turnImpact(b:Battle){
     let casts=0,chase=0,echo=0
     for(const e of b.events){
-        if(e.channel?.cast)casts++
+        if(e.channel?.cast||e.frame?.opened?.length)casts++
         if(e.hero<0)continue
         for(const h of e.hits){
             if(h.kind!=="jade")continue
@@ -132,7 +141,7 @@ export function checkBattle(b:Battle){
     if(!label(b?.id)||b.mode!=="turn"||!positive(b.bossId)||!Number.isInteger(b.tier)||!Number.isInteger(b.region)||
         !tables.abyss.regions[b.region]||!tables.abyss.tiers[b.tier]||
         !Array.isArray(b.team)||b.team.length!==(b.spiritMax===undefined?tables.progression.starters.length:5)||
-        new Set(b.team).size!==b.team.length||!b.team.every(i=>positive(i)&&tables.roster[i]?.ultimate)||
+        new Set(b.team).size!==b.team.length||!b.team.every(i=>positive(i)&&tables.units.some(u=>u.id===i))||
         !Array.isArray(b.cells)||b.cells.length!==b.team.length||new Set(b.cells).size!==b.team.length||
         !b.cells.every(cell)||!positive(b.durationMs)||!positive(b.roundLimit)||!positive(b.hp)||
         !["kill","wipe","limit","pending"].includes(b.reason)||b.win!==(b.reason==="kill")||
@@ -218,7 +227,12 @@ export function checkBattle(b:Battle){
         round=e.round
         end=e.end
     }
-    if(b.spiritMax!==undefined)checkFive(b)
+    if(b.actions){
+        if(!b.events[0].frame)b.events=readActions(b.actions,b.events,b.units,b.rageMax,b.durationMs,newTrack())
+        const final=b.actions[b.actions.length-1].after
+        const reason=!final.find(u=>u.id===-1).hp?"kill":final.some(u=>u.id>0&&u.hp)?"limit":"wipe"
+        if(reason!==b.reason||reason==="limit"&&round!==b.roundLimit)throw Error("invalid encounter result")
+    }else if(b.spiritMax!==undefined)checkFive(b)
     return b
 }
 // Check the transmitted sequence without rolling combat again. An older
@@ -245,13 +259,22 @@ function checkFive(b:Battle){
         u.meter=next
         return value>=max?p.effect:""
     }
+    const tide=b.tide
+    if(tide&&(!Number.isInteger(tide.firstRound)||tide.firstRound<2||tide.firstRound>b.roundLimit||
+        !Number.isInteger(tide.windows)||tide.windows<1||tide.windows>b.roundLimit||
+        tide.path&&(!Array.isArray(tide.path)||tide.path.length!==3||new Set(tide.path).size!==3||
+            !tide.path.every(n=>b.cells.some(i=>tables.board[0].numbers[i]===n)))))throw Error("invalid tide")
     const acted=new Set<number>()
     let round=0
     for(const e of b.events){
         if(e.round!==round){acted.clear();round=e.round}
         const a=state.get(e.hero),t=state.get(e.target)
+        if(e.tide&&(!tide||!["guard","pass","brace","break","surge"].includes(e.tide.stage)||
+            e.tide.pct!==undefined&&(!Number.isInteger(e.tide.pct)||e.tide.pct<0||e.tide.pct>100)))
+            throw Error("invalid tide step")
+        const delay=a.id<0&&tide&&e.round<tide.firstRound
         if(e.tactic||e.channel||"heroBonus" in e||"targetBonus" in e||!a.hp||!t.hp||acted.has(a.id)||
-            (a.rage===b.rageMax)!==(e.kind==="ultimate")||e.guard&&!t.guard||e.hits[0].kind!==e.kind)
+            (a.rage===b.rageMax&&!delay)!==(e.kind==="ultimate")||delay&&a.rage===b.rageMax&&e.rage!==b.rageMax||e.guard&&!t.guard||e.hits[0].kind!==e.kind)
             throw Error("invalid encounter action")
         acted.add(a.id)
         const offense=charge(a,e.heroMeter,true),defense=charge(t,e.targetMeter,false)
@@ -308,7 +331,7 @@ export function connectJade(){
         try{
             five=data.five
             if(!five||five.team?.length!==5||five.cells?.length!==5||!five.heroes?.length||
-                five.regions?.length!==tables.abyss.regions.length||!five.heroes.every(h=>h.passive&&tables.roster[h.id]))
+                five.regions?.length!==tables.abyss.regions.length||!five.heroes.every(h=>h.passive&&tables.units.some(u=>u.id===h.id)))
                 throw Error("invalid hunt rules")
             pending=data.battle?checkBattle(data.battle):undefined
             apply(data)
@@ -391,7 +414,8 @@ export async function startHunt(region:number,tier:number,deferFirst=false){
         // The server may resume an earlier attempt with a different party.
         // Keep the report pending on an asset error so retry never rerolls it.
         const battle=pending
-        await preparePaper(battle.team,[-bossForRegion(battle.region).id])
+        await Promise.all([prepareView(huntViewIndex(battle.region)),
+            preparePaper(battle.team,[-bossForRegion(battle.region).id])])
         if(!onlineJade()||pending!==battle)throw Error("jade session changed")
         return battle
     }finally{writing=false}

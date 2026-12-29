@@ -7,6 +7,15 @@ const path=require('node:path')
 const {execFileSync}=require('node:child_process')
 const root=path.resolve(process.env.DUE_SERVER||path.join(__dirname,'../../due-server'))
 const file=path.resolve(__dirname,'../test/fixtures/shanhai/ShanhaiPvpConfig.ts')
+const expansion=path.join(path.dirname(file),'ShanhaiExpansion.json')
+// The frozen v1 migration simulator stops at Yinglong. Export just the new
+// presentation fields alongside it, without introducing a second combat engine.
+function roster(){
+    const source=path.join(root,'internal/pvp/luban/tbstorybeast.json')
+    const rows=JSON.parse(fs.readFileSync(source,'utf8')).filter(b=>b.id>=30).sort((a,b)=>a.id-b.id)
+    return '[\n'+rows.map(({id,name,ultimate,beats,ranged,fx})=>
+        '    '+JSON.stringify({id,name,ultimate,beats,ranged,fx})).join(',\n')+'\n]\n'
+}
 const program=`package main
 import (
     "encoding/json"
@@ -70,7 +79,8 @@ function generate({rules,formation,art,clocks}){
     ].join('\n')
 }
 if(require.main===module){
-    const code=generate(server())
-    if(process.argv.includes('--check'))require('node:assert/strict').equal(fs.readFileSync(file,'utf8'),code,'Re-export PvP rules with node scripts/shanhai-pvp.cjs')
-    else fs.writeFileSync(file,code)
-}else module.exports={server}
+    for(const [target,code] of [[file,generate(server())],[expansion,roster()]]){
+        if(process.argv.includes('--check'))require('node:assert/strict').equal(fs.readFileSync(target,'utf8'),code,'Re-export PvP rules with node scripts/shanhai-pvp.cjs')
+        else fs.writeFileSync(target,code)
+    }
+}else module.exports={server,roster}

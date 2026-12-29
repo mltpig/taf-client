@@ -19,8 +19,30 @@ async function run(browser){
         window.battle=()=>M('GameManager').getFM()?.brush
         window.check=(ok,msg)=>{if(!ok)throw Error(msg)}
         window.distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
-        window.pose=()=>[battle().time,...Array.from(battle().martial.doubles.values(),d=>
-            [d.node.x,d.node.y,d.node.opacity,d.node.getComponent(M('InkCast')).clock])]
+        window.pairsReady=count=>{
+            const s=battle()
+            return s.heroes.length===count&&s.martial.doubles.size===count&&s.heroes.every(h=>
+                [h.cast,s.doubleOf(h)?.cast].every(c=>c?.tower?.paper?.sprite?.spriteFrame?.textureLoaded()))
+        }
+        window.checkPairs=()=>{
+            for(const h of battle().heroes){
+                const d=battle().doubleOf(h),n=d.node,cast=n.getComponent(M('InkCast'))
+                const original=h.cast.tower.paper,p=cast.tower.paper
+                check(n.activeInHierarchy&&distance(n,h.node)>20&&!n.getComponent(M('HeroActor')),'invalid double '+h.pid)
+                check(!cast.gesture&&!h.cast.gesture&&p.illustrated&&p.film.id===+h.pid&&p.film===original.film&&
+                    p!==original&&cast.tower!==h.cast.tower,'wrong shared costume or pose owner '+h.pid)
+                for(const [root,actor] of [[n,p],[h.node,original]]){
+                    const sprite=cc.find('headIcon/inkRig/hero'+h.pid,root)?.getComponent(cc.Sprite)
+                    const page=actor.film.data.frames[actor.frameIndex][0]
+                    check(sprite===actor.sprite&&sprite.enabledInHierarchy&&sprite.spriteFrame?.textureLoaded()&&
+                        sprite.spriteFrame.getTexture()===actor.film.pages[page],'wrong painted body '+h.pid)
+                }
+            }
+        }
+        window.pose=()=>[battle().time,...Array.from(battle().martial.doubles.values(),d=>{
+            const g=d.cast.tower,p=g.paper
+            return [d.node.x,d.node.y,d.node.opacity,d.cast.clock,g.mode,g.age,g.idle,p.clip,p.index,p.frameIndex]
+        })]
         return M('HeroManager').heroData.map(h=>+h.id)
     })
     assert.equal(new Set(ids).size,19)
@@ -37,7 +59,7 @@ async function run(browser){
         const team=Array.from({length:4},(_,i)=>ids[(offset+i)%ids.length])
         const chapter=offset/4+1
         await enter(chapter,team)
-        const still=await page.evaluate(()=>{
+        await page.evaluate(()=>{
             const s=battle(),w=s.workshop
             if(w){
                 w.silver=1000
@@ -64,13 +86,11 @@ async function run(browser){
                 martial.tick(.05)
                 check(distance(from,shade)>50&&distance(hero.node,shade)<110,'double stayed behind')
             }
-            for(const h of s.heroes){
-                const n=martial.doubles.get(h).node
-                const rig=n.getComponentInChildren(dragonBones.ArmatureDisplay)
-                check(n.activeInHierarchy&&distance(n,h.node)>20&&!n.getComponent(M('HeroActor')),'invalid double '+h.pid)
-                check(rig?.armatureName==='h'+__require('SmithRoster').costumeId(+h.pid),'wrong costume '+h.pid)
-            }
             s.fm.pauseGame()
+        })
+        await page.waitForFunction(()=>pairsReady(4))
+        const still=await page.evaluate(()=>{
+            checkPairs()
             return pose()
         })
         await page.screenshot({path:path.join(out,'ink-double-'+chapter+'.png')})
@@ -96,9 +116,13 @@ async function run(browser){
             const combos=counted(s.arts,'cast'),contacts=counted(s.arts,'strike')
             for(const h of s.heroes){
                 const d=s.martial.doubles.get(h)
+                const g=d.cast.tower
                 hits.length=0
                 const strikes=contacts()
                 h.addLaunchStart(h.normalSkill,m)
+                // mirror() resolves native hits on the release frame for both actors.
+                check(g.mode==='strike'&&!g.major&&g.paper.clip===g.style.routine[g.index]+'1'&&
+                    g.paper.index===0&&g.paper.frameIndex===h.cast.tower.paper.frameIndex,'double normal pose '+h.pid)
                 check(hits.length===2&&hits.filter(t=>t.fight.inkDouble).length===1&&
                     hits.every(t=>t.fight.uid===h.uid&&+t.def.id===+h.normalSkill&&t.damage>0),'normal hits '+h.pid)
                 check(contacts()===strikes+1,'double triggered on-hit combo '+h.pid)
@@ -106,6 +130,7 @@ async function run(browser){
                 h._skill.fullRage()
                 s.pressSkill(h,m.node.getPosition())
                 h._work.update2()
+                check(g.mode==='strike'&&g.major&&g.paper.clip===g.style.finisher+'0','double ultimate pose '+h.pid)
                 const pair=s.launchs.slice(index).map(x=>x.data).filter(x=>+x.bAttr.id===+h.initiativeSkill)
                 const own=pair.find(x=>!x.fight.inkDouble),copy=pair.find(x=>x.fight.inkDouble)
                 check(pair.length===2&&own&&copy&&pair.every(x=>x.fight.uid===h.uid),'ultimate pair '+h.pid)
@@ -158,7 +183,8 @@ async function run(browser){
         const s=battle()
         check(s.wave===6&&s.heroes.length===4&&s.martial.doubles.size===4&&s.heroes.every(h=>s.doubleOf(h)),'late hero missing double')
     })
-    await page.waitForFunction(()=>battle().wave===6&&battle().enemies.length>1,null,{timeout:9000})
+    await page.waitForFunction(()=>battle().wave===6&&battle().enemies.length>1&&pairsReady(4),null,{timeout:9000})
+    await page.evaluate(()=>checkPairs())
     await page.screenshot({path:path.join(out,'ink-party.png')})
     assert.deepEqual(errors,[])
     console.log('Verified gear isolation, wave 3 study and four persistent doubles')

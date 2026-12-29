@@ -3,7 +3,7 @@
 // node scripts/brush-stress.cjs [output.json] [seed] [draws per entry]
 const fs=require('node:fs'),path=require('node:path'),ts=require('typescript')
 const assert=require('node:assert/strict'),crypto=require('node:crypto')
-const root=path.resolve(__dirname,'..'),cache={ModuTables:require("./load-modu.cjs")},fingerprint=crypto.createHash('sha256')
+const root=path.resolve(__dirname,'..'),cache={ModuTables:require("./load-modu.cjs"),LocalDataManager:{progressPrefix:""}},fingerprint=crypto.createHash('sha256')
 const config=cache.ModuTables.tables
 fingerprint.update(JSON.stringify(config))
 fingerprint.update(fs.readFileSync(path.join(root,'assets/scripts/app/module/pve/ModuTables.ts')))

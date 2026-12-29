@@ -1,7 +1,9 @@
+import {prepareView} from "./BattleView"
 import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 import {portrait} from "./AtlasUi"
-import {clear,key,veil,ink,teal,wine,paper,faded} from "./DuelPages"
+import {teamField} from "./MediumGuide"
+import {clear,key,veil,ink,teal,faded} from "./DuelPages"
 import DuelField,{CampaignDuel} from "./DuelField"
 import {keepPartyForRetry,preparePaper} from "./HuntPaper"
 import {uiCopy,formatCopy as fmt,tables} from "./ModuTables"
@@ -18,6 +20,8 @@ export function openJadeRematch(parent:cc.Node,onClose?:()=>void){
 // this controller knows about the rematch book and its separate rewards.
 class JadeRematch implements CampaignDuel {
     readonly bodies:Record<number,cc.Node>={}
+    readonly canvasWidth=1440
+    get sceneIndex(){return this.room.stage}
     speed=1
     private readonly service=new JadeRematchService()
     private readonly c=uiCopy.JadeRematch
@@ -30,7 +34,6 @@ class JadeRematch implements CampaignDuel {
     private get data(){return this.service.data}
     private get room(){return this.data.room}
     get encounter(){return this.data.stages[this.room.stage]}
-    get forecast(){return this.room.forecast}
 
     constructor(private root:cc.Node,private onClose?:()=>void){
         root.zIndex=120
@@ -59,7 +62,7 @@ class JadeRematch implements CampaignDuel {
     }
 
     private map(page:number){
-        const {nextFormation:f,rules,stages,best}=this.data,c=this.c
+        const {nextFormation:f,stages,best}=this.data,c=this.c
         this.disposePage()
         const p=this.page=plaque(this.root,0,0,1340,680,"paper")
         text(p,c.title,-477,278,260,44,ink,true,true)
@@ -73,8 +76,7 @@ class JadeRematch implements CampaignDuel {
         }
         surface(p,0,185,1218,87,theme.tint)
         f.team.forEach((id,i)=>portrait(p,id,-548+i*75,185,64))
-        const spirit=rules.spirits.find(s=>s.id===(f.spirit||rules.defaultSpirit))
-        text(p,fmt(c.party,spirit.name),-16,185,359,26,ink,true)
+        text(p,fmt(c.party,teamField(f.team)?.name||uiCopy.Medium.free),-16,185,359,26,ink,true)
         text(p,c.lock,375,185,447,24,faded)
         const start=page*6,count=Math.ceil(stages.length/6),visible=stages.slice(start,start+6)
         // Newly unlocked stages get a full-height card until the map fills
@@ -84,12 +86,12 @@ class JadeRematch implements CampaignDuel {
             const i=start+j,foe=-s.foes[0]-1
             const x=tall?(j-(visible.length-1)/2)*414:(j%3-1)*414
             const tile=button(p,"rematchStage"+i,x,tall?-45:j<3?41:-131,396,h,()=>this.preview(i))
-            surface(tile,0,0,396,h,paper,14,i===this.data.stage?teal:theme.line)
+            surface(tile,0,0,396,h,theme.panel,14,i===this.data.stage?teal:theme.line)
             this.portrait(tile,foe,tall?0:-111,tall?78:0,tall?130:113)
             const labelX=tall?0:69
             text(tile,fmt(this.story.vs,fmt(this.story.level,i+1),s.mechanic),labelX,tall?-13:46,234,23,faded)
             text(tile,s.name,labelX,tall?-62:3,219,tall?40:34,ink,true)
-            text(tile,this.record(i),labelX,tall?-119:-44,227,tall?27:25,best[i]?teal:wine,true)
+            text(tile,this.record(i),labelX,tall?-119:-44,227,tall?27:25,best[i]?teal:theme.coral,true)
         })
         text(p,fmt(this.story.progress,best.filter(Boolean).length,stages.length),-468,-270,250,26,teal,true)
         if(count>1)text(p,fmt(c.page,page+1,count),0,-270,240,26,ink,true)
@@ -110,7 +112,7 @@ class JadeRematch implements CampaignDuel {
         text(p,s.tip,0,43,930,26,faded)
         const scale=this.data.difficulty?.[index]
         if(scale)text(p,fmt(this.c.difficulty,scale.hpPct,scale.damagePct),0,-11,920,26,ink,true)
-        text(p,this.record(index),0,scale?-66:-41,700,31,wine,true)
+        text(p,this.record(index),0,scale?-66:-41,700,31,theme.coral,true)
         key(p,"rematchCancel",uiCopy.Duel.back,-177,-151,269,()=>clear(p))
         key(p,"rematchStart",this.c.start,177,-151,289,()=>this.send("start",{stage:index}),"red",88)
     }
@@ -121,8 +123,9 @@ class JadeRematch implements CampaignDuel {
         this.choosing=false
         const previous=this.data?.room,mask=veil(this.root,"rematchSending",154)
         mask.zIndex=150
+        if(op==="order")mask.opacity=0
         const badge=plaque(mask,0,0,511,91,"ink")
-        const loading=text(badge,this.c.sync,0,0,460,30,paper,true)
+        const loading=text(badge,this.c.sync,0,0,460,30,theme.white,true)
         try{
             await this.service.send(op,body)
             if(!cc.isValid(this.root,true))return
@@ -135,15 +138,15 @@ class JadeRematch implements CampaignDuel {
             else{
                 this.disposePage()
                 loading.string=this.story.loading
-                const p=this.page=surface(this.root,0,0,5000,4000,paper,0)
+                const p=this.page=surface(this.root,0,0,5000,4000,theme.paper,0)
                 this.party=this.data.formation.team
                 const enemies=this.room.battle.units.filter(u=>u.id<0)
                 await Promise.all(enemies.map(u=>{
                     const n=this.bodies[u.id]=box(p,"body"+u.id,0,-1800,1,1)
-                    return ShanhaiArt.draw(n,u.id,tables.stage[0].heroHeight*.86,false,true)
+                    return ShanhaiArt.draw(n,u.id,tables.stage[0].heroHeight*1.22,false,true)
                 }))
                 if(!cc.isValid(p,true))return
-                await preparePaper(this.party,[],p)
+                await Promise.all([prepareView(this.sceneIndex),preparePaper(this.party,[],p)])
                 if(!cc.isValid(p,true))return
                 this.field=new DuelField(p,this.service,o=>{
                     if(this.choosing)this.send("order",{id:this.room.id,round:this.room.battle.round,...o})
@@ -153,6 +156,7 @@ class JadeRematch implements CampaignDuel {
         }catch(e){
             if(!cc.isValid(mask,true))return
             const loadingParty=loading.string===this.story.loading
+            mask.opacity=255
             clear(badge)
             mask.name="rematchInterrupted"
             plaque(mask,0,0,891,278,"paper")

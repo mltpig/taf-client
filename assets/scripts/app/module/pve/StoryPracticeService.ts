@@ -2,12 +2,14 @@ import {request} from "../../net/CloudCommand"
 import type {Order,Unit,Skill,Attack,Round,Battle} from "./DuelService"
 
 export type ReportRef={id:string,rev:number}
-export type Highlight={round:number,index:number,protected?:number,sealRound?:number,name:string,goal:string,next:string}
+export type Highlight={rescueRound?:number,round:number,index:number,protected?:number,sealRound?:number,name:string,goal:string,next:string}
 export type EventTurn={
     log:Round,protected?:Record<number,number>,
     seal?:{kind:string,index:number,baseline?:Attack}
 }
+export type Ending={winner:number,rounds:number,hp:number[],alive:number[],skipped?:number}
 export type Comparison={
+    result?:Ending,projection?:Ending,
     rule:{name:string,goal:string,next:string},before:Unit[],mana:number,rageMax:number,numbers:number[],skills:Skill[],
     original:EventTurn,trial?:EventTurn
 }
@@ -48,6 +50,15 @@ export async function notebook():Promise<Entry[]>{
     const data=await request("story/notebook",{})
     if(!Array.isArray(data.entries))throw Error("invalid notebook")
     return data.entries
+}
+
+export async function historyRound(entry:Entry,round:number){
+    const data=await getReport(entry,round)
+    const log=data.log
+    if(!data.readOnly||!log?.actions?.length||log.actions.length>log.start.length||
+        !log.actions.every(a=>a.events?.length&&a.after?.length===log.start.length&&a.value?.length===2))
+        throw Error("invalid campaign history")
+    return {log,rounds:data.rounds}
 }
 
 export async function puzzle(mode:Cadence,action:"profile"|"order"|"restart"|"current"="profile",prior?:PuzzleState,order?:Order){

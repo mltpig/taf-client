@@ -1,3 +1,4 @@
+const {loginPage}=require('./account-login.cjs')
 const {chromium,observe,verifyTurns}=require('./jade-roster.cjs'), fs=require('fs'), assert=require('node:assert/strict')
 const {gods}=require('./jade-gods.cjs')
 const url=process.env.BRUSH_URL||'http://127.0.0.1:18480/'
@@ -95,8 +96,7 @@ await page.evaluate(()=>{
        return s?{wave:s.wave,time:+s.time.toFixed(2),life:s.life,kills:s.kills,live:s.enemies.length,casts:s.casts,combo:s.combos,paused:s.fm.isPause,ended:s.ended}:null
     }
 })
-await page.waitForFunction(()=>find('loginBtn')&&__require("InkEvolution").onlineJade())
-await tap('loginBtn')
+await loginPage(page)
 await page.waitForFunction(()=>find('storyDeploy'))
 assert(await page.evaluate(()=>!!find('storyRoute')&&!find('huntMenu')&&!find('ferryDeploy')&&!find('towerManuals')&&!find('worldBtn')))
 await tap('turnHome')
@@ -224,23 +224,22 @@ assert(plan.events.some(t=>t.hero<0)&&plan.events.some(t=>t.hero>0))
 assert.equal(plan.mode,"turn")
 assert(plan.events.some(e=>e.guard))
 assert(plan.events.some(e=>e.heroMeter!=null||e.targetMeter!=null))
-// Fresh guests see only the portrait switch. Opt in for the cut-in checks below.
-await page.waitForFunction(()=>!!find('huntPortraits'))
-assert(await page.evaluate(()=>!find('huntMode')&&!scene().playback.compact&&
-    !scene().playback.portraitsEnabled&&!scene().hud.portrait.loaded))
-await tap('huntPortraits')
-assert(await page.evaluate(()=>scene().playback.portraitsEnabled&&localStorage.getItem('modu.hunt.portraits.1')==='on'))
+// Both fresh and returning players see the full stage without a portrait switch.
+const noPortrait=async()=>assert(await page.evaluate(()=>!find('huntMode')&&!find('huntPortraits')&&
+    !find('inkPortrait')&&!scene().hud.portrait&&!scene().playback.compact&&
+    !scene().playback.portraitsEnabled&&scene().playback.cutIn===-1))
+await noPortrait()
 await shot("approach")
 await page.waitForFunction(()=>Object.values(scene().playback.fighters).filter(f=>f.action).length===1)
 await shot("online-arena")
-await page.waitForFunction(()=>scene().playback.cutIn>=.25&&scene().playback.cutIn<=.55)
+await page.waitForFunction(()=>scene().playback.blackout>=.98&&scene().playback.current.kind==='ultimate')
 await tap("brushPause")
 const clock=()=>page.evaluate(()=>{
     const s=scene(),p=s.playback
     return [s.fm.isPause,s.time,p.round,p.hits,p.cutIn,p.blackout,Object.values(p.fighters).map(f=>[f.paper.clip,f.paper.index])]
 })
 const paused=await clock()
-assert(paused[0]&&paused[4]>=0&&paused[5]>=.98)
+assert(paused[0]&&paused[4]===-1&&paused[5]>=.98)
 await shot("online-pause")
 assert.deepEqual(await clock(),paused)
 await tap("brushResume")
@@ -295,16 +294,12 @@ await tap('formationSave')
 await page.waitForFunction(()=>!find('saving'))
 const revised={team,cells:cells.map(c=>c===from?to:c)}
 assert.deepEqual(await layout(),revised)
+await page.evaluate(()=>localStorage.setItem('modu.hunt.portraits.1','on'))
 await tap('huntAgain')
 await page.waitForFunction(()=>scene()?.playback&&scene()!==previous)
 assert(await page.evaluate(()=>scene().plan.hunt.id!==battleID))
-await page.waitForFunction(()=>scene().playback.cutIn>=.1&&scene().playback.cutIn<.5&&find('huntPortraits')!=null)
-await tap('huntPortraits')
-assert(await page.evaluate(()=>{
-    const p=scene().playback
-    return !p.portraitsEnabled&&!p.compact&&p.cutIn<0&&!find('inkPortrait')&&
-        localStorage.getItem('modu.hunt.portraits.1')==='off'
-}))
+await page.waitForFunction(()=>scene().started)
+await noPortrait()
 await tap("brushPause")
 const second=await page.evaluate(()=>scene().plan.hunt)
 assert.equal(second.mode,"turn")
@@ -326,30 +321,26 @@ await tap('huntStart')
 await page.waitForFunction(()=>scene()?.playback)
 assert.equal(calls.filter(r=>r[0]==="start").length,2)
 assert.deepEqual(await page.evaluate(()=>scene().plan.hunt),second)
-await page.waitForFunction(()=>!!find('huntPortraits'))
-assert(await page.evaluate(()=>!scene().playback.portraitsEnabled&&!scene().playback.compact))
+await noPortrait()
 await shot('portraits-off')
 await page.waitForFunction(()=>{
     const p=scene().playback
     return p.cutIn<0&&p.blackout>.98&&(p.rift?.root.active||p.cast?.root.active)
 })
-assert(await page.evaluate(()=>!scene().hud.portrait.loaded&&!find('inkPortrait')))
-await page.waitForFunction(()=>!!find('huntPortraits'))
-await tap('huntPortraits')
-assert(await page.evaluate(()=>scene().playback.portraitsEnabled&&localStorage.getItem('modu.hunt.portraits.1')==='on'))
+await noPortrait()
 await page.waitForFunction(()=>!!find('huntAgain'))
 const secondResult=await checkResult(second)
 assert.deepEqual(await layout(),revised)
 assert.equal(calls.filter(([op,status])=>op==='loadout'&&status===200).length,4)
 assert.equal(starts.length,2)
 assert(!calls.some(([op])=>op==='command'))
-// Reload under the same guest. The init script re-seeds the retired local
+// Reload under the same account. The init script re-seeds the retired local
 // formation, which must not replace the server's formation or equipped items.
 const ledger=()=>page.evaluate(()=>__require('InkEvolution').ledger())
 const settled=await ledger()
 assert(settled.bag.some(x=>x.level>0),'upgrade was not applied')
 await page.reload()
-await page.waitForFunction(()=>window.__require&&__require('InkEvolution').onlineJade())
+await loginPage(page)
 assert.deepEqual(await layout(),revised)
 assert.deepEqual(await ledger(),settled)
 assert.equal(await page.evaluate(()=>!!__require('JadeService').pendingBattle()),false)

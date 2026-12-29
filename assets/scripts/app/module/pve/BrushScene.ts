@@ -2,6 +2,7 @@ import {tables,contract,startLife,onTables,uiCopy,formatCopy} from "./ModuTables
 import {rankOf} from "./MartialKit"
 import {Voyage} from "./Voyage"
 import HuntPlayback from "./HuntPlayback"
+import {BattleView,huntViewIndex} from "./BattleView"
 import {spawnPoint} from "./HuntMotion"
 import {finishHunt,startHunt,huntPlan} from "./JadeService"
 import MartialBattle from "./MartialBattle"
@@ -38,7 +39,7 @@ import {TRAINED} from "./BrushGrowth"
 import BrushEffects from "./BrushEffects"
 import BrushHud from "./BrushHud"
 import BrushField, { distance, pos } from "./BrushField"
-import { best, challenge, books, victims, onward, remember, Watch, BrushPlan, BrushWorld, Spawn, WAVES } from "./BrushTypes"
+import { best, saveBest, challenge, books, victims, onward, remember, Watch, BrushPlan, BrushWorld, Spawn, WAVES } from "./BrushTypes"
 
 type Warning = {path:number,tag:string,in:number,count:number}
 let foes:Record<string,string>
@@ -87,6 +88,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
     // parent moves, so attacks, telegraphs and touch previews share one matrix.
     screen:cc.Node
     private painting:cc.Node
+    huntView:BattleView
     // InkScroll checks this flag when drawing the shared stone grid.
     readonly painted:boolean=true
     private forecasts:Warning[]=[]
@@ -247,7 +249,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
     }
     init() {
         this.fm.brush=this
-        this.plan={...this.fm.customData.brush,team:availableTeam(this.fm.customData.brush.team)}
+        this.plan={...this.fm.customData.brush,team:this.fm.customData.brush.hunt?.team.slice()||availableTeam(this.fm.customData.brush.team)}
         this.voyage=new Voyage(this.plan.hunt)
         this.waveId=this.fm.waveId
         this.waveData=StaticManager.getWaveData(this.waveId)
@@ -298,6 +300,9 @@ export default class BrushScene extends PveScene implements BrushWorld {
             if(cp?.river)this.workshop.restore(cp.river,cp.wave)
         }else if(this.plan.hunt){
             for(const id of this.plan.team){
+                // Medium artwork is owned by HuntPlayback alone. These
+                // heroes have no tower-mode HeroActor or local attack AI.
+                if(tables.medium.some(h=>h.id===id))continue
                 const unit=this.plan.hunt.units.find(u=>u.id===id)
                 this.arrange(id,spawnPoint(unit),1).node.scale=tables.stage[0].heroScale/100
             }
@@ -369,20 +374,30 @@ export default class BrushScene extends PveScene implements BrushWorld {
         const unit=Math.min(width/1440,height/720)
         // The skill hand sits below the field. Keep room for the bottom row
         // and the health strip, with only a small margin at each bank.
-        // In the hunt the giant and both HUD strips share a 1440 × 720
-        // safe area, including on tablets where the top lane can run high.
+        // Keep the raid's feet in the same 1440 × 720 safe area as the HUD.
         const scale=this.plan.hunt?unit*1.1:full?Math.min((width-150)/1050,(height-210)/463):unit*1.11
         const pitch=full?scale*.915:Math.min(scale*.92,(height-276*unit)/506)
         this.scroll.framePaper(false)
         this.canvas.setScale(scale,pitch)
         this.canvas.setPosition(218*scale,(full?0:54*unit)-24*pitch)
         this.painting.setPosition(-218,-this.canvas.y/pitch)
-        this.painting.setContentSize(width/scale,height/pitch)
+        if(this.plan.hunt){
+            // Undo just the paper's pitch. Camera punches still move the
+            // projected floor and the characters' contact points together.
+            this.painting.setScale(unit/scale,unit/pitch)
+            this.huntView.resize()
+            this.playback?.resize()
+        }else this.painting.setContentSize(width/scale,height/pitch)
         this.atelier?.resize()
     }
     private displayPaper(){
         if(!this.painting){
-            this.painting=picture(this.scroll.node,this.plan.hunt?"inkStage/abyssTerrace":"inkStage/passage"+this.plan.chapter,-218,24,986,506)
+            if(this.plan.hunt){
+                // Cold river, fire, thunder, swords, and the underworld.
+                const scene=huntViewIndex(this.plan.hunt.region)
+                this.huntView=new BattleView(this.scroll.node,scene,1440)
+                this.painting=this.huntView.node
+            }else this.painting=picture(this.scroll.node,"inkStage/passage"+this.plan.chapter,-218,24,986,506)
             this.painting.zIndex=-9
         }
         this.scroll.showGrid(!this.plan.hunt)
@@ -593,6 +608,7 @@ export default class BrushScene extends PveScene implements BrushWorld {
         if(!this.hud)return
         const delta=Math.min(.18,dt)
         this.monitor?.tick(delta)
+        if(this.huntView)this.huntView.paused=this.fm.isPause||this.ended
         if(this.ended){
             if(this.endDelay>0){
                 this.endDelay-=delta
@@ -607,7 +623,9 @@ export default class BrushScene extends PveScene implements BrushWorld {
             // tower AI, monster AI, collision damage or campaign settlement.
             if(!this.playback)return
             const before=this.time
-            this.time=this.playback.advance(delta)
+            // Playback speed is local to the report. A pause, disconnect or
+            // departure must leave the rest of the game's clocks untouched.
+            this.time=this.playback.advance(delta*this.speed)
             this.effects.tick(this.time-before)
             if(this.playback.tick()&&!this.plan.hunt.decision)this.finish(this.plan.hunt.win)
             this.hud.tick(delta)
@@ -838,10 +856,10 @@ export default class BrushScene extends PveScene implements BrushWorld {
         const key=this.plan.trial||this.plan.chapter
         const old=best(key)
         try {
-            cc.sys.localStorage.setItem("modu.brush.1."+key,JSON.stringify({
+            saveBest(key,{
                 medals:(old.medals||0)|(this.rivers?this.merits.reduce((bits,m,i)=>m.earned?bits|(1<<i):bits,0):0),
                 ticket:!this.plan.trial&&(!!old.ticket||win),wins:old.wins+(win?1:0),kills:Math.max(this.kills,old.kills),wave:Math.max(this.wave,old.wave)
-            }))
+            })
             if(win&&!this.plan.trial){
                 const missing=books.findIndex((_,i)=>!best(i+1).ticket)
                 remember({...this.plan,chapter:missing<0?this.plan.chapter:missing+1})

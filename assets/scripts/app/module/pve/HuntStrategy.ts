@@ -1,6 +1,6 @@
 import {bossForRegion,tables,uiCopy,formatCopy as fmt} from "./ModuTables"
 import type {Strategy} from "./JadeService"
-import {box,button,plaque,text} from "./BrushUi"
+import {box,button,plaque,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 
 const spell=(id:number)=>tables.spells.find(s=>s.id===id)
@@ -21,7 +21,7 @@ export function forecast(region:number){
 }
 
 // Historic four-hero reports supply their own immutable strategy.
-const ink="#19253B",teal="#225B5B",ivory="#FFF2D6",red="#923D2B",gold="#E9CB98"
+const {ink,jade:teal,white:ivory,coral:red,gold}=theme
 const icons:Record<string,string>={
     armor:"crack",resist:"wave",weaken:"slow",rend:"swords",pierce:"sword",drum:"music",gift:"bolt",
     silence:"lock",delay:"clock",shield:"shield",heal:"heart",swap:"swap",cleanse:"wind",gamble:"fire",revive:"burst"

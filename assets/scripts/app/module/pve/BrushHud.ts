@@ -1,4 +1,4 @@
-import {tables,uiCopy,formatCopy} from "./ModuTables"
+import {bossForRegion,tables,uiCopy,formatCopy} from "./ModuTables"
 import {jadeMilestone} from "./JadeService"
 import { figureDistance2 } from "./InkTerrace"
 import {school} from "./BrushSchools"
@@ -7,10 +7,13 @@ import { hearts, waveTrail } from "./BrushSignals"
 import {rankOf} from "./MartialKit"
 import BrushScene from "./BrushScene"
 import HuntOrders from "./HuntOrders"
-import HuntPortrait from "./HuntPortrait"
+import {battleButton} from "./BattleView"
+import {TurnRail} from "./TurnRail"
+import {portrait,towerPortrait} from "./AtlasUi"
+import ShanhaiArt from "./ShanhaiArt"
 import BrushSheets, {lines} from "./BrushSheets"
 import { WAVES, pacts, trials } from "./BrushTypes"
-import { box, button, picture, plaque, text } from "./BrushUi"
+import { box, button, picture, plaque, surface, text, theme } from "./BrushUi"
 import { distance } from "./BrushField"
 import HeroActor from "../../model/hero/HeroActor"
 import HeroManager from "../../manager/HeroManager"
@@ -93,7 +96,6 @@ type Tool={skill?:HeroActor, move?:HeroActor, shift?:HeroActor|true}
 
 export default class BrushHud {
     private root:cc.Node
-    private portrait:HuntPortrait
     private stageUI:()=>void
     private sheets:BrushSheets
     private trial=trials.find(r=>r.id===this.s.plan.trial)
@@ -177,79 +179,150 @@ export default class BrushHud {
     private hunt(){
         const s=this.s,c=uiCopy.Hunt,b=s.plan.hunt
         const p=box(this.root,"huntStatus",0,0,1440,720)
-        this.portrait=new HuntPortrait(s.screen,b)
-        const left=box(p,"huntTeam",-386,286,390,86)
-        const right=box(p,"huntBoss",386,286,390,86)
-        plaque(left,0,0,390,86)
-        plaque(right,0,0,390,86,"red")
-        const title=formatCopy(c.teamTitle,s.voyage.area.name,s.voyage.tier.name)
-        glyph(left,"swords",-151,12,36,mint)
-        text(left,title,-47,13,171,28,ivory,true)
-        const number=text(left,"",111,13,133,24,mint,true)
-        const who=text(right,"",-54,13,236,28,ivory,true)
-        const percent=text(right,"",120,13,95,28,peach,true)
-        const friendly=meter(left,0,-19,326,mint,true)
-        const hostile=meter(right,0,-19,326,peach)
-        const order=box(p,"turnOrder",0,286,326,88)
-        plaque(order,13,0,314,82)
-        const seal=sealIcon(order,"round",-121,0,88,blood)
-        text(seal,c.round,0,-15,71,19,ivory,true)
-        const clock=text(seal,"",0,12,77,26,ivory,true)
-        const acting=text(order,"",39,16,217,26,gold,true)
-        const next=text(order,"",39,-16,217,21,ivory)
-        const pause=button(this.root,"brushPause",645,286,86,85,()=>{
+        const dark="#091D29",aqua="#80EAD2",red="#FF9A82",sand="#FFDD9C"
+        const panel=(name:string,x:number,y:number,w:number,h:number)=>{
+            const n=surface(p,x,y,w,h,dark,h/2,undefined,195)
+            n.name=name
+            return n
+        }
+        const left=panel("huntTeam",-441,306,438,74)
+        const right=panel("huntBoss",441,306,438,74)
+        glyph(left,"swords",-174,8,28,aqua)
+        glyph(right,"boss",174,8,29,red)
+        text(left,formatCopy(c.teamTitle,s.voyage.area.name,s.voyage.tier.name),-54,8,192,26,ivory,true,true)
+        const number=text(left,"",123,8,130,24,aqua,true)
+        const who=text(right,formatCopy(c.hpBoss,b.units.find(u=>u.id<0).name),37,8,220,26,ivory,true)
+        who.horizontalAlign=cc.Label.HorizontalAlign.RIGHT
+        const percent=text(right,"",-142,8,100,26,red,true)
+        for(const wing of [left,right])surface(wing,0,-19,372,10,theme.deep,5)
+        const friendly=meter(left,0,-19,372,aqua,true)
+        const hostile=meter(right,0,-19,372,red)
+        const order=panel("turnOrder",0,306,212,60)
+        const clock=text(order,"",-34,0,118,31,sand,true)
+        text(order,c.round,51,0,67,25,ivory,true)
+
+        // Use the same signed queue as the duels. The raid reserves -1 for
+        // every boss, so select the painting by the immutable encounter.
+        const boss=bossForRegion(b.region)
+        const rail=new TurnRail(p,(parent,id,size)=>{
+            if(id>0)return portrait(parent,id,0,0,size)
+            // TurnRail supplies a round clip. Offset wide silhouettes so the
+            // fox, bird and bull show their face rather than their torso.
+            const offset=boss.id===7?.35:boss.id===5||boss.id===6?.28:0
+            const face=box(parent,"huntPortrait",size*offset,-size*.98,1,1)
+            face.scale=size/(boss.id===1||boss.id===6?166:201)
+            ShanhaiArt.raidPreview(face,boss.id).catch(()=>{
+                if(cc.isValid(parent,true))glyph(parent,"boss",0,0,size*.74,red)
+            })
+        },id=>id>0)
+        rail.node.x=-649
+
+        const actions=box(p,"huntControls",0,0,1440,720)
+        const compact=box(actions,"huntFocus",0,-304,490,70)
+        const scenery=s.huntView.switcher(actions,-418,-304)
+        const field=tables.field.find(row=>b.team.includes(row.id))
+        const two=!!field
+        surface(compact,0,0,two?530:382,70,dark,35,undefined,195)
+        const acting=text(compact,"",two?-118:0,0,two?251:351,28,sand,true)
+        acting.node.name="huntAction"
+        const channel=two&&box(compact,"huntChannel",123,0,207,56)
+        if(channel){
+            surface(compact,13,0,2,36,theme.line,0)
+            const label=text(channel,"",0,6,211,23,sand,true)
+            surface(channel,0,-14,181,10,theme.deep,5)
+            const progress=meter(channel,0,-14,181,aqua)
+            this.updates.push(()=>{
+                const frame=s.playback?.resolved?.frame
+                const value=frame?.value[0]||0,cap=tables.channel[0].threshold
+                const open=frame?.active.includes(field.id)||frame?.opened?.includes(field.id)
+                progress(open?1:value/cap)
+                set(label,open?formatCopy(uiCopy.Medium.opened,field.name):formatCopy(uiCopy.Medium.channeling,field.name,value,cap))
+            })
+        }
+        // Expand the live damage readout in place of the move caption and
+        // the scenery key. It stays clear of the nearest row of fighters.
+        const details=box(actions,"huntDetails",-34,-302,940,92)
+        details.active=false
+        const report=battleButton(actions,"huntReport",-596,-304,146,()=>{
+            if(this.sheet||s.ended||!s.started)return
+            details.active=!details.active
+            compact.active=scenery.active=!details.active
+            set(toggle,details.active?c.fold:c.report)
+            this.refresh()
+        })
+        glyph(report,"folio",-41,0,31,sand)
+        const toggle=text(report,c.report,18,0,81,25,theme.white,true)
+        const rate=battleButton(actions,"huntSpeed",505,-304,132,()=>{
+            if(this.sheet||s.ended||!s.started)return
+            s.speed=s.speed===1?2:s.speed===2?4:1
+            set(speed,formatCopy(uiCopy.Shanhai.speed,s.speed))
+        })
+        glyph(rate,"speed",-35,0,34,sand)
+        const speed=text(rate,formatCopy(uiCopy.Shanhai.speed,s.speed),16,0,80,24,theme.white,true)
+        const pause=battleButton(this.root,"brushPause",629,-304,70,()=>{
             if(!this.sheet&&!s.ended&&s.started)this.sheets.pause()
         })
-        const pausePlate=sealIcon(pause,"back",0,0,80,ink)
-        const pauseMark=glyph(pause,"pause",0,0,38,ivory)
-        // Keep the switch above the illustration so a tap can also dismiss it.
-        const portraits=button(this.root,"huntPortraits",-645,286,86,85,()=>{
-            if(!this.sheet&&!s.ended&&s.playback)s.playback.togglePortraits()
-        })
-        plaque(portraits,0,0,86,85)
-        text(portraits,c.portraits,0,17,65,22,ivory,true)
-        const track=box(portraits,"track",0,-14,64,30).addComponent(cc.Graphics)
-        const state=text(portraits,"",0,-14,32,21,ivory,true)
+        glyph(pause,"pause",0,0,30,sand)
+
         const orders=b.strategy?new HuntOrders(p,b):undefined
-        let shown:boolean
-        portraits.active=false
+        let last=-1
         this.stageUI=()=>{
             const log=s.playback
             if(!log)return
-            this.portrait.tick(log)
             orders?.tick(log)
-            p.active=log.blackout<1
+            actions.active=!log.waiting
             p.opacity=Math.round(255*(1-log.blackout))
-            pausePlate.active=log.blackout<.5
-            pauseMark.scale=1-.36*log.blackout
-            portraits.active=!log.compact&&(log.blackout<.5||log.cutIn>=0)
-            if(shown!==log.portraitsEnabled){
-                shown=log.portraitsEnabled
-                track.clear()
-                track.fillColor=color(shown?jade:"#754134")
-                track.roundRect(-32,-15,64,30,15);track.fill()
-                track.fillColor=color(shown?mint:peach)
-                track.circle(shown?17:-17,0,11);track.fill()
-                state.node.x=shown?-12:12
-                set(state,shown?c.portraitsOn:c.portraitsOff)
-            }
+            p.active=log.blackout<1
+            if(last===log.turn)return
+            last=log.turn
+            const ids:number[]=[]
+            for(let i=last;i<b.events.length&&b.events[i].round===log.round;i++)ids.push(b.events[i].hero)
+            rail.show(ids)
+            const actor=log.current.hero
+            const unit=log.fighters[actor].unit
+            const move=log.current.kind==="ultimate"?unit.ultimate:
+                tables.medium.find(h=>h.id===actor)?.normalName||uiCopy.Duel.basic
+            set(acting,formatCopy(uiCopy.Medium.casting,unit.name,move))
+            tone(acting,log.current.kind==="ultimate"?sand:actor>0?aqua:red)
+            set(clock,formatCopy(c.roundCount,log.round,b.roundLimit))
         }
-        const notice=b.spiritMax?box(p,"huntMeterNotice",299,215,564,46):undefined
-        if(notice)plaque(notice,0,0,564,46)
-        const trigger=notice&&text(notice,"",0,0,515,23,gold,true)
+        const notice=b.spiritMax?panel("huntMeterNotice",317,241,540,38):undefined
+        const trigger=notice&&text(notice,"",0,0,512,22,sand,true)
         // Show the actual first cast after its last bonus contact. A killing
         // blow can truncate the sequence before the configured beat count.
         const proc=b.spiritMax&&b.events.find(e=>e.hero>0&&e.hits.some(h=>h.kind==="jade"&&h.fx!=="echo"))
+        if(b.tide){
+            const tide=panel("huntTide",-317,241,540,38)
+            const label=text(tide,"",0,0,512,22,ivory,true)
+            const path=b.tide.path?.join("→")||c.tideNoPath
+            const procAt=proc?.hits.filter(h=>h.kind==="jade"&&h.fx!=="echo").pop().at
+            let caption=formatCopy(c.tideStart,b.tide.firstRound,path),until=Infinity
+            let cursor=0
+            this.updates.push(()=>{
+                const log=s.playback
+                if(!log)return
+                while(cursor<=log.turn){
+                    const e=b.events[cursor++]
+                    if(!e.tide)continue
+                    const id=e.hero>0?e.hero:e.target
+                    caption=formatCopy(c["tide_"+e.tide.stage],log.fighters[id].unit.name,e.tide.pct||0)
+                    if(e.tide.stage==="surge")until=e.end
+                    else until=Infinity
+                }
+                const now=s.time*1000
+                tide.active=now<until&&!(now>=procAt&&now<procAt+2700)
+                if(tide.active)set(label,caption)
+            })
+        }
         if(proc){
             const actor=b.units.find(u=>u.id===proc.hero)
             const hits=proc.hits.filter(h=>h.kind==="jade"&&h.fx!=="echo")
             if(actor.jadeSet){
                 const at=hits[hits.length-1].at
-                const ribbon=plaque(p,-299,215,564,46,"jade")
-                ribbon.name="huntFirstChase"
+                const ribbon=panel("huntFirstChase",-317,241,540,38)
                 ribbon.active=false
                 text(ribbon,formatCopy(uiCopy.JadeJourney.live,actor.name,actor.jadeSet,hits.length,
-                    hits.reduce((sum,h)=>sum+h.damage,0)),0,0,535,25,ivory,true)
+                    hits.reduce((sum,h)=>sum+h.damage,0)),0,0,512,22,aqua,true)
                 let observed=false
                 this.updates.push(()=>{
                     ribbon.active=s.time*1000>=at&&s.time*1000<at+2700
@@ -261,16 +334,16 @@ export default class BrushHud {
             }
         }
         const seats=b.team.map((id,i)=>{
-            const at=(i-(b.team.length-1)/2)*(b.spiritMax?270:291)
-            const n=box(p,"damage"+id,at,-290,275,96)
-            plaque(n,14,0,241,b.spiritMax?101:88)
-            const hero=HeroManager.getHeroDataById(String(id))
-            sealIcon(n,"crest",-88,0,94,ink)
-            picture(n,"icon/hero/"+hero.res,-88,0,76,76)
-            const arc=charge(box(n,"anger",-88,0,85,85))
-            const name=text(n,b.units.find(u=>u.id===id).name,42,b.spiritMax?27:16,154,b.spiritMax?24:28,ivory,true)
-            const label=text(n,"",42,b.spiritMax?0:-16,164,b.spiritMax?22:24,gold,true)
-            const trait=b.spiritMax?text(n,"",42,-27,168,19,mint,true):undefined
+            const step=details.width/b.team.length
+            const n=box(details,"damage"+id,(i-(b.team.length-1)/2)*step,0,step-6,91)
+            surface(n,0,0,n.width,n.height,dark,13,undefined,215)
+            const icon=box(n,"anger",-51,0,84,84)
+            icon.scale=.74
+            portrait(icon,id,0,0,76)
+            const arc=charge(icon)
+            const name=text(n,b.units.find(u=>u.id===id).name,32,b.spiritMax?25:15,109,22,ivory,true)
+            const label=text(n,"",32,b.spiritMax?0:-15,109,21,sand,true)
+            const trait=b.spiritMax?text(n,"",32,-24,110,19,aqua,true):undefined
             if(trait)trait.node.name="huntMeter"+id
             return {n,arc,name,label,trait,id}
         })
@@ -279,8 +352,7 @@ export default class BrushHud {
         const spirit=tables.spirits.find(v=>v.id===b.spirit)
         let source:cc.Label,stacks:cc.Label,debuff:cc.Label,reduction:cc.Label
         if(spirit){
-            const tactics=box(p,"huntTactics",0,215,1160,48)
-            plaque(tactics,0,0,1160,48)
+            const tactics=panel("huntTactics",0,241,1160,38)
             source=text(tactics,"",-392,0,318,22,mint,true)
             stacks=text(tactics,"",-29,0,394,22,ivory,true)
             debuff=text(tactics,"",259,0,159,22,gold,true)
@@ -290,8 +362,7 @@ export default class BrushHud {
         this.updates.push(()=>{
             const log=s.playback
             if(!log)return
-            const e=log.current,unit=log.fighters[e.hero].unit
-            const after=log.next,major=e.kind==="ultimate"
+            const e=log.current,major=e.kind==="ultimate"
             const state=e.tactic
             if(state&&spirit){
                 const detail=state.guard?c.intercept:e.hero<0&&major?c.ambush:
@@ -302,18 +373,11 @@ export default class BrushHud {
                 tone(debuff,state.open?gold:peach)
                 set(reduction,formatCopy(c.liveDefense,state.armor,state.resist))
             }
-            const bond=log.bond&&log.bond.at>=e.at&&log.bond.at<=e.end
-            const elapsed=(s.time*1000-e.at)/Math.min(tables.stage[0].calloutMs,e.end-e.at)
-            set(acting,formatCopy(c.acting,unit.name))
-            tone(acting,e.hero>0?mint:peach)
-            const naming=major&&elapsed>=0&&elapsed<1
-            const move=bond?log.bond.name:unit.ultimate
-            const following=log.waiting?formatCopy(c.next,log.fighters[b.decision.next].unit.name):after?formatCopy(after.round===e.round?c.next:c.nextRound,log.fighters[after.hero].unit.name):c.last
-            set(next,log.planted&&naming?move:following)
-            tone(next,log.planted&&naming?gold:ivory)
-            set(who,formatCopy(c.hpBoss,log.fighters[-1].unit.name))
+            if(log.bond&&log.bond.at>=e.at&&log.bond.at<=e.end){
+                set(acting,formatCopy(uiCopy.Medium.casting,log.fighters[e.hero].unit.name,log.bond.name))
+                tone(acting,sand)
+            }
             set(percent,formatCopy(c.pct,s.bossHealth))
-            set(clock,formatCopy(c.roundCount,log.round,b.roundLimit))
             set(number,formatCopy(c.allies,log.alive(true),b.team.length))
             hostile(log.hp/b.hp)
             friendly(b.team.reduce((sum,id)=>sum+log.fighters[id].hp,0)/health)
@@ -321,13 +385,13 @@ export default class BrushHud {
                 notice.active=!!log.meterNotice
                 if(notice.active)set(trigger,log.meterNotice)
             }
+            if(!details.active)return
             for(const {n,arc,name,label,trait,id} of seats){
                 const f=log.fighters[id],full=f.rage===b.rageMax,special=f.action?.kind==="ultimate"
                 if(trait)set(trait,f.unit.passive.name+"  "+(f.meter??0)+"/"+b.spiritMax)
                 arc(f.hp?f.rage/b.rageMax:0)
                 n.opacity=f.hp?255:141
-                n.active=!log.waiting
-                n.y=id===e.hero?-283:-290
+                n.y=id===e.hero?4:0
                 tone(name,special||full?gold:id===e.hero?mint:ivory)
                 tone(label,special?mint:gold)
                 set(label,!f.hp?c.gone:f.shield?formatCopy(uiCopy.Orders.shield,f.shield):
@@ -483,7 +547,7 @@ export default class BrushHud {
                 this.select(this.tool.skill===h?{}:{skill:h})
             })
             const frame=sealIcon(icon,"portrait",0,0,94,ink)
-            picture(frame,"icon/hero/"+data.res,0,0,75,75)
+            towerPortrait(frame,id,0,0,75)
             const qi=charge(icon)
             const lock=sealIcon(row,"reserve",32,24,34,ink)
             glyph(lock,"lock",0,0,23,gold)
@@ -818,7 +882,6 @@ export default class BrushHud {
     risk(){this.prepare();this.sheets.risk()}
     result(win:boolean){if(!this.s.plan.hunt)this.prepare();this.sheets.result(win)}
     dispose(){
-        this.portrait?.dispose()
         this.s.screen.off(cc.Node.EventType.SIZE_CHANGED,this.resize,this)
         if(cc.isValid(this.field,true))this.field.destroy()
         if(cc.isValid(this.root,true))this.root.destroy()

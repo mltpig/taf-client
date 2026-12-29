@@ -1,8 +1,18 @@
+import TowerFigure from "./hero/TowerFigure"
+
+export type InkHand = dragonBones.ArmatureDisplay | TowerFigure
+
+export function windHand(actor:cc.Node,seconds:number){
+    actor.getChildByName("headIcon")?.getChildByName("inkRig")?.getComponent(TowerFigure)?.wind(seconds)
+}
+
 // The visible hand lives on the turned skin, not on the idle silhouette.
 // The battle has already waited out actTime. Sample the release pose now
 // without advancing the simulation, any other armature or the hit clock.
-export function raiseHand(actor: cc.Node): dragonBones.ArmatureDisplay {
+export function raiseHand(actor: cc.Node): InkHand {
     const rig = actor.getChildByName("headIcon")?.getChildByName("inkRig")
+    const handoff = rig?.getComponent(TowerFigure)?.release()
+    if (handoff) return handoff
     const display = rig?.getComponentInChildren(dragonBones.ArmatureDisplay)
     const arm: dragonBones.Armature = display?.armature()
     const state = arm?.animation.lastAnimationState
@@ -28,8 +38,9 @@ export function raiseHand(actor: cc.Node): dragonBones.ArmatureDisplay {
 // CCSlot already converts DragonBones to the engine's Y-up coordinates.
 const keys = ["v0_Prop","v1_Prop","v2_Prop"]
 const local = cc.v2(), world = cc.v2()
-export function gripPosition(display: dragonBones.ArmatureDisplay, plane: cc.Node) {
+export function gripPosition(display: InkHand, plane: cc.Node) {
     if (!cc.isValid(display,true) || !display.node?.activeInHierarchy) return
+    if ("grip" in display) return display.grip(plane)
     const arm: dragonBones.Armature = display.armature()
     const index = arm?.getSlot("turnHand")?.displayIndex
     if (!(index >= 0)) return

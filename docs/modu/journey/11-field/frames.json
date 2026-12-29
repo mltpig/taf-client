@@ -1,0 +1,972 @@
+{
+  "offline": false,
+  "modules": [
+    "motion",
+    "field",
+    "cast",
+    "hud"
+  ],
+  "timeline": {
+    "runs": [
+      {
+        "speed": 1,
+        "fps": 30,
+        "levels": [
+          5,
+          5
+        ],
+        "phases": [
+          5,
+          5
+        ]
+      },
+      {
+        "speed": 1,
+        "fps": 60,
+        "levels": [
+          5,
+          5
+        ],
+        "phases": [
+          5,
+          5
+        ]
+      },
+      {
+        "speed": 2,
+        "fps": 30,
+        "levels": [
+          5,
+          5
+        ],
+        "phases": [
+          5,
+          5
+        ]
+      },
+      {
+        "speed": 2,
+        "fps": 60,
+        "levels": [
+          5,
+          5
+        ],
+        "phases": [
+          5,
+          5
+        ]
+      },
+      {
+        "speed": 4,
+        "fps": 30,
+        "levels": [
+          5,
+          5
+        ],
+        "phases": [
+          5,
+          5
+        ]
+      },
+      {
+        "speed": 4,
+        "fps": 60,
+        "levels": [
+          5,
+          5
+        ],
+        "phases": [
+          5,
+          5
+        ]
+      }
+    ],
+    "cuts": [
+      {
+        "hero": 10034,
+        "at": 13880,
+        "end": 15680,
+        "cels": 16
+      },
+      {
+        "hero": -10038,
+        "at": 16730,
+        "end": 18530,
+        "cels": 16
+      }
+    ]
+  },
+  "masks": [
+    {
+      "pair": [
+        10034,
+        0
+      ],
+      "ms": 18580,
+      "mask": [
+        264408,
+        0
+      ]
+    },
+    {
+      "pair": [
+        10034,
+        0
+      ],
+      "ms": 19010,
+      "mask": [
+        262104,
+        0
+      ]
+    },
+    {
+      "pair": [
+        10034,
+        0
+      ],
+      "ms": 19450,
+      "mask": [
+        251287,
+        0
+      ]
+    },
+    {
+      "pair": [
+        0,
+        10038
+      ],
+      "ms": 15860,
+      "mask": [
+        0,
+        264010
+      ]
+    },
+    {
+      "pair": [
+        0,
+        10038
+      ],
+      "ms": 16290,
+      "mask": [
+        0,
+        262184
+      ]
+    },
+    {
+      "pair": [
+        0,
+        10038
+      ],
+      "ms": 16730,
+      "mask": [
+        0,
+        251755
+      ]
+    },
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "ms": 19130,
+      "mask": [
+        0,
+        0
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "key": "charge-25",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 3855,
+      "actor": -10002,
+      "action": 7,
+      "charge": [
+        32,
+        32
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "charge-50",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 6955,
+      "actor": 10007,
+      "action": 12,
+      "charge": [
+        56,
+        56
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "charge-75",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 11105,
+      "actor": 10006,
+      "action": 18,
+      "charge": [
+        80,
+        88
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "charge-90",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 12965,
+      "actor": 10007,
+      "action": 21,
+      "charge": [
+        96,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "tide-gather",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 14358,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "tide-change",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 14814,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "tide-spread",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 15090,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "tide-team",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 15320,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "tide-recover",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 15630,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "bolt-gather",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17208,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "bolt-change",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17664,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "bolt-spread",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17940,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "bolt-team",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 18170,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "bolt-recover",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 18480,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "both",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 18530,
+      "actor": -10001,
+      "action": 23,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "shield",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 20725,
+      "actor": -10038,
+      "action": 25,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "thunder",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 19675,
+      "actor": 10001,
+      "action": 24,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "mobile-667",
+      "width": 667,
+      "height": 375,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 14825,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "mobile-844",
+      "width": 844,
+      "height": 390,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17675,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 14825,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        96
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "reduced",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17675,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 1,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "flat",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17675,
+      "actor": -10038,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 0,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "double-1",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10034
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 14390,
+      "actor": 10034,
+      "action": 21,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "double-2",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10034
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 16190,
+      "actor": -10034,
+      "action": 21,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "double-rest",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10034,
+        10034
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 17050,
+      "actor": -10007,
+      "action": 22,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "linger",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10038,
+        10038
+      ],
+      "slot": 1,
+      "move": 2,
+      "priority": 0,
+      "ms": 40486,
+      "actor": 10001,
+      "action": 52,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "none",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        0,
+        0
+      ],
+      "slot": 4,
+      "move": 0,
+      "priority": 0,
+      "ms": 19130,
+      "actor": 10006,
+      "action": 27,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "open-10036",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10035,
+        10036
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 15865,
+      "actor": -10036,
+      "action": 22,
+      "charge": [
+        88,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "open-10035",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10035,
+        10036
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 20815,
+      "actor": 10035,
+      "action": 25,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        true
+      ]
+    },
+    {
+      "key": "fields-10035",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10035,
+        10036
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 21680,
+      "actor": -10036,
+      "action": 26,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    },
+    {
+      "key": "open-10037",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10037,
+        10039
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 14815,
+      "actor": 10037,
+      "action": 21,
+      "charge": [
+        100,
+        88
+      ],
+      "intensity": 2,
+      "open": [
+        false,
+        false
+      ]
+    },
+    {
+      "key": "open-10039",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10037,
+        10039
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 18715,
+      "actor": -10039,
+      "action": 23,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        false
+      ]
+    },
+    {
+      "key": "fields-10037",
+      "width": 1322,
+      "height": 930,
+      "pair": [
+        10037,
+        10039
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 19580,
+      "actor": 10001,
+      "action": 24,
+      "charge": [
+        100,
+        100
+      ],
+      "intensity": 2,
+      "open": [
+        true,
+        true
+      ]
+    }
+  ]
+}

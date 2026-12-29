@@ -2,7 +2,7 @@ import {uiCopy} from "../pve/ModuTables"
 import StaticManager from "../../manager/StaticManager"
 import GameManager from "../../manager/GameManager"
 import { books, trials } from "../pve/BrushTypes"
-import { bodyFont, surface, text, theme } from "../pve/BrushUi"
+import { bodyFont, picture, surface, text, theme } from "../pve/BrushUi"
 
 const {ccclass} = cc._decorator
 
@@ -21,7 +21,7 @@ export default class NightPassage extends cc.Component {
             // Warm only this chapter's first frame. The combat loader still owns
             // scene entry, so cached games do not wait for optional art.
             const first=plan.rivers
-                ?["moonPanel","moonTab","moonSeal","routeLamp"]
+                ?["moonTab","moonSeal","routeLamp"]
                 :["moonWing","moonAction","moonPlate","moonRing","moonSword","moonDrum","moonScroll","routeLamp"]
             first.push("passage"+plan.chapter)
             cc.resources.preload(first.map(key=>"inkStage/"+key),cc.SpriteFrame)
@@ -33,9 +33,15 @@ export default class NightPassage extends cc.Component {
         const chapter=plan?uiCopy.NightPassage.start4+"一二三四五六七八九"[plan.chapter-1]+uiCopy.NightPassage.start5:uiCopy.NightPassage.start6
         const bg=this.node.getChildByName("gameBg")
         surface(bg,0,0,6000,4000,theme.deep,0)
-        text(this.node,chapter,0,131,340,28,theme.pale)
-        text(this.node,title,0,42,910,66,theme.white,true)
-        if(hint)text(this.node,hint,0,-59,1030,27,theme.pale)
+        // Reuse the login scenery only while resident. A transition must never
+        // compete with the incoming battle for a texture download.
+        if(cc.resources.get("inkStage/moonFerry",cc.SpriteFrame)){
+            picture(bg,"moonFerry",0,0,bg.width,bg.height).opacity=64
+        }
+        text(this.node,chapter,0,131,340,30,theme.gold)
+        for(const side of [-1,1])surface(this.node,side*139,131,118,2,theme.line,0)
+        text(this.node,title,0,42,910,66,theme.ink,true)
+        if(hint)text(this.node,hint,0,-59,1030,27,theme.white)
 
         this.status=this.node.getChildByName("desTxt").getComponent(cc.Label)
         bodyFont(this.status)

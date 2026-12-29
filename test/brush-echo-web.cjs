@@ -1,4 +1,4 @@
-// Smoke the built Web Mobile client. Hero casts must work without paper units.
+// Smoke the built Web Mobile client. Painted heroes must cast without summoning guards.
 const {chromium}=require('playwright-core')
 const fs=require('node:fs'),path=require('node:path')
 const assert=require('node:assert/strict')
@@ -25,6 +25,11 @@ async function run(browser){
     await page.evaluate(()=>{
         const s=window.scene=M('GameManager').getFM().brush
         s.deploy(6)
+    })
+    await page.waitForFunction(()=>scene.heroes.length===4&&scene.heroes.every(h=>
+        h.cast.tower?.paper?.sprite?.spriteFrame?.textureLoaded()))
+    await page.evaluate(()=>{
+        const s=scene
         s.startFight()
         if(!s.started||s.heroes.length!==4)throw Error('missing starting heroes')
         if('summon' in s.field||'soldiers' in s.field)throw Error('paper guard mechanics still present')
@@ -42,8 +47,17 @@ async function run(browser){
         scene.fm.pauseGame()
         for(const name of ['PaperBulwark','PaperGuard','brushEcho'])
             if(scene.canvas.getChildByName(name))throw Error('unexpected '+name)
-        return scene.canvas.getComponentsInChildren(dragonBones.ArmatureDisplay)
-            .filter(d=>d.node.activeInHierarchy&&/^h\d+$/.test(d.armatureName)).length
+        if(scene.canvas.getComponentsInChildren(dragonBones.ArmatureDisplay)
+            .some(d=>d.node.activeInHierarchy&&/^h\d+$/.test(d.armatureName)))throw Error('legacy hero rig')
+        const figures=scene.canvas.getComponentsInChildren(M('TowerFigure')).filter(g=>g.enabledInHierarchy)
+        for(const h of scene.heroes){
+            const g=h.cast.tower,p=g?.paper
+            if(h.cast.gesture||!figures.includes(g)||!p?.illustrated||p.film.id!==+h.pid||
+                cc.find('headIcon/inkRig/hero'+h.pid,h.node)!==p.node||
+                !p.sprite.enabledInHierarchy||!p.sprite.spriteFrame?.textureLoaded())
+                throw Error('wrong painted hero '+h.pid)
+        }
+        return figures.length
     })
     assert.equal(rigs,4)
     await page.screenshot({path:path.join(out,'brush-strike.png')})

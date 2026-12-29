@@ -112,7 +112,9 @@ function bake(style,stage,animate,draw){
         // and wing root, coil or tails. Keep the planted foot outside them.
         const spine=pivot(foot,y1-.25*h,body)
         const reach=pivot(nx,ny,(idle?.04:.12)*stroke)
-        const plume=pivot(x0+.59*w,y0+.54*h,(idle?.052:.134)*Math.sin(t*5+(idle?1:cell)))
+        // Idle plumes follow the spine by one radian. One complete turn
+        // keeps both the angle and its velocity continuous at the seam.
+        const plume=pivot(x0+.59*w,y0+.54*h,idle?.052*Math.sin(t*2*Math.PI-1):.134*Math.sin(t*5+cell))
         const lift=id===5?({4:.24,7:.18,8:.29,9:.14,3:0}[cell]||0):
             id===6?(cell===8?.20:cell===7?.10:0):id===7&&cell===3?.16:0
         const dy=h*(idle?.012*stroke:0)-lift*style.filmHeight/unit

@@ -1,7 +1,8 @@
 import {tables,uiCopy,formatCopy} from "./ModuTables"
 import BrushScene from "./BrushScene"
 import MonsterActor from "../../model/monster/MonsterActor"
-import {box, button, picture, plaque, text} from "./BrushUi"
+import {box, button, picture, plaque, text, theme} from "./BrushUi"
+import {towerPortrait} from "./AtlasUi"
 
 type Dot={x:number,y:number,tag:string}
 type Frame={
@@ -12,7 +13,7 @@ type Frame={
 }
 
 const span=5
-const ink="#182640",red="#962E27",gold="#F4D48D",pine="#1B534B",ivory="#FFF0CB"
+const {ink,coral:red,gold,jade:pine,white:ivory}=theme
 
 // This is a short spatial history, never a second simulation. Monster actors
 // may leave the pool before playback, so keep only their numeric identities.
@@ -68,7 +69,7 @@ export default class BrushDiary {
         dim.rect(-3000,-2000,6000,4000);dim.fill()
         const page=box(sheet,"paper",0,0,1350,685)
         plaque(page,0,0,1350,685,"paper")
-        const title=text(page,uiCopy.BrushDiary.replay,-480,291,310,38,red,true,true)
+        const title=text(page,uiCopy.BrushDiary.replay,-480,291,310,38,gold,true,true)
         const wave=text(page,"",-135,291,378,29,ink,true)
         const fire=text(page,"",512,291,272,29,red,true)
         const area=box(page,"traceMap",-135,1,986,506)
@@ -76,7 +77,7 @@ export default class BrushDiary {
         // Keep the recording and route positions in battle canvas coordinates.
         const layer=box(area,"tracks",218,-24,1,1)
         const paper=layer.addComponent(cc.Graphics)
-        paper.strokeColor=cc.color(43,79,95,112)
+        paper.strokeColor=cc.color(150,196,207,107)
         paper.lineWidth=3
         for(const route of harbor.routes){
             if(!route.length) continue
@@ -86,7 +87,7 @@ export default class BrushDiary {
         }
         picture(layer,"homeFerry",boat.x,boat.y,155,55)
         const lamp=picture(layer,"lamp",boat.x+21,boat.y+35,26,46)
-        const heroNodes=s.heroes.map(h=>picture(layer,"icon/hero/"+h.data.res,0,0,58,58))
+        const heroNodes=s.heroes.map(h=>towerPortrait(layer,+h.pid,0,0,58))
         const g=box(layer,"ink",0,0,1,1).addComponent(cc.Graphics)
         const rail=plaque(page,512,0,271,518)
         text(rail,uiCopy.BrushDiary.replay2,0,201,233,31,gold,true)
@@ -101,7 +102,7 @@ export default class BrushDiary {
             text(n,label,0,0,181,28,ivory,true)
         }
         let current=0, clock=0, lastDraw=-1, lastTime=Date.now(), dragging=false
-        const dark=cc.color(39,25,17),blood=cc.color(166,29,18),green=cc.color(13,81,70)
+        const enemy=new cc.Color().fromHEX(ink),blood=new cc.Color().fromHEX(red),green=new cc.Color().fromHEX(pine)
         const row=box(page,"brushReplayTrack",-135,-285,986,65)
         const track=row.addComponent(cc.Graphics)
         const timeLabel=text(page,"",512,-293,257,25,pine,true)
@@ -140,7 +141,7 @@ export default class BrushDiary {
                 const r=boss?20:13
                 let dx=boat.x-x,dy=boat.y-y,px=x,py=y
                 let moved=false
-                g.strokeColor=active?blood:cc.color(68,39,28,152)
+                g.strokeColor=active?blood:cc.color(250,217,161,152)
                 g.lineWidth=active?5:3
                 g.moveTo(x,y)
                 for(let i=current-1;i>=0&&frames[i].at>=t-1.15;i--){
@@ -154,7 +155,7 @@ export default class BrushDiary {
                 }
                 g.stroke()
                 const angle=Math.atan2(dy,dx),u=Math.cos(angle)*r,v=Math.sin(angle)*r
-                g.fillColor=active?blood:cargo?green:dark
+                g.fillColor=active?blood:cargo?green:enemy
                 g.moveTo(x+1.4*u,y+1.4*v);g.lineTo(x-u-v,y-v+u)
                 g.lineTo(x-.45*u,y-.45*v);g.lineTo(x-u+v,y-v-u);g.close();g.fill()
                 if(active){
@@ -171,7 +172,7 @@ export default class BrushDiary {
                 g.circle(boat.x+21,boat.y+35,28+(t-recent.at)*26);g.stroke()
             }
             track.clear()
-            track.fillColor=cc.color(127,85,48,80);track.rect(-493,-4,986,8);track.fill()
+            track.fillColor=cc.color(237,193,129,110);track.rect(-493,-4,986,8);track.fill()
             const ratio=length?clock/length:1
             track.fillColor=green;track.rect(-493,-4,ratio*986,8);track.fill()
             track.fillColor=blood

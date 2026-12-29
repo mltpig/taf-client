@@ -14,8 +14,14 @@ import {ease,InkPen} from "./HuntInk"
 import {drawCounter,opensBloom} from "./TurnMarks"
 import {impulse} from "./HuntPainting"
 import HuntBrushwork,{impactInk} from "./HuntBrushwork"
-import {signature} from "./HuntSignatures"
+import {signature,hasMissile,missile} from "./HuntSignatures"
 import {Cue,timeline,beatTime,stageClock,approachRatio,curtainMs} from "./HuntMotion"
+import MediumStage,{against} from "./MediumStage"
+import {swordTrail} from "./SwordMotion"
+import {skillFocus,skillFx} from "./SkillFx"
+import InkTitle from "./InkTitle"
+import FinalCut from "./FinalCut"
+import {battleAtmosphere} from "./BattleAtmosphere"
 
 const staged=(e:BattleAction)=>e.kind==="ultimate"&&e.hits.every(h=>h.target===e.target)
 const portraitMs=(e:BattleAction)=>e.hero===-1&&staged(e)?1050:e.hero===10001||staged(e)?680:1150
@@ -82,6 +88,8 @@ class Trail {
 
     private aim(now:number){
         const {actor,target,e,hit}=this
+        if(!this.from&&!this.echo&&!this.beat&&actor.action===e&&actor.launch&&hasMissile(actor.style.art))
+            this.from=actor.launch
         if(!this.from||(!actor.unit.ranged&&actor.action===e))this.from=actor.action===e?actor.origin(this.echo):actor.center()
         const body=e.dodge?target.center():target.body()
         this.to=cc.v2(body.x,body.y)
@@ -286,13 +294,18 @@ class Trail {
         // These four marks paint the whole flight and its breakup. Keep
         // generic missiles and the old fire overlay off their silhouettes.
         const ownStroke=actor.deity
-        if(!this.beat||ownStroke){
+        const launched=ranged&&!major&&!this.echo&&hasMissile(actor.style.art)
+        if((!this.beat||ownStroke)&&(!launched||now>=hit.at)){
             const u=now<hit.at?(now-hit.at)/Math.max(1,ranged?hit.at-this.release:lead):age
             signature(g,actor.style.art,from,to,u,major,this.side,ranged?this.by:0)
         }
         if(now<hit.at){
             if(ownStroke)return true
-            if(ranged)this.projectile(g,(now-this.release)/(hit.at-this.release))
+            if(launched){
+                const t=(now-this.release)/(hit.at-this.release)
+                missile(g,actor.style.art,from.x+t*this.dx,from.y+t*(this.dy+(1-t)*this.by),
+                    Math.atan2(this.dy+this.by*(1-2*t),this.dx),t,actor.height/actor.style.filmHeight)
+            }else if(ranged)this.projectile(g,(now-this.release)/(hit.at-this.release))
             else this.slash(g,1-(hit.at-now)/lead,0)
             return true
         }
@@ -322,14 +335,20 @@ export default class HuntPlayback {
     readonly byHero:Record<number,number>={}
     readonly fighters:Record<number,HuntFighter>={}
     private readonly lineup:HuntFighter[]=[]
+    private readonly fields:MediumStage
+    private pending:BattleAction
+    resolved:BattleAction
     private readonly targets=new Set<number>()
     private cues:Cue[]
     private readonly shade:cc.Graphics
     private shadeAlpha=0
+    private shadeTint=0
     private readonly base:{x:number,y:number,sx:number,sy:number}
     private focused=false
     private readonly accents:cc.Graphics
     private readonly ground:cc.Graphics
+    private readonly inscription:InkTitle
+    private finalCut:FinalCut
     private rift:HuntRift
     private cast:HuntCast
     private readonly trails:(Trail|HuntBrushwork)[]=[]
@@ -344,25 +363,22 @@ export default class HuntPlayback {
     private darkness=0
     private mapTime:(ms:number)=>number
     planted=true
-    private static readonly portraitKey="modu.hunt.portraits.1"
-    private portraits=false
 
     get compact(){return PlayerManager.isForbidEffect}
-    get portraitsEnabled(){return this.portraits}
+    // Combat portraits are unavailable, including for players with a saved opt-in.
+    get portraitsEnabled(){return false}
     get cutIn(){return this.remaining>0?1-this.remaining/portraitMs(this.current):-1}
-    get blackout(){return this.darkness}
-    togglePortraits(){
-        this.portraits=!this.portraits
-        // The opening cue was already consumed. Release only its hold so
-        // the current cast continues, even if the player toggles back on.
-        if(!this.portraits)this.remaining=0
-        try{cc.sys.localStorage.setItem(HuntPlayback.portraitKey,this.portraits?"on":"off")}catch(_){}
-    }
+    get blackout(){return this.finalCut?.active?1:this.darkness}
     get waiting(){return this.done&&!!this.battle.decision}
+    private prepareFinish(){
+        if(this.s.screen&&this.battle.win&&!this.battle.decision)
+            this.finalCut=FinalCut.create(this.s.screen,this.battle.events,true)
+    }
     extend(){
         // Rebuild the time mapping, retaining consumed cues, hit totals and
         // portrait holds. A command only adds a suffix to a verified replay.
         this.resumeAt=this.s.time*1000
+        this.prepareFinish()
         this.cues=timeline(this.battle.events)
         this.mapTime=stageClock(this.battle.events,this.battle.durationMs,this.fighters[-1].artId)
         this.done=false
@@ -376,14 +392,14 @@ export default class HuntPlayback {
         this.remaining-=held
         let end=this.elapsed+(dt-held)
         const events=this.battle.events
-        while(!this.remaining&&this.inspected<events.length){
+        while(this.portraitsEnabled&&!this.remaining&&this.inspected<events.length){
             const index=this.inspected,e=events[index]
             if(e.kind!=="ultimate"||e.hits[0].at===e.at){this.inspected++;continue}
             const at=e.at+curtainMs(e)
             if(this.mapTime(end)<at)break
             this.inspected++
             // A turn that began without effects stays in place until it ends.
-            if(!this.portraits||this.compact||(this.cursor&&index===this.turn&&this.planted))continue
+            if(this.compact||(this.cursor&&index===this.turn&&this.planted))continue
             // Earlier hit-stops offset screen time. Locate this cue even
             // when a single frame spans several contact plateaus.
             let lo=this.elapsed,hi=end
@@ -407,7 +423,8 @@ export default class HuntPlayback {
             end=hi
         }
         this.elapsed=end
-        return this.mapTime(this.elapsed)/1000
+        const report=this.mapTime(this.elapsed)
+        return (this.finalCut?this.finalCut.sample(report,seconds/this.s.speed):report)/1000
     }
 
     get hp(){return this.fighters[-1].hp}
@@ -416,20 +433,20 @@ export default class HuntPlayback {
     get next(){return this.battle.events[this.turn+1]}
     get round(){return this.current.round}
     get kills(){return this.lineup.length-this.battle.team.length-this.alive(false)}
-    alive(heroes:boolean){return this.lineup.filter(f=>!!f.hero===heroes&&f.hp>0).length}
+    alive(heroes:boolean){return this.lineup.filter(f=>f.friendly===heroes&&f.hp>0).length}
 
     constructor(private s:BrushScene,private battle:Battle){
-        try{
-            this.portraits=cc.sys.localStorage.getItem(HuntPlayback.portraitKey)==="on"
-        }catch(_){}
         this.planted=this.compact
         for(const u of battle.units){
             const hero=s.heroes.find(h=>+h.pid===u.id)
-            if(hero)this.byHero[u.id]=0
+            if(u.id>0)this.byHero[u.id]=0
             const actor=new HuntFighter(s.canvas,u,hero,battle.rageMax,battle.spiritMax)
             this.fighters[u.id]=actor
             this.lineup.push(actor)
         }
+        if(s.screen)this.inscription=new InkTitle(s.screen,2,true)
+        this.prepareFinish()
+        this.fields=new MediumStage(s.canvas,this.lineup,UI_ZORDER.hitDownZoder-4,UI_ZORDER.hitUpZoder+5,true)
         this.mapTime=stageClock(battle.events,battle.durationMs,this.fighters[-1].artId)
         this.cues=timeline(battle.events)
         const paper=s.canvas
@@ -449,6 +466,14 @@ export default class HuntPlayback {
         this.cast=new HuntCast(this.s.canvas)
     }
 
+    resize(){
+        const paper=this.s.canvas
+        this.base.x=paper.x
+        this.base.y=paper.y
+        this.base.sx=paper.scaleX
+        this.base.sy=paper.scaleY
+    }
+
     private painted(a:HuntFighter){
         return a.illustrated&&(a.soloRain?this.rift?.blade.ready:this.cast?.ready(a.artId))
     }
@@ -457,11 +482,11 @@ export default class HuntPlayback {
         const e=this.current,art=tables.stage[0]
         let strength=0
         this.darkness=0
-        if(!PlayerManager.isForbidEffect||this.planted){
+        if(now>=e.at&&now<e.end&&(!PlayerManager.isForbidEffect||this.planted)){
             const strike=e.hits[0].at,last=e.hits[e.hits.length-1].at
             const u=Math.min(1,(now-e.at)/Math.max(1,strike-e.at),(e.end-now)/Math.max(1,e.end-last))
             strength=Math.max(0,u)*u*(3-2*u)*(e.kind==="ultimate"?1:.46)
-            if(!this.planted&&e.kind==="ultimate"){
+            if(!this.planted&&e.kind==="ultimate"&&!this.fighters[e.hero].medium){
                 const fade=Math.max(1,Math.min(145,(e.end-last)*.72))
                 // A lethal first cut can leave a long empty recovery in the
                 // report. Reveal the seats as the illustration withdraws.
@@ -474,17 +499,25 @@ export default class HuntPlayback {
         // The cast changes the active sprites and hides the HUD, but
         // keeps the terrace and the other seats visible throughout.
         const field=this.darkness&&e.hero!==10001&&this.painted(this.fighters[e.hero])
-        const alpha=field?0:this.darkness?Math.round(this.darkness*255):this.planted?0:Math.round(art.focusInk*strength)
-        // Leave ground-level strikes (ice, fire and field effects) above
-        // the black. Spectators step below this layer for the entire cut.
-        const depth=this.darkness?UI_ZORDER.hitDownZoder-2:UI_ZORDER.heroZoder-3
-        if(alpha!==this.shadeAlpha||this.shade.node.zIndex!==depth){
+        const actor=this.fighters[e.hero]
+        const cast=e.kind==="ultimate"&&actor.artId>0&&!PlayerManager.isForbidEffect&&!this.planted?e:undefined
+        const fx=cast?skillFx(actor.artId):null
+        const tint=fx?fx.tint:this.darkness?0:0x09181e
+        this.inscription?.paint(actor.medium?cast:undefined,now,1)
+        const view=this.s.huntView?.node
+        const lit=battleAtmosphere(this.s.canvas,cast,now,this.fighters[e.target],view)
+        const alpha=lit||field&&!view?0:fx?Math.round(255*fx.veilAlpha*skillFocus(e,now)):
+            field?0:this.darkness?Math.round(this.darkness*255):this.planted?0:Math.round(art.focusInk*strength)
+        // Keep even the fallback veil behind the illustrated ground effects.
+        const depth=fx?UI_ZORDER.hitDownZoder-5:this.darkness?UI_ZORDER.hitDownZoder-2:UI_ZORDER.heroZoder-3
+        if(alpha!==this.shadeAlpha||tint!==this.shadeTint||this.shade.node.zIndex!==depth){
             // Graphics stores vertex alpha when drawing the fill.
             this.shadeAlpha=alpha
+            this.shadeTint=tint
             if(this.shade.node.zIndex!==depth)this.shade.node.zIndex=depth
             this.shade.clear()
             if(alpha){
-                this.shade.fillColor=this.darkness?cc.color(0,0,0,alpha):cc.color(9,24,30,alpha)
+                this.shade.fillColor=cc.color(tint>>16,tint>>8&255,tint&255,alpha)
                 this.shade.rect(-4096,-2048,8192,4096)
                 this.shade.fill()
             }
@@ -544,7 +577,7 @@ export default class HuntPlayback {
         const intensity=this.darkness*n.opacity/255
         if(intensity<.04)return
         const color=this.fighters[this.current.hero].clip==="shenRain"?(f.hero?0xeb5e4e:0xffba8d):
-            f.hero?0x87cece:f.deity?.colors[3]??0xee8558
+            f.friendly?0x87cece:f.deity?.colors[3]??0xee8558
         for(let i=1;i<24;i++){
             const t=i/24
             g.fillColor=tint(color,4*intensity*Math.sin(Math.PI*t))
@@ -555,7 +588,7 @@ export default class HuntPlayback {
 
     private dash(now:number){
         const e=this.current,f=this.fighters[e.hero]
-        if(this.planted||f.illustrated||f.unit.ranged||PlayerManager.isForbidEffect)return
+        if(now<e.at||now>=e.end||this.planted||f.illustrated||f.unit.ranged||PlayerManager.isForbidEffect)return
         const first=e.hits[0].at,last=e.hits[e.hits.length-1].at
         if(now>=first&&now<=last)return
         const outward=now<first,dir=outward?1:-1
@@ -593,11 +626,29 @@ export default class HuntPlayback {
             const pair=tables.progression.pairs.find(([a,b])=>a===e.hero&&this.fighters[b])
             if(pair)this.bond={at:hit.at,name:pair[2]}
         }
-        if(actor.hero){
+        if(actor.friendly){
             this.damage+=hit.damage
             this.byHero[e.hero]+=hit.damage
         }
-        this.s.fm.ink.impacts?.hit(skill(actor,e),e.kind==="ultimate",hit.kind==="combo")
+        if(!actor.medium)this.s.fm.ink.impacts?.hit(skill(actor,e),e.kind==="ultimate",hit.kind==="combo")
+    }
+
+    private finish(){
+        const e=this.pending
+        if(!e)return
+        this.pending=undefined
+        this.resolved=e
+        this.fields.finish(e)
+        if(!e.frame)return
+        for(const row of e.frame.after)this.fighters[row.id].settle(row,e)
+        // Only attribute server-reported offensive procs. Do not count
+        // shield absorption, team charge, lifesteal or healing as damage.
+        for(const change of e.frame.changes||[]){
+            if(change.side!==0||change.target>0||!["feather","bell","thunder","lamp"].includes(change.reason))continue
+            const damage=Math.abs(change.amount)
+            this.damage+=damage
+            if(this.byHero[change.source]!=null)this.byHero[change.source]+=damage
+        }
     }
 
     tick(){
@@ -608,8 +659,11 @@ export default class HuntPlayback {
         const now=this.s.time*1000+1e-6,begin=this.cursor
         while(this.cursor<this.cues.length&&this.cues[this.cursor].at<=now){
             const {action,hit,index:turn}=this.cues[this.cursor++]
-            if(hit)this.contact(action,hit)
+            if(hit)this.contact(against(action,hit.target),hit)
             else{
+                this.finish()
+                this.pending=action
+                this.fields.begin(action)
                 this.turn=turn
                 if(action.channel)for(const u of action.channel.state)this.fighters[u.id].sync(u)
                 const actor=this.fighters[action.hero]
@@ -622,6 +676,7 @@ export default class HuntPlayback {
                 this.targets.clear()
                 for(const beat of action.hits)this.targets.add(beat.target)
                 this.targets.forEach(id=>this.fighters[id].expect(action))
+                if(actor.medium||actor.blade&&!this.planted&&action.kind==="normal")continue
                 if(actor.illustrated&&!actor.soloRain&&this.painted(actor))continue
                 const art=actor.style.art
                 if(!this.planted&&!action.dodge&&!action.immune&&(art==="rain"||art==="tide")){
@@ -640,14 +695,18 @@ export default class HuntPlayback {
                 })
             }
         }
+        if(this.pending&&now>=this.pending.end)this.finish()
         this.accents.clear()
         this.ground.clear()
         const focus=this.focus(now)
         const span=tables.stage[0].hurtMs
         const edge=Math.min(now-this.resumeAt,this.battle.decision?this.battle.durationMs-now:Infinity)
         const view=Math.min(1,Math.max(0,1-edge/span))
-        for(const f of this.lineup)f.paint(now,focus,this.targets.has(f.unit.id),this.planted,this.darkness,view*view*(3-2*view))
+        for(const f of this.lineup)f.paint(now,focus,this.targets.has(f.unit.id),this.planted,this.darkness,view*view*(3-2*view),this.fields)
+        this.fields.paint(now)
         const action=this.current,actor=this.fighters[action.hero]
+        if(actor.sword&&!PlayerManager.isForbidEffect&&!action.dodge&&!action.immune)
+            swordTrail(this.accents,actor.sword,actor.face,now-action.hits[0].at,actor.height)
         // If the drawings are unavailable, keep the original seat visible.
         if(this.darkness&&actor.illustrated&&!this.painted(actor))actor.node.opacity=255
         this.frameDuel(focus)
@@ -664,7 +723,7 @@ export default class HuntPlayback {
         this.trails.length=active
         if(this.battle.spiritMax&&!PlayerManager.isForbidEffect){
             const target=this.fighters[action.target]
-            drawCounter(this.accents,action,now,target.node.x,target.node.y,target.height,target.hero?1:-1)
+            drawCounter(this.accents,action,now,target.node.x,target.node.y,target.height,target.face)
         }
         // Only one accent per auxiliary proc, even if it deals many ticks.
         if(!this.planted&&!PlayerManager.isForbidEffect)for(let i=begin;i<this.cursor;i++){
@@ -680,16 +739,20 @@ export default class HuntPlayback {
             this.s.fx(hit.fx,to,to,31,Math.min(tables.martial.fxSeconds,left))
             if(hit.kind==="jade")this.s.fx("echo",to,to,23,Math.min(tables.stage[0].hurtMs/1000,left))
         }
-        this.done=now>=this.battle.durationMs
+        this.done=now>=this.battle.durationMs&&!this.finalCut?.active
         return this.done
     }
 
     dispose(){
+        battleAtmosphere(this.s.canvas,undefined,0,undefined,this.s.huntView?.node)
         this.done=true
         this.darkness=this.remaining=0
         if(this.focused&&cc.isValid(this.s.canvas,true))this.frameDuel(0)
         this.rift?.dispose()
         this.cast?.dispose()
+        this.inscription?.dispose()
+        this.finalCut?.dispose()
+        this.fields.dispose()
         for(const f of this.lineup)f.dispose()
         this.lineup.length=this.trails.length=0
         if(cc.isValid(this.shade.node,true))this.shade.node.destroy()

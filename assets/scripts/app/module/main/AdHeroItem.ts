@@ -1,6 +1,6 @@
 import ListItem from "../../../framework/creator/ListItem";
 import DisUtils from "../../../framework/utils/DisUtils";
-import { PATHS } from "../../other/Paths";
+import { towerIcon } from "../../other/Paths";
 import { portraitChoice } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
@@ -17,7 +17,7 @@ export default class AdHeroItem extends ListItem {
     }
 
     setData (data: HEROINFO) {
-        DisUtils.replaceSprite(PATHS.hero + "/" + data.res, this.headIcon)
+        DisUtils.replaceSprite(towerIcon(data), this.headIcon)
     }
 
 }

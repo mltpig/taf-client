@@ -7,7 +7,8 @@ async function sample(){
     const {preparePaper,originalSheet,guardSheet,fieldSheet}=__require('HuntPaper')
     const {fields,layout,guardIndex,crop}=__require('HuntSheets'),Stage=__require('DuelStage').default
     const {tables}=__require('ModuTables'),root=cc.find('Canvas')
-    const heroes=tables.units.filter(u=>u.id!==10001)
+    // Shen and the six medium fighters play their own cast films.
+    const heroes=tables.units.filter(u=>fields[u.id])
     const shen=tables.units.find(u=>u.id===10001)
     const check=(v,msg)=>{if(!v)throw Error(msg)}
     let contacts=0
@@ -105,8 +106,12 @@ async function sample(){
                         check((ink.tipX-ink.x)*face>0,'backwards strike '+hero.id)
                         contacts++
                     }
-                    const frame=[...projection,ink.frame,rect.x,rect.y,rect.width,rect.height,n.x*face,n.y,n.width,n.height,
-                        ink.x*face,ink.y,ink.tipX*face,ink.tipY,node.angle*face,actor.paper.index]
+                    // The left turn rail offsets both seats. Their shared
+                    // midpoint is the mirror axis and must stay fixed.
+                    const axis=(actor.foot.x+victim.foot.x)*.5
+                    const mirror=x=>(x-axis)*face
+                    const frame=[...projection,ink.frame,rect.x,rect.y,rect.width,rect.height,axis,mirror(actor.foot.x),
+                        mirror(n.x),n.y,n.width,n.height,mirror(ink.x),ink.y,mirror(ink.tipX),ink.tipY,node.angle*face,actor.paper.index]
                     check(frame.every(Number.isFinite),'non-finite projection '+hero.id)
                     if(!side)same.set(ms,frame)
                     else check(frame.every((v,j)=>Math.abs(v-same.get(ms)[j])<.01),'wrong side '+hero.id+' @ '+ms)

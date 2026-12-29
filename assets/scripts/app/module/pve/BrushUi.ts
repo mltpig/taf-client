@@ -1,7 +1,6 @@
 const panels=new Set(["jade","confirm","paper","simple","lacquer","night","cinnabar","soot","rail","theatreSlip","moonWing","moonPanel","moonTab","moonBadge","moonSeal"])
 function texture(key:string){
-    if(key==="theatreSlip"||key==="paper")return "inkStage/moonPanel"
-    if(key==="lacquer"||key==="jade"||key==="soot")return "inkStage/moonTab"
+    if(key==="theatreSlip"||key==="paper"||key==="lacquer"||key==="jade"||key==="soot")return "inkStage/moonTab"
     // The classic layouts and the new routes share a chapter, even when the
     // camera, gate positions and unit paths differ.
     if(/^inkScroll\/passage[1-9]$/.test(key))return key.replace("inkScroll/","inkStage/")
@@ -41,22 +40,29 @@ export function picture(p:cc.Node, key:string, x:number, y:number, w:number, h:n
 export function medallion(p:cc.Node,name:string,sprite:string,x:number,y:number,size:number){
     const n=box(p,name,x,y,size,size)
     n.addComponent(cc.Mask).type=cc.Mask.Type.ELLIPSE
-    const backing=art(box(n,"paper",0,0,size*1.7,size*1.7),"paper")
-    backing.color=cc.color(255,245,228)
+    surface(n,0,0,size,size,theme.panel,0)
     art(box(n,"profile",0,0,size,size),sprite)
     return n
 }
 
-// Reserve the display face for titles. Screen controls, stats and timers use
-// system glyphs so numerals and live player names remain easy to distinguish.
+// Light lettering and dark lacquer have separate roles. In particular a jade
+// label and a jade button need opposite values to stay legible at phone scale.
 export const theme={
-    ink:"#193837",muted:"#516965",jade:"#17675E",red:"#B84230",
-    paper:"#F0F4F1",white:"#FFFEFA",tint:"#DCEFE8",line:"#D5E2DD",
-    deep:"#102C30",pale:"#BCD5CE"
+    ink:"#F7EBD0",white:"#FFF7E4",muted:"#B6C8C9",pale:"#C7D8D5",
+    jade:"#85E1CB",gold:"#FFD58B",coral:"#FF9880",
+    deep:"#081522",paper:"#101F2C",panel:"#1B3241",tint:"#20484D",
+    line:"#8C7652",strong:"#186660",red:"#AE3827"
+}
+
+// Keep the hue supplied by the jade table, lifting dark grades for night UI.
+export function gradeInk(color:string){
+    return "#"+new cc.Color().fromHEX(color).lerp(cc.Color.WHITE,.53).toHEX("#rrggbb")
 }
 export function bodyFont(label:cc.Label){
     label.useSystemFont=true
-    label.fontFamily="PingFang SC, Microsoft YaHei, sans-serif"
+    // Creator registers the bundled TTF as FerryKai_LABEL on the web.
+    // Fall back to it for rare names such as 猼訑 and 凫徯.
+    label.fontFamily="PingFang SC, Microsoft YaHei, sans-serif, FerryKai_LABEL"
 }
 let typeface:cc.Font
 export function text(p:cc.Node, value:string, x:number, y:number, w:number, size:number,
@@ -88,10 +94,47 @@ export function button(p:cc.Node,key:string,x:number,y:number,w:number,h:number,
     return n
 }
 
-function paintSurface(n:cc.Node,w:number,h:number,fill:string,radius:number,border?:string){
+function rim(g:cc.Graphics,x:number,y:number,c:number){
+    g.moveTo(-x+c,y);g.lineTo(x-c,y);g.lineTo(x,y-c);g.lineTo(x,c-y)
+    g.lineTo(x-c,-y);g.lineTo(c-x,-y);g.lineTo(-x,c-y);g.lineTo(-x,y-c)
+    g.close()
+}
+
+// A single clipped silhouette for all sizes. Badges, gauges and combat
+// strokes retain their circular or rectangular geometry.
+function paintSurface(n:cc.Node,w:number,h:number,fill:string,radius:number,border?:string,opacity=255,framed=true){
     const g=n.addComponent(cc.Graphics)
     const r=Math.max(0,Math.min(radius,w/2,h/2))
-    g.fillColor=new cc.Color().fromHEX(fill)
+    // Set alpha on the paint itself. A translucent backing must leave its
+    // lettering opaque, including when cc.Graphics batches its vertices.
+    const paint=new cc.Color().fromHEX(fill)
+    paint.a=opacity
+    g.fillColor=paint
+    if(framed&&r&&r<h/2&&w>=52&&h>=40){
+        const x=w/2,y=h/2,cut=Math.min(r,15)
+        const primary=fill===theme.red,selected=fill===theme.strong
+        const sheet=w>=600&&h>=250
+        rim(g,x,y,cut);g.fill()
+        const trim=border||(primary?"#FFC37A":selected?"#63C7AF":sheet?theme.line:undefined)
+        if(trim){
+            g.strokeColor=new cc.Color().fromHEX(trim)
+            g.lineWidth=primary||sheet||border===theme.gold?3:2
+            rim(g,x-1.5,y-1.5,cut);g.stroke()
+        }
+        if(primary||selected||sheet){
+            g.strokeColor=primary?cc.color(255,216,141,150):cc.color(247,211,146,78)
+            g.lineWidth=2
+            rim(g,x-6,y-6,Math.max(3,cut-3));g.stroke()
+            if(sheet){
+                g.fillColor=new cc.Color().fromHEX(theme.gold)
+                for(const a of [-1,1])for(const b of [-1,1]){
+                    const u=(x-14)*a,v=(y-14)*b
+                    g.moveTo(u-5,v);g.lineTo(u,v-5);g.lineTo(u+5,v);g.lineTo(u,v+5);g.close();g.fill()
+                }
+            }
+        }
+        return
+    }
     if(r)g.roundRect(-w/2,-h/2,w,h,r)
     else g.rect(-w/2,-h/2,w,h)
     g.fill()
@@ -105,8 +148,7 @@ function paintSurface(n:cc.Node,w:number,h:number,fill:string,radius:number,bord
 
 export function surface(parent:cc.Node,x:number,y:number,w:number,h:number,fill:string,radius=12,border?:string,opacity=255){
     const n=box(parent,"plaque",x,y,w,h)
-    paintSurface(n,w,h,fill,radius,border)
-    n.opacity=opacity
+    paintSurface(n,w,h,fill,radius,border,opacity)
     return n
 }
 
@@ -116,9 +158,11 @@ export function paperCut(parent:cc.Node){
 }
 
 export function inkStroke(n:cc.Node,w:number,h:number,paint:string){
-    paintSurface(n,w,h,paint,h<15?0:Math.min(10,h*.16))
+    paintSurface(n,w,h,paint,h<15?0:Math.min(10,h*.16),undefined,255,false)
 }
 
+const plaqueFill={ink:theme.deep,red:theme.red,jade:theme.strong,paper:theme.paper}
 export function plaque(parent:cc.Node,x:number,y:number,w:number,h:number,kind:"ink"|"red"|"paper"|"jade"="ink"){
-    return surface(parent,x,y,w,h,theme[kind],w>1600||h<12?0:kind==="paper"?16:10)
+    const border=kind==="ink"&&w>=125&&h>=52?theme.line:undefined
+    return surface(parent,x,y,w,h,plaqueFill[kind],w>1600||h<12?0:kind==="paper"?16:10,border)
 }

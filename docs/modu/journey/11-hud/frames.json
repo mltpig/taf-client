@@ -1,0 +1,492 @@
+{
+  "offline": false,
+  "modules": [
+    "motion",
+    "field",
+    "cast",
+    "hud"
+  ],
+  "frames": [
+    {
+      "key": "guard",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 2165,
+      "round": 1,
+      "action": 4,
+      "actor": 10001,
+      "order": [
+        -10038,
+        10002,
+        -10002
+      ],
+      "pendingCount": 6,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "sword",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 20395,
+      "round": 3,
+      "action": 24,
+      "actor": 10001,
+      "order": [
+        -10038,
+        10002,
+        -10006
+      ],
+      "pendingCount": 5,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "thunder",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 19670,
+      "round": 3,
+      "action": 24,
+      "actor": 10001,
+      "order": [
+        -10038,
+        10002,
+        -10006
+      ],
+      "pendingCount": 5,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "tide",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 20720,
+      "round": 3,
+      "action": 25,
+      "actor": -10038,
+      "order": [
+        10002,
+        -10006,
+        10006
+      ],
+      "pendingCount": 4,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 20720,
+      "round": 3,
+      "action": 25,
+      "actor": -10038,
+      "order": [
+        10002
+      ],
+      "pendingCount": 4,
+      "tied": [],
+      "canvas": 376,
+      "overflow": false
+    },
+    {
+      "key": "mobile-667",
+      "width": 667,
+      "height": 375,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 2165,
+      "round": 1,
+      "action": 4,
+      "actor": 10001,
+      "order": [
+        -10038,
+        10002
+      ],
+      "pendingCount": 6,
+      "tied": [],
+      "canvas": 647,
+      "overflow": false
+    },
+    {
+      "key": "mobile-844",
+      "width": 844,
+      "height": 390,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 21440,
+      "round": 3,
+      "action": 25,
+      "actor": -10038,
+      "order": [
+        -10006,
+        10006
+      ],
+      "pendingCount": 3,
+      "tied": [],
+      "canvas": 682,
+      "overflow": false
+    },
+    {
+      "key": "shatter",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 21440,
+      "round": 3,
+      "action": 25,
+      "actor": -10038,
+      "order": [
+        -10006,
+        10006,
+        10034
+      ],
+      "pendingCount": 3,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "sea",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 24590,
+      "round": 3,
+      "action": 28,
+      "actor": 10034,
+      "order": [],
+      "pendingCount": 0,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "queue-21250",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 21250,
+      "round": 3,
+      "action": 26,
+      "actor": 10002,
+      "order": [
+        -10002,
+        -10006,
+        10006
+      ],
+      "pendingCount": 4,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "queue-21952",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 21952,
+      "round": 3,
+      "action": 26,
+      "actor": 10002,
+      "order": [
+        -10002,
+        -10006,
+        10006
+      ],
+      "pendingCount": 4,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "queue-21953",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10038
+      ],
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 21953,
+      "round": 3,
+      "action": 26,
+      "actor": 10002,
+      "order": [
+        -10006,
+        10006,
+        10034
+      ],
+      "pendingCount": 3,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "priority-0",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        0
+      ],
+      "slot": 3,
+      "move": 0,
+      "priority": 0,
+      "ms": 0,
+      "round": 1,
+      "action": 1,
+      "actor": -10007,
+      "order": [
+        10001,
+        -10001,
+        -10010
+      ],
+      "pendingCount": 9,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "priority-1",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        0
+      ],
+      "slot": 3,
+      "move": 0,
+      "priority": 1,
+      "ms": 0,
+      "round": 1,
+      "action": 1,
+      "actor": -10007,
+      "order": [
+        -10001,
+        10001,
+        10010
+      ],
+      "pendingCount": 9,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "mirror",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        10034,
+        10034
+      ],
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 14400,
+      "round": 3,
+      "action": 21,
+      "actor": 10034,
+      "order": [
+        -10007,
+        -10010,
+        10010
+      ],
+      "pendingCount": 9,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "double",
+      "width": 390,
+      "height": 844,
+      "pair": [
+        10034,
+        10037
+      ],
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 20300,
+      "round": 3,
+      "action": 25,
+      "actor": -10037,
+      "order": [
+        10002
+      ],
+      "pendingCount": 5,
+      "tied": [],
+      "canvas": 376,
+      "overflow": false
+    },
+    {
+      "key": "drain",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        0,
+        10036
+      ],
+      "slot": 0,
+      "move": 2,
+      "priority": 1,
+      "ms": 31190,
+      "round": 5,
+      "action": 42,
+      "actor": -10006,
+      "order": [
+        10006
+      ],
+      "pendingCount": 1,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "light",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        0,
+        10039
+      ],
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 23750,
+      "round": 4,
+      "action": 30,
+      "actor": -10007,
+      "order": [
+        10007,
+        10001,
+        10010
+      ],
+      "pendingCount": 8,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    },
+    {
+      "key": "plain",
+      "width": 1322,
+      "height": 914,
+      "pair": [
+        0,
+        0
+      ],
+      "slot": 1,
+      "move": 0,
+      "priority": 0,
+      "ms": 2570,
+      "round": 1,
+      "action": 5,
+      "actor": 10010,
+      "order": [
+        -10010,
+        -10002,
+        10002
+      ],
+      "pendingCount": 5,
+      "tied": [],
+      "canvas": 1280,
+      "overflow": false
+    }
+  ],
+  "layout": {
+    "390": {
+      "frames": 290,
+      "words": 8912
+    },
+    "667": {
+      "frames": 290,
+      "words": 9130
+    },
+    "844": {
+      "frames": 290,
+      "words": 9130
+    },
+    "1322": {
+      "frames": 290,
+      "words": 9312
+    }
+  }
+}

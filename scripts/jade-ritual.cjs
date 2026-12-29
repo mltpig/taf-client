@@ -80,12 +80,15 @@ function directed(art,step){
 // original skin weights, submeshes and layer order. Rotate the chest at the
 // waist and let the head counterbalance it. Pelvis and planted feet stay put.
 function matrices(arm,art,step){
-    const pose=directed(art,step),map=new Map()
+    return poseMatrices(arm,directed(art,step))
+}
+function poseMatrices(arm,pose){
+    const map=new Map()
     function solve(bone){
         if(map.has(bone))return map.get(bone)
         const parent=bone.parent&&solve(bone.parent)
         const m=bone.globalTransformMatrix,base=bone.parent?.globalTransformMatrix
-        const angle=pose(bone.name,parent?.angle||0)
+        const angle=pose(bone.name,parent?.angle||0)??parent?.angle??0
         const a=angle*Math.PI/180,c=Math.cos(a),s=-Math.sin(a)
         let tx=m.tx,ty=m.ty
         if(parent){
@@ -156,4 +159,4 @@ function brace(art,base,pose,grip,tip){
     }
 }
 
-module.exports={bindPaper,matrices,brace}
+module.exports={bindPaper,matrices,poseMatrices,brace}

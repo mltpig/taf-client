@@ -11,7 +11,7 @@ export function heartShape(g:cc.Graphics,x:number,k:number){
     g.close();g.fill()
 }
 
-export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color="#182846",background="#FFF9ED"){
+export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color="#182846",background="#0C1C27"){
     const n=box(p,"glyph-"+kind,x,y,size,size)
     const g=n.addComponent(cc.Graphics)
     const k=size/100

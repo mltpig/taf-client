@@ -1,11 +1,12 @@
 // Use the isolated pvp-build.sh tree and a disposable local account per viewport.
+const {loginPage}=require('./account-login.cjs')
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),os=require("node:os")
 const {chromium}=require(require.resolve("playwright-core",{paths:[__dirname,path.join(os.homedir(),".cache/codex-runtimes/codex-primary-runtime/dependencies/node")]}))
 const url=process.env.BRUSH_URL||"http://127.0.0.1:19303/"
 assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
 const out=process.env.BRUSH_OUT||"/tmp/story-practice"
 const variant=process.env.PRACTICE_VARIANT||"pass"
-const routes=variant==="loss"?JSON.parse(fs.readFileSync(path.join(__dirname,"../../due-server/internal/pvp/testdata/story-routes.json"),"utf8")):null
+const routes=["loss","reverse"].includes(variant)?JSON.parse(fs.readFileSync(path.join(__dirname,"../../due-server/internal/pvp/testdata/story-routes.json"),"utf8")):null
 fs.mkdirSync(out,{recursive:true})
 
 async function check(browser,width,height){
@@ -40,8 +41,7 @@ async function check(browser,width,height){
     const read=()=>page.evaluate(()=>JSON.stringify(__require("ShanhaiService").currentStory().data))
     try{
         await page.goto(url)
-        await page.waitForFunction(()=>window.cc&&cc.find?.("Canvas/lineBtn")?.activeInHierarchy&&window.__require&&
-            __require("AssetManager").default.getPrefab("awardPanel")&&__require("ShanhaiService").currentStory()?.data)
+        await loginPage(page)
         await page.evaluate(async({variant,routes})=>{
             window.findControl=function visit(key,n=cc.find("Canvas")){
                 if(!n?.activeInHierarchy)return
@@ -53,7 +53,7 @@ async function check(browser,width,height){
             }
             const s=__require("ShanhaiService").currentStory()
             if(!/^http:\/\/127\.0\.0\.1:\d+\//.test(__require("CloudCommand").apiBase)||s.data.room||s.data.best.length)throw Error("Use a fresh local profile")
-            const final=variant==="loss"?11:0
+            const final=variant==="reverse"?49:variant==="loss"?11:0
             for(let stage=0;stage<=final;stage++){
                 await s.send("start",{stage})
                 const commands=stage<final?routes[stage][0].orders||[]:variant==="ward"?[[2,2,10002]]:[]
@@ -64,7 +64,6 @@ async function check(browser,width,height){
                 }
             }
         },{variant,routes})
-        await tap("loginBtn")
         await tap("storyDeploy")
         await wait("practiceReturn")
         const before=await read()
@@ -73,6 +72,24 @@ async function check(browser,width,height){
             const event=room.battle.rounds[room.review.round-1].events[room.review.index]
             await shot(variant+"-result")
             await tap("practiceReturn")
+            if(variant==="reverse"){
+                assert.equal(room.review.rescueRound,4)
+                assert.equal(room.battle.winner,1)
+                await tap("practiceSkill2")
+                await tap("practiceUnit10001")
+                await tap("practiceSubmit")
+                await wait("practiceCompare")
+                assert.match(await labels("practiceCompare"),/推演 · 10轮胜 · 我方2人 1876血/)
+                await shot("reverse-compare")
+                await tap("practiceEnding")
+                assert.doesNotMatch(await labels("practiceCompare"),/推演 · 10轮胜/)
+                await tap("practiceEnding")
+                assert.match(await labels("practiceCompare"),/原局 · 8轮负/)
+                assert.equal(await read(),before)
+                assert.deepEqual(errors,[])
+                console.log(width,height,"stage 50 fourth order reversed a loss without changing official progression")
+                return
+            }
             if(variant==="loss"){
                 assert.equal(room.battle.winner,1)
                 assert.match(highlight,/被击退/)
@@ -100,6 +117,7 @@ async function check(browser,width,height){
         await tap("practiceSubmit")
         await wait("practiceCompare")
         await shot("compare")
+        await tap("practiceEnding")
         assert.match(await labels("practiceCompare"),/吸收 358/)
         await tap("practiceToggle")
         await shot("status")

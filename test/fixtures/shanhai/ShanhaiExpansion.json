@@ -1,0 +1,22 @@
+[
+    {"id":30,"name":"虎蛟","ultimate":"泿水绞杀","beats":3,"ranged":false,"fx":"river"},
+    {"id":31,"name":"猼訑","ultimate":"九尾缚心","beats":4,"ranged":true,"fx":"chord"},
+    {"id":32,"name":"颙","ultimate":"四目焦土","beats":4,"ranged":true,"fx":"wildfire"},
+    {"id":33,"name":"类","ultimate":"雌雄分影","beats":2,"ranged":false,"fx":"cross"},
+    {"id":34,"name":"凤凰","ultimate":"五德鸣霄","beats":5,"ranged":true,"fx":"chord"},
+    {"id":35,"name":"凫徯","ultimate":"赤冠征鼓","beats":3,"ranged":true,"fx":"echo"},
+    {"id":36,"name":"毫彘","ultimate":"万毫穿山","beats":6,"ranged":true,"fx":"shatter"},
+    {"id":37,"name":"狡","ultimate":"金穗裂野","beats":3,"ranged":false,"fx":"cross"},
+    {"id":38,"name":"数斯","ultimate":"踏空折骨","beats":2,"ranged":false,"fx":"shatter"},
+    {"id":39,"name":"英招","ultimate":"四海巡锋","beats":4,"ranged":false,"fx":"cross"},
+    {"id":40,"name":"孟极","ultimate":"伏雪断喉","beats":2,"ranged":false,"fx":"cross"},
+    {"id":41,"name":"耳鼠","ultimate":"飞尾卷星","beats":3,"ranged":false,"fx":"echo"},
+    {"id":42,"name":"何罗鱼","ultimate":"十流合噬","beats":5,"ranged":true,"fx":"river"},
+    {"id":43,"name":"蜚","ultimate":"枯泽疫步","beats":3,"ranged":false,"fx":"venom"},
+    {"id":44,"name":"鸣蛇","ultimate":"磬鸣裂岩","beats":4,"ranged":true,"fx":"chord"},
+    {"id":45,"name":"夫诸","ultimate":"四角洪峰","beats":4,"ranged":false,"fx":"river"},
+    {"id":46,"name":"化蛇","ultimate":"叱水成渊","beats":3,"ranged":true,"fx":"river"},
+    {"id":47,"name":"雷神","ultimate":"鼓腹惊霆","beats":5,"ranged":true,"fx":"storm"},
+    {"id":48,"name":"祝融","ultimate":"双龙焚野","beats":4,"ranged":true,"fx":"wildfire"},
+    {"id":49,"name":"西王母","ultimate":"五残长啸","beats":5,"ranged":true,"fx":"echo"}
+]

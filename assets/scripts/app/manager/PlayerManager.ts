@@ -5,7 +5,7 @@ import Contants from "../other/Contants";
 import { ACHIEVETYPE, COMMONLOGICTYPE, DAILYTYPE, ITEMTYPE, REDDOTTYPE } from "../other/Enum";
 import Events from "../other/Events";
 import GameUtils from "../other/GameUtils";
-import { checkArrayIn, DS, ES, mergeArray, random1, randString } from "../other/Global";
+import { checkArrayIn, clone, DS, ES, mergeArray, random1, randString } from "../other/Global";
 import StaticManager from "./StaticManager";
 import VER from "./Ver";
 
@@ -37,13 +37,10 @@ let heroInitData: Array<HEROLOCALDATA> = [
 let dailyInitData: Array<DAILYLOCALDATA> = []
 let achieveInitData: Array<ACHIEVELOCALDATA> = []
 let codeInitData: Array<string> = []
-let adInitData: ADLOCALDATA = {
-    date: ES(0),
-    adReward: [],
-    random: ES(random1(0,100))
-}
 let fightInitBattle = []
 let initSoul: string = ES(0)
+const keys=VER.LOCALSTORAGEKEY
+const sharedSettings=[keys.showNumber,keys.showEffect,keys.fightGo,keys.fightEnemy]
 
 /**
  * 本地记录
@@ -52,10 +49,10 @@ let initSoul: string = ES(0)
  */
 class PlayerManager {
     // uid
-    private uid_: string;
+    private uid_: string = ""
     set uid (uid: string) {
         this.uid_ = uid
-        if (this._playerData) this._playerData.uid = uid
+        this._outLineValue = ""
     }
     get uid (): string {
         return this.uid_
@@ -102,7 +99,11 @@ class PlayerManager {
     // 离线版本
     private _outLine: string = randString(8)
     private _outLineValue: string = ""
-    public initOutLine () { this._outLineValue = this._outLine }
+    public initOutLine () {
+        this.uid_ = ""
+        this._outLineValue = this._outLine
+        this.init()
+    }
     public get isOutLine () { return this._outLine == this._outLineValue }
 
     // 服务器版本
@@ -119,9 +120,12 @@ class PlayerManager {
      * 初始化
      */
     init () {
-        let select = (a, b)=> { if (a != undefined) { return a } else { return b } }
-        this._playerData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.playData), playerInitData)  
-        if (this.uid_) this._playerData.uid = this.uid_
+        LocalDataManager.selectPlayer(this.uid_,sharedSettings)
+        // A newly selected slot must never inherit mutated arrays from a
+        // previous player's in-memory starter data.
+        const select = (saved,initial)=>saved==null?clone(initial):saved
+        this._playerData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.playData), playerInitData)
+        this._playerData.uid = this.uid_
         this._signData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.signData), signInitData)
         this._mapData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.mapData), mapInitData)
         this._bookData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.bookData), bookInitData)
@@ -130,7 +134,9 @@ class PlayerManager {
         this._achieveData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.achieveData), achieveInitData)
         this._codeData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.codeData), codeInitData)
         this._soulNumber = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.soulNumber), initSoul)
-        this._adData = select(this.getLocalStorage(VER.LOCALSTORAGEKEY.adData), adInitData)
+        this._adData = this.getLocalStorage(VER.LOCALSTORAGEKEY.adData) || {
+            date: ES(0),adReward: [],random: ES(random1(0,100))
+        }
         this._isForbidNumber = this.getShowNumber()
         this._isForbidEffect = this.getShowEffect()
         this._isForbidFast = this.getShowFast()
@@ -281,10 +287,11 @@ class PlayerManager {
 
     /************************** 本地记录 **************************/
 
-    // 清理所有
+    // Clear the active player's save without touching device preferences.
     clearLocalStorage () {
         for (const key in VER.LOCALSTORAGEKEY) {
-            LocalDataManager.clear(VER.LOCALSTORAGEKEY[key])
+            const name=VER.LOCALSTORAGEKEY[key]
+            if(!sharedSettings.includes(name))LocalDataManager.clear(name)
         }
     }
     
@@ -393,6 +400,7 @@ class PlayerManager {
 
     // 检测刷新签到数据 日常数据
     refreshNaturalDay (timer: number) {
+        if (!this._playerData || this._playerData.uid !== this.uid_) return
         let date: Date = new Date(timer);
         date.setHours(0, 0, 0, 0)
         let newTime = date.getTime()

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Two ports give the same browser two independent guest-key stores.
+# Two ports give the same browser independent account prefill storage.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 . "$root/scripts/pvp-ports.sh"
@@ -11,6 +11,7 @@ for port in "$base" "$first" "$second"; do
     fi
 done
 if [ "${1:-}" != --built ]; then "$root/scripts/pvp-build.sh"; fi
+lock_output
 client="$out/web-mobile"
 test -s "$client/index.html"
 grep -q "127.0.0.1:$base/api/v1" "$client/assets/main/index.js"

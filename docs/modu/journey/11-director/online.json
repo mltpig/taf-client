@@ -1,0 +1,244 @@
+{
+  "modules": [
+    "motion",
+    "field",
+    "cast",
+    "hud"
+  ],
+  "timing": {
+    "stops": 31,
+    "zero": 4,
+    "runs": [
+      {
+        "speed": 1,
+        "fps": 30,
+        "ticks": 1381,
+        "hits": 141
+      },
+      {
+        "speed": 1,
+        "fps": 60,
+        "ticks": 2761,
+        "hits": 141
+      },
+      {
+        "speed": 2,
+        "fps": 30,
+        "ticks": 691,
+        "hits": 141
+      },
+      {
+        "speed": 2,
+        "fps": 60,
+        "ticks": 1381,
+        "hits": 141
+      },
+      {
+        "speed": 4,
+        "fps": 30,
+        "ticks": 346,
+        "hits": 141
+      },
+      {
+        "speed": 4,
+        "fps": 60,
+        "ticks": 691,
+        "hits": 141
+      }
+    ],
+    "keys": 133,
+    "end": 46010
+  },
+  "hooks": {
+    "calls": [
+      "field.background",
+      "cast.background",
+      "motion.pose",
+      "motion.sprite",
+      "motion.foreground",
+      "field.foreground",
+      "cast.foreground",
+      "hud.hud"
+    ],
+    "paints": 268
+  },
+  "double": [
+    [
+      10034,
+      21,
+      13450,
+      15250,
+      10034
+    ],
+    [
+      -10034,
+      21,
+      15250,
+      17050,
+      -10034
+    ]
+  ],
+  "frames": [
+    {
+      "name": "first-play",
+      "ms": 0,
+      "actor": 10007,
+      "action": 1,
+      "scale": 1,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "review-open",
+      "ms": 0,
+      "actor": 10007,
+      "action": 1,
+      "scale": 1,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "live-10001",
+      "ms": 20135,
+      "actor": 10001,
+      "action": 24,
+      "scale": 1.029754483386436,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "live-10002",
+      "ms": 10475,
+      "actor": 10002,
+      "action": 17,
+      "scale": 1.029754483386436,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "live-10034",
+      "ms": 24335,
+      "actor": 10034,
+      "action": 28,
+      "scale": 1.022315862539827,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "live-10038",
+      "ms": 21185,
+      "actor": -10038,
+      "action": 25,
+      "scale": 1.022315862539827,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "awake",
+      "ms": 14840,
+      "actor": 10034,
+      "action": 21,
+      "scale": 1.04154109961541,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "mobile-667",
+      "ms": 21430,
+      "actor": -10038,
+      "action": 25,
+      "scale": 1.027,
+      "width": 667,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "mobile-844",
+      "ms": 21430,
+      "actor": -10038,
+      "action": 25,
+      "scale": 1.027,
+      "width": 844,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "mobile-390",
+      "ms": 21430,
+      "actor": -10038,
+      "action": 25,
+      "scale": 1.027,
+      "width": 390,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "finish",
+      "ms": 45755,
+      "actor": 10006,
+      "action": 58,
+      "scale": 1.065,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "double-0",
+      "ms": 14350,
+      "actor": 10034,
+      "action": 21,
+      "scale": 1.042,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "double-1",
+      "ms": 16150,
+      "actor": -10034,
+      "action": 21,
+      "scale": 1.042,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "linger",
+      "ms": 31170,
+      "actor": -10006,
+      "action": 42,
+      "scale": 1,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "assist-before",
+      "ms": 46629,
+      "actor": 10006,
+      "action": 59,
+      "scale": 1.0000034153886335,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "assist-end",
+      "ms": 46630,
+      "actor": 10006,
+      "action": 59,
+      "scale": 1,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    }
+  ],
+  "requests": 58
+}

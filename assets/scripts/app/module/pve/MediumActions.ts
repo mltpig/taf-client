@@ -1,0 +1,88 @@
+import type {Attack} from "./DuelService"
+import {tables} from "./ModuTables"
+
+type Change={side:number,source:number,target:number,reason:string,amount:number,absorbed?:number}
+type State={id:number,hp:number,rage:number,shield:number,meter?:number}
+export type MediumAction={
+    version:string,round:number,action:number,actor:number,target:number,kind:Attack["kind"],
+    at:number,end:number,events:Attack[],after:State[],changes?:Change[],value:number[],
+    opened?:number[],preOpened?:number[],active?:number[],previousValue?:number[],normalIndex?:number
+}
+type Member={id:number,hp:number,maxHp?:number}
+type Track={active:number[],sequence:number,value:number[],normals:Record<number,number>}
+export const newTrack=():Track=>({active:[],sequence:0,value:[0,0],normals:{}})
+const natural=(n:number)=>Number.isSafeInteger(n)&&n>=0
+const exists=(id:number)=>tables.medium.some(h=>h.id===Math.abs(id))
+
+// Go sends one entry per target as well as the post-cast snapshot. Group
+// simultaneous impacts into one animation. Preserve the raw per-target flags
+// and the server's ordering at ties, including jade hits on the same beat.
+export function readActions(actions:MediumAction[],events:Attack[],units:Member[],rageMax:number,
+                            duration:number,track:Track,round?:number):Attack[]{
+    const rule=tables.channel[0],members=new Map(units.map(u=>[u.id,u]))
+    const validRage=(n:number)=>natural(n)&&n<=rageMax
+    if(!actions?.length||!natural(duration)||!duration)throw Error("missing combat actions")
+    const open=(id:number)=>{
+        if(!members.has(id)||!exists(id)||track.active.some(n=>n*id>0))throw Error("invalid awakening")
+        track.active.push(id)
+    }
+    let cursor=0,end=0
+    const result:Attack[]=[]
+    for(const a of actions){
+        const first=events[cursor]
+        for(const id of a.preOpened||[])open(id)
+        if(!a.events?.length||!first||a.version!==rule.version||a.action!==++track.sequence||
+            !natural(a.at)||a.at<end||!natural(a.end)||a.end<=a.at||a.end>duration||
+            !natural(a.round)||a.round<1||round&&a.round!==round||a.target!==first.target||
+            a.kind!=="normal"&&a.kind!=="ultimate"||!members.has(a.actor)||
+            a.events.length>1&&(!exists(a.actor)||a.kind!=="ultimate")||
+            a.value?.length!==2||!a.value.every(n=>natural(n)&&n<=rule.threshold)||
+            a.after?.length!==members.size||new Set(a.after.map(u=>u.id)).size!==members.size)
+            throw Error("invalid combat action")
+        const active=track.active.slice()
+        const targets=new Set<number>(),hits:Attack["hits"]=[]
+        for(const raw of a.events){
+            const e=events[cursor++]
+            if(!e||a.actor!==e.hero||a.at!==e.at||e.end!==a.end||e.round!==a.round||e.kind!==a.kind||
+                targets.has(e.target)||!members.has(e.target)||e.hero*e.target>=0||!validRage(e.rage)||
+                !e.hits?.length||e.target!==raw.target||raw.hero!==a.actor||raw.hits.length!==e.hits.length||
+                (e.dodge||e.immune)&&(e.block||e.crit||e.immune&&e.dodge))throw Error("invalid cast target")
+            targets.add(e.target)
+            let time=e.at
+            for(let i=0;i<e.hits.length;i++){
+                // Jade and arena responses serialize these fields in different orders.
+                const h=e.hits[i],r=raw.hits[i]
+                if(!r||h.at!==r.at||h.target!==r.target||h.kind!==r.kind||h.damage!==r.damage||
+                    h.hp!==r.hp||h.rage!==r.rage||(h.absorbed||0)!==(r.absorbed||0)||
+                    (h.fx||"")!==(r.fx||"")||(h.pieces||0)!==(r.pieces||0)||
+                    !!h.truncated!==!!r.truncated)throw Error("inconsistent cast hit")
+                if(!natural(h.at)||h.at<time||h.at>e.end||h.target!==e.target||!natural(h.damage)||
+                    !natural(h.hp)||!validRage(h.rage)||!natural(h.absorbed??0)||
+                    h.kind!==a.kind&&h.kind!=="jade"&&h.kind!=="combo")throw Error("invalid cast hit")
+                hits.push(h)
+                time=h.at
+            }
+        }
+        for(const u of a.after){
+            const member=members.get(u.id)
+            if(!member||!natural(u.hp)||u.hp>(member.maxHp??member.hp)||!natural(u.shield)||!validRage(u.rage)||
+                !natural(u.meter??0))throw Error("invalid combat snapshot")
+        }
+        for(const change of a.changes||[]){
+            if(![0,1].includes(change.side)||!members.has(change.target)||!members.has(change.source)||
+                !Number.isSafeInteger(change.amount)||!natural(change.absorbed??0))throw Error("invalid field change")
+        }
+        end=a.end
+        for(const id of a.opened||[]){
+            open(id)
+            end+=rule.openMs
+        }
+        hits.sort((x,y)=>x.at-y.at)
+        const normalIndex=track.normals[a.actor]||0
+        if(a.kind==="normal")track.normals[a.actor]=normalIndex+1
+        result.push({...first,hits,frame:{...a,active,previousValue:track.value,normalIndex}})
+        track.value=a.value
+    }
+    if(cursor!==events.length||end!==duration)throw Error("incomplete combat timeline")
+    return result
+}

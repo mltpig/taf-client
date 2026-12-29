@@ -33,6 +33,7 @@ campaign(){
 }
 reports(){
     check review node test/story-practice-web.cjs
+    check reverse env PRACTICE_VARIANT=reverse BRUSH_SIZE=667x375 node test/story-practice-web.cjs
     check loss env PRACTICE_VARIANT=loss BRUSH_SIZE=844x390 node test/story-practice-web.cjs
     check ward env PRACTICE_VARIANT=ward BRUSH_SIZE=667x375 node test/story-practice-web.cjs
 }

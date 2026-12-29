@@ -1,0 +1,284 @@
+{
+  "version": "MR8",
+  "counts": {
+    "short": 0,
+    "earlyEmpty": 0,
+    "matches": 1470,
+    "restricted": 91848,
+    "withNext": 79996,
+    "actions": 89346,
+    "格挡": 33406,
+    "guard": 15420,
+    "hits": 207636,
+    "zero": 22284,
+    "闪避": 4646,
+    "pendingFell": 5644,
+    "crit": 4380,
+    "免疫": 17054,
+    "open": 2502,
+    "shield": 304,
+    "shattered": 232,
+    "five": 1528,
+    "drain": 720,
+    "linger": 844,
+    "herb": 1198,
+    "spring": 1254,
+    "thunder": 996,
+    "light": 818,
+    "lamp": 724,
+    "both": 102,
+    "feather": 308,
+    "multiple": 170,
+    "extinguish": 66
+  },
+  "regression": [
+    {
+      "ms": 21250,
+      "hp": 496,
+      "pendingCount": 4,
+      "order": [
+        -10002,
+        -10006,
+        10006
+      ]
+    },
+    {
+      "ms": 21952,
+      "hp": 162,
+      "pendingCount": 4,
+      "order": [
+        -10002,
+        -10006,
+        10006
+      ]
+    },
+    {
+      "ms": 21953,
+      "hp": 0,
+      "pendingCount": 3,
+      "order": [
+        -10006,
+        10006,
+        10034
+      ]
+    }
+  ],
+  "samples": {
+    "matches": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 0
+    },
+    "restricted": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 0
+    },
+    "withNext": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 0
+    },
+    "actions": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 0
+    },
+    "格挡": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 280
+    },
+    "guard": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 280
+    },
+    "hits": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 280
+    },
+    "zero": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 11870
+    },
+    "闪避": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 11870
+    },
+    "pendingFell": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 14680
+    },
+    "crit": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 30190
+    },
+    "免疫": {
+      "left": 0,
+      "right": 0,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 37480
+    },
+    "open": {
+      "left": 0,
+      "right": 10034,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 13450
+    },
+    "shield": {
+      "left": 0,
+      "right": 10034,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 16300
+    },
+    "shattered": {
+      "left": 0,
+      "right": 10034,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 16906
+    },
+    "five": {
+      "left": 0,
+      "right": 10034,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 23110
+    },
+    "drain": {
+      "left": 0,
+      "right": 10036,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 30470
+    },
+    "linger": {
+      "left": 0,
+      "right": 10036,
+      "slot": 0,
+      "move": 2,
+      "priority": 1,
+      "ms": 31090
+    },
+    "herb": {
+      "left": 0,
+      "right": 10037,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 3720
+    },
+    "spring": {
+      "left": 0,
+      "right": 10037,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 17350
+    },
+    "thunder": {
+      "left": 0,
+      "right": 10038,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 18400
+    },
+    "light": {
+      "left": 0,
+      "right": 10039,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 23650
+    },
+    "lamp": {
+      "left": 0,
+      "right": 10039,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 24270
+    },
+    "both": {
+      "left": 10034,
+      "right": 10034,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 13450
+    },
+    "feather": {
+      "left": 10034,
+      "right": 10035,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 36420
+    },
+    "multiple": {
+      "left": 10034,
+      "right": 10037,
+      "slot": 0,
+      "move": 0,
+      "priority": 0,
+      "ms": 20200
+    },
+    "extinguish": {
+      "left": 10034,
+      "right": 10039,
+      "slot": 0,
+      "move": 1,
+      "priority": 0,
+      "ms": 25450
+    }
+  }
+}

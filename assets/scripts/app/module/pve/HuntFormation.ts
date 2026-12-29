@@ -1,18 +1,20 @@
 import {bossForRegion,tables,uiCopy,formatCopy as fmt} from "./ModuTables"
+import {ownsHero,rosterProfile} from "./RosterService"
 import {copyParty} from "./FormationCopy"
+import {benefit,fieldFor,fitsTeam,limitHint,openFields,teamField,triggerHint} from "./MediumGuide"
 import {portrait} from "./AtlasUi"
 import {deep,pale} from "../main/HomeUi"
 import {box,button,plaque,surface,text,theme} from "./BrushUi"
 import {glyph} from "./BrushGlyph"
 import {paperActor,preparePaper} from "./HuntPaper"
-import {huntRules,saveHunt,savedHunt} from "./JadeService"
+import {huntRules,saveHunt,savedHunt,pendingBattle} from "./JadeService"
 
 const {ink,jade:teal,white:ivory,muted}=theme
 
 export type Formation={team:number[],cells:number[],rev?:number}
 const hero=(id:number)=>huntRules().heroes.find(u=>u.id===id)
 const numberAt=(cell:number)=>tables.board[0].numbers[cell]
-const job=(id:number)=>hero(id).guard?uiCopy.Duel.shield:hero(id).ranged?uiCopy.Duel.ranged:uiCopy.Duel.close
+const job=(id:number)=>fieldFor(id)?uiCopy.Medium.job:hero(id).guard?uiCopy.Duel.shield:hero(id).ranged?uiCopy.Duel.ranged:uiCopy.Duel.close
 export function guardsFront({team,cells}:Formation){
     const at=cells.findIndex(i=>numberAt(i)===huntRules().guardSeat)
     return at>=0&&hero(team[at]).guard
@@ -31,14 +33,14 @@ export function huntSheet(parent:cc.Node,name:string){
     const p=surface(parent,0,0,6000,4000,deep,0)
     p.name=name
     p.addComponent(cc.BlockInputEvents)
-    surface(p,0,244,6000,2,"#365558",0).name="keyline"
+    surface(p,0,244,6000,2,theme.line,0).name="keyline"
     return p
 }
 export function huntHeading(p:cc.Node,title:string,back:string,close:()=>void){
     const n=button(p,back,-639,293,96,92,close)
     glyph(n,"back",0,0,45,pale)
     text(p,title,-462,293,235,44,ivory,true)
-    surface(p,-328,293,2,47,"#365558",0).name="divider"
+    surface(p,-328,293,2,47,theme.line,0).name="divider"
 }
 function sheet(parent:cc.Node,name:string,title:string,back:string,close:()=>void){
     const p=huntSheet(parent,name)
@@ -47,7 +49,7 @@ function sheet(parent:cc.Node,name:string,title:string,back:string,close:()=>voi
 }
 function action(p:cc.Node,id:string,label:string,x:number,y:number,w:number,kind:"ink"|"jade"|"red",fn:()=>void){
     const n=button(p,id,x,y,w,80,()=>{if(n.activeInHierarchy)fn()})
-    surface(n,0,0,w,76,kind==="red"?theme.red:kind==="jade"?teal:"#24494B")
+    surface(n,0,0,w,76,kind==="red"?theme.red:kind==="jade"?theme.strong:theme.panel)
     text(n,label,0,0,w-32,kind==="red"?31:28,ivory,true)
     return n
 }
@@ -84,31 +86,37 @@ export function openHuntRules(parent:cc.Node){
     })
     text(p,c.flowerRule,0,-160,1294,26,pale,true)
     text(p,c.growth,0,-211,1260,26,ivory,true)
-    action(p,"huntRulesDone",uiCopy.Duel.ok,0,-291,255,"red",()=>remove(p))
+    action(p,"huntFields",uiCopy.Medium.guide,-163,-291,276,"jade",()=>openFields(p))
+    action(p,"huntRulesDone",uiCopy.Duel.ok,163,-291,255,"red",()=>remove(p))
 }
 
 function roster(p:cc.Node,team:number[],index:number,position:number,pick:(id:number)=>void){
     const c=uiCopy.Formation,r=huntRules()
     const page=sheet(p,"formationRoster",c.roster,"formationRosterBack",()=>remove(page))
     text(page,fmt(c.inspectSlot,position,hero(team[index]).name),-22,293,526,30,ivory,true)
-    text(page,position===r.guardSeat?fmt(c.frontHint,position):c.hint,460,293,413,25,pale,true)
+    const help=text(page,position===r.guardSeat?fmt(c.frontHint,position):fmt(uiCopy.Medium.limitTitle,tables.channel[0].maxCasters),
+        460,293,413,25,pale,true)
     plaque(page,0,-50,1348,562,"paper")
     r.heroes.forEach((u,i)=>{
         const active=team.includes(u.id),current=team[index]===u.id
         const row=Math.floor(i/5),cols=Math.min(5,r.heroes.length-row*5)
-        const x=(i%5-(cols-1)/2)*266,y=158-row*139
-        const tile=button(page,"formationHero"+u.id,x,y,255,132,()=>{
-            if(active||!page.activeInHierarchy)return
+        const x=(i%5-(cols-1)/2)*266,y=170-row*110,field=fieldFor(u.id)
+        const tile=button(page,"formationHero"+u.id,x,y,255,104,()=>{
+            if(active||!ownsHero(u.id)||!page.activeInHierarchy)return
+            if(!fitsTeam(team,index,u.id)){help.string=limitHint();return}
             remove(page)
             pick(u.id)
         })
-        if(active)plaque(tile,0,0,255,132,current?"jade":"ink")
-        portrait(tile,u.id,-77,24,70)
-        if(u.guard)glyph(tile,"shield",-106,47,24,active?pale:teal)
-        if(active)glyph(tile,"check",-49,42,27,pale)
-        text(tile,fmt(c.speed,u.name,u.speed),43,41,158,24,active?ivory:ink,true)
-        text(tile,fmt(c.skill,u.passive.name,uiCopy.Duel[u.passive.effect]),43,7,157,23,active?pale:teal,true)
-        wrapped(tile,u.passive.hint,0,-34,244,21,active?ivory:ink)
+        const h=rosterProfile()?.heroes[u.id]
+        if(!ownsHero(u.id))tile.opacity=138
+        if(active)plaque(tile,0,0,255,104,current?"jade":"ink")
+        portrait(tile,u.id,-77,14,58)
+        if(u.guard)glyph(tile,"shield",-105,36,21,active?pale:teal)
+        if(active)glyph(tile,"check",-51,35,24,pale)
+        text(tile,fmt(c.speed,u.name,u.speed),43,29,158,24,active?ivory:ink,true)
+        text(tile,field?fmt(uiCopy.Medium.select,field.name):fmt(c.skill,u.passive.name,uiCopy.Duel[u.passive.effect]),
+            43,0,157,22,active?pale:field?theme.gold:teal,true)
+        text(tile,h?.stars?fmt(uiCopy.RosterCombat.bonus,h.stars,h.bonusBP/100):uiCopy.RosterCombat.locked,0,-32,244,21,active?ivory:ink)
     })
 }
 
@@ -136,7 +144,9 @@ function strategy(p:cc.Node,region:number,apply:()=>void){
         wrapped(card,passive.hint,0,-117,step-44,22,teal)
     })
     text(page,bonds(plan.team),0,-202,1120,29,pale,true)
-    text(page,c.draft,-190,-284,826,28,ivory,true)
+    const missing=plan.team.filter(id=>!ownsHero(id))
+    text(page,missing.length?fmt(uiCopy.RosterCombat.missing,missing.map(id=>hero(id).name).join("、")):c.draft,-190,-284,826,28,ivory,true)
+    if(missing.length)return
     action(page,"formationApply",c.apply,430,-284,294,"red",()=>{
         remove(page)
         apply()
@@ -172,9 +182,10 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,reg
         slots.push(cell)
         if(!locked)wire(cell,i)
     }
+    const tide=!locked&&plan.tide
     const foe=bossForRegion(region)
     plaque(p,350,58,596,205,"paper")
-    const banner=surface(p,350,199,594,62,"#24494B")
+    const banner=surface(p,350,199,594,62,theme.tint)
     banner.name="enemies"
     text(banner,fmt(uiCopy.Hunt.boss,foe.name),0,0,229,29,ivory,true)
     text(banner,fmt(c.foeTitle,markers[Math.floor(foe.cell/3)],c[foe.role]),-208,0,135,22,ivory)
@@ -192,8 +203,9 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,reg
     }).catch(()=>{
         if(cc.isValid(stand,true))glyph(stand,"boss",0,0,100,teal)
     })
-    const editing=()=>!locked&&!finger&&!p.getChildByName("copyParty")&&!p.getChildByName("formationRoster")&&!p.getChildByName("formationPreview")&&!p.getChildByName("huntRulesPanel")
-    surface(p,350,-146,596,174,"#1D4144")
+    const editing=()=>!locked&&!finger&&!p.getChildByName("copyParty")&&!p.getChildByName("formationRoster")&&!p.getChildByName("formationPreview")&&!p.getChildByName("huntRulesPanel")&&!p.getChildByName("mediumGuide")
+    const detail=button(p,"formationFieldGuide",350,-146,596,174,()=>openFields(p,team))
+    surface(detail,0,0,596,174,theme.paper)
     const stats=text(p,"",350,-87,573,25,ivory,true)
     const passive=text(p,"",350,-145,573,25,pale)
     passive.node.name="formationPassive"
@@ -216,18 +228,41 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,reg
         help.string=message||(locked?c.locked:chosen?fmt(c.selected,chosen.name,job(chosen.id),chosen.speed):c.guide)
         guard.string=legacy?c.self:fmt(guardsFront({team,cells})?c.guard:c.needGuard,r.guardSeat)
         links.string=bonds(team)
+        const path:number[]=[]
+        if(tide){
+            for(let i=0;guardsFront({team,cells})&&i<tide.paths.length;i+=3){
+                const route=tide.paths.slice(i,i+3)
+                if(route.every(n=>cells.some(c=>numberAt(c)===n))){path.push(...route);break}
+            }
+            advice.string=fmt(uiCopy.Hunt.tideIntro,tide.guardRounds,tide.guardPct)
+        }
         if(legacy){
             stats.string=c.legacy
             passive.string=uiCopy.Hunt.rejoin
         }else if(chosen){
             const a=chosen.passive
-            stats.string=fmt(c.inspect,chosen.name,chosen.maxHp,chosen.ultimate)
-            passive.string=fmt(c.meter,a.name,uiCopy.Duel[a.effect],a.initial,r.spiritMax,a.gain)
-            condition.string=a.hint
+            const h=rosterProfile()?.heroes[chosen.id]
+            const hp=locked?pendingBattle()?.units.find(u=>u.id===chosen.id)?.hp:
+                Math.round(chosen.maxHp*(10000+(h?.bonusBP||0))/10000)
+            stats.string=fmt(c.inspect,chosen.name,hp||chosen.maxHp,chosen.ultimate)
+            const field=fieldFor(chosen.id)
+            passive.string=field?fmt(uiCopy.Medium.summary,field.name,triggerHint(field)):fmt(c.meter,a.name,uiCopy.Duel[a.effect],a.initial,r.spiritMax,a.gain)
+            condition.string=field?benefit(field):a.hint
         }else{
             stats.string=fmt(c.guardIntro,r.guardSeat,r.guardHits,r.guardPct)
-            passive.string=fmt(c.meterIntro,r.spiritMax)
+            const field=teamField(team)
+            passive.string=field?fmt(uiCopy.Medium.summary,field.name,benefit(field)):fmt(c.meterIntro,r.spiritMax)
             condition.string=locked?c.locked:c.tip
+            if(tide){
+                const h=uiCopy.Hunt,route=(path.length?path:tide.paths.slice(0,3)).join("→")
+                stats.string=fmt(h.tideGuide,route)
+                passive.string=fmt(h.tideFirst,tide.breakPct,tide.weakenPct)
+                if(path.length){
+                    const last=hero(team[cells.findIndex(c=>numberAt(c)===path[2])])
+                    condition.string=fmt(h.tideReady,route,last.name,last.speed,
+                        last.speed>foe.speed?h.tideEarly:last.speed<foe.speed?h.tideLate:h.tideTie)
+                }else condition.string=fmt(h.tideRoute,route)
+            }
         }
         slots.forEach((tile,i)=>{
             const old=tile.getChildByName("piece")
@@ -235,19 +270,19 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,reg
             const n=box(tile,"piece",0,0,191,104)
             const k=cells.indexOf(i),position=numberAt(i),front=position===r.guardSeat
             if(k===-1){
-                surface(n,0,0,n.width,n.height,"#1D4144",10,chosen?pale:undefined)
+                surface(n,0,0,n.width,n.height,theme.paper,10,chosen?pale:undefined)
                 if(!locked)glyph(n,"plus",0,0,chosen?32:25,front?pale:ivory).opacity=chosen?226:113
             }else{
                 const u=hero(team[k]),active=k===selected
-                surface(n,0,0,n.width,n.height,active?teal:ivory,10,active?pale:undefined)
+                surface(n,0,0,n.width,n.height,active?theme.strong:theme.panel,10,active?pale:undefined)
                 portrait(n,u.id,-44,-5,72)
                 text(n,u.name,40,26,87,26,active?ivory:ink,true)
-                const role=legacy?c[tables.units.find(v=>v.id===u.id).role]:uiCopy.Duel[u.passive.effect]
+                const role=legacy?c[tables.units.find(v=>v.id===u.id).role]:fieldFor(u.id)?.name||uiCopy.Duel[u.passive.effect]
                 text(n,role,40,-3,92,22,active?pale:teal,true)
                 if(!legacy&&u.guard)glyph(n,"shield",-14,29,23,active?pale:teal)
                 text(n,fmt(c.pace,u.speed),40,-29,92,21,active?ivory:ink,true)
             }
-            const badge=surface(n,-76,32,31,31,front?teal:ink,8)
+            const badge=surface(n,-76,32,31,31,path.includes(position)?"#AA4131":front?theme.strong:theme.deep,8)
             badge.name="position"+position
             text(badge,String(position),0,0,30,21,ivory,true)
         })
@@ -305,6 +340,7 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,reg
     }
     async function commit(play:boolean){
         if(!editing()||p.getChildByName("saving"))return
+        if(!fitsTeam(team)){help.string=limitHint();return}
         const busy=box(p,"saving",0,0,5000,4000)
         busy.addComponent(cc.BlockInputEvents)
         help.string=c.saving

@@ -1,0 +1,100 @@
+{
+  "guests": [
+    {
+      "owned": 5,
+      "signin": 10011,
+      "choice": 10006,
+      "hero": 10010,
+      "stars": 2,
+      "bp": 240,
+      "pieces": 3
+    },
+    {
+      "owned": 5,
+      "signin": 10019,
+      "choice": 10006,
+      "hero": 10001,
+      "stars": 2,
+      "bp": 200,
+      "pieces": 4,
+      "durationMs": 22850
+    }
+  ],
+  "matches": [
+    {
+      "type": "invite",
+      "reason": "wipe",
+      "rounds": 10,
+      "hp": [
+        1800,
+        1836
+      ],
+      "attacker": -10001,
+      "procs": [
+        {
+          "hero": -10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": -10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": -10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": -10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": -10001,
+          "damage": 89,
+          "pieces": 4
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "reason": "wipe",
+      "rounds": 10,
+      "hp": [
+        1800,
+        1836
+      ],
+      "attacker": 10001,
+      "procs": [
+        {
+          "hero": 10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": 10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": 10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": 10001,
+          "damage": 89,
+          "pieces": 4
+        },
+        {
+          "hero": 10001,
+          "damage": 89,
+          "pieces": 4
+        }
+      ]
+    }
+  ],
+  "archiveDamage": 198
+}

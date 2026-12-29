@@ -1,5 +1,6 @@
-// BRUSH_URL points to a local build with a local guest API. BRUSH_OUT enables
+// BRUSH_URL points to a local build with a local account API. BRUSH_OUT enables
 // one combat screenshot per squad and summary.json.
+const {loginPage}=require('./account-login.cjs')
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict')
 const {gods}=require('./jade-gods.cjs')
 const {chromium}=require(require.resolve('playwright-core',{paths:[
@@ -46,7 +47,7 @@ function observe(capture){
                 (u.id>0||row.cell===u.cell&&row.skin===u.skin),'server / client mismatch '+u.id)
             expected[u.id]={...u,shield:0,home:homePoint(u),contact:-Infinity}
             stats.actors[u.id]={id:u.id,artId,name:u.name,ultimate:u.ultimate,art:style.art,beats:row.beats,
-                animations:[],clips:[],normal:0,major:0,portraits:0,grips:0,tips:0,stagedHits:0}
+                animations:[],clips:[],normal:0,major:0,grips:0,tips:0,stagedHits:0}
             let count=0
             for(const e of b.events)if(e.hero===u.id){
                 clips.set(e,e.kind==='ultimate'?style.finisher:style.routine[count++%style.routine.length])
@@ -95,7 +96,8 @@ function observe(capture){
         check(!stats.round||p.round===stats.round,'round @ '+ms)
         check(p.hits===stats.contacts&&p.damage===stats.damage,'contact count or damage @ '+ms)
         const solo=active?.kind==='ultimate'&&!p.planted
-        if(!solo)check(p.cutIn===-1&&p.blackout===0&&!p.rift?.root.active&&!p.cast?.root.active,
+        check(!p.portraitsEnabled&&p.cutIn===-1&&!s.screen.getChildByName('inkPortrait'),'unexpected portrait @ '+ms)
+        if(!solo)check(p.blackout===0&&!p.rift?.root.active&&!p.cast?.root.active,
             'solo leaked into ordinary play @ '+ms)
         for(const {id} of b.units){
             const f=p.fighters[id],a=f.action,r=stats.actors[id],tag=id+' @ '+ms
@@ -146,33 +148,12 @@ function observe(capture){
                 r[major?'major':'normal']++
             }
             check(rendered.planted===p.planted,'stance changed mid-turn '+tag)
-            if(p.cutIn>=0){
-                // The report must hold before the first hit while the artwork plays.
-                rendered.hold??=ms
-                check(!hit&&ms===rendered.hold&&p.cutIn>=(rendered.progress??0)&&p.cutIn<=1,'cut-in timing '+tag)
-                rendered.progress=p.cutIn
-                const sprite=s.screen.getChildByName('inkPortrait')?.getChildByName('painting')?.getComponent(cc.Sprite)
-                if(!s.fm.isPause&&sprite?.enabledInHierarchy&&sprite.node.parent.opacity>0){
-                    const rect=sprite.spriteFrame.getRect()
-                    const cel=[rect.x,rect.y].join(',')
-                    const sequence=rendered.cels??=[]
-                    if(sequence[sequence.length-1]!==cel)sequence.push(cel)
-                }
-                if(!s.fm.isPause&&p.cutIn>=.35&&p.cutIn<=.65){
-                    const panel=s.screen.getChildByName('inkPortrait')
-                    const node=panel?.getChildByName('painting'),art=node?.getComponent(cc.Sprite)
-                    check(p.blackout>=.98&&art?.enabledInHierarchy&&panel.opacity>0&&node.opacity>0,'hidden portrait '+tag)
-                    check(art.spriteFrame?.textureLoaded()&&art.spriteFrame.getTexture()===cc.resources.get('inkPortrait/'+f.artId,cc.Texture2D),'wrong portrait '+tag)
-                    if(!rendered.portrait)r.portraits++
-                    rendered.portrait=true
-                }
-            }else if(solo&&hit&&p.blackout>=.98)rendered.impact=true
-            // Check the scene after the portrait. A slow browser may skip a
-            // charge phase but must never step backwards or restart on impact.
+            if(solo&&hit&&p.blackout>=.98)rendered.impact=true
+            // A slow browser may skip a charge phase but must never step backwards or restart on impact.
             const rain=id===10001,stage=rain?p.rift:p.cast
             if(illustrated&&!rain&&hit&&p.blackout>=.98)
                 check(stage?.root.activeInHierarchy&&stage.pigment.node===stage.root,'missing ink stage '+tag)
-            if(illustrated&&p.cutIn<0&&p.blackout>=.98&&stage?.root.active){
+            if(illustrated&&p.blackout>=.98&&stage?.root.active){
                 const blade=rain?stage.blade.pose:stage.pose
                 check(finite(blade)&&Number.isFinite(blade.tipX)&&Number.isFinite(blade.tipY),'invalid drawn pose '+tag)
                 const {cel}=blade,sequence=rendered.sweep??=[]
@@ -337,7 +318,7 @@ function observe(capture){
     cc.director.on(cc.Director.EVENT_AFTER_DRAW,draw)
 }
 
-// Strict rules for fresh guests. Migrated legacy saves are covered separately.
+// Strict rules for fresh accounts. Migrated legacy saves are covered separately.
 function verifyTurns(b,stats){
     assert.equal(b.mode,'turn')
     assert.equal(b.roundLimit,20,'fresh abyss round limit')
@@ -389,7 +370,8 @@ function verifyTurns(b,stats){
             b.cell%width-a.cell%width||number(a)-number(b))
         assert.equal(target.id,foes[0].id,'target '+tag)
         assert.equal(!!e.guard,!!target.guard)
-        assert.equal(e.kind,actor.rage===b.rageMax?'ultimate':'normal')
+        const charging=actor.id<0&&b.tide&&e.round<b.tide.firstRound
+        assert.equal(e.kind,actor.rage===b.rageMax&&!charging?'ultimate':'normal')
         actor.rage=e.kind==='ultimate'?0:Math.min(b.rageMax,actor.rage+rageAttack)
         assert.equal(e.rage,actor.rage)
         const charge=(u,n,attack)=>{
@@ -436,9 +418,7 @@ function verifyTurns(b,stats){
             assert(drawn.grips&&drawn.tips,'missed grip or weapon tip '+tag)
         }
         if(e.kind==='ultimate'&&!drawn.planted){
-            assert(drawn.portrait&&drawn.impact,'missing portrait or dark impact '+tag)
-            const count=new Set(drawn.cels).size
-            assert(count>=6&&drawn.cels.length===count,'missing or repeating animation frames '+tag)
+            assert(drawn.impact,'missing dark impact '+tag)
         }
     }
     assert.equal(stats.round,round)
@@ -457,7 +437,7 @@ function verifyTurns(b,stats){
 }
 
 async function play(browser,formation,number){
-    // No persistent profile, imported cookies or reused guest keys.
+    // No persistent profile, imported cookies or reused accounts.
     const ctx=await browser.newContext({viewport:{width:1392,height:720},hasTouch:true,isMobile:true})
     const page=await ctx.newPage(),errors=[],requests=[]
     page.setDefaultTimeout(90000)
@@ -467,7 +447,6 @@ async function play(browser,formation,number){
         if(r.method()!=='POST')return
         const endpoint=new URL(r.url()).pathname.split('/').pop()
         if(!local(r.url()))errors.push('nonlocal API '+endpoint)
-        if(endpoint==='login'&&r.postDataJSON().guestKey)errors.push('reused guest')
         requests.push(endpoint)
     })
     const tap=async name=>{
@@ -497,8 +476,7 @@ async function play(browser,formation,number){
             }
             window.rosterUI={find,scene:()=>__require('GameManager').default.getFM()?.brush}
         })
-        await page.waitForFunction(()=>rosterUI.find('loginBtn')&&__require('InkEvolution').onlineJade())
-        await tap('loginBtn')
+        await loginPage(page)
         await tap('turnHome')
         await page.waitForFunction(()=>!!rosterUI.find('huntMenu'))
         const confirmed=await page.evaluate(async formation=>{
@@ -542,7 +520,7 @@ async function play(browser,formation,number){
         assert(b.events.some(e=>e.guard),'no guard')
         assert(!requests.includes('command'))
         delete stats.rules
-        assert(stats.seen.every(e=>!e.planted),'expected full staging for a new guest')
+        assert(stats.seen.every(e=>!e.planted),'expected full staging for a new account')
         delete stats.seen
         if(out){
             assert(info.picture?.startsWith('data:image/png;base64,'))
@@ -576,7 +554,7 @@ async function main(){
         assert(name&&!art.has(name),label+' missing or duplicate art '+name)
         art.add(name)
         assert(samples.some(r=>r.normal>0&&r.grips>0&&r.tips>0),label+' missing routine')
-        assert(samples.some(r=>r.stagedHits&&r.portraits),label+' missing ultimate or portrait')
+        assert(samples.some(r=>r.stagedHits),label+' missing ultimate')
     }
     console.log('PASS',ids.size,'actors with staged ultimates,',art.size,'unique arts,',
         runs.length,'settled turn replays')

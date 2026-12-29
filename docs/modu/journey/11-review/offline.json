@@ -1,0 +1,140 @@
+{
+  "modules": [
+    "motion",
+    "field",
+    "cast",
+    "hud"
+  ],
+  "timing": {
+    "stops": 31,
+    "zero": 4,
+    "runs": [
+      {
+        "speed": 1,
+        "fps": 30,
+        "ticks": 1381,
+        "hits": 141
+      },
+      {
+        "speed": 1,
+        "fps": 60,
+        "ticks": 2761,
+        "hits": 141
+      },
+      {
+        "speed": 2,
+        "fps": 30,
+        "ticks": 691,
+        "hits": 141
+      },
+      {
+        "speed": 2,
+        "fps": 60,
+        "ticks": 1381,
+        "hits": 141
+      },
+      {
+        "speed": 4,
+        "fps": 30,
+        "ticks": 346,
+        "hits": 141
+      },
+      {
+        "speed": 4,
+        "fps": 60,
+        "ticks": 691,
+        "hits": 141
+      }
+    ],
+    "keys": 133,
+    "end": 46010
+  },
+  "hooks": {
+    "calls": [
+      "field.background",
+      "cast.background",
+      "motion.pose",
+      "motion.sprite",
+      "motion.foreground",
+      "field.foreground",
+      "cast.foreground",
+      "hud.hud"
+    ],
+    "paints": 268
+  },
+  "double": [
+    [
+      10034,
+      21,
+      13450,
+      15250,
+      10034
+    ],
+    [
+      -10034,
+      21,
+      15250,
+      17050,
+      -10034
+    ]
+  ],
+  "frames": [
+    {
+      "name": "offline-10001",
+      "ms": 20135,
+      "actor": 10001,
+      "action": 24,
+      "scale": 1.029754483386436,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "offline-10002",
+      "ms": 10475,
+      "actor": 10002,
+      "action": 17,
+      "scale": 1.029754483386436,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "offline-10034",
+      "ms": 24335,
+      "actor": 10034,
+      "action": 28,
+      "scale": 1.022315862539827,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "offline-10038",
+      "ms": 21185,
+      "actor": -10038,
+      "action": 25,
+      "scale": 1.022315862539827,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    },
+    {
+      "name": "offline-awake",
+      "ms": 14840,
+      "actor": 10034,
+      "action": 21,
+      "scale": 1.04154109961541,
+      "width": 1320,
+      "overflow": false,
+      "controls": true
+    }
+  ],
+  "lifecycle": {
+    "cached": true,
+    "restored": true,
+    "released": true,
+    "error": ""
+  },
+  "requests": 0
+}

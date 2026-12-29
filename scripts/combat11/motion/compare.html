@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨渡 · 一剑一锤</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6eacf;background:radial-gradient(ellipse at top,#173038,#07131a 70%);min-height:100vh;font:16px "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1392px;margin:auto;padding:4.5vh 3%}header,nav,section,footer,.track{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}header{border-bottom:1px solid #987f504f;padding-bottom:18px}h1{margin:0;font:700 clamp(26px,3vw,42px) "Kaiti SC",STKaiti,serif;letter-spacing:.12em}small{letter-spacing:.09em;color:#c8aa71;font-size:15px}strong{color:#ffdf9b}
+nav{margin:21px 0 16px;gap:6px}button,select{cursor:pointer;color:#d3e0dc;font:inherit;border:1px solid #4970778c;background:#10262e;padding:8px 15px;border-radius:4px}button:hover{background:#23434a}button:focus-visible{outline:2px solid #ffd186}
+button[aria-pressed=true],#play{background:#ebce91;color:#122024;border-color:#ffde99;font-weight:600}article{display:grid;grid-template-columns:1fr 1fr;gap:10px}figure{margin:0;position:relative;min-width:0;border:1px solid #b5a27061;overflow:hidden;border-radius:6px}
+figcaption{position:absolute;top:0;left:0;padding:10px 18px;color:#ffe8b0;letter-spacing:.1em;background:linear-gradient(106deg,#07131ad4 80%,transparent);padding-right:32px}canvas{display:block;width:100%;height:auto}
+.track{margin:14px 0}input{accent-color:#e6c379;flex:1;min-width:70px}#time{font-variant-numeric:tabular-nums;color:#a9c8c6}#hits{display:flex;flex-wrap:wrap;gap:4px}#hits button{padding:5px 9px;color:#81e3cf;font-size:14px}#hits button.active{border-color:#81e3cf;background:#183e42}section{gap:7px}footer{margin-top:20px;border-top:1px solid #34474b;padding-top:18px;color:#a0b7b9;font-size:14px;line-height:1.6}
+@media(max-width:780px) and (orientation:portrait){article{grid-template-columns:1fr}main{padding:14px 3%}nav{margin:9px 0}small,body{font-size:13px}button,select{padding:6px 9px}header{padding-bottom:8px}header,.track{gap:5px}.track{margin:10px 0}figcaption{padding:5px 20px 5px 8px}}
+</style>
+<main>
+<header><h1>墨渡 · 一剑一锤</h1><small>MR8　江听澜 对 楚惊雷　／　3 号位　／　敌方先手</small></header>
+<nav id="moves" aria-label="选择片段"></nav>
+<article><figure><canvas id="movie" width="1240" height="720"></canvas><figcaption>原版纸片</figcaption></figure>
+<figure><canvas id="new" width="1240" height="720"></canvas><figcaption>新动作</figcaption></figure></article>
+<div class="track"><strong id="seq"></strong><input id="seek" type="range" min="0" value="0" aria-label="战报时间"><span id="time"></span></div>
+<section><button id="play">准备中</button><button id="back">前一帧</button><button id="forward">后一帧</button>
+<select id="speed" aria-label="播放速度"><option value=".25">¼ ×</option><option value=".5">½ ×</option><option value="1">1 ×</option><option value="2">2 ×</option><option value="4">4 ×</option></select>
+<select id="fps" aria-label="帧率"><option value="30">30 fps</option><option value="60">60 fps</option></select><span id="hits"></span></section>
+<footer><span id="status">正在解码纸片…</span><span>同一战报，取景只保留动作主体。点段数可定位接触帧。</span></footer>
+</main>
+<script>/*PLAYER*/</script></html>

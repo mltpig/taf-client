@@ -51,7 +51,7 @@ export default class MainScene extends GameView {
     start() {
         this.node.on("open-brush", () => this.openBook("home"), this)
         this.addMaskUse()
-        this.chat = new WorldChat(this.node)
+        this.chat = new WorldChat(this.node,unread=>this.getNode("moreRed").active=unread)
         this.arrangeStage()
         this.dockMenu()
         this.scheduleOnce(this.dockMenu,0)
@@ -62,6 +62,7 @@ export default class MainScene extends GameView {
     onDestroy() {
         this.node.off(cc.Node.EventType.SIZE_CHANGED, this.dockMenu, this)
         if (this.chat) this.chat.stop()
+        this.atlas?.dispose()
         super.onDestroy()
     }   
     
@@ -79,17 +80,16 @@ export default class MainScene extends GameView {
         plaque(sheet,0,0,800,416,"paper").setSiblingIndex(0)
         text(sheet,uiCopy.FerryMap.more,-190,138,330,39,ink,true,true)
         glyph(button(sheet,"closeMenu",330,138,88,86,()=>this.moreMenu.active=false),"close",0,0,36,ink)
-        const entries=["exchangeBtn","rankBtn","ruleBtn","setBtn"]
+        const entries=["ruleBtn","setBtn"]
         entries.forEach((id,i)=>{
-            const n=this.getNode(id),locked=PlayerManager.isOutLine&&id==="rankBtn"
+            const n=this.getNode(id)
             const title=n.getComponentInChildren(cc.Label).string
             n.children.forEach(child=>child.active=false)
-            n.setPosition(i%2?185:-185,i<2?20:-112)
+            n.setPosition(i%2?185:-185,-112)
             n.setContentSize(350,112)
-            surface(n,0,0,350,112,theme.white,14,theme.line)
-            glyph(n,["swap","trophy","info","tune"][i],-118,0,38,theme.jade)
-            text(n,title,29,locked?17:0,210,28,ink,true,true)
-            if(locked)text(n,uiCopy.MainScene.arrangeStage,29,-20,210,22,theme.muted,false,true)
+            surface(n,0,0,350,112,theme.panel,14,theme.line)
+            glyph(n,["info","tune"][i],-118,0,38,theme.jade)
+            text(n,title,29,0,210,28,ink,true,true)
         })
     }
 

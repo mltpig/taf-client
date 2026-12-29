@@ -9,9 +9,9 @@ import {guardsFront,openFormation,loadFormation} from "./HuntFormation"
 import BrushReport from "./BrushReport"
 import BrushScene from "./BrushScene"
 import { WAVES, best, books, trials } from "./BrushTypes"
-import { box, button, picture, plaque, text } from "./BrushUi"
+import { box, button, gradeInk, picture, plaque, surface, text, theme } from "./BrushUi"
 
-const ivory="#FFF0CB", gold="#F4D48D", ink="#182640", red="#962E27",pine="#1B534B"
+const {white:ivory,gold,ink,coral:red,jade:pine}=theme
 const num="一二三四五六七八九"
 
 export function key(p:cc.Node,id:string,title:string,x:number,y:number,w:number,h:number,act:()=>void,hot=false) {
@@ -56,7 +56,7 @@ export default class BrushSheets {
             const y=loose?298:269
             const w=Math.max(420,Math.min(876,title.length*60+216))
             if(loose)picture(p,"moonAction",0,y,w,98)
-            text(p,title,0,y,w*.65,43,loose?ivory:red,true)
+            text(p,title,0,y,w*.65,43,loose?ivory:gold,true)
         }
         if(subtitle)text(p,subtitle,0,loose?236:199,1090,27,loose?gold:pine,true)
         if(layout==="risk"&&this.s.wave<WAVES){
@@ -79,7 +79,7 @@ export default class BrushSheets {
             this.s.pickRisk(chase)
             this.resume()
         })
-        plaque(n,0,0,n.width,n.height,"paper")
+        surface(n,0,0,n.width,n.height,theme.panel,14,theme.line)
         return n
     }
     private describe(n:cc.Node,name:string,who:string,title:string,hint:string,desc:string[],label:string,icon:"shield"|"boss"){
@@ -106,7 +106,7 @@ export default class BrushSheets {
             const x=(i-(tables.progression.life-1)/2)*57
             const lamp=glyph(dock,"heart",x,40,51,red)
             if(i>=s.life)lamp.opacity=i===s.life?132:48
-            if(i===s.life)glyph(dock,"plus",x,41,36,"#A52111")
+            if(i===s.life)glyph(dock,"plus",x,41,36,ivory)
         }
         if(full)glyph(dock,"shield",201,40,56,ink)
         this.describe(dock,uiCopy.BrushSheets.risk6,uiCopy.BrushSheets.risk7,action,full?s.shield?uiCopy.BrushSheets.risk8:uiCopy.BrushSheets.risk9:s.life+" / "+tables.progression.life+"   →   "+(s.life+1)+" / "+tables.progression.life,
@@ -149,7 +149,7 @@ export default class BrushSheets {
             const combos=v.fused({...v.study,[k.id]:level+1}).filter(f=>!v.fusions.includes(f))
             const next=tables.martial.fusions.find(f=>f.needs.includes(k.id)&&f.needs.some(id=>id!==k.id&&!v.study[id]))
             const other=next&&tables.martial.skills.find(a=>a.id!==k.id&&next.needs.includes(a.id))
-            plaque(card,0,0,card.width,card.height,"paper")
+            surface(card,0,0,card.width,card.height,theme.panel,14,theme.line)
             const w=card.width-46
             glyph(card,symbols[k.id]||"burst",0,175,46,red)
             text(card,move.mode==="echo"?c.shadow:formatCopy(c.level,k.name,level+1),0,130,w-55,26,pine,true)
@@ -183,7 +183,7 @@ export default class BrushSheets {
                 text(page,formatCopy(c.drop,v.loot.length,v.dust),left,131,506,28,pine,true)
                 v.loot.forEach((x,i)=>{
                     const detail=x.sub.map((a,b)=>j.stats[a].name+"+"+x.roll[b]+"%").join(" ")
-                    text(page,awardName({item:x,dust:0})+"　"+detail,left,78-i*48,520,25,j.grades[x.grade].color,true)
+                    text(page,awardName({item:x,dust:0})+"　"+detail,left,78-i*48,520,25,gradeInk(j.grades[x.grade].color),true)
                 })
                 if(review.extra){
                     text(page,formatCopy(deferred?copy.reserved:copy.supplement,awardName(review.extra)),left,11,530,27,red,true).node.name="huntSupplement"
@@ -205,14 +205,24 @@ export default class BrushSheets {
             if(!rows.length&&review.extra?.item)text(page,deferred?copy.ready:formatCopy(canFit?copy.prompt:copy.equipHint,j.thresholds[1]),right,62,510,24,ink,true)
             if(rows.length>2)text(page,formatCopy(copy.total,rows.reduce((n,v)=>n+v.hits,0),turnImpact(battle).chase),right,-17,524,24,ink,true)
             const changes=[review.formationChanged&&copy.team,review.gearChanged&&copy.gear,review.rulesChanged&&copy.rules].filter(Boolean)
-            if(review.previousMs)text(page,changes.length?formatCopy(copy.changed,changes.join("、")):copy.unchanged,0,-76,1065,24,ink).node.name="huntChanges"
+            const change=review.previousMs?(changes.length?formatCopy(copy.changed,changes.join("、")):copy.unchanged):""
+            if(battle.tide){
+                const last=(key:string)=>battle.events.filter(e=>e.tide?.stage===key).pop()
+                const hit=last("break"),brace=last("brace"),surge=last("surge")
+                const note=hit?formatCopy(c.tideSummary,hit.round,hit.tide.pct):
+                    brace?formatCopy(c.tideShelter,brace.round,brace.tide.pct):
+                    win&&!surge?c.tideRush:!battle.tide.path?c.tideNoPath:surge?c.tideMiss:c.tideWaiting
+                text(page,note,change?-257:0,-76,522,24,pine,true).node.name="huntTideSummary"
+            }
+            if(change)text(page,change,battle.tide?267:0,-76,battle.tide?516:1065,24,ink).node.name="huntChanges"
         }else if(win&&v.saved){
             text(page,formatCopy(c.drop,v.loot.length,v.dust),0,123,819,33,pine,true)
             const width=Math.min(328,1030/v.loot.length)
             v.loot.forEach((x,i)=>{
                 const at=(i-(v.loot.length-1)/2)*width,g=j.grades[x.grade]
-                glyph(page,"drop",at,46,68,g.color)
-                text(page,g.name+" · "+j.sets[x.set].name+" · "+j.slots[x.slot],at,-21,width-18,30,g.color,true)
+                const color=gradeInk(g.color)
+                glyph(page,"drop",at,46,68,color)
+                text(page,g.name+" · "+j.sets[x.set].name+" · "+j.slots[x.slot],at,-21,width-18,30,color,true)
                 text(page,x.sub.map((a,b)=>j.stats[a].name+"+"+x.roll[b]+"%").join(" "),at,-69,width-12,23,ink)
             })
         }else{

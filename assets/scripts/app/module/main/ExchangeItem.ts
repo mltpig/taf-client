@@ -5,7 +5,7 @@ import PlayerManager from "../../manager/PlayerManager";
 import Contants from "../../other/Contants";
 import GameUtils from "../../other/GameUtils";
 import { DS } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { towerIcon } from "../../other/Paths";
 import { portraitChoice, lettering, cream, rust } from "./PaperMenu"
 
 const {ccclass, property} = cc._decorator;
@@ -46,7 +46,7 @@ export default class ExchangeItem extends ListItem {
         } else {
             this.isMax = false
         }
-        DisUtils.replaceSprite(PATHS.hero + "/" + data.res, this.headIcon)
+        DisUtils.replaceSprite(towerIcon(data), this.headIcon)
         this.callback = callback
 
         this.headIcon.opacity=this.isMax?117:255

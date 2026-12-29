@@ -1,5 +1,5 @@
 import InkTheatre from "./InkTheatre"
-import { raiseHand } from "./InkRelease"
+import { raiseHand, windHand } from "./InkRelease"
 import { nativeSkill } from "./hero/NativeArts"
 import PlayerManager from "../manager/PlayerManager";
 import BloodItem from "../module/pve/BloodItem";
@@ -395,6 +395,7 @@ export default class ActorBase extends UnitBase {
             }
 
             const aim=target instanceof ActorBase ? target.node : target
+            if(this.campType===CAMPTYPE.hero)windHand(this.node,def.actTime/1000)
             InkTheatre.prepare(this.fm.ink,+def.id,this,aim,def.actTime/1000)
             this.setAsynData({
                 type: ASYNTYPE.skill,

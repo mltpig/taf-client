@@ -11,7 +11,7 @@ import { COMMONLOGICTYPE, SELECTBTNBIGTYPE, SELECTBTNTYPE } from "../../other/En
 import Events from "../../other/Events";
 import GameUtils from "../../other/GameUtils";
 import { DS, mergeArray } from "../../other/Global";
-import { PATHS } from "../../other/Paths";
+import { towerIcon } from "../../other/Paths";
 import GameView from "../GameView";
 import AttrItem from "./AttrItem";
 import { ink, lettering, muted, paperButton, paperDialog, paperTab, rewardIcons, rust } from "./PaperMenu"
@@ -114,7 +114,7 @@ export default class BookHeroDetail extends GameView {
         this.patchTxt.node.active = !this.lock
         this.expTxt.node.active = !this.lock
 
-        DisUtils.replaceSprite(PATHS.hero + "/" + this.heroData.res, this.heroIcon)
+        DisUtils.replaceSprite(towerIcon(this.heroData), this.heroIcon)
 
         this.nameTxt.string = this.heroData.name
         this.desTxt.string = heroStory(+this.heroData.id,this.heroData.des).replace(/<color=#[\da-f]+>/gi,"<color="+rust+">")

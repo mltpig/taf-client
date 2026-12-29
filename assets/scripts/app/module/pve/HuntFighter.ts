@@ -8,7 +8,9 @@ import {motion,homePoint,approachRatio,accents} from "./HuntMotion"
 import {PaperActor} from "./HuntPaper"
 import {impulse} from "./HuntPainting"
 import {ease} from "./HuntInk"
-import {drawMeter} from "./TurnMarks"
+import {drawShadow,drawFocus,drawVitals,drawMeter} from "./TurnMarks"
+import MediumStage,{mediumPose} from "./MediumStage"
+import {swordPose,defendPose} from "./SwordMotion"
 
 // Lift at each contact follows the actual number of blows in the report.
 // A crest carries the victim up, a dive pins it down, a drumbeat bounces
@@ -28,7 +30,7 @@ export default class HuntFighter {
     readonly height:number
     readonly foot=cc.v2()
     private readonly scale:number
-    private readonly paper:PaperActor
+    readonly paper:PaperActor
     readonly echo:PaperActor
     // The report always addresses the boss as -1. Only visuals use its film id.
     readonly artId:number
@@ -40,6 +42,7 @@ export default class HuntFighter {
     private knock=0
     alternate=false
     clip=""
+    launch:cc.Vec2
     illustrated=false
     soloRain=false
     private response=0
@@ -49,6 +52,13 @@ export default class HuntFighter {
     private readonly gauge:cc.Graphics
     private readonly tally:cc.Label
     private facing:number
+    private victim:HuntFighter
+    private broken=-Infinity
+    sword:ReturnType<typeof swordPose>
+    get face(){return this.facing}
+    get medium(){return this.paper.medium}
+    get friendly(){return this.unit.id>0}
+    get blade(){return this.artId===10001&&this.paper.sword}
     private planted=false
     private stepX=0
     private stepY=0
@@ -79,20 +89,21 @@ export default class HuntFighter {
 
     constructor(private canvas:cc.Node,readonly unit:BattleUnit,readonly hero:HeroActor,private max:number,private meterMax?:number){
         const id=unit.id,art=tables.stage[0]
-        this.artId=hero?id:-tables.enemies.find(e=>e.skin===unit.skin).id
+        this.artId=id>0?id:-tables.enemies.find(e=>e.skin===unit.skin).id
         this.style=tables.styles.find(row=>row.id===this.artId)
-        this.facing=hero?1:-1
+        this.facing=id>0?1:-1
         this.hp=unit.hp
         this.rage=unit.rage
         this.meter=unit.meter??0
-        if(hero){
-            this.node=hero.node
+        if(id>0){
+            // Mediums have no tower AI. They use the same painted child
+            // and foot anchor, in a lightweight combat-only parent.
+            this.node=hero?.node||box(canvas,"paper"+id,0,0,1,1)
             this.scale=art.heroScale/100
-            // Reserve a third gauge below each occupied row, without moving
-            // the registered foot of a cast or changing the shared board.
-            this.height=art.heroHeight*(meterMax ? .92 : 1)
-            hero.bloodItem.active=false
-            const number=hero.node.getChildByName("heroIde")
+            const lane=Math.floor(unit.cell/tables.board[0].columns.length)
+            this.height=art.heroHeight*(.89+lane*.06)
+            if(hero)hero.bloodItem.active=false
+            const number=this.node.getChildByName("heroIde")
             if(number)number.active=false
         }else{
             this.scale=1
@@ -101,41 +112,23 @@ export default class HuntFighter {
             this.node=box(canvas,"paper"+id,0,0,1,1)
         }
         this.paper=new PaperActor(this.node,this.artId,this.height/this.scale)
-        if(hero&&unit.echo){
+        if(id>0&&unit.echo){
             // Reuse this hero's exact film, including its grip and blade pins.
             // A second drawing never owns a seat, health bar or turn.
             this.echo=new PaperActor(canvas,id,this.height)
             this.echo.node.name="inkDouble"+id
             this.echo.node.color=cc.color(52,126,130)
         }
-        const r=this.height*.4
+        const r=this.height*(this.friendly?.34:.4)
         const pad=this.shadow=box(canvas,"foot"+id,0,0,2*r,2*r)
         pad.zIndex=UI_ZORDER.hitDownZoder-2
-        pad.scaleY=.27
-        const g=pad.addComponent(cc.Graphics)
-        g.fillColor=hero?cc.color(16,55,52,68):cc.color(62,22,22,73)
-        g.circle(0,0,r)
-        g.fill()
+        drawShadow(pad.addComponent(cc.Graphics),r)
         const ring=this.ready=box(pad,"focus",0,0,2*r,2*r)
-        const gold=ring.addComponent(cc.Graphics)
-        gold.strokeColor=cc.color(255,223,112)
-        gold.lineWidth=5
-        gold.circle(0,0,r)
-        gold.stroke()
-        for(let i=0;i<4;i++){
-            gold.arc(0,0,r*1.13,i*Math.PI/2+.15,(i+1)*Math.PI/2-.1,true)
-            gold.stroke()
-        }
-        const n=box(canvas,"vitals"+id,0,0,id===-1?108:78,16)
+        drawFocus(ring.addComponent(cc.Graphics),r,this.friendly)
+        const n=box(canvas,"vitals"+id,0,0,id===-1?126:82,16)
         n.zIndex=UI_ZORDER.heroZoder+1
         this.gauge=n.addComponent(cc.Graphics)
-        if(unit.guard&&meterMax){
-            const tag=text(n,uiCopy.Duel.guardMark,n.width/2+12,0,22,18,"#FFE08B",true)
-            const edge=tag.node.addComponent(cc.LabelOutline)
-            edge.width=2
-            edge.color=cc.color(48,32,25)
-        }
-        const counter=this.tally=text(canvas,"",0,0,meterMax?270:144,24,hero?"#FFA384":"#FFF0BF",true)
+        const counter=this.tally=text(canvas,"",0,0,meterMax?270:144,30,this.friendly?"#FFA384":"#FFF0BF",true)
         counter.node.zIndex=UI_ZORDER.flyZoder
         const outline=counter.node.addComponent(cc.LabelOutline)
         outline.width=3
@@ -172,6 +165,19 @@ export default class HuntFighter {
         return this.hp+Math.max(0,this.trail-this.hp)*(1-u)*(1-u)
     }
 
+    settle(state:BattleAction["frame"]["after"][number],e:BattleAction){
+        if(state.hp<this.hp){
+            if(!state.hp)this.fallAt=e.end
+            this.contact=e.end
+            this.lastHit=e.end
+        }
+        this.hp=state.hp
+        this.rage=state.rage
+        this.shield=state.shield
+        if(state.meter!=null)this.meter=state.meter
+        this.bars()
+    }
+
     charge(after:number,triggered:boolean){
         const p=this.unit.passive
         if(after==null||!p||!this.meterMax)return ""
@@ -183,31 +189,11 @@ export default class HuntFighter {
     }
 
     private bars(remaining=this.hp){
-        const g=this.gauge,w=g.node.width,x=-w/2
+        const g=this.gauge,w=g.node.width,maxHp=this.unit.hp
         g.clear()
         g.node.active=this.hp>0
         if(!this.hp)return
-        g.fillColor=cc.color(24,29,32,242)
-        g.roundRect(x-2,-8,w+4,16,4)
-        g.fill()
-        if(remaining>this.hp){
-            g.fillColor=cc.color(251,211,131)
-            g.rect(x,-1,w*remaining/this.unit.hp,7)
-            g.fill()
-        }
-        g.fillColor=this.hero?cc.color(66,226,180):cc.color(241,74,55)
-        g.rect(x,-1,w*this.hp/this.unit.hp,7)
-        g.fill()
-        if(this.shield){
-            g.fillColor=cc.color(255,226,146)
-            g.rect(x,4,w*Math.min(1,this.shield/this.unit.hp),3)
-            g.fill()
-        }
-        if(this.rage){
-            g.fillColor=this.rage===this.max?cc.color(255,236,122):cc.color(251,164,48)
-            g.rect(x,-6,w*this.rage/this.max,4)
-            g.fill()
-        }
+        drawVitals(g,w,this.friendly,this.unit,this.medium,this.hp/maxHp,remaining/maxHp,this.shield/maxHp,this.rage/this.max)
         const p=this.unit.passive
         if(p&&this.meterMax)drawMeter(g,p.effect,this.meter,this.meterMax,p.gain,w,-14)
     }
@@ -241,10 +227,13 @@ export default class HuntFighter {
     dispose(){
         this.paper.dispose()
         this.echo?.dispose()
+        if(!this.hero&&cc.isValid(this.node,true))this.node.destroy()
         for(const n of [this.shadow,this.gauge.node,this.tally.node])if(cc.isValid(n,true))n.destroy()
     }
 
     begin(e:BattleAction,target:HuntFighter,planted=false){
+        this.victim=target
+        this.launch=null
         this.planted=planted
         this.action=e
         // Mirrored hits are interleaved in the log. The posture and early
@@ -254,12 +243,13 @@ export default class HuntFighter {
         const art=tables.stage[0],style=this.style
         const major=e.kind==="ultimate"
         this.clip=major?style.finisher:style.routine[this.count%style.routine.length]
-        this.illustrated=!planted&&major&&e.hits.every(h=>h.target===target.unit.id)
+        this.illustrated=!this.medium&&!planted&&major&&e.hits.every(h=>h.target===target.unit.id)
         this.soloRain=this.illustrated&&this.clip==="shenRain"
         this.alternate=!major&&(this.clip.endsWith("Return")||["returnCut","shenWheel","lordTurn","thunderRam"].includes(this.clip)||this.unit.ranged&&this.count%2===1)
         if(!major)this.count++
         this.rage=e.rage
         this.bars()
+        if(this.medium)return
         // The new strips open and close on the standing pose. Only Shen
         // still hands off midway through her separate sword wind-up.
         if(this.illustrated){
@@ -272,7 +262,10 @@ export default class HuntFighter {
         const gap=Math.max(this.height,target.height)*art.spacingPct/100
         this.approach=(planted?7:this.unit.ranged?art.rangedStep:art.meleeStep)*style.stepPct/100
         const dx=target.foot.x-this.foot.x,dy=target.foot.y-this.foot.y
+        const contact=this.hero&&!major&&!planted?
+            this.paper.contact(this.clip,this.height,this.approach,this.style.risePct):null
         if(this.unit.ranged){
+            if(contact)this.launch=cc.v2(this.foot.x+this.facing*contact.x,this.foot.y+contact.y)
             if(!planted){
                 if(this.clip==="cinderDive")this.approach*=3.1
                 if(this.clip==="floodRush")this.approach*=2.2
@@ -284,7 +277,9 @@ export default class HuntFighter {
             this.stepX=solo?this.facing*Math.max(0,Math.abs(dx)-gap*3.8):0
             this.stepY=solo?dy*.68:0
         }else{
-            this.stepX=dx-this.facing*(gap+this.approach)
+            // Retain the shield's extra width when facing a larger boss.
+            const shield=Math.max(0,target.height-this.height)*art.spacingPct/100
+            this.stepX=dx-this.facing*(contact?contact.x+shield:gap+this.approach)
             const ceiling=tables.abyss.enemy[1]+tables.board[0].lanes[0]+art.heroHeight
             // The overhead axe rises above the shoulders. Plant that
             // strike on the middle bank even when hitting the upper lane.
@@ -308,7 +303,7 @@ export default class HuntFighter {
             this.total=this.strikes=0
             if(this.meterMax)this.tally.node.color=e.immune?cc.color(205,189,255):e.dodge?cc.color(143,255,233):
                 e.crit?cc.color(255,153,82):e.block?cc.color(255,218,131):
-                this.hero?cc.color(255,163,132):cc.color(255,240,191)
+                this.friendly?cc.color(255,163,132):cc.color(255,240,191)
             this.knock=source&&Math.sign(this.foot.x-source.foot.x)||-this.facing
             // An older report can include several recipients in one action.
             for(const h of e.hits)if(h.target===this.unit.id)this.finalAt=h.at
@@ -320,6 +315,7 @@ export default class HuntFighter {
         this.total+=hit.damage
         this.trail=this.remaining(hit.at)
         this.lastHit=hit.at
+        if(hit.absorbed&&this.shield===hit.absorbed)this.broken=hit.at
         this.shield=Math.max(0,this.shield-(hit.absorbed||0))
         this.hp=hit.hp
         this.rage=hit.rage
@@ -374,10 +370,14 @@ export default class HuntFighter {
         if(!label.active)return
         const u=elapsed/duration
         const rise=final?18*u*u:0
-        const head=this.foot.y+this.height+12+rise
+        const head=this.foot.y+this.height+50+rise
         const margin=!lag?blackout:0
         const top=Math.min(223,head)
-        label.setPosition(this.foot.x-this.facing*(22+37*margin),top+(head+15-top)*margin)
+        if(this.friendly&&!blackout){
+            const dx=this.foot.x<tables.abyss.enemy[0]-370?49:-49
+            label.setPosition(this.foot.x+dx,this.foot.y+this.height*.53+rise)
+        }
+        else label.setPosition(this.foot.x-this.facing*(22+37*margin),top+(head+15-top)*margin)
         const visibility=this.source?.end>now?1:1-blackout
         label.opacity=Math.round(255*Math.min(1,(duration-elapsed)/135)*visibility)
         const pop=Math.max(0,1-elapsed/100)
@@ -385,7 +385,7 @@ export default class HuntFighter {
         if(this.meterMax&&this.tally.string.length>10)label.scale*=.83
     }
 
-    paint(now:number,focus=0,subject=false,compact=true,blackout=0,decision=0){
+    paint(now:number,focus=0,subject=false,compact=true,blackout=0,decision=0,fields?:MediumStage){
         if(!this.hp||now>=this.action?.end)this.action=undefined
         const e=this.action,art=tables.stage[0],age=now-this.contact
         const brace=!e&&!this.miss&&this.hp&&this.incoming>now?Math.max(0,1-(this.incoming-now)/art.holdMs):0
@@ -393,10 +393,20 @@ export default class HuntFighter {
         const dead=Math.max(0,Math.min(1,(now-this.fallAt)/art.fallMs))
         const holding=e&&this.illustrated
         const stagger=holding||this.source?.immune||this.source?.dodge?0:Math.max(0,1-age/art.hurtMs)
-        const frame=e&&!holding&&motion(this.pose,now,this.unit.ranged,this.clip,!this.planted)
+        const poseTime=e&&this.hero&&!this.planted&&!this.unit.ranged&&e.kind==="normal"&&e.hits.length?
+            this.paper.strikeTime(now,e.hits[0].at):now
+        this.sword=this.blade&&e&&!this.planted?
+            swordPose(this.paper,this,this.victim,this.facing,e,poseTime,this.clip,false):null
+        const frame=e&&!holding&&!this.medium&&!this.sword&&motion(this.pose,poseTime,this.unit.ranged,this.clip,!this.planted)
+        if(frame&&e.kind==="normal")this.paper.alignNormal(frame)
         const major=e?.kind==="ultimate"
         const idle=(now/art.breathMs+Math.abs(this.artId)*.317)%1
-        if(!this.hp)this.sample("fall",dead)
+        if(this.medium){
+            const state=fields?.pose(this.unit.id,now)||{}
+            mediumPose(this.paper,state,e,now,!this.hp,dead,stagger,idle)
+            if(this.echo)mediumPose(this.echo,state,e,now,!this.hp,dead,stagger,idle)
+        }else if(!this.hp)this.sample("fall",dead)
+        else if(this.sword)this.sample(this.sword.clip,this.sword.progress)
         else if(frame?.interrupted&&frame.phase===2&&this.clip==="shenRain"&&frame.progress<.34){
             // Finish a lethal thrust in its actual pose, never the fourth cut.
             this.sample("shenRain1",(this.beats.length-1)/3)
@@ -404,13 +414,17 @@ export default class HuntFighter {
         else if(stagger&&!frame)this.sample("flinch",1-stagger)
         else if(!holding)this.sample("breath",idle)
 
-        const u=frame&&!this.planted?approachRatio(frame):0
+        const stance=this.sword||(this.artId===10002&&!e&&this.hp&&subject&&
+            defendPose(this.paper,this,this.unit.id,this.facing,this.expected,now,this.broken))
+        const u=this.sword?this.sword.advance:frame&&!this.planted?approachRatio(frame):0
         const push=frame?frame.travel*this.approach:0
         // Set the guard on the paper's local foot. The actual seat never moves.
         this.paper.node.opacity=255
         this.paper.node.x=-this.facing*brace*3/this.scale
         this.paper.node.angle=-this.facing*brace*(this.deity?.guard||4)
-        this.paper.node.scaleY=this.paper.zoom*(1-.035*brace)
+        const painted=this.paper.illustrated
+        const compression=painted?1:1-.035*brace
+        this.paper.node.scaleY=this.paper.zoom*compression
         const pressure=this.source?.block ? .32 : this.source?.crit ? 1.45 : 1
         const recoil=pressure*this.force*(this.deity?.recoil||1)*(stagger>.8?.6+2*(1-stagger):stagger*stagger/.64)
         const t=this.emphasis&&!holding?Math.min(1,age/art.shakeMs):1
@@ -420,7 +434,7 @@ export default class HuntFighter {
         const shake=side*Math.sin(2*Math.PI*t)*(1-t)*art.shake*this.force*.65
         // Pull the three lanes into view above the manual command sheet.
         // Only painted coordinates change. Moves still use the server cells.
-        const gather=this.hero?decision:0
+        const gather=this.friendly?decision:0
         const [top,middle]=tables.board[0].lanes
         const north=tables.abyss.enemy[1]+top
         // Stagger adjacent lanes so the upper health bar clears the next face.
@@ -435,20 +449,24 @@ export default class HuntFighter {
         // and ground painting keep aiming at the original occupied seat.
         const incoming=subject&&this.expected?.dodge?this.expected:undefined
         const dodge=incoming?ease((now-this.incoming+128)/128)*ease((incoming.hits[incoming.hits.length-1].at+178-now)/178):0
-        const x=this.foot.x+this.stepX*u+this.facing*(push-50*dodge)+side*drive+this.knock*dead*1.5*art.recoil+shake+staggerX
-        const ground=this.foot.y+this.stepY*u+(north-this.foot.y)*.45*gather
+        const x=stance?stance.x:this.foot.x+this.stepX*u+this.facing*(push-50*dodge)+side*drive+this.knock*dead*1.5*art.recoil+shake+staggerX
+        const ground=stance?stance.y:this.foot.y+this.stepY*u+(north-this.foot.y)*.45*gather
         const acting=this.planted?.38:1
-        const scale=(1+((frame?.zoom||1)-1)*acting)*(1-dead*.2)*(1-.37*gather)
+        // An illustrated collapse has its own weight transfer and landing.
+        // Keep recoil, knockback and the fade independent of body proportions.
+        const tumble=painted?0:dead
+        const scale=stance?1:(1+((frame?.zoom||1)-1)*acting)*(1-tumble*.2)*(1-.37*gather)
         const jump=this.unit.ranged||this.clip==="lordBreak"||this.clip==="thunderStamp"?0:
             this.clip==="thunderRam"?.16:major?1.24:.74
         const arc=art.leap*4*u*(1-u)*jump
         const heave=beat===0?8:beat===1?22:beat===2?-9:beat===3?4:this.response
-        const lift=(frame?.lift||0)*this.style.risePct/100*acting+arc+(force?body*force[1]:heave*recoil)+14*dodge
-        const angle=this.facing*(frame?.tilt||0)*acting-side*(force?snap*force[2]:recoil*7)-this.knock*dead*32
+        const lift=stance?0:(frame?.lift||0)*this.style.risePct/100*acting+arc+(force?body*force[1]:heave*recoil)+14*dodge
+        const angle=stance||(!this.hp&&painted)?0:
+            this.facing*(frame?.tilt||0)*acting-side*(force?snap*force[2]:recoil*7)-this.knock*tumble*32
         const radians=angle*Math.PI/180,radius=this.height*.5*scale
-        this.node.setPosition(x-Math.sin(radians)*radius,ground+Math.cos(radians)*radius+lift-dead*18)
+        this.node.setPosition(x-Math.sin(radians)*radius,ground+Math.cos(radians)*radius+lift-tumble*18)
         this.node.scale=scale*this.scale
-        if(force&&age>=0&&age<112){
+        if(!painted&&force&&age>=0&&age<112){
             // Compress along the blow, rebound past the resting shape, then
             // hand the motion back to the regular flinch on the same foot.
             const mass=Math.min(1,Math.hypot(force[0],force[1])/27)
@@ -470,20 +488,19 @@ export default class HuntFighter {
         if(this.node.zIndex!==depth)this.node.zIndex=depth
         if(this.echo){
             const n=this.echo.node
-            n.setPosition(x-this.height*(.46+.11*u)-this.facing*brace*3,ground+lift-dead*18+this.height*(.15+.09*u)*(1-.37*gather))
-            n.setScale(this.echo.zoom*scale,this.echo.zoom*scale*(1-.035*brace))
+            n.setPosition(x-this.height*(.46+.11*u)-this.facing*brace*3,ground+lift-tumble*18+this.height*(.15+.09*u)*(1-.37*gather))
+            n.setScale(this.echo.zoom*scale,this.echo.zoom*scale*compression)
             n.angle=angle+this.paper.node.angle
             n.opacity=Math.round(opacity*(e?200*veil:165*(1-blackout)))
             if(n.zIndex!==depth-1)n.zIndex=depth-1
         }
         this.shadow.setPosition(x-shake,ground)
         this.shadow.active=blackout<1
-        this.shadow.scaleX=1-Math.max(0,lift)/this.height
-        this.ready.active=!compact&&this.hp>0&&(!!e||this.rage===this.max&&focus<.1)
-        this.ready.opacity=major||this.rage===this.max?255:164
-        // Fade the bar during the crossing and settle it beneath the
-        // new footprint. A bar at the empty seat can cover a neighbour.
-        this.gauge.node.setPosition(x-shake,ground-6)
+        this.shadow.scale=1-.5*Math.min(1,Math.max(0,lift)/this.height)
+        this.ready.active=!!e&&this.hp>0
+        this.ready.scale=compact?1:1+.04*Math.sin(now*.006)
+        // Leave no bar above an empty seat during a charge.
+        this.gauge.node.setPosition(x-shake,ground+this.height*(1-.37*gather)+19)
         if(this.hp&&this.trail>this.hp){
             const remaining=this.remaining(now)
             this.bars(remaining)
