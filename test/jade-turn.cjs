@@ -170,7 +170,19 @@ reject(x=>x.events[1].at=x.events[0].end-1)
 reject(x=>x.events[0].hits=[])
 reject(x=>x.events[2].end=x.durationMs+1)
 reject(x=>x.events[0].hero=-1)
-reject(x=>x.events[0].rage=101)
+reject(x=>x.rageMax=0)
+reject(x=>x.units[0].rage=-1)
+reject(x=>x.events[0].rage=100.5)
+reject(x=>x.events[0].hits[0].rage=Number.MAX_SAFE_INTEGER+1)
+const charged=structuredClone(b)
+charged.units[0].rage=215
+charged.events[0].rage=115
+for(const h of charged.events[0].hits)h.rage=105
+charged.events[1].rage=5
+charged.events[1].hits[1].rage=120
+charged.events[2].hero=team[0]
+charged.events[2].rage=20
+assert.equal(checkBattle(charged),charged)
 reject(x=>x.events[0].hits[1].target=-2)
 reject(x=>x.events[0].hits[1].target=team[0])
 reject(x=>x.events[0].hits[1].hp=-1)
@@ -992,7 +1004,7 @@ async function replayUltimates(cc,box,paper,spirit){
         const times=Array.from({length:n},(_,i)=>510+Math.floor(290*i/intervals))
         const hits=times.flatMap((at,i)=>{
             const hp=victim.hp-10-i*(echo?20:10)
-            const main={...hit(at,targetId,hp),kind,fx:row.fx,damage:10,rage:Math.min(100,10*(i+1))}
+            const main={...hit(at,targetId,hp),kind,fx:row.fx,damage:10,rage:10*(i+1)}
             return echo?[main,{...main,kind:'jade',fx:'echo',hp:hp-10}]:[main]
         })
         if(mode==='cancelledEcho'){
@@ -1094,6 +1106,7 @@ async function replayUltimates(cc,box,paper,spirit){
             const landed=actual.filter(h=>h.target===targetId).at(-1)
             assert.equal(target.hp,landed?.hp??target.unit.hp)
             assert.equal(target.rage,landed?.rage??target.unit.rage)
+            if(target.hp)assert.equal(target.rageLabel.string,data.uiCopy.Duel.rageMark+target.rage)
             if(!actual.length)assert(!target.tally.node.active,'early damage label')
             if(mode==='hidden')assert(!target.tally.node.active,'number switch must win')
             if(mode==='lethal')assert.notEqual(actor.paper.clip,'shenRain2','an interrupted rain cannot show the fourth cut')

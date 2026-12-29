@@ -14,6 +14,7 @@ async function run(){
         const snap=name=>p.screenshot({path:dir+'/'+name+'.png',fullPage:true})
         await p.goto(pathToFileURL(path.resolve(file)).href)
         await p.waitForSelector('#loading',{state:'hidden',timeout:13000})
+        let sawFall=false
         for(let route=0;route<2;route++){
             await p.click('#route'+route)
             const result=await p.evaluate(()=>{
@@ -47,6 +48,7 @@ async function run(){
                         check(v.hp===u.hp&&v.rage===u.rage&&v.shield===(after.e.round===e.round?u.shield:0),'snapshot')
                     }
                     if(e.kind==='awaken')check(!before.open[0]&&after.open[0]&&!e.hits.length,'opening')
+                    if(e.kind==='ultimate')check(before.state[e.hero].rage===report.rageMax+e.rage,'ultimate cost')
                     for(const ms of [e.at,e.hits[0]?.at??e.end-10,e.end-1])paintBattle(ms)
                 }
                 const sea=seaEvent()
@@ -56,7 +58,12 @@ async function run(){
             })
             assert.deepEqual(result.slice(0,2),[5,15])
             console.log('route',route,result)
-            for(const [key,fraction]of (route?[['fall',.85]]:[['normal',.42],['awake',.604],['shield',1.13],['sea',.658],['absorb',.61]])){
+            const shots=route?[]:[['normal',.42],['awake',.604],['shield',1.13],['sea',.658],['absorb',.61]]
+            if(await p.locator('#fall').count()){
+                shots.push(['fall',.85])
+                sawFall=true
+            }
+            for(const [key,fraction]of shots){
                 await p.click('#'+key)
                 await p.evaluate(([k,r])=>{
                     const e=api.trialFrame(battle,clock).e
@@ -65,6 +72,7 @@ async function run(){
                 await snap(key)
             }
         }
+        assert(sawFall,'both trials missed the knockout')
         await p.click('#restart');await p.click('#play')
         const at=await p.evaluate(()=>clock)
         await p.waitForTimeout(130);assert.equal(await p.evaluate(()=>clock),at)

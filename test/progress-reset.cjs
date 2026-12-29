@@ -48,7 +48,7 @@ const stale=[
     'modu.brush.1.10002','modu.brush.1.88000','modu.shanhai.1.user.0123abc'
 ]
 function startup(){
-    const localStorage=memory({...kept,[marker]:'4'})
+    const localStorage=memory({...kept,[marker]:'5'})
     for(const key of stale)localStorage.setItem(key,'stale')
     localStorage.setItem('_ACCOUNT_KEY_',JSON.stringify({account:'old',password:'obsolete'}))
     const assets=Object.entries(ModuTables.readAssets()).map(([name,json])=>({name,json}))
@@ -59,7 +59,7 @@ function startup(){
     let ready=0
     manager.loadFile(e=>{assert.ifError(e);ready++})
     assert.equal(ready,1)
-    assert.deepEqual(localStorage.snapshot(),{...kept,[marker]:'5'})
+    assert.deepEqual(localStorage.snapshot(),{...kept,[marker]:'6'})
     for(const key of stale)localStorage.setItem(key,'new')
     const current=localStorage.snapshot()
     manager.loadFile(e=>{assert.ifError(e);ready++})
@@ -68,7 +68,7 @@ function startup(){
     const native=memory({'modu.brush.1.3':'old','modu.brush.1.10002':'old',_ACCOUNT_KEY_:'foreign'})
     delete native.key
     resetOldProgress(native,ModuTables.tables)
-    assert.deepEqual(native.snapshot(),{[marker]:'5',_ACCOUNT_KEY_:'foreign'})
+    assert.deepEqual(native.snapshot(),{[marker]:'6',_ACCOUNT_KEY_:'foreign'})
     // Interruption before the final write leaves cleanup retryable.
     const interrupted=memory({[k.heroData]:'stale'})
     const remove=interrupted.removeItem
@@ -77,12 +77,12 @@ function startup(){
     assert.equal(interrupted.getItem(marker),null)
     interrupted.removeItem=remove
     resetOldProgress(interrupted,ModuTables.tables)
-    assert.deepEqual(interrupted.snapshot(),{[marker]:'5'})
-    interrupted.setItem(marker,'4')
+    assert.deepEqual(interrupted.snapshot(),{[marker]:'6'})
+    interrupted.setItem(marker,'5')
     interrupted.setItem(k.heroData,'previous')
     resetOldProgress(interrupted,ModuTables.tables)
-    assert.deepEqual(interrupted.snapshot(),{[marker]:'5'})
-    interrupted.setItem(marker,'6')
+    assert.deepEqual(interrupted.snapshot(),{[marker]:'6'})
+    interrupted.setItem(marker,'7')
     interrupted.setItem(k.heroData,'future')
     resetOldProgress(interrupted,ModuTables.tables)
     assert.equal(interrupted.getItem(k.heroData),'future')
@@ -94,7 +94,7 @@ async function packedStartup(){
     const stageNames=['static_pve_stage','static_special_pve_stage','static_special_pve_stage_2']
     const stages=Object.fromEntries(stageNames.map(name=>[name,[{id:1}]]))
     for(const key of stageNames)delete boot[key]
-    const localStorage=memory({...kept,[marker]:'5'})
+    const localStorage=memory({...kept,[marker]:'6'})
     let requests=0,complete
     const resources={
         loadDir:(_,ready)=>ready(null,[{name:'bootTables',json:boot},{name:'modu_text',json:text}]),
@@ -117,7 +117,7 @@ async function packedStartup(){
     await manager.prepareStages()
     assert.equal(requests,2)
     for(const key of stageNames)assert.deepEqual(manager.file[key],stages[key])
-    assert.deepEqual(localStorage.snapshot(),{...kept,[marker]:'5'})
+    assert.deepEqual(localStorage.snapshot(),{...kept,[marker]:'6'})
 }
 function client(storage,statuses,observe=()=>{}){
     const calls=[],player={isOutLine:false,refreshNaturalDay(){}}

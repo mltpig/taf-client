@@ -1,7 +1,7 @@
 import VER from "./Ver"
 
 // Advance only for a deliberate progress reset, independently of app releases.
-const epoch=5
+const epoch=6
 const marker="modu.progress.reset"
 
 type Index={chapters:{id:number}[],trials:{id:number}[]}

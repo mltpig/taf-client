@@ -136,7 +136,7 @@ async function init(){
     $('who').textContent=hero.professionName+' · 速度 '+hero.speed
     $('bio').innerHTML='<span>气血 '+hero.hp+'</span><span>速度 '+hero.speed+'</span><span>初始怒气 '+hero.rage+'</span>'
     $('skills').innerHTML='<p><b>普攻 · '+hero.normalName+'</b>以金环引水，远击一人。</p>'+
-        '<p><b>绝招 · '+hero.ultimate+'</b>个人怒气满 '+report.rageMax+'，攻击所有存活敌人，每人 '+hero.beats+' 段。</p>'+
+        '<p><b>绝招 · '+hero.ultimate+'</b>消耗 '+report.rageMax+' 怒，余怒保留。攻击所有存活敌人，每人 '+hero.beats+' 段。</p>'+
         '<p><b>通灵 · '+hero.spirit+'</b>全队通灵值满 '+hero.threshold+'，本招结束后自动开阵。阵内每次己方绝招，为存活的 1 号位叠加其最大气血 '+hero.shieldPct+'% 的当轮盾。</p>'+
         '<small>每次独立行动 +'+hero.act+'，每轮首次护卫拦截 +'+hero.guard+'。阵法在本场持续到终局。</small>'
     await Promise.all(Object.entries(pics).filter(([key])=>key!=='portrait'&&key!=='stand').map(async([key,src])=>{

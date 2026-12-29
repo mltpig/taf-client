@@ -68,6 +68,8 @@ export type Profile={
     recordId?:string,archive?:boolean,suggestPractice?:boolean,suggestion?:string
 }
 export const owns=(side:number,id:number)=>side===0?id>0:id<0
+// rageMax is the price of one ultimate. A snapshot can fund several turns.
+const validRage=(v:number)=>Number.isSafeInteger(v)&&v>=0
 export type Op="again"|"adjust"|"profile"|"save"|"create"|"join"|"order"|"leave"|"match"|"cancel"|"record"|
     "drill"|"drillOrder"|"drillNext"|"drillRetry"|"drillReset"
 
@@ -137,7 +139,7 @@ export function checkDuel(data:Profile,previous?:Room,foes?:number[],mode?:"jade
         if(r.phase==="waiting")return
     }
     const b=d?d.battle:r.battle,old=r&&previous?.id===r.id&&previous.battle
-    if(!b||b.units.length!==10||b.round<1||b.round>b.roundLimit||!Array.isArray(b.rounds)||
+    if(!b||!Number.isSafeInteger(b.rageMax)||b.rageMax<=0||b.units.length!==10||b.round<1||b.round>b.roundLimit||!Array.isArray(b.rounds)||
         !d&&(r.phase==="playing")!==(b.reason==="pending")||![-1,0,1].includes(b.winner)||
         !Array.isArray(b.skills)||!rules.automatic&&!b.skills.length||b.rounds.length>b.roundLimit)throw Error("battle")
     if(max&&(b.spirits?.length!==2||!b.spirits.every(spirit)))throw Error("spirits")
@@ -181,7 +183,7 @@ export function checkDuel(data:Profile,previous?:Room,foes?:number[],mode?:"jade
         JSON.stringify(old.rounds)!==JSON.stringify(b.rounds.slice(0,old.rounds.length))))throw Error("history")
     const ids=new Set(b.units.map(u=>u.id))
     const valid=(u:Unit)=>ids.has(u.id)&&(foes&&u.id<0?foes.includes(-1-u.id):known(Math.abs(u.id)))&&
-        u.hp>=0&&u.hp<=u.maxHp&&u.rage>=0&&u.rage<=b.rageMax
+        u.hp>=0&&u.hp<=u.maxHp&&validRage(u.rage)
     if(ids.size!==10||b.units.filter(u=>u.id>0).length!==5||!b.units.every(valid))throw Error("units")
     for(let i=old?old.rounds.length:0;i<b.rounds.length;i++){
         const t=b.rounds[i]
@@ -210,7 +212,7 @@ export function checkDuel(data:Profile,previous?:Room,foes?:number[],mode?:"jade
         let end=0
         for(const e of t.events){
             if(e.round!==t.round||e.at<end||e.end<=e.at||e.end>t.durationMs||!ids.has(e.hero)||
-                !ids.has(e.target)||e.hero*e.target>=0||!e.hits.length)throw Error("action")
+                !ids.has(e.target)||e.hero*e.target>=0||!validRage(e.rage)||!e.hits.length)throw Error("action")
             const miss=e.immune||e.dodge,actor=state.get(e.hero),target=state.get(e.target)
             if(!actor.hp||!target.hp||miss&&(e.block||e.crit||e.immune&&e.dodge)||
                 [e.immune,e.dodge,e.block,e.crit].some(v=>v!==undefined&&typeof v!=="boolean"))throw Error("outcome")
@@ -230,7 +232,7 @@ export function checkDuel(data:Profile,previous?:Room,foes?:number[],mode?:"jade
                 const duel=!foes&&!d&&r?.growth?.[e.hero]!==undefined
                 const extra=h!==e.hits[0]&&h.fx&&h.rage===target.rage&&
                     (h.kind==="jade"&&(geared||duel)||h.kind==="combo"&&geared)
-                if(h.at<at||h.at>e.end||h.target!==e.target||h.kind!==e.kind&&!extra||h.hp<0||h.damage<0||h.rage<0||h.rage>b.rageMax||
+                if(h.at<at||h.at>e.end||h.target!==e.target||h.kind!==e.kind&&!extra||h.hp<0||h.damage<0||!validRage(h.rage)||
                     target.hp-h.damage!==h.hp||absorbed<0||absorbed>target.shield||
                     miss&&(h.damage||absorbed||target.rage!==h.rage))throw Error("hit")
                 target.hp=h.hp

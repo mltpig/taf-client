@@ -387,7 +387,7 @@ export default class BrushHud {
             }
             if(!details.active)return
             for(const {n,arc,name,label,trait,id} of seats){
-                const f=log.fighters[id],full=f.rage===b.rageMax,special=f.action?.kind==="ultimate"
+                const f=log.fighters[id],full=f.rage>=b.rageMax,special=f.action?.kind==="ultimate"
                 if(trait)set(trait,f.unit.passive.name+"  "+(f.meter??0)+"/"+b.spiritMax)
                 arc(f.hp?f.rage/b.rageMax:0)
                 n.opacity=f.hp?255:141
@@ -395,7 +395,7 @@ export default class BrushHud {
                 tone(name,special||full?gold:id===e.hero?mint:ivory)
                 tone(label,special?mint:gold)
                 set(label,!f.hp?c.gone:f.shield?formatCopy(uiCopy.Orders.shield,f.shield):
-                    f.negative?tables.intents.find(i=>i.effect===f.negative)?.name||uiCopy.Orders.negative:special?f.unit.ultimate:full?c.rage:formatCopy(c.dmg,log.byHero[id]||0))
+                    f.negative?tables.intents.find(i=>i.effect===f.negative)?.name||uiCopy.Orders.negative:special?f.unit.ultimate:full?formatCopy(c.rage,f.rage):formatCopy(c.dmg,log.byHero[id]||0))
             }
         })
     }

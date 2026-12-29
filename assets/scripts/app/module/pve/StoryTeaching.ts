@@ -87,7 +87,7 @@ export default class StoryTeaching {
                 if(r.events[actor].kind!=="ultimate")return fmt(c.drained,name)
                 const max=this.room.battle.rageMax
                 return r.start.some(u=>u.id===n.target&&u.rage<max)&&r.events.slice(0,actor).some(e=>
-                    e.target===n.target&&e.hits.some(h=>h.rage===max))?fmt(c.refilled,name):""
+                    e.hits.some(h=>h.target===n.target&&h.rage>=max))?fmt(c.refilled,name):""
             }
             case "exposure":return fmt(c.avoid,n.count?fmt(c.riskCount,n.count):c.safe)
             default:return ""

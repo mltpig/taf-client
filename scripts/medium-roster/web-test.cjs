@@ -63,7 +63,9 @@ function auditBattle() {
             const f=api.rosterFrame(battle,fx.at)
             const u=f.state[fx.target]
             check(f.effects.includes(fx) && f.feedback.includes(fx),'unplayed effect')
-            check(u.hp===fx.hp && u.rage===fx.rage,'effect state '+e.seq)
+            // A drain and a heal can settle together on the same defender.
+            const last=e.effects.filter(v=>v.target===fx.target && v.at===fx.at).at(-1)
+            check(u.hp===last.hp && u.rage===last.rage,'effect state '+e.seq)
             check(!api.rosterFrame(battle,fx.at-1).effects.includes(fx),'premature effect')
             check(api.rosterFrame(battle,fx.at+210).feedback.includes(fx),'lost effect across action')
             if (fx.field) {
@@ -84,7 +86,7 @@ function auditBattle() {
         const first=events.find(e=>e.hero===id && e.kind==='ultimate')
         const h=rows[Math.abs(id)]
         check(currentTargets(first).length===5 && first.hits.length===h.beats*5,'five-target cast')
-        check(api.rosterFrame(battle,first.at).state[id].rage===report.rageMax,'ultimate without rage')
+        check(api.rosterFrame(battle,first.at).state[id].rage===first.rage+report.rageMax,'incorrect ultimate cost')
     }
     seek(duration())
     check(!playing && $('action').textContent.includes('结束'),'end state')

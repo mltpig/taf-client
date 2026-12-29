@@ -13,7 +13,7 @@ build/web-tools/bin/python -m pip install -r scripts/web-requirements.txt
 PYTHON="$PWD/build/web-tools/bin/python" sh scripts/build-online.sh build/online
 ```
 
-构建脚本只在临时副本中合并启动表、拆分关卡表并裁剪登录字库。编辑器仍使用原表和原字体。将完整的 `build/online/web-mobile` 交给服务端 [Docker 部署流程](https://github.com/mltpig/taf-server/blob/main/deploy/README.md)，保留带版本号的文件名、预压缩文件和字体副本。发布版通过页面所在地址访问 `/api/v1` 和聊天 WebSocket，本地预览地址保持不变。
+构建脚本只在临时副本中合并启动表、拆分关卡表并裁剪登录字库。编辑器仍使用原表和原字体。将完整的 `build/online/web-mobile` 交给服务端 [Docker 部署流程](https://github.com/mltpig/taf-server/blob/main/deploy/README.md)，保留带版本号的文件名、预压缩文件和字体副本。发布版通过页面所在地址访问 `/api/v1` 和聊天 WebSocket，禁用开发库清档逻辑，保留浏览器本地存档。本地预览地址保持不变。
 
 **回合制加载**　导出后 `scripts/turn-textures.cjs` 在 `web-mobile/turn` 生成完整帧序列的低分辨率 WebP 和版本清单。WebGL 使用原图坐标绘制，先取当前阵容的动作和特效，随后逐张替换为原分辨率。小图失败时回退到 Creator 资源。原图失败时继续使用小图。Canvas 和原生版本直接使用原资源。深渊专用角色预制体仅在导出副本中生成，保留技能、状态与碰撞组件。塔防使用原预制体。
 
@@ -29,6 +29,8 @@ JADE_API="${BRUSH_URL}api/v1" node test/jade-rematch.cjs
 [新版庭院与操作说明](docs/modu/ui/README.md) · 联网后从左侧切换主线、深渊、塔防和论剑。离线可直接进入塔防。
 
 [武学进化、魂玉点睛与深渊猎首](docs/modu/brush/jade/README.md) · [回合绝技与塔防同招对照](docs/modu/brush/jade/ink-skills.html?id=10002&compare=tower) · [启动本机双端预览](docs/HANDOFF.md#联调与清理)
+
+**[蓄势天赋与商城](docs/modu/journey/06-roster.md#蓄势天赋与商城)**　点击「侠客 → 天赋」查看开局怒气。二至六星逐级解锁，蓄势丹用玉髓购买。回合制新局中，侠客、异兽和首领每次释放绝招消耗 100 怒，多出的怒气可留到下回合。
 
 **六阵通灵**　[25 人名册](docs/modu/journey/README.md)包含六位可招募、升星和装备魂玉的通灵师。新号永久拥有五名一星侠客，其中江听澜为通灵师。建号即得 50 张招募帖，可直接单抽或十连。首次签到送一位新侠客，首通主线第二阵得十帖。首次累计招募十次后，可自选一名符合条件的新侠客，包括通灵师。
 

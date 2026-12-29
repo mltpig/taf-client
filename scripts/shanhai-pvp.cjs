@@ -38,10 +38,13 @@ func main(){
     var cases []match
     must(json.NewDecoder(os.Stdin).Decode(&cases))
     var games []pvp.Battle
+    // Only the frozen command-era simulator supplies these match cases.
+    legacy:=*r
+    legacy.CarryRage=false
     for _,m:=range cases{
-        b,err:=r.Start(m.Teams,0); must(err)
+        b,err:=legacy.Start(m.Teams,0); must(err)
         for _,orders:=range m.Orders {
-            must(r.Resolve(&b,orders,[2]bool{},[32]byte{}))
+            must(legacy.Resolve(&b,orders,[2]bool{},[32]byte{}))
         }
         games=append(games,b)
     }

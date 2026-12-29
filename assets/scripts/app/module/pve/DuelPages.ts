@@ -1,6 +1,6 @@
 import {splitScreen,spotlight,pale} from "../main/HomeUi"
 import {copyParty,validOwnership} from "./FormationCopy"
-import {ownsHero,rosterProfile,rosterRules} from "./RosterService"
+import {ownsHero,rosterProfile,rosterRules,talentRage} from "./RosterService"
 import ShanhaiArt from "./ShanhaiArt"
 import {bodyFont,box,button,paperCut,plaque,surface,text,theme} from "./BrushUi"
 import {plate,portrait} from "./AtlasUi"
@@ -311,7 +311,7 @@ export function formation(parent:cc.Node,{rules:r,formation:f,mode="pvp"}:Pick<P
         if(build&&(mode==="pvp"||build.bonusBP&&hint.string===c.spiritEdit))
             hint.string=fmt(use.bonus,build.stars,build.bonusBP/100)
         if(active&&!compact)hint.string=triggerHint(active)
-        text(body,fmt(c.rank,u.name,active?uiCopy.Medium.job:u.guard?c.shield:u.ranged?c.ranged:c.close,value(u.maxHp),u.speed,u.ultimate),-359,stats?-252:-285,642,25,ink,true,true)
+        text(body,fmt(c.rank,u.name,active?uiCopy.Medium.job:u.guard?c.shield:u.ranged?c.ranged:c.close,value(u.maxHp),u.speed,u.ultimate,u.rage+talentRage(build)),-359,stats?-252:-285,642,25,ink,true,true)
         if(stats)statLabel(text(body,stats,-359,-307,642,24,teal,false,true),r)
         text(body,fmt(active?uiCopy.Medium.power:c.power,value(u.normalDamage),value(u.ultimateDamage)),186,-252,410,25,ink,true)
     }

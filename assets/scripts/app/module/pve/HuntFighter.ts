@@ -50,6 +50,7 @@ export default class HuntFighter {
     private readonly shadow:cc.Node
     private readonly ready:cc.Node
     private readonly gauge:cc.Graphics
+    private readonly rageLabel:cc.Label
     private readonly tally:cc.Label
     private facing:number
     private victim:HuntFighter
@@ -128,6 +129,10 @@ export default class HuntFighter {
         const n=box(canvas,"vitals"+id,0,0,id===-1?126:82,16)
         n.zIndex=UI_ZORDER.heroZoder+1
         this.gauge=n.addComponent(cc.Graphics)
+        this.rageLabel=text(n,"",0,21,82,19,"#FFE476",true)
+        const edge=this.rageLabel.node.addComponent(cc.LabelOutline)
+        edge.width=3
+        edge.color=cc.color(11,22,29)
         const counter=this.tally=text(canvas,"",0,0,meterMax?270:144,30,this.friendly?"#FFA384":"#FFF0BF",true)
         counter.node.zIndex=UI_ZORDER.flyZoder
         const outline=counter.node.addComponent(cc.LabelOutline)
@@ -194,6 +199,7 @@ export default class HuntFighter {
         g.node.active=this.hp>0
         if(!this.hp)return
         drawVitals(g,w,this.friendly,this.unit,this.medium,this.hp/maxHp,remaining/maxHp,this.shield/maxHp,this.rage/this.max)
+        this.rageLabel.string=uiCopy.Duel.rageMark+this.rage
         const p=this.unit.passive
         if(p&&this.meterMax)drawMeter(g,p.effect,this.meter,this.meterMax,p.gain,w,-14)
     }

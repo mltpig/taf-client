@@ -69,6 +69,9 @@ export function drawVitals(g:cc.Graphics,w:number,ally:boolean,unit:{guard?:bool
     fill(shield,4,3,cc.color(255,249,198))
     fill(1,-6,4,cc.color(52,62,71))
     fill(rage,-6,4,rage>=1?gold:cc.color(255,177,55))
+    // Keep the gold ready badge while a second charge fills over the first.
+    // Only the painted width saturates. The label shows the full balance.
+    if(rage>1)fill(rage-1,-6,4,cc.color(255,133,79))
     g.fillColor=dark
     for(let i=1;i<4;i++)g.rect(left+i*w/4-.8,-6,1.6,4)
     g.fill()

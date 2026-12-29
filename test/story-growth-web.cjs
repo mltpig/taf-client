@@ -88,8 +88,9 @@ async function run(browser){
         await home(stage)
         const trained=await p.evaluate(async()=>{
             const r=__require("RosterService"),j=__require("JadeService"),s=__require("ShanhaiService").currentStory()
-            const {hero:id,set,region,tier}=j.firstReward().rule
-            const worn=()=>__require("InkEvolution").ledger().bag.filter(x=>x.owner===id&&x.set===set).length
+            const {hero:wearer,set,region,tier}=j.firstReward().rule
+            const id=10002 // The guard needs the star, the frost set stays on the striker.
+            const worn=()=>__require("InkEvolution").ledger().bag.filter(x=>x.owner===wearer&&x.set===set).length
             if(!worn())throw Error("starter equipment missing")
             await r.refreshRoster()
             await r.rosterAction({op:"draw",count:r.rosterRules().batch})
@@ -99,10 +100,10 @@ async function run(browser){
             if(!hunt.win)throw Error("starter hunt failed")
             await new Promise(resolve=>setTimeout(resolve,hunt.durationMs+150))
             await j.finishHunt(hunt)
-            if(!await j.action({op:"fit",id,set}))throw Error("could not equip first-clear reward")
+            if(!await j.action({op:"fit",id:wearer,set}))throw Error("could not equip first-clear reward")
             const {bonusBP}=r.rosterProfile().heroes[id]
             const base=s.data.rules.heroes.find(h=>h.id===id).maxHp
-            return {id,bonusBP,pieces:worn(),hp:Math.round(base*(10000+bonusBP)/10000)}
+            return {id,wearer,bonusBP,pieces:worn(),hp:Math.round(base*(10000+bonusBP)/10000)}
         })
         assert(trained.bonusBP>0&&trained.pieces>=4)
         await tap("storyTeam")
@@ -114,11 +115,11 @@ async function run(browser){
         await tap("storySpeed")
         await tap("storySpeed")
         await wait("duelResult")
-        const result=await p.evaluate(id=>{
+        const result=await p.evaluate(({id,wearer})=>{
             const {battle}=__require("ShanhaiService").currentStory().data.room
-            const hits=battle.rounds.flatMap(t=>t.events.filter(e=>e.hero===id).flatMap(e=>e.hits))
+            const hits=battle.rounds.flatMap(t=>t.events.filter(e=>e.hero===wearer).flatMap(e=>e.hits))
             return {hp:battle.units.find(u=>u.id===id).maxHp,winner:battle.winner,jade:hits.filter(h=>h.kind==="jade").length}
-        },trained.id)
+        },trained)
         await shot("retry")
         assert.equal(result.hp,trained.hp)
         assert(result.jade>0)

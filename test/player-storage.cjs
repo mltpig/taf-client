@@ -100,7 +100,7 @@ function runtime(storage){
 }
 
 for(const desktop of [true,false]){
-    const data=new Map([["modu.progress.reset","5"],["other.project","value"]])
+    const data=new Map([["modu.progress.reset","6"],["other.project","value"]])
     const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)}
     if(desktop)Object.defineProperties(storage,{
         length:{get:()=>data.size},key:{value:index=>Array.from(data.keys())[index]}
@@ -140,6 +140,6 @@ for(const desktop of [true,false]){
     second.verify(2)
     assert(second.player.isForbidEffect)
     assert.equal(data.get("other.project"),"value")
-    assert.equal(data.get("modu.progress.reset"),"5")
+    assert.equal(data.get("modu.progress.reset"),"6")
 }
 console.log("Player storage passed: two named players, offline, re-login, preferences, tower and profile isolation")

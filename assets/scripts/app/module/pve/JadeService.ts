@@ -135,7 +135,7 @@ function requestId(){
 // the server resolves targeting, costs, hits, victory and rewards.
 export function checkBattle(b:Battle){
     const positive=(n:number)=>Number.isSafeInteger(n)&&n>0
-    const rage=(n:number)=>Number.isSafeInteger(n)&&n>=0&&n<=b.rageMax
+    const natural=(n:number)=>Number.isSafeInteger(n)&&n>=0
     const label=(v:string)=>typeof v==="string"&&v.length>0
     const seatCount=tables.board[0].columns.length*tables.board[0].lanes.length
     const cell=(n:number)=>Number.isInteger(n)&&n>=0&&n<seatCount
@@ -151,7 +151,7 @@ export function checkBattle(b:Battle){
     const units=new Map<number,BattleUnit>()
     const lord=bossForRegion(b.region)
     for(const u of b.units){
-        if(!u||!Number.isInteger(u.id)||units.has(u.id)||!positive(u.hp)||!rage(u.rage)||
+        if(!u||!Number.isInteger(u.id)||units.has(u.id)||!positive(u.hp)||!natural(u.rage)||
             !cell(u.cell)||!positive(u.speed)||!label(u.name)||!label(u.skin)||!label(u.ultimate)||
             typeof u.ranged!=="boolean"||
             u.echo!==undefined&&(u.id<0||typeof u.echo!=="boolean"))throw Error("invalid combatant")
@@ -167,7 +167,6 @@ export function checkBattle(b:Battle){
     if(units.get(-1)?.hp!==b.hp||!b.team.every(id=>units.has(id)))throw Error("missing combatant")
     const strategy=b.strategy,d=b.decision
     const validIntent=(i:Intent)=>i&&i.id===b.region+1&&b.team.includes(i.target)&&typeof i.ultimate==="boolean"
-    const natural=(n:number)=>Number.isSafeInteger(n)&&n>=0
     if(strategy&&(!["auto","manual"].includes(strategy.mode)||!Array.isArray(strategy.skills)||
         strategy.skills.length!==tables.channels[0].slots||new Set(strategy.skills).size!==strategy.skills.length||
         !strategy.skills.every(id=>tables.spells.some(s=>s.id===id))||!Array.isArray(strategy.rules)||
@@ -181,7 +180,7 @@ export function checkBattle(b:Battle){
     let round=0,end=0
     for(const e of b.events){
         if(!e||!units.has(e.hero)||!units.has(e.target)||e.target*e.hero>=0||
-            !rage(e.rage)||!["normal","ultimate"].includes(e.kind)||
+            !natural(e.rage)||!["normal","ultimate"].includes(e.kind)||
             !positive(e.round)||e.round<round||e.round>round+1||e.round>b.roundLimit||
             !Number.isSafeInteger(e.at)||!positive(e.end)||e.at<end||e.end<=e.at||
             e.end>b.durationMs||!Array.isArray(e.hits)||!e.hits.length)throw Error("invalid action")
@@ -189,7 +188,7 @@ export function checkBattle(b:Battle){
         if(strategy||ch){
             if(!strategy||!ch||!natural(ch.mana)||!validIntent(ch.intent)||!Array.isArray(ch.state)||ch.state.length!==units.size||
                 new Set(ch.state.map(u=>u.id)).size!==units.size||ch.state.some(u=>!units.has(u.id)||!natural(u.hp)||u.hp>units.get(u.id).hp||
-                    !rage(u.rage)||!cell(u.cell)||!natural(u.shield))||ch.cast&&!strategy.skills.includes(ch.cast.skill))throw Error("invalid channel")
+                    !natural(u.rage)||!cell(u.cell)||!natural(u.shield))||ch.cast&&!strategy.skills.includes(ch.cast.skill))throw Error("invalid channel")
         }
         const t=e.tactic
         if(b.spirit!==undefined||t!==undefined){
@@ -205,7 +204,7 @@ export function checkBattle(b:Battle){
             const target=units.get(hit?.target)
             if(!target||hit.target*e.hero>=0||!Number.isSafeInteger(hit.at)||hit.at<last||hit.at>e.end||
                 !["normal","ultimate","combo","jade"].includes(hit.kind)||!label(hit.fx)||
-                !Number.isSafeInteger(hit.hp)||hit.hp<0||hit.hp>target.hp||!rage(hit.rage)||
+                !Number.isSafeInteger(hit.hp)||hit.hp<0||hit.hp>target.hp||!natural(hit.rage)||
                 !Number.isSafeInteger(hit.damage)||hit.damage<0||hit.absorbed!==undefined&&!natural(hit.absorbed))throw Error("invalid hit")
             // A migrated killing blow may cut the original echo short.
             // Only the server can mark that contact, never infer it from HP.
@@ -275,7 +274,7 @@ function checkFive(b:Battle){
             throw Error("invalid tide step")
         const delay=a.id<0&&tide&&e.round<tide.firstRound
         if(e.tactic||e.channel||"heroBonus" in e||"targetBonus" in e||!a.hp||!t.hp||acted.has(a.id)||
-            (a.rage===b.rageMax&&!delay)!==(e.kind==="ultimate")||delay&&a.rage===b.rageMax&&e.rage!==b.rageMax||e.guard&&!t.guard||e.hits[0].kind!==e.kind)
+            (a.rage>=b.rageMax&&!delay)!==(e.kind==="ultimate")||delay&&a.rage>=b.rageMax&&e.rage<a.rage||e.guard&&!t.guard||e.hits[0].kind!==e.kind)
             throw Error("invalid encounter action")
         acted.add(a.id)
         const offense=charge(a,e.heroMeter,true),defense=charge(t,e.targetMeter,false)

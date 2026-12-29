@@ -101,6 +101,13 @@ export function glyph(p:cc.Node,kind:string,x:number,y:number,size:number,color=
             dot(0,0,15)
             cut();dot(0,0,11)
             break
+        case "gourd":
+            path([-13,43,13,43,11,35,-11,35])
+            dot(0,18,18);dot(0,-16,28)
+            cut()
+            path([-24,5,24,5,24,-1,-24,-1])
+            path([-14,-15,0,-6,14,-15,0,-28])
+            break
         case "jade":
             ring(31,19);dot(0,36,9)
             path([-7,-28,7,-28,10,-47,0,-42,-10,-47])

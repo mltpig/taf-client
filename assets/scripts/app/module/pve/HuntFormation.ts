@@ -1,5 +1,5 @@
 import {bossForRegion,tables,uiCopy,formatCopy as fmt} from "./ModuTables"
-import {ownsHero,rosterProfile} from "./RosterService"
+import {ownsHero,rosterProfile,talentRage} from "./RosterService"
 import {copyParty} from "./FormationCopy"
 import {benefit,fieldFor,fitsTeam,limitHint,openFields,teamField,triggerHint} from "./MediumGuide"
 import {portrait} from "./AtlasUi"
@@ -242,9 +242,10 @@ export function openFormation(parent:cc.Node,source:Formation,locked:boolean,reg
         }else if(chosen){
             const a=chosen.passive
             const h=rosterProfile()?.heroes[chosen.id]
-            const hp=locked?pendingBattle()?.units.find(u=>u.id===chosen.id)?.hp:
-                Math.round(chosen.maxHp*(10000+(h?.bonusBP||0))/10000)
-            stats.string=fmt(c.inspect,chosen.name,hp||chosen.maxHp,chosen.ultimate)
+            const frozen=locked&&pendingBattle()?.units.find(u=>u.id===chosen.id)
+            const hp=frozen?frozen.hp:Math.round(chosen.maxHp*(10000+(h?.bonusBP||0))/10000)
+            const rage=frozen?frozen.rage:chosen.rage+talentRage(h)
+            stats.string=fmt(c.inspect,chosen.name,hp,chosen.ultimate,rage)
             const field=fieldFor(chosen.id)
             passive.string=field?fmt(uiCopy.Medium.summary,field.name,triggerHint(field)):fmt(c.meter,a.name,uiCopy.Duel[a.effect],a.initial,r.spiritMax,a.gain)
             condition.string=field?benefit(field):a.hint

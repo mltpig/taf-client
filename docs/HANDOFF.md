@@ -1,6 +1,6 @@
 # 墨渡 · 双仓开发与 AI 接手手册
 
-**本轮重构**　[六阵通灵](modu/journey/README.md)已接入主线、带玉再战、深渊和真人论剑。[真人论剑](modu/journey/05-arena.md)每回合暗选一道灵令，其他三种常规对局继续自动战斗。客户端本地清档版本为 5。
+**本轮重构**　[蓄势天赋与天赋商城](modu/journey/06-roster.md#蓄势天赋与商城)已开放，角色和怪物每次绝招消耗 100 怒，余怒跨回合保留。[六阵通灵](modu/journey/README.md)已接入主线、带玉再战、深渊和真人论剑。[真人论剑](modu/journey/05-arena.md)每回合暗选一道灵令，其他三种常规对局继续自动战斗。客户端本地清档版本为 6。
 
 [五套战场与出手顺序](modu/journey/battle-views.md)记录背景资源、战斗内操作和实机截图验收。场景切换只改变显示，保留本轮账号进度。
 
@@ -58,14 +58,14 @@ make run
 
 ## 玩法与数据归属
 
-**重构清档约定**　玩法重构时按[服务端步骤](../../due-server/docs/HANDOFF.md#重构清档)清理本机旧账号与进度。[ProgressReset.ts](../assets/scripts/app/manager/ProgressReset.ts) 在首次加载版本 5 时一次性清理本项目旧在线和离线进度，以及默认本机地址的旧账号预填。普通构建、热修复和重登不递增。新号获得[五名侠客和 50 张招募帖](modu/journey/06-roster.md)，江听澜默认上阵，重登必须保留之后的招募和养成。
+**重构清档约定**　玩法重构时按[服务端步骤](../../due-server/docs/HANDOFF.md#重构清档)清理本机旧账号与进度。[ProgressReset.ts](../assets/scripts/app/manager/ProgressReset.ts) 在首次加载版本 6 时一次性清理本项目旧在线和离线进度，以及默认本机地址的旧账号预填。普通构建、热修复和重登不递增。新号获得[五名侠客和 50 张招募帖](modu/journey/06-roster.md)，江听澜默认上阵，重登必须保留之后的招募和养成。
 
 | 模式 | 运行链路 | 必须守住的边界 |
 |---|---|---|
 | [侠客收集](modu/journey/06-roster.md) | `RosterService → RosterPanel → RosterDraw`，服务端 `internal/roster` | 25 人含六位通灵师。初始五人含一位通灵师，建号送 50 帖，签到送一名新人，第二阵首通送十帖，首次累计十抽可自选新人，六星封顶。塔防资产单独保存 |
-| 山海破阵 | `ShanhaiCampaign → ShanhaiService → ShanhaiBattle`，战报看 `StoryPracticeService` | 阵主与四兽默认各带 50 怒。普通破阵开局锁定自有侠客的修炼与魂玉，助战使用基础属性。新房间返回 `room.equipped` 表示可出现己方追击和合招，旧局沿用原战报。困难再战使用自有深渊队，另走 `JadeRematchService` |
+| 山海破阵 | `ShanhaiCampaign → ShanhaiService → ShanhaiBattle`，战报看 `StoryPracticeService` | 阵主与四兽默认各带 50 怒。普通破阵开局锁定自有侠客的修炼、天赋与魂玉，助战使用基础属性。新房间返回 `room.equipped` 表示可出现己方追击和合招，旧局沿用原战报。困难再战使用自有深渊队，另走 `JadeRematchService` |
 | 深渊猎首 | `JadeService → HuntFormation → HuntPlayback`，首胜看 `JadeJourney` | 五侠对一神，五区三档，自有侠客、星级、魂玉和通灵阵法生效。旧四人战术只用于兼容。开局和结算分开，暂停退出不能发奖 |
-| 渡口论剑 | `DuelService → DuelRoom → DuelField / DuelOrders → DuelStage` | 真人使用自有五侠、星级和魂玉，双方暗选，齐令或超时同时揭令。未操作的一方自动留手。三段演练使用教学队，和真人局共用四令、留手及逐招战报。版本 1 的演练存档首次续练时升级，不清档 |
+| 渡口论剑 | `DuelService → DuelRoom → DuelField / DuelOrders → DuelStage` | 真人使用自有五侠、星级、天赋和魂玉，双方暗选，齐令或超时同时揭令。未操作的一方自动留手。三段演练使用教学队，和真人局共用四令、留手及逐招战报。版本 1 的演练存档首次续练时升级，不清档 |
 | 塔防 | `BrushScene → BrushChapter / BrushField → BrushArts / MartialBattle`，经典另看 `ClassicRoute / ClassicManuals` | 离线可玩，本地进度。第 3、6、9、12、15 波清场研习，第 6、12 波兼顾护灯与追击。不要把局内加成带进在线对战 |
 
 **通灵配表**　每队最多上阵一名通灵师，占一个站位。服务端[规则与战报](../../due-server/docs/journey/medium-game.md)说明六阵触发条件。修改 Luban 源表后，在 `due-server/` 执行 `sh scripts/generate-medium.sh`，再从 `ta/` 执行 `node scripts/sync-medium.cjs` 同步 `channel`、`medium`、`field`、`spread` 四表。仅校验时运行 `node scripts/sync-medium.cjs --check`。不要手改生成的 JSON。

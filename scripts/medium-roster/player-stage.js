@@ -185,13 +185,13 @@ function label(c,p,f,ms) {
     const y=p.y-p.height-17-lift
     const nameColor=active?gold:rows[Math.abs(id)]?tint(id):id>0?'#d7fff8':'#ffeadc'
     const hp=f.state[id]
-    ink(c,p.name,x,y-9,18,nameColor)
+    ink(c,p.name+'  怒'+hp.rage,x,y-9,17,nameColor)
     bar(c,x-44,y+3,88,5,hp.hp/p.maxHp,id>0?'#42dabb':'#ff856d')
-    bar(c,x-44,y+10,88,3,hp.rage/report.rageMax,hp.rage===report.rageMax?'#fff4ac':'#fabb59')
+    bar(c,x-44,y+10,88,3,hp.rage/report.rageMax,hp.rage>=report.rageMax?'#fff4ac':'#fabb59')
     if (hp.shield) ink(c,'盾 '+hp.shield,x,y-32,16,jade)
     if (active) {
         c.save()
-        c.translate(x-39,y-10+Math.sin(ms*.013)*1.5)
+        c.translate(x-64,y-10+Math.sin(ms*.013)*1.5)
         c.fillStyle=gold
         c.beginPath()
         c.moveTo(-7,-5);c.lineTo(0,0);c.lineTo(-7,5);c.fill()
@@ -254,7 +254,7 @@ function meters(c,f,ms,cinematic=false) {
         ink(c,head,x,31,27,color,true,align)
         ink(c,state+'  '+f.charge[side]+' / '+hero.threshold,other,32,18,ivory,false,side?'left':'right')
         bar(c,Math.min(x,other),53,331,6,f.charge[side]/hero.threshold,f.open[side]?bright:color,side===1)
-        const rage=!u?'':u.hp?'怒气 '+u.rage+' / '+report.rageMax:'已退场'
+        const rage=!u?'':u.hp?'怒气 '+u.rage:'已退场'
         const lamp=f.lamps[side]?'　魂灯 '+(party[f.lamps[side]]?.name||f.lamps[side]):''
         ink(c,hero.name+'　'+rage+lamp,x,78,17,bright,false,align)
         const last=f.prev

@@ -61,6 +61,52 @@ for(const mode of [undefined,"jadeRematch"]){
     data.room.battle.rounds[0].events[0].frame.beast.targets=1
     assert.throws(()=>checkDuel(data,undefined,foes,mode))
 }
+// Every path of the same beast ultimate carries the same post-spend balance.
+// The beast's extra gain is delayed until settlement. The next round therefore
+// opens at 110, enough to spend again even without taking a hit.
+const stacked=copy(report),battle=stacked.room.battle
+battle.round=battle.roundLimit=2
+const first=battle.rounds[0]
+first.start.find(u=>u.id===actor).rage=200
+for(const e of first.actions[0].events)e.rage=100
+for(const h of first.actions[0].events[1].hits)h.rage=110
+first.start.find(u=>u.id===team[1]).rage=95
+first.actions[0].after.find(u=>u.id===actor).rage=110
+first.actions[0].after.find(u=>u.id===team[1]).rage=105
+first.events=copy(first.actions[0].events)
+const next=copy(first)
+next.round=2
+next.start=first.start.map(u=>({...u,...first.actions[0].after.find(v=>v.id===u.id)}))
+next.queue=next.queue.filter(id=>id!==team[0])
+const last=next.actions[0]
+last.action=last.round=2
+last.target=team[1]
+last.changes=[]
+last.events=[last.events[1]]
+last.events[0].round=2
+last.events[0].guard=false
+last.events[0].rage=10
+for(const h of last.events[0].hits){h.hp-=240;h.rage=120}
+next.events=copy(last.events)
+last.after.find(u=>u.id===actor).rage=10
+Object.assign(last.after.find(u=>u.id===team[1]),{hp:520,rage:120})
+battle.rounds.push(next)
+battle.units=next.start.map(u=>({...u,...last.after.find(v=>v.id===u.id)}))
+for(const mode of [undefined,"jadeRematch"]){
+    const data=copy(stacked)
+    checkDuel(data,undefined,foes,mode)
+    checkDuel(data,undefined,foes,mode)
+    assert.deepEqual(data.room.battle.rounds.map(t=>t.events[0].rage),[100,10])
+}
+for(const edit of [
+    t=>t.start[0].rage=-1,t=>t.actions[0].after[0].rage=1.5,
+    t=>t.events[1].rage=t.actions[0].events[1].rage=0,
+    t=>t.events[1].hits[0].rage=t.actions[0].events[1].hits[0].rage=Number.MAX_SAFE_INTEGER+1
+]){
+    const data=copy(stacked)
+    edit(data.room.battle.rounds[0])
+    assert.throws(()=>checkDuel(data,undefined,foes),String(edit))
+}
 assert.throws(()=>checkDuel(copy(report)))
 assert.throws(()=>readActions([action],events,start,100,1050,newTrack()))
 assert.throws(()=>parse(action,[1,2,3,4,5]))
@@ -87,6 +133,12 @@ assert.throws(()=>parse(action,foes,wrong))
 
 const cast=parse(action),score=longestPath(cast.frame.events)
 assert.equal(score.hits.length,6)
+const surge=copy(action)
+surge.changes[2].amount=150
+surge.after.find(u=>u.id===actor).rage=150
+assert.equal(parse(surge).frame.after.find(u=>u.id===actor).rage,150)
+surge.changes[2].amount++
+assert.throws(()=>parse(surge),/invalid beast change/)
 const cues=timeline([cast])
 for(const speed of [1,2,4]){
     const clock=stageClock([score],1050,actor,1600)

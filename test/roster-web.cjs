@@ -106,6 +106,11 @@ async function run(browser){
         await tap("rosterHeroes")
         await wait("rosterHero"+r.starters[0])
         await shot("heroes")
+        await tap("rosterTalent")
+        await wait("rosterTalentSheet")
+        assert(!await has("rosterTalentUp"))
+        await shot("talent-start")
+        await tap("rosterTalentBack")
         await tap("rosterDetail")
         await wait("rosterDetailBack")
         await shot("growth")
@@ -239,6 +244,41 @@ async function run(browser){
         const cultivated=await get()
         assert.equal(cultivated.heroes[target].bonusBP,r.stepBP)
         assert.equal(cultivated.heroes[target].shards,assigned.heroes[target].shards-r.costs[0])
+        const offer=r.shop[0],first=r.talents[0]
+        assert.equal(cultivated.pills,0)
+        const dust=await p.evaluate(async id=>{
+            const j=__require("JadeService"),{ledger}=__require("InkEvolution")
+            const uid=ledger().bag.find(x=>!x.owner).uid
+            if(!await j.action({op:"recycle",id,uid}))throw Error("missing jade proceeds")
+            return ledger().dust
+        },target)
+        await tap("rosterTalent")
+        await tap("rosterToShop")
+        await wait("rosterBuy"+offer.id)
+        await shot("shop-ready")
+        await tap("rosterBuy"+offer.id)
+        await waitForRev(cultivated.rev)
+        await wait("rosterShopBack")
+        const bought=await get()
+        assert.equal(bought.pills,offer.pills)
+        assert.equal(await p.evaluate(()=>__require("InkEvolution").ledger().dust),dust-offer.dust)
+        await shot("shop-bought")
+        await tap("rosterShopBack")
+        await wait("rosterTalentSheet")
+        assert(!await has("rosterTalentUp"),"pills bypassed the star gate")
+        await tap("rosterTalentBack")
+        await tap("rosterHero"+id)
+        await tap("rosterTalent")
+        await wait("rosterTalentUp")
+        await shot("talent-ready")
+        await tap("rosterTalentUp")
+        await waitForRev(bought.rev)
+        await wait("rosterTalentBack")
+        const talented=await get()
+        assert.deepEqual(talented.heroes[id],{...cultivated.heroes[id],talent:first.level})
+        assert.equal(talented.pills,bought.pills-first.cost)
+        await shot("talent-learned")
+        await tap("rosterTalentBack")
         await tap("rosterTab2")
         await wait("rosterToDraw")
         assert(!await has("rosterAssign"))
@@ -249,7 +289,21 @@ async function run(browser){
             assert.equal(await p.evaluate(save=>JSON.parse(localStorage.getItem(save))?.wave,save),7)
         }
         const saved=await get()
-        assert.deepEqual(saved.heroes,cultivated.heroes)
+        assert.deepEqual(saved.heroes,talented.heroes)
+        assert.equal(saved.pills,talented.pills)
+        const opening=await p.evaluate(async id=>{
+            const s=__require("ShanhaiService").currentStory()
+            const {team,cells}=s.data.formation
+            const slot=__require("RosterService").rosterRules().mediums.includes(id)?2:0
+            await s.send("save",{team:team.map((v,i)=>i===slot?id:v),cells})
+            const base=s.data.rules.heroes.find(u=>u.id===id).rage
+            await s.send("start",{stage:0})
+            const {room}=s.data
+            const bonus=room.battle.units.find(u=>u.id===id).rage-base
+            await s.send("leave",{id:room.id})
+            return bonus
+        },id)
+        assert.equal(opening,first.rage)
         assert.equal(saved.tickets,weekly.tickets)
         assert.equal(saved.draws,r.batch)
         assert.equal(saved.firstChoice,false)

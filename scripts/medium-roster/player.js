@@ -171,7 +171,7 @@ function skillText() {
     $('traits').textContent=h.professionName+' · '+(h.role==='ranged'?'远程':'近战')+'　'+h.id
     $('stats').textContent='气血 '+h.hp+'　速度 '+h.speed+'　初怒 '+h.rage
     const normal='单体攻击，倍率 '+h.normal.toFixed(2)+'。'+(h.normalHealBP?'为气血比例最低的伤员回复最大气血的 '+h.normalHealBP/100+'%，每局至多 '+h.normalMax+' 次。':'')
-    const group='怒气满 '+report.rageMax+'，攻击全体存活敌人，每人 '+h.beats+' 段。只剩一名敌人时，每段倍率 '+h.damage.toFixed(2)+'。'
+    const group='消耗 '+report.rageMax+' 怒，余怒保留。攻击全体存活敌人，每人 '+h.beats+' 段。只剩一名敌人时，每段倍率 '+h.damage.toFixed(2)+'。'
     let trigger=h.trigger
     if (h.gateRage) trigger='命中怒气至少 '+h.gateRage+' 的敌人'
     if (h.trait==='danger') trigger='队友降至 '+h.hpBP/100+'% 气血或倒下'

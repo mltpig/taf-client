@@ -72,7 +72,7 @@ function bar(c,x,y,w,h,ratio,fill){
 }
 function badge(c,p){
     const home=party[p.id],x=home.x,y=home.y-home.height-19
-    ink(c,p.name,x,y-10,17,p.id===hero.id?gold:p.id>0?'#cafff7':'#ffe4d4')
+    ink(c,p.name+'  怒'+p.rage,x,y-10,17,p.id===hero.id?gold:p.id>0?'#cafff7':'#ffe4d4')
     bar(c,x-43,y+2,86,5,p.hp/p.maxHp,p.id>0?'#42e2c3':'#ff806c')
     bar(c,x-43,y+9,86,2.5,p.rage/report.rageMax,'#ffc65f')
     if(p.shield)ink(c,'盾 '+p.shield,x,y-34,19,jade)
@@ -83,7 +83,7 @@ function hud(c,f,ms){
     const label=e.kind==='awaken'?hero.spirit+' · 展开':open[0]?hero.spirit+' · 生效':'我方通灵  '+charge[0]+' / '+hero.threshold
     ink(c,label,28,29,22,jade,'kai','left')
     bar(c,27,50,213,5,charge[0]/hero.threshold,jade)
-    ink(c,hero.name+'　怒 '+j.rage+' / '+report.rageMax,28,77,17,gold,'system','left')
+    ink(c,hero.name+'　怒 '+j.rage,28,77,17,gold,'system','left')
     ink(c,'敌方通灵  '+charge[1]+' / '+hero.threshold,W-28,29,22,coral,'kai','right')
     bar(c,W-240,50,213,5,charge[1]/hero.threshold,coral)
     ink(c,'未上阵通灵师',W-28,77,16,'#e1d7c9','system','right')

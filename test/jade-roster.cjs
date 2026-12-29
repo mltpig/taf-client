@@ -371,8 +371,8 @@ function verifyTurns(b,stats){
         assert.equal(target.id,foes[0].id,'target '+tag)
         assert.equal(!!e.guard,!!target.guard)
         const charging=actor.id<0&&b.tide&&e.round<b.tide.firstRound
-        assert.equal(e.kind,actor.rage===b.rageMax&&!charging?'ultimate':'normal')
-        actor.rage=e.kind==='ultimate'?0:Math.min(b.rageMax,actor.rage+rageAttack)
+        assert.equal(e.kind,actor.rage>=b.rageMax&&!charging?'ultimate':'normal')
+        actor.rage+=e.kind==='ultimate'?-b.rageMax:rageAttack
         assert.equal(e.rage,actor.rage)
         const charge=(u,n,attack)=>{
             if(n===undefined)return ''
@@ -386,7 +386,7 @@ function verifyTurns(b,stats){
         const effects=[charge(actor,e.heroMeter,true),charge(target,e.targetMeter,false)]
         for(const effect of ['crit','immune','dodge','block'])assert.equal(!!e[effect],effects.includes(effect))
         const missed=e.immune||e.dodge
-        if(!missed)target.rage=Math.min(b.rageMax,target.rage+rageHit)
+        if(!missed)target.rage+=rageHit
         let last=e.at
         for(const h of e.hits){
             assert(h.at>=last&&h.at<=e.end&&h.target===target.id&&target.hp>0)

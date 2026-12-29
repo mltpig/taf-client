@@ -98,6 +98,7 @@ class Duelist {
     private readonly ward:cc.Node
     private readonly name:cc.Label
     private choosing=false
+    private identified=false
     readonly height:number
     readonly foot=cc.v2()
     readonly face:number
@@ -192,7 +193,7 @@ class Duelist {
         this.tap.active=!!unit.hp
         this.plate.setPosition(x,y+this.height+(this.place?19:16))
         this.aim.setPosition(x,y+this.height*.5)
-        this.name.string=unit.name
+        this.identified=!this.place
         this.incoming=undefined
         this.lastHit=-Infinity
         this.broken=-Infinity
@@ -204,7 +205,7 @@ class Duelist {
     deciding(drill:boolean){
         this.choosing=true
         if(!drill)this.tap.name="duelTarget"+this.unit.id
-        this.name.string=this.unit.name+"  "+uiCopy.Duel.rageMark+this.unit.rage
+        this.caption(true)
     }
 
     select(available:boolean,marked:boolean){
@@ -286,8 +287,15 @@ class Duelist {
             :formatCopy(c.stageMeter,passive.name,passive.gain,boost,after,this.guardians.max)
     }
 
+    private caption(identified:boolean){
+        this.identified=identified
+        const c=uiCopy.Duel,u=this.unit
+        const mark=c.rageMark+u.rage
+        this.name.string=identified?[!this.place&&u.guard&&c.guardMark,u.name,mark].filter(Boolean).join(" "):mark
+    }
+
     private meters(trail=this.track){
-        const {hp,rage,shield,maxHp,guard}=this.unit
+        const {hp,rage,shield,maxHp}=this.unit
         const g=this.bar
         g.clear()
         this.plate.active=hp>0
@@ -296,10 +304,8 @@ class Duelist {
         if(!hp)return
         const width=this.place?94:78
         drawVitals(g,width,this.face>0,this.unit,this.paper?.medium,hp/maxHp,trail/maxHp,shield/maxHp,rage/this.rageMax)
+        this.caption(this.identified)
         if(this.place)return
-        // During a drill every legal target must remain identifiable.
-        const c=uiCopy.Duel
-        this.name.string=[guard&&c.guardMark,this.unit.name,rage>=this.rageMax&&c.rageMark].filter(Boolean).join(" ")
         const {passive,id,meter=0}=this.unit
         if(passive&&this.guardians?.max){
             const spirit=this.guardians.spirits?.[id>0?0:1]
@@ -421,8 +427,9 @@ class Duelist {
         }
         plate.active=u.hp>0&&stride<.15&&cut<.08&&(!scene||focus<.35)
         if(this.place){
-            this.name.node.active=this.choosing||acting||!!target||this.marked
-            if(this.name.node.active)this.name.node.color=tint(acting||this.marked?gold:this.face>0?"#BEFFE2":"#FFD4BB")
+            const identified=this.choosing||acting||!!target||this.marked
+            if(this.identified!==identified)this.caption(identified)
+            this.name.node.color=tint(acting||this.marked||u.rage>=this.rageMax?gold:this.face>0?"#BEFFE2":"#FFD4BB")
         }
         const label=this.tally.node
         label.active=!!this.tally.string&&age<480&&!PlayerManager.isForbidNumber&&(!cut||target)

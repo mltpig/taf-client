@@ -4,13 +4,14 @@ import {glyph} from "./BrushGlyph"
 import {uiCopy,formatCopy as fmt} from "./ModuTables"
 import {benefit,deployable,fieldFor,openFields,triggerHint} from "./MediumGuide"
 import {huntRules,refreshJade} from "./JadeService"
+import {ledger} from "./InkEvolution"
 import RosterDraw,{rewardText,wishCount} from "./RosterDraw"
 import {
     ownedCount,refreshRoster,rosterAction,RosterAction,RosterHero,rosterProfile,rosterReady,
-    RosterResult,rosterRules,rosterWeek,rosterWeekRule,ownsHero
+    RosterResult,rosterRules,rosterWeek,rosterWeekRule,ownsHero,talentRage
 } from "./RosterService"
 
-type Page="heroes"|"draw"|"tasks"
+type Page="heroes"|"draw"|"tasks"|"shop"
 type Pick="choose"|"wish"|"exchange"|"assign"
 const {deep,pale,white,jade,ink,red,muted,tint,paper,line,panel,strong,gold,coral}=theme
 
@@ -44,10 +45,11 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
     root.addComponent(cc.BlockInputEvents)
     const c=uiCopy.Roster
     let body:cc.Node,busy=false,failure=false,notice="",selection=0,filter=0,trigger=""
-    let warm=false
+    let warm=false,shopHero=0
     let pick:Pick,source=0,rewards:RosterResult[]=[],spent=0
     const unit=(id:number)=>huntRules().heroes.find(h=>h.id===id)
     const name=(id:number)=>unit(id)?.name||""
+    const openingRage=(h:RosterHero)=>unit(h.id).rage+talentRage(h)
     const partySize=()=>deployable(rosterRules().pool.filter(ownsHero)).length
     const valid=()=>cc.isValid(root)&&root.active
     const close=()=>{if(!busy)remove(root)}
@@ -57,15 +59,23 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
         text(n,title,0,0,w-16,size,color===deep?muted:color===panel?ink:white,true)
         return n
     }
-    function navigate(next:Page,mode?:Pick){
+    function navigate(next:Page,mode?:Pick,returnTo=0){
         page=next
+        shopHero=returnTo
         pick=mode
         filter=0
         trigger=""
         selection=0
         notice=""
-        if(next==="tasks"||next==="draw"||!rosterReady()||failure)sync()
+        if(next!=="heroes"||!rosterReady()||failure)sync()
         else render()
+    }
+    function backToTalent(){
+        page="heroes"
+        selection=shopHero
+        shopHero=0
+        render()
+        if(!failure)talents(rosterProfile().heroes[selection])
     }
     function cancelPick(){
         navigate(pick==="exchange"?"heroes":pick==="assign"?"tasks":"draw")
@@ -74,7 +84,10 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
         busy=true
         failure=false
         render()
-        try{await refreshRoster()}
+        try{
+            await refreshRoster()
+            if(page==="shop")await refreshJade()
+        }
         catch{failure=true}
         busy=false
         render()
@@ -91,7 +104,11 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
             if(before<huntRules().team.length&&partySize()>=huntRules().team.length)await refreshJade().catch(()=>{})
             if(!valid())return
             const p=rosterProfile()
-            if(action.op==="draw"){
+            if(action.op==="buy"){
+                await refreshJade()
+                const receipt=results.find(e=>e.kind==="pills"&&e.id===action.id)
+                notice=receipt?fmt(c.shopDone,receipt.amount):c.changed
+            }else if(action.op==="draw"){
                 if(results.filter(e=>e.kind!=="wish").length===action.count){
                     rewards=results
                     spent=action.count
@@ -102,22 +119,26 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
                 const reward=results.find(e=>e.id===id)
                 page="heroes"
                 pick=undefined
-                filter=0
-                trigger=""
+                if(action.op!=="talent"){filter=0;trigger=""}
                 notice=action.op==="train"?hero.stars>h.stars?fmt(c.starUp,name(id),hero.stars):fmt(c.trained,name(id))
+                    :action.op==="talent"?""
                     :action.op==="exchange"?fmt(c.swapDone,name(id))
                     :reward?.kind==="duplicate"||reward?.kind==="shard"?fmt(c.receivedWish,name(id),reward.amount)
                     :fmt(c.obtained,name(id))
             }
             changed?.()
         }catch(e){
-            if(e.status===409||e.message==="roster refreshed")notice=c.changed
+            if(e.status===409||e.message==="roster refreshed"){
+                notice=c.changed
+                if(action.op==="buy")await refreshJade().catch(()=>{failure=true})
+            }
             else failure=true
         }
         const complete=()=>{
             if(!busy||!valid())return
             busy=false
             render()
+            if(action.op==="talent"&&!failure&&!notice)talents(rosterProfile().heroes[action.id])
         }
         // Keep the request lock through the performance. A skipped animation
         // and a natural finish reveal the same already-settled receipt.
@@ -245,6 +266,65 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
         surface(sheet,0,-247,1135,72,tint)
         text(sheet,c.effect+"    ·    "+c.support,0,-247,1096,25,jade,true)
     }
+    function shop(){
+        const p=rosterProfile(),offers=rosterRules().shop,dust=ledger().dust
+        text(body,c.shopTitle,-473,161,343,32,gold,true,true)
+        glyph(body,"gourd",76,161,39,gold,paper)
+        text(body,fmt(c.shopPills,p.pills),221,161,243,27,ink,true)
+        glyph(body,"jade",385,161,39,jade)
+        text(body,fmt(c.shopDust,dust),528,161,245,27,jade,true)
+        text(body,c.shopInfo,0,91,1272,26,pale)
+        const width=1290/offers.length
+        offers.forEach(({id,pills,dust:price},i)=>{
+            const x=(i+.5)*width-645
+            const card=surface(body,x,-88,width-24,286,panel,15,line)
+            glyph(card,"gourd",0,77,88,gold,panel)
+            text(card,fmt(c.shopPills,pills),0,1,width-53,31,white,true)
+            if(dust>=price)key("Buy"+id,fmt(c.shopBuy,price),x,-168,width-84,79,()=>apply({op:"buy",id}),strong,28)
+            else{
+                text(card,fmt(c.shopBuy,price),0,-61,width-64,26,muted)
+                text(card,fmt(c.shopShort,price-dust),0,-102,width-64,23,coral,true)
+            }
+        })
+        text(body,c.shopSource,shopHero?-192:0,-284,878,25,muted)
+        if(shopHero)key("ShopBack",fmt(c.toTalent,name(shopHero)),457,-285,361,76,backToTalent)
+    }
+    function talents(h:RosterHero){
+        if(!h||body.getChildByName("rosterTalentSheet"))return
+        const rows=rosterRules().talents,next=rows[h.talent],hero=unit(h.id),cost=huntRules().rageMax
+        const shade=surface(body,0,0,5400,3600,deep,0,undefined,204)
+        shade.addComponent(cc.BlockInputEvents)
+        const sheet=surface(body,0,0,1120,576,panel,18)
+        sheet.name="rosterTalentSheet"
+        glyph(button(sheet,"rosterTalentBack",496,223,94,94,render),"close",0,0,34,ink)
+        portrait(sheet,h.id,-452,206,102)
+        text(sheet,fmt(c.talentTitle,hero.name),-151,228,452,32,gold,true,true)
+        text(sheet,fmt(c.talentBase,h.stars,hero.rage,talentRage(h)),-151,183,452,25,muted,false,true)
+        surface(sheet,272,205,313,77,tint,10)
+        text(sheet,fmt(c.talentCurrent,openingRage(h)),272,205,288,32,jade,true)
+        const width=1020/rows.length
+        rows.forEach(({level,cost,rage,stars},i)=>{
+            const x=(i+.5)*width-510,learned=level<=h.talent,up=h.stars>0&&level===h.talent+1
+            const card=surface(sheet,x,48,width-12,163,learned?strong:paper,12,up?gold:undefined)
+            text(card,fmt(c.talentRank,level),0,56,width-26,23,up?gold:pale,true)
+            text(card,fmt(c.talentCurrent,hero.rage+rage),0,17,width-26,26,learned?white:up?gold:ink,true)
+            text(card,fmt(c.talentStars,stars),0,-21,width-26,22,h.stars>=stars?jade:muted)
+            text(card,learned?c.talentKnown:fmt(c.talentPrice,cost),0,-55,width-26,22,learned?jade:muted)
+        })
+        text(sheet,fmt(c.talentRule,cost,2*cost),0,-79,1034,25,ink,true)
+        text(sheet,c.talentScope,0,-122,1034,23,muted)
+        surface(sheet,0,-164,1010,2,line,0)
+        const pills=rosterProfile().pills
+        text(sheet,next?fmt(c.talentSpend,pills,next.cost):fmt(c.shopPills,pills),-375,-218,289,26,pale,true)
+        key("ToShop",c.toShop,-101,-218,201,78,()=>navigate("shop",undefined,h.id))
+        if(next&&h.stars>=next.stars&&pills>=next.cost){
+            key("TalentUp",fmt(c.talentNext,next.level,next.cost),296,-218,415,78,()=>apply({op:"talent",id:h.id}),red,28)
+        }else{
+            const hint=!h.stars?c.talentLocked:!next?c.talentMax:
+                h.stars<next.stars?fmt(c.talentTrain,next.stars):fmt(c.talentNeed,next.cost-pills)
+            text(sheet,hint,296,-218,415,27,next?muted:gold,true)
+        }
+    }
     function conditions(all:number[]){
         const hints=Array.from(new Set(all.map(id=>unit(id).passive.hint)))
         const shade=surface(body,0,0,5400,3600,deep,0,undefined,188)
@@ -319,11 +399,13 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
         text(body,hero.name,375,163,201,40,gold,true,true)
         text(body,fmt(c.role,labels[group(selection)],hero.speed),394,110,238,24,muted,false,true)
         text(body,fmt(c.shards,h.shards),566,163,151,24,jade,true)
-        surface(body,x,41,496,52,tint,8)
-        text(body,h.stars?h.stars===max?c.max:fmt(c.level,h.stars,h.step,r.steps):fmt(c.unknown,h.shards,r.compose),x,41,465,25,jade,true)
+        const rankX=pick?x:252,rankW=pick?496:216
+        surface(body,rankX,41,rankW,52,tint,8)
+        text(body,h.stars?h.stars===max?c.max:fmt(c.level,h.stars,h.step,r.steps):fmt(c.unknown,h.shards,r.compose),rankX,41,rankW-12,25,jade,true)
         const progress=h.stars?h.stars===max?1:h.step/r.steps:Math.min(1,h.shards/r.compose)
-        surface(body,x,14,482,5,deep,0)
-        if(progress>0)surface(body,x-241*(1-progress),14,482*progress,5,progress===1?gold:jade,0)
+        surface(body,rankX,14,rankW-14,5,deep,0)
+        if(progress>0)surface(body,rankX-(rankW-14)*(1-progress)/2,14,(rankW-14)*progress,5,progress===1?gold:jade,0)
+        if(!pick)key("Talent",fmt(c.talent,openingRage(h)),509,41,262,62,()=>talents(h),strong,24)
         const scaled=(n:number)=>growthValue(n,h.bonusBP)
         text(body,fmt(c.base,scaled(hero.maxHp),scaled(hero.normalDamage),scaled(hero.ultimateDamage)),x,-14,503,23,ink)
         if(field){
@@ -376,17 +458,17 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
         body=box(root,"rosterBody",0,0,1440,720)
         surface(body,0,634,5400,800,deep,0)
         surface(body,0,234,5400,2,line,0)
-        glyph(button(body,"rosterBack",-630,295,92,86,()=>{if(!busy)pick?cancelPick():close()}),"back",0,0,40,gold)
-        ;(["heroes","draw","tasks"] as Page[]).forEach((v,i)=>{
+        glyph(button(body,"rosterBack",-630,295,92,86,()=>{if(!busy)pick?cancelPick():shopHero?backToTalent():close()}),"back",0,0,40,gold)
+        ;(["heroes","draw","tasks","shop"] as Page[]).forEach((v,i)=>{
             const current=page===v
-            const tab=button(body,"rosterTab"+i,-464+189*i,295,177,76,()=>{if(tab.activeInHierarchy&&!busy)navigate(v)})
-            if(current)surface(tab,0,0,177,76,tint,10,gold)
-            glyph(tab,["team","ticket","flag"][i],-47,0,36,current?gold:pale,current?tint:deep)
-            text(tab,c[v],24,0,100,33,current?gold:ink,true)
+            const tab=button(body,"rosterTab"+i,-490+154*i,295,148,76,()=>{if(tab.activeInHierarchy&&!busy)navigate(v)})
+            if(current)surface(tab,0,0,148,76,tint,10,gold)
+            glyph(tab,["team","ticket","flag","coin"][i],-39,0,34,current?gold:pale,current?tint:deep)
+            text(tab,c[v],23,0,89,32,current?gold:ink,true)
         })
         const p=rosterProfile(),r=rosterRules()
         if(p){
-            text(body,fmt(c.collected,ownedCount(),r.pool.length),152,294,256,25,pale)
+            text(body,fmt(c.collected,ownedCount(),r.pool.length),187,294,237,25,pale)
             surface(body,321,294,2,39,line,0)
             glyph(body,"ticket",378,294,36,gold,deep)
             text(body,fmt(c.tickets,p.tickets),527,294,245,27,gold,true)
@@ -395,6 +477,7 @@ export function openRoster(parent:cc.Node,page:Page="heroes",changed?:()=>void){
         if(busy)text(body,c.loading,0,-23,866,31,jade,true)
         else if(failure||!p)key("Retry",c.failure,0,0,610,90,sync)
         else if(page==="tasks")tasks()
+        else if(page==="shop")shop()
         else if(page==="draw")draw()
         else heroes()
         if(notice&&!busy&&!failure){
