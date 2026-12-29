@@ -176,9 +176,16 @@ PVP_BASE_PORT=19321 sh scripts/accept-journey.sh all
 | 现象 | 检查顺序 |
 |---|---|
 | 登录失败或进度异常 | `/healthz` → [CloudCommand.ts](../assets/scripts/app/net/CloudCommand.ts) 的 apiBase → 构建内 URL → 端口与 Origin → token 过期。聊天另取一次性票据 |
+| 进度条或进场缓慢 | 查 [StartupCache.ts](../assets/scripts/app/module/login/StartupCache.ts) 的队伍选择与等待时限、[TurnTexture.ts](../assets/scripts/app/module/pve/TurnTexture.ts) 的图集复用和 `turn/pages.*.js` 的导出版本 |
 | 画面和伤害不一致 | 记录模式、阵号、回合、双方带符号 ID 与命中数组。先核 Go 战报，再查 `HuntMotion` 的时间映射、对象复用和受击层 |
 | 改了数值没变化 | 核源表归属、生成脚本、内嵌二进制、Creator 包、是否打开旧局、是否错用测试夹具 |
 | 保存冲突或重复结算 | 拉取当前档案和 rev，检查同一操作是否沿用 requestId。不得用清卷或改玩家数据处理版本冲突 |
+
+**在线加载页**　运行 `sh scripts/build-online.sh` 生成带版本号的动画清单。WebGL 联网登录后按当前主线关卡和 `formation/preview` 返回的论剑队伍去重。不要用 `pvp/profile` 做预取，它可能触发匹配。省流、2G、离线和无清单的构建沿用按需加载。
+
+前台按处理完的项目数显示进度，失败项另列。点击登录后第 13.5 秒停止等待可选资源，给大厅切换预留时间。账号和必要数据仍须成功返回。开场高清图、战场和完整动作优先，其余高清图在后台逐张加载。浏览器按内容版本缓存图片，缓存被清除时可回到渐进画质。匹配后按实际对手补齐资源。
+
+验收时设置 `BRUSH_URL` 指向独立数据库的本地同源发布包。运行 `node test/startup-cache-web.cjs` 检查冷启动和立即刷新，分别附加 `slow`、`fail` 检查高清请求挂起和失败。用 `node test/turn-entry-web.cjs all` 检查主线、论剑、演练和深渊实际进场。脚本会创建测试账号。
 
 客户端默认本机 `http://127.0.0.1:18080/api/v1`。发布前在**发布副本**配置可访问的 API，对应调整服务端 `TAF_ORIGINS`。预览脚本依赖源码中的本机地址。Creator 选择 Web Mobile、横屏、login 场景，实际设备复测登录、恢复、断网、聊天和新局。服务端升级见 [Docker 说明](https://github.com/mltpig/taf-server/blob/main/deploy/README.md)。
 

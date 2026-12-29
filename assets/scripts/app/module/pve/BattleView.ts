@@ -8,7 +8,7 @@ import {uiCopy} from "./ModuTables"
 import {mountLandscape,prepareAtmosphere} from "./BattleAtmosphere"
 
 const views=["mist","snow","bamboo","ochre","moon"]
-const assetPath=(index:number)=>"inkStage/battle_"+views[index%views.length]
+export const assetPath=(index:number)=>"inkStage/battle_"+views[index%views.length]
 export const arenaView=2
 export const huntViewIndex=(region:number)=>[1,3,0,2,4][region]??1
 export const cutArt=["inkStage/cutWash","inkStage/finalCut","inkStage/cutWriting"]

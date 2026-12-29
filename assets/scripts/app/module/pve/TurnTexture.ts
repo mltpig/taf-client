@@ -6,7 +6,7 @@ type Sheet=[number,number,string,string]
 type Page={path:string,sheet:Sheet,ready:Promise<cc.Texture2D>,texture?:cc.Texture2D,
     users:number,expires?:ReturnType<typeof setTimeout>,queued?:boolean}
 
-function manifest():Record<string,Sheet>{
+export function manifest():Record<string,Sheet>{
     if(typeof window!=="undefined"&&cc.game&&cc.game.renderType===cc.game.RENDER_TYPE_WEBGL)
         return (window as any).__turnPages
 }
@@ -27,8 +27,14 @@ function deferDetail(){
     resume=setTimeout(()=>{resume=undefined;pump()},1200)
 }
 
+// Share downloads with the arena when login's deadline expires. Retain
+// neither decoded images nor GPU textures just to seed the browser cache.
+const pending=new Map<string,Promise<HTMLImageElement>>()
+const detailed=new Set<string>()
 function image(url:string,background:boolean){
-    return new Promise<HTMLImageElement>((resolve,reject)=>{
+    const current=pending.get(url)
+    if(current)return current
+    const task=new Promise<HTMLImageElement>((resolve,reject)=>{
         const img=new Image()
         if(background)img.setAttribute("fetchpriority","low")
         const timeout=setTimeout(()=>{img.src="";reject(Error("Image timeout"))},background?45000:30000)
@@ -36,6 +42,44 @@ function image(url:string,background:boolean){
         img.onload=()=>{clearTimeout(timeout);resolve(img)}
         img.src=url
     })
+    pending.set(url,task)
+    const clear=()=>pending.delete(url)
+    task.then(clear,clear)
+    return task
+}
+
+function detail(sheet:Sheet){
+    return image("assets/resources/native/"+sheet[3],true).then(img=>{
+        if(img.naturalWidth!==sheet[0]||img.naturalHeight!==sheet[1])throw Error("Invalid battle sheet")
+        detailed.add(sheet[3])
+        return img
+    }).catch(error=>{detailed.delete(sheet[3]);throw error})
+}
+
+export async function cacheSheet(path:string,hd:boolean){
+    const sheet=manifest()?.[path]
+    if(!sheet)throw Error("Missing battle sheet "+path)
+    if(detailed.has(sheet[3]))return
+    if(hd)await detail(sheet)
+    else await image("turn/"+sheet[2],true)
+}
+
+export function busyDrawing(){
+    return !!(loading||resume||active||queue.length)
+}
+
+async function firstImage(page:Page){
+    const sheet=page.sheet
+    if(detailed.has(sheet[3])){
+        // The browser can evict an entry at any time. A re-download must
+        // never put the original network wait back on the battle path.
+        let timer:ReturnType<typeof setTimeout>
+        const img=await Promise.race([detail(sheet).catch(()=>undefined),
+            new Promise<undefined>(resolve=>{timer=setTimeout(()=>resolve(undefined),180)})])
+        clearTimeout(timer)
+        if(img){page.queued=true;return img}
+    }
+    return image("turn/"+sheet[2],false)
 }
 
 function upload(page:Page,img:HTMLImageElement){
@@ -54,9 +98,8 @@ function pump(){
         const page=queue.shift()
         if(!page.users){page.queued=false;continue}
         active++
-        image("assets/resources/native/"+page.sheet[3],true).then(img=>{
-            if(!page.users||pages.get(page.path)!==page||img.naturalWidth!==page.sheet[0]||
-                img.naturalHeight!==page.sheet[1]){page.queued=false;return}
+        detail(page.sheet).then(img=>{
+            if(!page.users||pages.get(page.path)!==page){page.queued=false;return}
             upload(page,img)
         }).catch(()=>{page.queued=false}).then(()=>{active--;pump()})
     }
@@ -77,7 +120,7 @@ function load(path:string,sheet:Sheet){
     const page:Page={path,sheet,users:0,ready:undefined}
     pages.set(path,page)
     loading++
-    page.ready=image("turn/"+sheet[2],false).then(img=>{
+    page.ready=firstImage(page).then(img=>{
         page.texture=new cc.Texture2D()
         upload(page,img)
         owners.set(page.texture,page)
@@ -103,20 +146,26 @@ export function peekPage(path:string){
     return pages.get(path)?.texture
 }
 
-export function prefetchPages(ids:number[],fields:Record<number,{page:string}>,campaign:boolean){
+export function actorPaths(ids:number[],fields:Record<number,{page:string}>,campaign:boolean){
     const entries=manifest()
-    if(!entries||!canWarm())return
-    deferDetail()
+    const paths=new Set<string>()
+    if(!entries)return []
     for(const id of Array.from(new Set(ids))){
-        const paths=["inkOriginals/"+id]
-        if(fields[id])paths.push("inkOriginals/field/"+fields[id].page)
+        paths.add("inkOriginals/"+id)
+        if(fields[id])paths.add("inkOriginals/field/"+fields[id].page)
         const prefix="inkFilms/"+id+"_"
         for(let i=0;entries[prefix+i];i++){
-            paths.push(prefix+i)
+            paths.add(prefix+i)
             if(campaign&&id<0)break // Other attack pages follow their clip metadata.
         }
-        for(const path of paths)if(entries[path])load(path,entries[path])
     }
+    return Array.from(paths).filter(path=>entries[path])
+}
+
+export function prefetchPages(ids:number[],fields:Record<number,{page:string}>,campaign:boolean){
+    if(!manifest()||!canWarm())return
+    deferDetail()
+    prefetchPaths(actorPaths(ids,fields,campaign))
 }
 
 function originalPage(path:string){

@@ -30,8 +30,8 @@ function asset<T extends cc.Asset>(path:string,type:typeof cc.Asset&{new():T}){
 
 // Warm bytes independently of the reservation holding an active replay.
 // A server response is free to replace the menu team, even mid-load.
-const extras=(id:number)=>id===10034?["dragon","current"]:id===10036?["bell"]:[]
-function routinePages(id:number,data:FilmData){
+export const extras=(id:number)=>id===10034?["dragon","current"]:id===10036?["bell"]:[]
+export function routinePages(id:number,data:FilmData){
     const clip=tables.styles.find(s=>s.id===id).routine[0]
     const pages=new Set<number>()
     for(let phase=0;phase<3;phase++){

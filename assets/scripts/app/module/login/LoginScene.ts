@@ -18,6 +18,7 @@ import { TIPSTYPE } from "../../other/Enum";
 import { SCENETYPE } from "../../other/FightEnum";
 import GameUtils from "../../other/GameUtils";
 import GameView from "../GameView";
+import {startupCache} from "./StartupCache"
 
 const {ccclass, property} = cc._decorator;
 const panelX=396,enterY=-162,offlineY=-260
@@ -202,7 +203,7 @@ export default class LoginScene extends GameView {
 
     private retry: () => void
 
-    private openGame() {
+    private openGame(started?:number) {
         this.busy=true
         this.loginBtn.active=this.lineBtn.active=false
         // The reward panel is required by MainScene, not by account entry.
@@ -211,12 +212,17 @@ export default class LoginScene extends GameView {
             if(!cc.isValid(this,true))return
             if(error){
                 this.busy=false
-                this.retry=()=>this.openGame()
+                this.retry=()=>this.openGame(started)
                 this.txtLoad.string=uiCopy.LoginScene.ready
                 this.loginBtn.active=true
                 return
             }
-            GameUtils.loadScene({name:"main",type:SCENETYPE.none})
+            const enter=()=>{
+                if(cc.isValid(this,true))GameUtils.loadScene({name:"main",type:SCENETYPE.none})
+            }
+            if(started===undefined)return enter()
+            cc.director.preloadScene("main")
+            startupCache(this.node,started).catch(error=>cc.warn("Battle cache",error)).then(enter)
         })
     }
 
@@ -234,6 +240,7 @@ export default class LoginScene extends GameView {
             this.showHint(value?formatCopy(c.accountError,rule.minLength,rule.maxLength):c.accountMissing)
             return
         }
+        const started=Date.now()
         this.busy=true
         this.account.blur()
         this.account.enabled=false
@@ -259,7 +266,7 @@ export default class LoginScene extends GameView {
                 this.updateTxt.string=formatCopy(c.readyGame,data.ver,VER.ver)
                 this.updateBtn.active=true
             }
-            this.openGame()
+            this.openGame(started)
         }catch(e){
             if(!cc.isValid(this,true))return
             this.resetSession()

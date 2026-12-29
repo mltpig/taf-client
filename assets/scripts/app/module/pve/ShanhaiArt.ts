@@ -51,8 +51,8 @@ export default class ShanhaiArt extends cc.Component {
 
     // Stage profiles index beasts from zero. Only the original lords have
     // actor films. Their IDs are unrelated to signed combat seat IDs.
-    static warm(team:number[],foes:number[]){
-        warmPaper(team.concat(foes.map(id=>films[id]).filter(id=>id!=null)),true)
+    static assetsFor(foes:number[]){
+        const actors=foes.map(id=>films[id]).filter(id=>id!=null)
         const pages=new Set<string>()
         for(const index of foes){
             const chapter=index+1
@@ -65,7 +65,13 @@ export default class ShanhaiArt extends cc.Component {
                 if(moves[chapter].insert)pages.add("Beats")
             }
         }
-        prefetchPaths(Array.from(pages,key=>"inkOriginals/shanhai"+key))
+        return {actors,paths:Array.from(pages,key=>"inkOriginals/shanhai"+key)}
+    }
+
+    static warm(team:number[],foes:number[]){
+        const {actors,paths}=this.assetsFor(foes)
+        warmPaper(team.concat(actors),true)
+        prefetchPaths(paths)
     }
 
     static prepareEnemies(parent:cc.Node,bodies:Record<number,cc.Node>,units:{id:number}[]){
